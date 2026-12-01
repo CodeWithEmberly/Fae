@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2026-12-01 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>628 books: <b>17</b> read · <b>1</b> today, the last</span>
+    <span>Seminar today: <b>Wuthnow &amp; Saunders</b> · the final 628 seminar</span>
+    <span>628 paper due <b>today</b>, 1630</span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Sarah &amp; Lily · about 6 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-01.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-01.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Tuesday, December 1, 2026 · Seminar 18 today: Wuthnow and Saunders, <i>China's Quest for Military Supremacy</i></p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Tonight's reading prep posts after class: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">Today's Seminar Questions, Answered</a></li>
+          <li><a href="#a1">A Paper Tiger With Real Missiles</a></li>
+          <li><a href="#a2">Counterpoint: You Can Copy Red Flag, but Not the Veterans Who Built It</a></li>
+          <li><a href="#a3">Questions to Ask in Seminar</a></li>
+          <li><a href="#a4">Mines, Missiles, and Permission Slips</a></li>
+          <li><a href="#a5">Eighteen Books, One Question: Who Sets the Clock?</a></li>
+          <li><a href="#a6">Hedge Like an Analyst, Not Like a Weather Report</a></li>
+          <li><a href="#a7">Liberty in Three Tiers, Alliance in One Piece</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">Seminar 18 · Wuthnow and Saunders · the syllabus questions</span>
+        <h3><a href="#a0">Today's Seminar Questions, Answered</a></h3>
+        <ol class="qs">
+          <li><b>How effective will airpower be in a future fight with the PRC?</b> Effective against an invasion fleet, provided it has somewhere to take off from, and that second condition is the hard one. The PLA Air Force fields roughly 1,300 fourth- and fifth-generation fighters against about 1,500 in the U.S. Air Force, including some 200 J-20s, and in war it would fight for command of the air over Taiwan and bomb U.S. bases (chapter 4). The PLA's preemption option, built on the DF-21D, the DF-26 "Guam killer," and long-range cruise missiles, is aimed at runways and carriers, which is why the U.S. Air Force now plans distributed bombing from standoff ranges (chapter 7). The PLA Air Force's own weak spot is people: skilled pilots leave for private-sector pay, and none of them has flown in combat (chapter 4).</li>
+          <li><b>What role will nuclear weapons play in the near future, and can their use be avoided in a direct confrontation?</b> A growing role, and yes, use can probably be avoided, because China's buildup is designed to keep a war conventional. The Pentagon estimated more than 500 Chinese warheads in 2023 and over 1,000 by 2030, after the 2021 discovery of as many as 360 new silos (chapter 5). Of four explanations, the authors find real evidence for survivability, a "nuclear shield," and great-power status, and very little for theater nuclear warfighting. The danger is the shield itself: a Beijing that thinks it can hold Washington at bay, as Chinese analysts believe Putin did over Ukraine, may start the conventional war it would otherwise avoid (chapters 5 and 7).</li>
+          <li><b>What role will technology play in changing the character of war?</b> It is tilting the advantage toward the defender and toward whoever sees more, which favors Taiwan. Chinese analysts watched cheap Javelins, Stingers, and Switchblades wreck Russian columns, studied the sinking of the Moskva with obvious interest for a navy that must cross a strait, and worried that Starlink-style networks could defeat an opening information blackout (chapter 7). Beijing's own bet, "intelligentization" through military-civil fusion, runs into weak property rights, reluctant private firms, and allied chip controls (chapter 3). The authors say a decisive edge will be difficult for either side, and we agree.</li>
+          <li><b>What opportunities and pitfalls should strategists draw from warfare since World War II?</b> The pitfall is learning one war too well. The Gulf War taught Beijing that joint operations and precision weapons buy a quick victory, and Ukraine taught the opposite, that a smaller, tenacious defender can wreck a great power's blitzkrieg (chapter 7). The authors note that Chinese observers now see that plans for a short war might fail (chapter 3). The opportunity is economic: the sanctions coalition against Russia impressed Beijing, though Asia's trade dependence on China makes a repeat harder (chapter 7).</li>
+          <li><b>What about lessons from before World War II?</b> The book barely asks, which is itself an answer: the authors think the relevant history starts with modern precision war. Its one reference is Pearl Harbor, used to show that today's battlefield is more transparent, so a fait accompli would likely be seen coming (chapter 7). The deeper inheritance is political: taking Taiwan would win the final victory of the Chinese Civil War, which eluded Mao himself (chapter 7).</li>
+        </ol>
+        <p>Chapter lessons for this book are on <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">last night's page</a>. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a1">
+        <span class="kicker">Today's Reading · Joel Wuthnow and Phillip Saunders, <i>China's Quest for Military Supremacy</i> (Polity, 2025)</span>
+        <h3><a href="#a1">A Paper Tiger With Real Missiles</a></h3>
+        <p>Wuthnow and Saunders argue that the PLA is stronger and more confident than at any point in its history and still carries flaws that no amount of money or hardware will fix. The flaws are a party that does not fully trust its army, officers who have never fought, a command system run by committee, and a thin global reach. The twist is that strategic discipline, China's habit of not fighting since 1979, appears on both lists. It paid for the fleet, and it left the fleet untested.</p>
+        <p>Last night's read holds: this is a deterrence brief for the American officer corps, telling it that the PLA is formidable and beatable, and that the job is to deny Beijing the quick victory it insists on. (Two NDU professors writing for students at NDU, we are given to understand, did not set out to reassure the PLA.)</p>
+        <p>The book closes a loop the course opened in October. Zhang's air force was created to invade Taiwan and got Korea instead. Fravel showed senior officers rewriting China's strategy after the Gulf War, and this book shows the result: a 1993 shift of the "main strategic direction" to the southeast, opposite Taiwan, which has held ever since. Olsen and Lambeth described the Gulf War from Washington's side, and here it is from Beijing's, where it taught the wrong lesson as thoroughly as it taught the right one. Thirty years later, the PLA studied Ukraine and found the quick victory it had planned around was optional. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">Counterpoint · Wuthnow and Saunders against Kitfield</span>
+        <h3><a href="#a2">Counterpoint: You Can Copy Red Flag, but Not the Veterans Who Built It</a></h3>
+        <p>Wuthnow and Saunders are right that realistic training cannot cure the PLA's "peace disease," and Kitfield's story of the post-Vietnam reformers, the best counterexample on the shelf, actually proves their point. The disease, in Xi's own diagnosis, is that commanders without combat experience cannot imagine the war they must prepare for. The authors say more realistic training is at best a partial cure.</p>
+        <p>Their case is strong. Few PLA leaders have commanded outside their own service, almost none have served abroad, and a commander who has done a tour in logistics is a rarity. Political commissars sit as co-equals down to the company, and party committees adjudicate major decisions down to the battalion. Above all of it, the Central Military Commission micromanages and Xi dominates the commission. The authors call the result completely at odds with mission command. Then add the trust problem. Xi fired his own defense minister and the missile force's leaders in late 2023, a decade into his anti-corruption campaign, and the authors say doubts about those officers could shake the party's confidence in the whole force. When Russia, an army with plenty of combat experience, stumbled in Ukraine, Chinese observers drew the obvious conclusion for an army with none. (If the veterans can't do it, the rookies are not reassured.)</p>
+        <p>Kitfield's best shot deserves its full weight. The Vietnam data said a pilot needed roughly ten combat missions before he had a reasonable chance of surviving, so from 1975 the Air Force spent hundreds of millions of dollars on Red Flag to give pilots those missions before the next war. The Army built the National Training Center to do the same for armor. The generation of officers who did it, in Kitfield's subtitle, "revolutionized the American style of war." The PLA is copying the method: its pilots now train against opposition forces, at night, in bad weather, over water, and in contests such as Golden Helmet, and it even hired Western pilots through a South African firm. If Red Flag cured America's peace disease, why can't China's version cure Beijing's?</p>
+        <p>Because the American cure was administered by veterans. Moody Suter built the Red Flag idea from Vietnam pilots' combat stories, collected on bar napkins. Chuck Horner, who flew combat missions over Vietnam, led formations through Red Flag's "shadow of death." The training simulated a war its designers remembered. The Army story runs the same way: William DePuy, whose battlefield tenacity Paul Gorman had seen firsthand, made the National Training Center his cause and pushed training from static firing ranges to free-form, force-on-force fights like Red Flag's. The PLA's last war ended in 1979, and its designers have to imagine the war, which is exactly the faculty the disease attacks. We concede the narrow point: the PLA Air Force's training is better, and its old limits on flying hours have probably eased. Better drills are not combat judgment, and a committee cannot hand a flight lead the authority to improvise.</p>
+        <p>Why it matters. First order, PLA crews get better at the war their planners imagine. Second order, the opening days of a Taiwan campaign would test that imagination against a defender who has studied Ukraine. Third order, and this is our inference, the side that adapts faster after the plan breaks wins, and the PLA's structure slows adaptation. What would change our mind? Evidence that the PLA has started delegating decisions below the battalion committee. The line for noon: "Red Flag worked because Vietnam veterans built it; the PLA can copy the range, but it can't copy the memory." <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Questions to Ask in Seminar · Wuthnow and Saunders</span>
+        <h3><a href="#a3">Questions to Ask in Seminar</a></h3>
+        <ol class="qs">
+          <li><b>Does China's nuclear buildup make a Taiwan war more likely or less likely?</b> The passage: "By creating a stalemate at the nuclear level" (Wuthnow and Saunders, chapter 5, ebook page 193). One answer: more likely. On ebook page 193 the authors lay out the stability-instability paradox, in which a nuclear stalemate frees China to start a conventional war, and on ebook page 260 Chinese analysts admire how Putin's nuclear threats kept NATO's boots off the ground. The other answer: less likely. On ebook pages 192 to 194 the buildup is equally consistent with survivability and status, and on ebook page 260 the authors warn that Washington would see far more at stake over Taiwan than over Ukraine. Our take: the first answer wins. The authors themselves say the shield would put a greater premium on the local conventional balance (ebook page 195), which is where the PLA is strongest.</li>
+          <li><b>Is Xi's 2027 order evidence of doubt or evidence of intent?</b> The passage: "Why the need to motivate a system already ready to go?" (Wuthnow and Saunders, chapter 7, ebook page 266). One answer: doubt. On ebook page 247 the authors say the order suggests Xi lacked confidence in the PLA in the early 2020s, and analysts read 2027 as a readiness milestone. The other answer: intent. On ebook page 256 they describe ever-larger exercises that could become cover for an invasion, and on ebook page 247 they admit the assessments could change. Our take: doubt wins today, but watch the size of the exercises more closely than the calendar.</li>
+          <li><b>Is the bigger threat to U.S. airpower the DF-26 or a host nation's phone call?</b> The passage: "China's ability to deny access for U.S. forces" (Wuthnow and Saunders, chapter 8, ebook page 296). One answer: the missile. On ebook pages 256 and 257 a preemptive salvo of DF-21Ds, DF-26s, and cruise missiles, paired with cyber and anti-satellite attacks, could be decisive. The other answer: the phone call. On ebook page 256, coercing Japan, Australia, South Korea, or the Philippines to sit out is Beijing's first option, and on ebook page 296 the authors recall that Afghanistan in 2001 needed bases in Uzbekistan and Kyrgyzstan. Our take: the phone call wins. The authors say a failed preemptive strike would likely guarantee U.S. intervention (ebook page 257), and a closed runway guarantees nothing of the kind.</li>
+        </ol>
+        <p>Opinion: ask the third one. It turns an airpower seminar into a diplomacy seminar, which is where the book ends up. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">The 628 Paper · Hormuz through Wuthnow and Saunders · extrapolation</span>
+        <h3><a href="#a4">Mines, Missiles, and Permission Slips</a></h3>
+        <p>Wuthnow and Saunders would tell Shaun that the weakest link in a Korea-style hold is a host nation's permission, so his partner preparations hold up everything else. The prompt asks for the most important potential crisis and how Airmen should prepare; the paper is due today at 1630. Shaun's crisis is the Strait of Hormuz after the United States leaves the Iran war without a settlement, and his thesis is that Airmen should prepare now to hold the strait the way America holds Korea, cheaply and with partners, so that time works for Washington and against Tehran. What follows is our extrapolation from the book, not Shaun's answer.</p>
+        <p>The authors say the most important challenge for the United States may be China's ability to deny access to U.S. forces, by persuading third parties to close bases and airspace when access matters most. Beijing's first option in a Taiwan war is to coerce America's hosts into sitting it out. Apply that to the Gulf. A cheap American hold lives on Gulf runways and ports, so Tehran's cheapest counter is pressure on the hosts. Missiles cost more. That makes Shaun's partner council, preparation (c), a defense of the runway as much as a defense of the policy at home. (A partner who helped decide to hold is harder to talk into closing the gate.)</p>
+        <p>Their blockade chapter speaks to his first point, the clock. A blockade short of war, they argue, guarantees nothing: it can embolden the target, and once a foreign power resists, the blockader must choose to escalate or back down. Iran's mining campaign is that kind of blockade, and yesterday it met resistance. A U.S. warplane destroyed a Revolutionary Guard sea drone that was laying mines in the strait, CENTCOM reported, a week after Iran claimed to have damaged three tankers. CENTCOM says the primary routes are clear and more than 4,000 commercial ships have transited in recent months. Each cleared lane hands Tehran the escalate-or-back-down choice, which is the clock running against it.</p>
+        <p>The book also cuts against him. A precision missile against a sea drone is a costly trade, and the authors' Ukraine chapter says cheap defensive weapons astonished Chinese observers. Our take: Wuthnow and Saunders strengthen point one and preparations (b) and (c), and warn that the hold is only as cheap as the exchange rate. The question for the final read: does the draft say who pays for the missile that kills a cheap drone? <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a5">
+        <span class="kicker">The Readings So Far · the whole shelf, closing the course</span>
+        <h3><a href="#a5">Eighteen Books, One Question: Who Sets the Clock?</a></h3>
+        <p>The course ends where it began: in limited war, the side that controls the length of the war usually controls its outcome. Gaddis warned in October that symmetrical containment lets the adversary choose the place of competition. Nguyen's Hanoi took that further and chose the length, with Zhou Enlai advising Le Duc Tho in January 1973 that the most important thing was to let the Americans leave. Wasser's coalition against the Islamic State designed its war to avoid a potentially endless commitment. Today's authors close the loop from Beijing's side: the party wants a war with a quick victory all but guaranteed, and Ukraine taught it that the guarantee is not on offer.</p>
+        <p>The airpower thread runs the same way. Crane's Air Force prepared for general war and got a limited one. Olsen found that only 2 percent of the Desert Storm strikes went against Warden's inner ring, and the PLA learned its lesson from the other 98 percent: precision against an army in the field. Sekirin argued yesterday that the drone killed the tank, and Wuthnow and Saunders report Chinese analysts saying much the same about cheap defensive weapons. (Every army studies the last war; the smart ones study someone else's.)</p>
+        <p>The news has been pinning these together all month. Last night's item on Nvidia's chips met the authors' "intelligentization," and the verdict was that export controls do more against the PLA's AI push than a bigger budget. Yesterday's Army emergency contracts met Sekirin's call for agile procurement. Today's mine-laying sea drone in Hormuz meets both: a cheap weapon, an expensive answer, and a clock.</p>
+        <p>Our take for comps: if one sentence has to carry the course, make it this one. Airpower wins battles in limited wars, and politics decides how long anyone is willing to keep winning them. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a6">
+        <span class="kicker">Technical Writing · Week 6, Day 2 · using evidence and evaluating sources</span>
+        <h3><a href="#a6">Hedge Like an Analyst, Not Like a Weather Report</a></h3>
+        <p>Claim only as much as your evidence supports, and say where it stops. Wayne Booth and his coauthors, in <i>The Craft of Research</i>, put it bluntly: "nothing damages your ethos more than arrogant certainty." Their remedy has two parts. Acknowledge the limiting conditions a reader would plausibly think of, and use hedges such as "probably," "most," and "may" to set your certainty at the level the evidence earns. They also warn about the opposite failure: hedge too much and you sound mealy-mouthed.</p>
+        <p>Wuthnow and Saunders model the move on the question everyone wants answered. Before: "Xi has decided to invade Taiwan by 2027." (Bold, quotable, and unsupported, which is the trifecta of a cable-news chyron.) After, in the authors' own construction: there is little direct evidence of how Xi assesses the PLA, but his order to be ready by 2027 suggests he was not confident in it. The first clause admits the limit. The second makes a claim anyway, sized to the evidence. They do the same at the front of the book, warning that information on the PLA is fragmentary and sometimes misleading, so many judgments must remain tentative. That warning is why we trust the judgments they do make firmly.</p>
+        <p>Booth's own revision checklist asks whether you can drop in a few appropriate hedges. An old editor's trick runs the other direction: before you submit, press Ctrl+F for "always," "never," "all," "clearly," and "certainly," and make each one earn its place. The paper is due at 1630, so there is time for one search. A thesis that survives it is a thesis a grader will believe. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a7">
+        <span class="kicker">Leadership × Wuthnow and Saunders · via <i>Military Times</i>, November 30</span>
+        <h3><a href="#a7">Liberty in Three Tiers, Alliance in One Piece</a></h3>
+        <p>Kadena Air Base has put its Airmen on a three-tier liberty policy after a local murder for which a Marine has been indicted. Cristina Stassis reports in <i>Military Times</i> that the October robbery and killing of a 39-year-old Naha woman led to the indictment of a III Marine Expeditionary Force lance corporal, then a 48-hour stand-down, a training period, and a "Period of Reflection" with curfews and a ban on alcohol for junior enlisted members. On November 8, the 18th Wing commander, Brigadier General John Gallemore, replaced the blanket rules with tiers. Everyone starts in Tier 1. Commanders can move individuals to Tier 2 or 3 based on their risk profile or their potential for what the memo calls "alliance-damaging misconduct." Okinawa's governor has asked for a formal review of the Status of Forces Agreement.</p>
+        <p>"Alliance-damaging" is the right phrase, and Wuthnow and Saunders explain why. In their Taiwan chapter, Beijing's first option for keeping America out of a war is to target the political support of U.S. allies, because no response at a scale that matters is possible without forces based in Japan and the other front-line states. In their last chapter they rank China's ability to deny U.S. access above its own overseas bases as a challenge. Kadena is the runway that argument is about. A governor asking to reopen the agreement that governs it is exactly the opening Beijing would hope for, and no missile was required. (The PLA's most cost-effective weapon may be an American lance corporal with a curfew violation.)</p>
+        <p>The leadership lesson is in the design. A blanket curfew punishes thousands for one man's alleged crime and spends goodwill inside the wing. Tiers put the restriction where the risk is and make commanders own the call, which is mission command applied to liberty, the very habit the authors say the PLA's committees lack.</p>
+        <p>Opinion: Gallemore got it right. In a Taiwan war, access to Kadena is decided long before the first sortie, by how ordinary nights in Okinawa go in peacetime. The runway is defended at the gate. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. W&amp;S: Joel Wuthnow and Phillip C. Saunders, <i>China's Quest for Military Supremacy</i> (Cambridge: Polity, 2025); the ebook has no printed page numbers, so "e" pages are PDF pages. Kitfield: James Kitfield, <i>Prodigal Soldiers</i>, printed pages (PDF page minus 4). Zhang, Fravel, Olsen, Crane, Gaddis, Nguyen, Wasser, Sekirin: printed or ebook pages as noted. Booth: Wayne C. Booth et al., <i>The Craft of Research</i>, printed pages. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>Beijing "lost its temper"; seven live-fire zones, jets across the midline, missiles over the island; fear of an attack by 2027: W&amp;S, intro, e14.</li>
+          <li>A war with a "quick victory" all but guaranteed: W&amp;S, intro, e15.</li>
+          <li>Four options (allies, fait accompli, preemptive strikes, strategic deterrence); Pearl Harbor and transparency; Putin's preparations called out: e256. DF-21D, DF-26 "Guam killer," cruise missiles approaching 2,000 km; failed preemption would likely guarantee intervention: e256–257.</li>
+          <li>"Nuclear shield" and the stability-instability paradox: ch. 5, e193. Chinese analysts on Putin's nuclear threats; Washington's greater interests in Taiwan: e260.</li>
+          <li>Distributed bombing from standoff; Paparo's "hellscape," up to a month, June 2024: e264.</li>
+          <li>About 1,300 vs. 1,500 fourth- and fifth-generation fighters: e144. About 200 J-20s: e141. "Peace disease"; committees and commissars; mission command: e19–20. A military with no combat experience: e259.</li>
+          <li>Ten combat missions; Red Flag from 1975; Horner as flight lead in the "shadow of death": Kitfield, 166. Horner flying combat missions in Vietnam: Kitfield, 49.</li>
+          <li>Mao's air concepts derived from his 1949 plan to invade Taiwan: Zhang, 6.</li>
+        </ul>
+
+        <h3>Today's Seminar Questions, Answered</h3>
+        <ul>
+          <li>Question wording: SAASS 628 AY27 syllabus, Seminar 18, as listed in last night's afternoon edition.</li>
+          <li>About 1,300 vs. 1,500 modern fighters: W&amp;S, e144. About 200 J-20s: e141. Command of the air over Taiwan; bombing U.S. bases: e140. Pilot retention and lack of combat experience: e143–144. Preemptive strike option: e256–257. Distributed bombing from standoff: e264.</li>
+          <li>360 silos discovered in 2021: e189. More than 500 warheads (2023), over 1,000 by 2030: e190. Four explanations; very limited evidence for theater nuclear dominance: e192–194. Nuclear shield: e193. Putin lesson: e260.</li>
+          <li>Javelin, Stinger, Switchblade; Moskva; "astonishing"; Starlink and the information blackout: e259. Intelligentization and military-civil fusion; internal obstacles; chip controls; "difficult for either side": e120–121.</li>
+          <li>Gulf War lesson and Ukraine's opposite lesson: e258. Plans for a short conflict might fail: e121. Sanctions coalition; Asian trade dependence: e260.</li>
+          <li>Pearl Harbor and transparency: e256. Final victory of the Civil War that eluded Mao: e247.</li>
+        </ul>
+
+        <h3>A Paper Tiger With Real Missiles</h3>
+        <ul>
+          <li>Main contention; flaws money cannot fix; strategic discipline as strength: W&amp;S, e17–19. Strategic discipline as the last disadvantage: e21. No war since 1979: e18.</li>
+          <li>"Our read" subtext: last night's afternoon edition, "The World Around the Book" (our interpretation).</li>
+          <li>Mao's air concepts from the Taiwan invasion plan: Zhang, 6. Senior officers starting strategy changes: Fravel, ebook 429; 1993 strategy: Fravel, 426. 1993 shift of the main strategic direction to the southeast: W&amp;S, e99. Gulf War and Ukraine lessons: e258.</li>
+        </ul>
+
+        <h3>Counterpoint: You Can Copy Red Flag, but Not the Veterans Who Built It</h3>
+        <ul>
+          <li>"Peace disease"; realistic training "at best a partial solution"; few leaders command outside their service; logistics tours rare; no overseas service: W&amp;S, e19–20. Commissars to company, committees to battalion, CMC micromanagement, at odds with mission command: e20. Defense minister and missile force leaders fired in late 2023; doubts about officers: e19. Russia's troubles and a military "that had none": e258–259.</li>
+          <li>About ten combat missions; Red Flag from 1975; hundreds of millions of dollars: Kitfield, 166. Suter's bar napkins: 168. Horner in the "shadow of death": 166. Horner's combat missions in Vietnam: 49. DePuy, Gorman, and the National Training Center: 192. Subtitle: "how the generation of officers born of Vietnam revolutionized the American style of war" (title page).</li>
+          <li>PLAAF training against opposition forces, at night, in bad weather, overwater; Golden Helmet; South African company; flight-hour limits probably reduced: W&amp;S, e143.</li>
+          <li>The second- and third-order chain is our inference.</li>
+        </ul>
+
+        <h3>Questions to Ask in Seminar</h3>
+        <ul>
+          <li>"By creating a stalemate at the nuclear level": W&amp;S, e193. Putin lesson; Washington's greater interests: e260. Survivability and status: e192–194. Greater premium on the local conventional balance: e195.</li>
+          <li>"Why the need to motivate a system already ready to go?": e266. Readiness milestone; not confident; assessments could change: e246–247. Larger exercises as cover: e256.</li>
+          <li>"China's ability to deny access for U.S. forces"; Uzbekistan and Kyrgyzstan: e296. Coercing allies; preemptive strike option: e256–257. Failure would likely guarantee intervention: e257.</li>
+        </ul>
+
+        <h3>Mines, Missiles, and Permission Slips</h3>
+        <ul>
+          <li>Paper prompt and due date: SAASS 628 syllabus, "Grading." The crisis and thesis are Shaun's.</li>
+          <li>Access denial as the most important challenge; third parties closing borders, facilities, and airspace: W&amp;S, e296. Coercing U.S. allies as Beijing's first option: e256. Quasi-blockade can embolden the target; resistance forces escalate-or-back-down: e266. Cheap defensive weapons "astonishing": e259.</li>
+          <li>Zita Ballinger Fletcher, "US blows up Iranian drone in struggle against magnetic mines," <i>Defense News</i>, November 30, 2026: U.S. aircraft destroyed an IRGC sea drone laying mines with a precision-guided missile; Iran claimed three tankers damaged last week; over 4,000 commercial vessels transited; primary routes clear (CENTCOM statement).</li>
+          <li>The application to Hormuz is our extrapolation.</li>
+        </ul>
+
+        <h3>Eighteen Books, One Question: Who Sets the Clock?</h3>
+        <ul>
+          <li>Symmetry lets the adversary choose the place of competition: Gaddis, 60, 342. Zhou to Le Duc Tho, January 1973: Nguyen, ebook 412. "A potentially endless commitment": Wasser, 298. "Quick victory" all but guaranteed: W&amp;S, e15. Short-war plans might fail: e121.</li>
+          <li>Best preparation for limited war: Crane, 175. 740 of 43,123 strikes: Olsen, 167, 295. Drone killed the tank: Sekirin, 190. Cheap defensive weapons: W&amp;S, e259.</li>
+          <li>Nvidia and export controls: last night's afternoon edition (Punchbowl News AM and electoral-vote.com, November 30). Army emergency contracts: <i>Defense News</i>, November 30, via yesterday's issue. Sea drone: <i>Defense News</i>, November 30.</li>
+        </ul>
+
+        <h3>Hedge Like an Analyst, Not Like a Weather Report</h3>
+        <ul>
+          <li>"Nothing damages your ethos more than arrogant certainty"; acknowledge limiting conditions: Booth, 129–130. Hedges; too much seems mealy-mouthed: 130–131. Revision checklist on hedges: 192.</li>
+          <li>Little direct evidence of how Xi assesses the PLA; the 2027 order "suggests" he was not confident: W&amp;S, e247. Information "fragmentary," judgments "tentative": e17. The Ctrl+F word list is an old editor's trick.</li>
+        </ul>
+
+        <h3>Liberty in Three Tiers, Alliance in One Piece</h3>
+        <ul>
+          <li>Cristina Stassis, "Japan air base applies tiered liberty policy in wake of local murder," <i>Military Times</i>, November 30, 2026: October murder and indictment of a III MEF lance corporal; 48-hour halt, Period of Training, Period of Reflection; junior enlisted alcohol ban and curfew; tiers from November 8; Brig. Gen. John B. Gallemore, 18th Wing; "alliance-damaging misconduct"; Gov. Genta Koja's request for a formal SOFA review.</li>
+          <li>Targeting the political support of U.S. allies; forces based in Japan and other front-line states: W&amp;S, e256. Access denial ranked above PLA basing: e296. Mission command and PLA committees: e20. The verdict is our opinion.</li>
+        </ul>
+      </section>
+
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · from Booth et al., <i>The Craft of Research</i></h3>
+        <p class="fine">The rule: limit a claim to what the evidence supports. Acknowledge the limiting conditions a reader would think of, and hedge certainty with words like "probably," "most," and "may," without hedging every trivial claim (pp. 129–131).</p>
+        <p class="protip">Rewrite this overconfident sentence so it states the limit and still makes a claim: "China's nuclear buildup proves Beijing plans to fight a conventional war under a nuclear shield."</p>
+        <div class="mine">
+          <label for="mine-practice">Your qualified version:</label>
+          <textarea id="mine-practice" placeholder="Although…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>One possible answer</summary><p>"Although the buildup is also consistent with survivability and status, its scale fits a 'nuclear shield' that could free Beijing to fight a conventional war, which would raise the stakes of the local balance" (W&amp;S, e192–195). The limit comes first; the claim still commits.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>Kadena's tiered liberty policy and Okinawa's call for a SOFA review. Link it to Wuthnow and Saunders and one earlier book.</summary><p>W&amp;S: Beijing's first option is to target allies' political support, and access denial may be the biggest challenge (e256, e296). Wasser: the counter-ISIS war depended on partners and limited liability (298). Access is a political asset that peacetime conduct builds or spends.</p></details></li>
+          <li><details><summary>A U.S. aircraft destroyed an Iranian mine-laying sea drone in Hormuz. Link it to Wuthnow and Saunders and Sekirin.</summary><p>W&amp;S: cheap defensive weapons astonished Chinese observers (e259), and a resisted blockade forces an escalate-or-back-down choice (e266). Sekirin: drones are discardable, soldiers should not be (193). The exchange rate of a precision missile against a cheap drone decides whether a hold stays cheap.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Seminar recall: Wuthnow and Saunders</h3>
+        <ul class="recall">
+          <li><details><summary>What kind of war do China's leaders want, according to the introduction?</summary><p>One with a "quick victory" all but guaranteed. <span class="pg">W&amp;S e15</span></p></details></li>
+          <li><details><summary>Which item is both a PLA strength and its last disadvantage?</summary><p>Strategic discipline: no war since 1979 saved money but denied combat experience. <span class="pg">W&amp;S e18–21</span></p></details></li>
+          <li><details><summary>What are Beijing's four options for keeping the United States out of a Taiwan war?</summary><p>Coerce U.S. allies, a fait accompli, preemptive strikes on U.S. bases, and strategic (nuclear, cyber, space) deterrence. <span class="pg">W&amp;S e256–258</span></p></details></li>
+          <li><details><summary>What is the "nuclear shield" explanation?</summary><p>A nuclear stalemate that deters U.S. intervention or keeps the war conventional, freeing China to fight locally: the stability-instability paradox. <span class="pg">W&amp;S e193</span></p></details></li>
+          <li><details><summary>How many modern fighters does the PLAAF field against the U.S. Air Force?</summary><p>Roughly 1,300 fourth- and fifth-generation fighters against 1,500 (2024), including about 200 J-20s. <span class="pg">W&amp;S e141, e144</span></p></details></li>
+          <li><details><summary>What did Admiral Paparo's "hellscape" aim to do?</summary><p>Use large numbers of combat drones to delay PLA operations by up to a month. <span class="pg">W&amp;S e264</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf</h3>
+        <ul class="recall">
+          <li><details><summary>Gaddis: what did flexible response in Vietnam assume about force?</summary><p>"Calibration," moving up or down a range of precisely calculated actions without extreme escalation or humiliation (241).</p></details></li>
+          <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
+          <li><details><summary>Zhang: where did Chinese Communist airpower concepts come from?</summary><p>Mao's plan for the invasion of Taiwan in 1949 (6).</p></details></li>
+          <li><details><summary>McDougall: what killed the missile gap?</summary><p>Reconnaissance satellites in 1961, which cut the CIA's count of Soviet missiles to at most fourteen (327–330).</p></details></li>
+          <li><details><summary>Schlight: what share of Air Force sorties in South Vietnam hit enemy troops engaged with allied forces, through October 1966?</summary><p>About 3 percent (216).</p></details></li>
+          <li><details><summary>Clodfelter: what did Rolling Thunder cost per dollar of damage?</summary><p>$6.60 in 1965 and $9.60 in 1966 (ebook 152).</p></details></li>
+          <li><details><summary>Randolph: how does he score the Easter Offensive for Hanoi?</summary><p>"A strategic success, despite its ambiguous, or even failed, military outcome" (339).</p></details></li>
+          <li><details><summary>Nguyen: what did Zhou Enlai advise Le Duc Tho in January 1973?</summary><p>"The most important [thing] is to let the Americans leave"; the situation would change in six months or a year (ebook 412).</p></details></li>
+          <li><details><summary>Haun: where was air power decisive in 1972, and why did Quang Tri fall?</summary><p>An Loc and Kontum; Quang Tri fell to bad weather and a lack of air superiority (167).</p></details></li>
+          <li><details><summary>Kitfield: why did the Air Force build Red Flag?</summary><p>Vietnam data showed a pilot needed about ten combat missions to have a reasonable chance of survival; from 1975 Red Flag gave them those missions in training (166).</p></details></li>
+          <li><details><summary>Olsen: what share of the air effort went against Warden's inner ring?</summary><p>2 percent; 740 of 43,123 strikes hit the "central nervous system" (167, 295).</p></details></li>
+          <li><details><summary>Fravel: who started eight of China's nine strategies since 1949?</summary><p>Senior military officers, subject only to the chairman's approval (ebook 429).</p></details></li>
+          <li><details><summary>Lambeth: what does he call Operation Deny Flight?</summary><p>"Little more than a costly exercise in converting jet fuel into noise" (179).</p></details></li>
+          <li><details><summary>Henriksen: what did key leaders expect from the bombing, and why?</summary><p>Two to four days would move Milosevic, because they believed Deliberate Force had done so in Bosnia in 1995 (ebook 13).</p></details></li>
+          <li><details><summary>Fuller: what does he call the drone's overlooked defining characteristic?</summary><p>Its endurance, which kept al-Qaeda's core in constant concealment (ebook 303, 308).</p></details></li>
+          <li><details><summary>Wasser: what was the defeat-ISIS strategy built to avoid?</summary><p>Turning the conflict into "a potentially endless commitment" for the United States, through a limited-liability, limited-risk, partner-led approach (298).</p></details></li>
+          <li><details><summary>Sekirin: what does he say drones are, and soldiers should not be?</summary><p>"Drones are discardable, soldiers should not be" (193).</p></details></li>
+          <li><details><summary>Wuthnow and Saunders: what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by persuading third parties to close bases and airspace (e296).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>Find the hedge and the claim: "Russia's performance might have been generally disillusioning."</summary><p>"Might" and "generally" hedge certainty and scope; the claim is that Russia's war disappointed Chinese observers (W&amp;S, e260; Booth, 130).</p></details></li>
+          <li><details><summary>Over-hedged or properly hedged? "It could potentially perhaps be the case that the PLA may lack some combat experience."</summary><p>Over-hedged. The PLA has no combat experience since 1979, so state it: "China has not gone to war since 1979" (W&amp;S, e18; Booth, 131).</p></details></li>
+          <li><details><summary>Review (Monday, active voice): rewrite "The defense minister was fired in late 2023."</summary><p>"Xi fired his defense minister in late 2023" (W&amp;S, e19). The actor comes first (Pollock, 41–42).</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: one qualified sentence answering today's counterpoint, "Can realistic training cure the PLA's peace disease?", with one page from each (W&amp;S, e19–20; Kitfield, 166).</label>
+          <textarea id="mine-crane" placeholder="Realistic training can…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+
+      </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 628</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>26 Oct</td><td class="st-done">Gaddis, <i>Strategies of Containment</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>27 Oct</td><td class="st-done">Crane, <i>Airpower Strategy in Korea</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>29 Oct</td><td class="st-done">Zhang, <i>Red Wings over the Yalu</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>30 Oct</td><td class="st-done">McDougall, <i>…The Heavens and the Earth</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>2 Nov</td><td class="st-done">Schlight (intro, ch. 1–2) + document pack (decision exercise)</td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>3 Nov</td><td class="st-done">Clodfelter, <i>The Limits of Air Power</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>5 Nov</td><td class="st-done">Randolph, <i>Powerful and Brutal Weapons</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>6 Nov</td><td class="st-done">Nguyen, <i>Hanoi's War</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>9 Nov</td><td class="st-done">Haun, <i>Tactical Air Power and the Vietnam War</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>10 Nov</td><td class="st-done">Kitfield, <i>Prodigal Soldiers</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>12 Nov</td><td class="st-done">Olsen, <i>Strategic Air Power in Desert Storm</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>13 Nov</td><td class="st-done">Fravel, <i>Active Defense</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>16 Nov</td><td class="st-done">Lambeth, <i>The Transformation of American Air Power</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>17 Nov</td><td class="st-done">Henriksen, <i>NATO's Gamble</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>19 Nov</td><td class="st-done">Fuller, <i>See It/Shoot It</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>20 Nov</td><td class="st-done">Wasser et al., <i>The Air War Against the Islamic State</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>30 Nov</td><td class="st-done">Sekirin, <i>Rise of the Machines</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>1 Dec</td><td>Wuthnow &amp; Saunders, <i>China's Quest for Military Supremacy</i></td><td><span class="pill now">SEMINAR</span></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Wuthnow and Saunders today close the course. Dates from the 628 syllabus course calendar.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>628 paper due today, 1630</span><b>0</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+</script>
+
+</body>
+</html>
