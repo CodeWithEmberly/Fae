@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-01 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Tuesday, December 1, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main> above the endmark. See PLAYBOOK "Afternoon edition". -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight</h2>
+        <ol>
+          <li><a href="#t1">No reading tonight: 628 is done</a></li>
+          <li><a href="#t7">Political strategy × Wuthnow and Saunders</a></li>
+          <li><a href="#bed">The Bedtime Version</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight · No reading</span>
+        <h3><a href="#t1">Class Dismissed, Paper Pending</a></h3>
+        <p>There is no reading tonight. Wuthnow and Saunders was seminar 18, the last book on the 628 calendar, so this page has nothing to prep.</p>
+        <p>The paper is the only thing left. It is due today at 1630 Central: ten pages, one crisis. (The syllabus says it with a Highlander line, so there can be only one.)</p>
+        <p>The syllabus says the course's question about why wars stay limited will feed the next two courses, Coercion and Deterrence and then Irregular War. Its technology theme sets up the spring courses on cyber, space, and innovation. This page picks up again when the next course's calendar is in hand.</p>
+        <p>If you want something for the drive anyway, the course map puts all eighteen books on one page, and the November 30 edition in the archive still has every Wuthnow and Saunders chapter lesson. Our take: eighteen books in five weeks is enough for tonight. Turn in the paper and go to bed. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Political Strategy × Wuthnow and Saunders · via Punchbowl News AM and electoral-vote.com, December 1</span>
+        <h3><a href="#t7">Beijing Plans in Decades. Congress Has Eleven Days.</a></h3>
+        <p>Congress is almost out of time, and the defense bill may run out first. Electoral-vote.com counts 11 House session days left, today included, and 14 for the Senate. Government funding runs out December 11. Punchbowl reports that the National Defense Authorization Act, with a $1.15 trillion topline, is in real trouble, and that most leadership aides in both parties doubt Congress has the will or the time to finish it. The bill has become law 65 years in a row.</p>
+        <p>The Iran war is part of the jam. A group of senators led by Tammy Duckworth, Tim Kaine, and Jeff Merkley planned to finalize a proposal today to restrict funding for offensive operations in Iran. Senate appropriations chair Susan Collins told Punchbowl she is open to "some reasonable restrictions." House appropriations chair Tom Cole said the President would never accept that. Leaders are now discussing rolling the defense bill, a stopgap, and more into one year-end package. (When the bill nobody skips needs a ride from another bill, the calendar has stopped being a detail.)</p>
+        <p>The other story on the Hill today is about chips. Nvidia's chief executive, Jensen Huang, sits down with the House Foreign Affairs and China select committees. The China panel's chair, John Moolenaar, wants to know about the supply chain that puts Nvidia chips in Chinese hands. Electoral-vote.com reports that the Intelligence Committee's leaders were dropped from the session, and that ranking member Jim Himes said his committee wanted to ask how export controls may have been evaded.</p>
+        <p>Wuthnow and Saunders would put the chips first. They write that Washington has worked with allies to restrict China's access to advanced semiconductors, and that Western export controls have begun to limit China's access to processors built for artificial intelligence, which will likely slow its progress. They tie the PLA's hopes for "intelligentized" war to how that technology contest turns out. Money matters less to their case. China's official military budget topped $200 billion by the early 2020s, against more than $800 billion for the United States, and the authors still rate the technology race as the hard one to win.</p>
+        <p>Opinion: if American chips are reaching the PLA, today's interview matters more to the balance in Asia than whether the defense bill makes its 66th year. The authors also note that Beijing sets its modernization milestones years ahead, at 2027, 2035, and 2049. Washington is setting its own by the session day. In plain terms, a rival that plans in decades gains every time a technology leak goes unanswered for a calendar year. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · the last one this season</span>
+        <h3><a href="#bed">Juniper Flies the Long Way Home</a></h3>
+        <p>The sun went down over Quiet Pond, and Juniper the small owl took one last slow loop around it.</p>
+        <p>She flew over the old place where Big Bear once promised an umbrella. The umbrella never opened. Everyone learned to carry their own.</p>
+        <p><i>Hoo, hoo, said Juniper. Keep it small, keep it calm.</i></p>
+        <p>She flew over the berry bank, where the fireflies blinked all night, and Little Otter and Big Bear still watched each other across the water. Nobody took the bank. Nobody gave it up.</p>
+        <p><i>Hoo, hoo, said Juniper. Keep it small, keep it calm.</i></p>
+        <p>She flew over the far shore. Grey Heron stood very still by the tall reeds, and her geese floated in long, tidy lines. "Not yet," said Heron, the way she always did.</p>
+        <p>Juniper had chased no one all season. She had only watched, and helped plant reeds, and told her friends what she saw. That was her job.</p>
+        <p>The pond was not won. The pond was quiet. And quiet, Juniper decided, was the very best thing a pond could be.</p>
+        <p><i>Hoo, said Juniper, very softly. Keep it small, keep it calm.</i></p>
+        <p>She tucked her head under her wing. Everyone slept.</p>
+        <p><b>For the grown-up:</b> This one is the whole course, not one book. Big Bear's umbrella is Stalin's undefined air cover from Zhang, the berry bank is Sekirin's stalemate in Ukraine, and Grey Heron by the reeds is Wuthnow and Saunders's China, which wants a sure win and keeps saying not yet. The ending is the syllabus's question about why war since 1945 has stayed limited: the pond is never won, and the Airman's job is to help keep it quiet. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's edition.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Wuthnow and Saunders's ebook has no printed page numbers. Every page given for it is the ebook page in the course PDF (Polity, 2025).</p>
+        <h3>No reading tonight</h3>
+        <ul>
+          <li>Seminar 18, Wuthnow and Saunders, December 1, the last date on the calendar; paper due 1 December at 1630 CST, ten pages, "there can be only one": SAASS 628 AY27 syllabus, Course Calendar and Grading.</li>
+          <li>Limited-war theme informs "the next two courses on Coercion and Deterrence and Irregular War"; technology theme frames "cyber, space, and innovation in the Spring courses": syllabus, Purpose and Scope.</li>
+        </ul>
+        <h3>Political strategy × Wuthnow and Saunders</h3>
+        <ul>
+          <li>House 11 and Senate 14 session days left, today included: electoral-vote.com, December 1, "Time Runs Short."</li>
+          <li>Funding runs out December 11; NDAA $1.15 trillion topline, 65-year streak, aides skeptical, packaging with a funding bill; Duckworth, Kaine, and Merkley proposal; Collins "open to imposing some reasonable restrictions"; Cole said the President would never accept that: Punchbowl News AM, December 1, 2026, "Schumer's election day and the tests ahead" and "Will Congress screw up the NDAA?"</li>
+          <li>Huang meets House Foreign Affairs and China select committee leaders; Moolenaar interested in the "supply chain" that puts Nvidia chips in Chinese hands: Punchbowl News AM, December 1, 2026, "The questions Jensen Huang will face."</li>
+          <li>Intelligence Committee leaders excluded; Himes statement on how export controls may have been evaded: electoral-vote.com, December 1, "Crony Capitalism, Part I: Jensen Huang."</li>
+          <li>Washington working with allies to restrict China's access to advanced semiconductors; decisive advantage difficult for either side: Wuthnow and Saunders, ch. 3, ebook 120 to 121.</li>
+          <li>Western export controls have begun to limit access to AI processors, likely slowing Chinese advances; "intelligentized" warfare: ch. 5, ebook 183 to 184.</li>
+          <li>PLA's ability to prevail in an "intelligentized" war depends on the technology contest with the United States: ch. 3, ebook 122.</li>
+          <li>Official budget topped $200 billion; United States more than $800 billion: ch. 3, ebook 113.</li>
+          <li>Modernization milestones of 2027, 2035, and 2049: introduction, ebook 15.</li>
+        </ul>
+        <h3>The Bedtime Version</h3>
+        <ul>
+          <li>The story is fiction. Characters from books\bedtime-cast.md: Big Bear and the umbrella (Zhang), the berry bank and fireflies (Sekirin), Grey Heron, the geese, and the reeds (Wuthnow and Saunders, intro, ebook 17 to 22).</li>
+          <li>The ending's question, "the reasons that warfare has remained limited since WWII": syllabus, Purpose and Scope.</li>
+        </ul>
+      </section>
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>Which item do Wuthnow and Saunders list as both a PLA strength and a PLA weakness?</summary><p>Strategic discipline: avoiding war since 1979 saved money for modernization, but it also left the PLA without combat experience and made Beijing hesitate to use its new capabilities. <span class="pg">W&amp;S e18&ndash;21</span></p></details></li>
+<li><details><summary>How did Xi's officer rotations strengthen party control, and what did they cost?</summary><p>Pairing commanders and commissars who did not know each other cut collusion and made unauthorized orders harder, but the authors say it likely cost operational effectiveness because command teams were strangers. <span class="pg">W&amp;S e41&ndash;42</span></p></details></li>
+<li><details><summary>What did Xi's 2014 "holistic national security concept" cover, and which area came first?</summary><p>Eleven areas of security, from political and homeland to ecological, resource, and nuclear, with political security listed first, reflecting fear that problems anywhere could coalesce into threats to the regime. <span class="pg">W&amp;S e61</span></p></details></li>
+<li><details><summary>How long did the PLA take to restructure after adopting its 1993 strategy, and why?</summary><p>About twenty years, until the end of 2015; bureaucratic resistance and the political weakness of Jiang and Hu, who lacked deep ties to the PLA, blocked earlier reform. <span class="pg">W&amp;S e104-105</span></p></details></li>
+<li><details><summary>What happened to Liu Huaqing's original rationale for Chinese aircraft carriers, and why did the program continue?</summary><p>Advances in long-range precision munitions superseded his case for carriers projecting airpower across the Taiwan Strait, but the program continued under the banner of "naval nationalism" and international respect. <span class="pg">W&amp;S e156</span></p></details></li>
+<li><details><summary>Which of the four explanations for China's nuclear buildup do Wuthnow and Saunders find least supported, and why?</summary><p>Theater nuclear dominance: apart from a reported low-yield warhead, the PLA has not deployed tactical nuclear weapons or changed Rocket Force practices and training to support theater nuclear warfighting. <span class="pg">W&amp;S e194</span></p></details></li>
+<li><details><summary>According to Wuthnow and Saunders, what has China's gray zone coercion achieved, and what has it cost?</summary><p>It strengthened China's effective control in contested areas, especially the South China Sea, but resolved none of the disputes and pushed neighbors toward the United States and groupings like the Quad and AUKUS. <span class="pg">W&amp;S e232-233</span></p></details></li>
+<li><details><summary>Why do Wuthnow and Saunders treat Xi's 2027 deadline as evidence against an imminent invasion?</summary><p>Analysts read it as a readiness milestone, not an operational timeline, and an order to get ready suggests Xi was not confident the PLA already was. <span class="pg">W&amp;S e246-247, e266</span></p></details></li>
+<li><details><summary>Per Wuthnow and Saunders, what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by using its trade and investment influence to get third parties to close bases and airspace, as the 2001 Afghanistan war showed U.S. dependence on access. <span class="pg">W&amp;S e296</span></p></details></li>
+        </ul>
+        <h3 class="qa-h">Earlier books</h3>
+        <ul class="recall">
+<li><details><summary>Why was the PLA Air Force founded, and what war did it get instead?</summary><p>It was created to invade Taiwan, and got Korea, with pilots averaging 63 hours. <span class="pg">Z 32, 42</span></p></details></li>
+<li><details><summary>What did the 1993 update to China's military strategy change?</summary><p>It shifted the main strategic direction to the southeast, opposite Taiwan, and aimed the PLA at local wars on its periphery. <span class="pg">F 426; W&amp;S e99</span></p></details></li>
+<li><details><summary>What did Lambeth warn the U.S. technological edge could spur?</summary><p>A race by have-nots to develop asymmetric countermeasures. <span class="pg">L 319</span></p></details></li>
+<li><details><summary>What did Admiral Paparo's "hellscape" aim to do?</summary><p>Use large numbers of combat drones to delay a PLA invasion of Taiwan by up to a month. <span class="pg">W&amp;S e264</span></p></details></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
