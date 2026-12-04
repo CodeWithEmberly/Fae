@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-04 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, December 4, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Pape, for Monday</h2>
+        <ol>
+          <li><a href="#t1">Break the Plan, Spare the Pep Talk</a></li>
+          <li><a href="#context">A Memo to the Bomber Barons, From Down the Hall</a></li>
+          <li><a href="#t3">Thirty Minutes, an Hour, or the Whole Weekend's Worth</a></li>
+          <li><a href="#t4">Six Things to Underline Before Someone Underlines Them for You</a></li>
+          <li><a href="#t5">Five Questions and Where the Answers Live</a></li>
+          <li><a href="#t6">Who's Who in the Bomb Bay</a></li>
+          <li><a href="#t7">Schelling Brought a Rope. Pape Brought Scissors.</a></li>
+          <li><a href="#t8">Deny the House Its Weekend</a></li>
+          <li><a href="#t-week">Four Seminars, Five Books, One Wednesday Off</a></li>
+          <li class="toc-sub">Chapter by Chapter: Pape, in reading-path order</li>
+          <li><a href="#ch-pape-01">Same Bombs, Different War</a> (30-minute stop 1 of 2, chapter 1)</li>
+          <li><a href="#ch-pape-02">Ninety-Three Percent of a Small Discount</a> (30-minute stop 2 of 2, chapter 2)</li>
+          <li><a href="#ch-pape-09">One War, One Raid, No Memo</a> (60-minute stop 1 of 1, chapter 9)</li>
+          <li><a href="#ch-pape-06">The War That Ran on Ten Ounces a Day</a> (120-minute stop 1 of 2, chapter 6)</li>
+          <li><a href="#ch-pape-05">The Bomb Took the Bow, but the Infantry Drew the Line</a> (120-minute stop 2 of 2, chapter 5)</li>
+          <li><a href="#ch-pape-03">Rubble Without a Cause</a> (Rest of the book, 1 of 4, chapter 3)</li>
+          <li><a href="#ch-pape-04">You Can't Threaten a Dead Hostage</a> (Rest of the book, 2 of 4, chapter 4)</li>
+          <li><a href="#ch-pape-07">Forty-Three Heads, Still Attached</a> (Rest of the book, 3 of 4, chapter 7)</li>
+          <li><a href="#ch-pape-08">Losing Slowly Was the Bargain</a> (Rest of the book, 4 of 4, chapter 8)</li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#bed">The Bedtime Version: A Pika's Peak</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight's Reading · Pape, for Monday, December 7 · Rational Choice and Denial</span>
+        <h3><a href="#t1">Break the Plan, Spare the Pep Talk</a></h3>
+        <p>Robert Pape's thesis fits in one sentence: in a conventional war, you get the other side to give in by wrecking its plan for winning, which he calls denial, and you almost never get there by hurting its civilians, which he calls punishment. He published <i>Bombing to Win</i> in 1996, and he opens with a question that sounds like a pub quiz and turns out to be the whole book: why did Japan give in during 1945 and China in 1953, while Britain in 1940 and North Vietnam from 1965 to 1968 did not? His answer, in his own words, is "The key to success in conventional coercion is not punishment but denial." Or more directly, people quit a fight when they can see they are going to lose it, and a few more burned cities rarely changes what they can see.</p>
+        <p>Remember that Schelling, whom we read today, split the world into deterrence, which stops someone from starting something, and compellence, which makes someone stop or undo it. Pape uses the plain word coercion for the second one, and says in a footnote that it means the same thing as Schelling's compellence. Then he goes after the accepted wisdom that successful coercion rests on the threat to hurt civilians, and he puts Schelling on that list. Schelling's favorite tool, which Pape calls a risk strategy, means hurting a little and promising more, raising the pain one notch at a time. Pape's verdict is two sentences long: "Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment." (Schelling's book survived Vietnam. We'll see if it survives Monday.)</p>
+        <p>He is also arguing against a crowd much closer to home. After the 1991 Gulf War, some airmen said precision-guided bombs would let strategic bombing, meaning raids on an enemy's cities, factories, power plants and leaders far from the front, win wars on its own. Pape's last chapter asks the question point blank, can air power alone do the job, and answers in four words: "The answer is no." His evidence is every strategic air campaign of the twentieth century, thirty-three of them, plus five long case studies: Japan, Germany, Korea, Vietnam and Iraq.</p>
+        <p>Why it matters for 633: the syllabus calls this "Rational Choice and Denial," and Pape stays inside the rational-choice tent, the idea that leaders weigh costs and benefits, while moving the furniture. The syllabus puts it neatly: the theories before him leaned too hard on the cost side, and Pape says leaders mostly care about whether they can still win. He also runs two of the course's mechanisms, denial and decapitation, which means going after the leaders, against the old favorite, punishment, and only one of the three survives. The line to bring on Monday is his closing verdict on page 331: "Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory." There is no discount aisle in this store. Tuesday's authors, Byman and Waxman, later faulted him for giving strategic bombing too little credit, and so do we, a little, in <a href="#context">our read of the book's subtext</a>: a man who taught air strategy at the Air Force's own airpower school wrote a book telling the Air Force to stop selling strategic bombing. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="context">
+        <span class="kicker">The World Around the Book · Pape · our interpretation, labeled</span>
+        <h3><a href="#context">A Memo to the Bomber Barons, From Down the Hall</a></h3>
+        <p>Robert Pape is a political scientist, not an airman, and he wrote this book from an unusual seat. He earned his doctorate at the University of Chicago in 1988. Before he went back to Chicago to teach in 1999, he spent five years teaching international relations at Dartmouth and three years teaching air power strategy at the Air Force's School of Advanced Airpower Studies. The book's acknowledgments fill in the rest. John Mearsheimer, the Chicago realist, encouraged him to ask the question. The MacArthur Foundation paid for his fellowships, and the Earhart Foundation and the Air Force Historical Research Agency at Maxwell paid for his archive work. He thanks the students and faculty of the airpower school for debating him and saving him from errors of fact, and among the people who commented on large parts of the manuscript is Mark Clodfelter, whose book on the bombing of North Vietnam we read in 628. So among the book's first readers was the historian who had already written the case against bombing North Vietnam.</p>
+        <p>The moment matters, because 1996 was the high tide of air power optimism. The Gulf War had just been won with very few American dead, and the Air Force's leaders were saying so. Pape names his targets. Secretary of the Air Force Donald Rice's 1991 white paper, <i>Global Reach, Global Power</i>, is his "clearest call" for relying on strategic bombing. Colonel John Warden, one of the principal architects of the strategic air campaign against Iraq, gets quoted at length, and Pape notes that Warden then ran Air Command and Staff College, the Air Force school for promising midlevel officers, from 1992 to 1995. Warden's idea was that a modern state has a few critical nodes, like power plants and command links, and that knocking them out with precision weapons would paralyze it. Pape lays the argument out and then calls it "fatally flawed." He even opens the book with a complaint that in August 1990 strategic bombing advocates won approval to hit Iraqi power plants partly because the defense community did not remember that such campaigns had failed in Korea and Vietnam.</p>
+        <p>The reception was loud, and much of it came from airmen. Heather Venable and Sebastian Lukasik, both on the Air Command and Staff College faculty, wrote a twenty-fifth anniversary review for <i>War on the Rocks</i> in 2021. They report that the sharpest critiques came within a decade: Warden in 1997 faulted Pape for shortchanging decapitation; Barry Watts faulted him for treating war as too linear, with too little room for chance and friction; and Daniel Byman and Matthew Waxman, Tuesday's authors, argued after Kosovo in 1999 that he failed to credit strategic bombing for reinforcing other pressures. Venable and Lukasik add their own complaint, that Pape sets up a straw man, because Rice's white paper also stressed supporting ground forces. They grant that he was right about punishment against totalitarian states. Our view: his case against punishment has aged very well, and his case for denial holds up best against enemies who mass tanks in the open, which, as Venable and Lukasik point out, is the kind of enemy that has mostly stopped volunteering.</p>
+        <p><b>Our read:</b> underneath the political science, <i>Bombing to Win</i> is a memo to the Air Force from inside its own school, telling it to stop selling strategic bombing and go into the business of destroying armies alongside the Army. The evidence is threefold. First, the seat: the book was funded in part by the Air Force's own history agency and written by a man teaching air strategy to the Air Force's future planners, and it names the Air Force secretary and the commandant of an Air Force school as the opposition. Second, the diagnosis: chapter 9 says strategic bombing persists partly because it "serves the bureaucratic interests of air forces," since it is the one mission that keeps an air force independent, and it ends by telling the Air Force and the Army to cooperate on studying how to wreck field armies. Third, the shopping list: in his footnotes Pape prices a B-2 at roughly ten thousand laser-guided bombs and advises air forces to buy detection, like air-to-ground radar, over stealth. A book that tells a service what to buy is talking to the service. (He also says air forces are "bureaucracies," which at Maxwell counts as fighting words.) If the evidence ran the other way, we'd say the book means only what it says. We think it also says something to the people down the hall. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">Your Time Plan · Pape</span>
+        <h3><a href="#t3">Thirty Minutes, an Hour, or the Whole Weekend's Worth</a></h3>
+        <p>Read Pape as a path, and the chapter lessons below follow the same path, so if you stop listening early you've still covered what you'd have read first. With thirty minutes, take two stops. Stop one is all of chapter 1, pages 1 to 11, which is short and gives you the question, the four old theories and why each one trips on Vietnam, and the thesis on page 10. Stop two is the front of chapter 2, pages 12 to 21, where Pape defines coercion, splits punishment from denial, adds the risk strategy, and lists his propositions on page 20, six for conventional coercion and four for nuclear. Those ten numbered sentences are the closest thing the book has to a cheat sheet.</p>
+        <p>With an hour, keep that path and add two more stretches. Go back into chapter 2 for pages 29 to 35, on when denial works and why success comes late, because that is where Pape admits denial is expensive. Then jump to the end of the book: chapter 9, pages 314 to 318 and 326 to 331, where he says why strategic bombing fails, why it persists anyway, and what he wants governments and the Air Force to do about it.</p>
+        <p>With two hours, add two case studies. Read chapter 6 on Vietnam, at least pages 174 to 176, 187 to 195 and 200 to 210, which pairs with Schelling's pages on bombing North Vietnam from today. Then read chapter 5 on Korea, pages 137 to 157 and 172 to 173, which is the peninsula your course paper asks about, more than seventy years ago, and the one case where Pape gives nuclear threats some credit. Japan, Iraq, Germany and the chapter on the four air strategies are in the lessons below for listening, in book order, after the path. (Nobody reads Germany's sixty pages on a Friday night. That's what the drive home is for.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">Read For · Pape</span>
+        <h3><a href="#t4">Six Things to Underline Before Someone Underlines Them for You</a></h3>
+        <ol class="qs">
+          <li>The footnote that picks the fight. Pape says his "coercion" is Schelling's "compellence," and on the very next page he files Schelling under the punishment school. Chapter 1, page 4, note 6, and page 5, note 10; then page 13, note 2, where he says Schelling's definition is too broad.</li>
+          <li>Why coercing is harder than deterring. Pape calls it the aggressor's handicap: people value their own homeland more than any attacker does, so "Threats that deter may not coerce." Chapter 1, page 6.</li>
+          <li>The equation. A state keeps resisting while the benefits it hopes for, times the odds of getting them, beat the costs, times the odds of suffering them, and since the coercer can't shrink the prize, it can raise the costs, raise the odds of those costs, or cut the odds of winning, and Pape says only the last one reliably pays. Chapter 2, pages 15 to 16, then the ten propositions on page 20.</li>
+          <li>Vulnerability depends on the target's own plan. Tank armies need fuel and shells that make excellent targets; guerrillas need very little. Chapter 1, page 8, and the Vietnam puzzle on page 5.</li>
+          <li>The small print on denial. Success is "virtually unknown" at a small fraction of the cost of winning outright, and it comes late. Chapter 2, pages 31 to 32.</li>
+          <li>The missing memo. Pape read thousands of planning documents and found none longer than a page explaining how destroying targets was supposed to produce the political result. Chapter 9, page 328. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Monday's Seminar Questions · mapped, not answered</span>
+        <h3><a href="#t5">Five Questions and Where the Answers Live</a></h3>
+        <ol class="qs">
+          <li>What is Pape's definition of coercion, and how does it relate to Schelling's concepts of deterrence and compellence? Chapter 1, page 4 and its note 6; chapter 2, pages 12 and 13, including note 2.</li>
+          <li>How do nuclear and conventional coercion differ? Chapter 1, pages 9 to 11; the four nuclear propositions on page 20; the nuclear section from page 35; and the Korea chapter's prisoner-of-war section from page 157.</li>
+          <li>What are the requirements for successful coercion? Chapter 1, page 10; the six conventional propositions on page 20; chapter 2, pages 29 to 35; and chapter 9, pages 315 and 316.</li>
+          <li>Is it safe to conclude that denial is always the right approach? Chapter 2, page 32; the Germany chapter's opening, pages 254 to 256, and its close, pages 310 and 311; and chapter 9, page 330.</li>
+          <li>If Pape's argument about rationality and denial were true, what would it mean for the practice of military coercion? Chapter 9, pages 326 to 331. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t6">
+        <span class="kicker">People and Terms · Pape</span>
+        <h3><a href="#t6">Who's Who in the Bomb Bay</a></h3>
+        <ol class="qs">
+          <li><b>Coercion:</b> Pape's word for forcing a state to stop or change what it is already doing; deterrence only has to keep it from starting (pages 4 and 12).</li>
+          <li><b>Punishment:</b> raising costs or risks to civilians, which can also mean killing soldiers in large numbers to play on a country's sensitivity to casualties (page 13).</li>
+          <li><b>Denial:</b> using military means to keep the target from getting or holding the territory it wants, so further fighting looks pointless (pages 10 and 13).</li>
+          <li><b>Risk strategy:</b> punishment raised gradually, with pauses, so the enemy fears what comes next; Schelling's approach, in Pape's telling (pages 18 to 20).</li>
+          <li><b>Decapitation:</b> striking leaders and communications to topple or paralyze a government; in Iraq the Coalition's version was called Instant Thunder (pages 212 and 316).</li>
+          <li><b>John Warden:</b> the Air Force colonel who helped plan the strategic air campaign against Iraq and argued that a few critical nodes, like power plants, could break a state (pages 318 and 319).</li>
+          <li><b>Theater air power:</b> aircraft that hit enemy forces and their supply lines in the war zone, as opposed to strategic bombing of the homeland; Pape's choice for denial (page 318).</li>
+          <li><b>Ketsu-Go:</b> Japan's 1945 plan to defeat an American invasion on the home islands; when its leaders saw it couldn't work, they gave in (page 112). <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Bridge from Today · Schelling to Pape</span>
+        <h3><a href="#t7">Schelling Brought a Rope. Pape Brought Scissors.</a></h3>
+        <p>Schelling told us today that the power to hurt is bargaining power and works best held in reserve, and that a threat to stumble into a war can be believed even when a threat to start one can't. Pape agrees with half of that and tries to cut the other half off. He keeps Schelling's split between deterring and compelling, and he quotes Schelling's own description of the ideal compellent action, one that "causes minimal harm if compliance is forthcoming and great harm if compliance is not forthcoming," as proof that the old theories only ever thought about punishment. Then he says the gradual version fails in conventional wars, because conventional bombs can't hurt a modern state enough to matter, so a slower dose of not-enough is still not enough.</p>
+        <p>The surprise is how much Pape leaves standing. In his own list of propositions, nuclear coercion runs on civilian pain, and risk strategies "can be successful in nuclear disputes," because nuclear threats can coerce without being carried out. So the accepted wisdom, he says, "is right for nuclear disputes but wrong for conventional cases." Remember how much of Schelling's book was about the bomb.</p>
+        <p>The question to keep in mind while you read: has Pape refuted Schelling, or just fenced off the conventional half of the yard and declared himself king of it? We lean toward the fence, and toward <a href="#context">our read</a> that the people Pape most wanted to persuade were the Air Force planners who had borrowed Schelling's ladder of pain for Vietnam and Warden's nodes for Iraq. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Political Strategy × Pape · via Punchbowl News AM and electoral-vote.com, December 4</span>
+        <h3><a href="#t8">Deny the House Its Weekend</a></h3>
+        <p>The year-end spending fight in Congress is a coercion problem, and the Senate is running Pape's play. Punchbowl reports that Senate leaders are assembling one giant package that would fund the government into March and carry the defense authorization bill, restrictions on the war with Iran, the surveillance law known as FISA, the farm bill and maybe disaster aid. Majority Leader John Thune sounded defiant, saying that if the package gets traction, "maybe they'll buy into that strategy," presumably meaning the House, and adding, "I don't know what the alternative is." The incoming House Appropriations chair, Rosa DeLauro, answered "No way, no way." Funding runs out December 11.</p>
+        <p>Remember that Pape says a target gives in when it can see its own plan for getting what it wants won't work, and the Senate's real weapon here is the House calendar. Punchbowl explains that the House would have to take up the package under suspension of the rules, which needs a two-thirds vote, and the House can only do that on a Monday, Tuesday or Wednesday. Unless the Senate finishes by Wednesday, funding lapses over the weekend until December 14. So Thune's real lever is the clock, which takes away the House's other options one day at a time. Call it denial with a calendar. (Senator Peter Welch summed it up: nobody knows how Congress gets from here to there. Pape would call that a target that hasn't yet noticed its strategy is failing.)</p>
+        <p>Electoral-vote.com, meanwhile, shows the other kind of coercion running out of gas. Nvidia's chief executive Jensen Huang had a rough hearing at the Senate Banking Committee, and EV reports that Republicans were, if anything, snippier with him than Democrats were, even though he is close to the President. EV notes that the President lashed out at Senator Elizabeth Warren online, but then told the <i>New York Times</i> that Republicans "should do whatever they want to do to feel comfortable." EV reads that as a man who may realize that threats could lead to defiance that shows the emperor has no clothes. In Pape's terms, a threat to make your own side hurt is a punishment strategy, and punishment rarely works when the target thinks its core interests are at stake.</p>
+        <p>Our take: the Senate's calendar squeeze beats the House's objections, because the House's only exits are a shutdown nobody wants or a clean stopgap, a short bill that just keeps the government open, which the Senate can live with, and the President's retreat from threats is the more honest move, since a threat that would mostly hurt the threatener was never going to be believed. In plain terms, the side that controls the clock beats the side that controls the megaphone, which is bad news for anyone with Christmas plans in Washington. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t-week">
+        <span class="kicker">The Week Ahead · December 7 to 11</span>
+        <h3><a href="#t-week">Four Seminars, Five Books, One Wednesday Off</a></h3>
+        <p>Monday is Pape, and the honest load is about forty pages on the hour plan above, or about eighty-five on the two-hour plan. Tuesday is Byman and Waxman, <i>The Dynamics of Coercion</i>, a bit under three hundred pages counting the notes, and since they argue with Pape directly, read it right after him. Wednesday has no seminar, which is the day to get ahead, because Thursday carries two readings: your review notes on Jervis, <i>Perception and Misperception</i>, and Kevin Woods, <i>The Mother of All Battles</i>, the longest book of the week at roughly four hundred thirty pages with notes, on Saddam Hussein's own plan for the 1991 war. Friday is Price, <i>The Chemical Weapons Taboo</i>, about two hundred thirty-five pages. Then start Woods by Wednesday at the latest, because Woods is the one you can't do in an evening, and no amount of coffee changes the page count.</p>
+        <p>The week argues with itself in a neat line: Pape says only denial works, Byman and Waxman credit bombing with reinforcing other pressures, Woods shows the 1991 war from Saddam's side of the map, and Price moves the course from rational choice to norms. The TTX runs Friday, December 18, and the paper is due at 1700 that same day, fourteen days from today. One priority for the week: read Monday through Thursday with the paper prompt open beside you, the one asking how deterrence could fail in Korea, because every one of these authors has an answer to it whether they meant to or not. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Chapter by Chapter: Pape, <i>Bombing to Win</i></p>
+
+<article id="ch-pape-01">
+  <span class="kicker">30-minute plan, stop 1 of 2 · Pape, chapter 1 · Why Study Military Coercion?</span>
+  <h3><a href="#ch-pape-01">Same Bombs, Different War</a></h3>
+  <p>If you want someone to change course, the strongest lever is convincing them their plan can't work; making them hurt comes a distant second. Robert Pape's first chapter takes on the accepted wisdom that coercion works by threatening civilians. In conventional wars, he argues, it works by denial, meaning force aimed at the other side's plan for winning, so it can no longer get what it wants by fighting on. Coercion means forcing a state to change what it is already doing, and its cousin, deterrence, plays by easier rules: "Threats that deter may not coerce." He exempts the bomb: "the conventional wisdom is right for nuclear disputes but wrong for conventional cases."</p>
+  <p>His opening puzzle is Vietnam. Lyndon Johnson bombed North Vietnam from 1965 to 1968 and Hanoi did not budge. Richard Nixon bombed it in 1972 and Hanoi came to terms. Pape runs the four standard theories through that pair and every one trips. Hanoi was about as determined both times, and American resolve sagged. The interests at stake never changed. North Vietnam's civilians actually got less vulnerable as the war went on. And the military targets were "nearly identical in the two periods." That is a rough afternoon for four theories at once. And the stakes are real: in August 1990, strikes on Iraqi power plants got approved partly because "the American defense community did not remember the failure of such campaigns in Korea and Vietnam." Ouch.</p>
+  <p><b>What someone might say in seminar:</b> "Pape says on page 10 that the key is denial, which just means hit military targets instead of cities. That's the balance-of-forces theory he lists on page 5 with a fresh coat of paint."</p>
+  <p><b>Why that's not quite right:</b> On page 5 Pape knocks down balance of forces himself: the Vietnam targets were nearly identical, so a theory about which targets you hit predicts the same result twice and gets one wrong. What changed, page 8 explains, was how exposed Hanoi's own strategy was.</p>
+  <p><b>A stronger response, and why:</b> "You're right that denial goes after military power; page 10 says so. But look at page 8. Big mechanized operations depend on massive supply flows that make excellent targets, while guerrillas need little supply. He writes that 'Matching the coercer's strategy to the target state's specific vulnerabilities can be decisive.'" Because Hanoi spent 1965 to 1968 fighting a guerrilla war that lived on very little, Johnson's bombers could wreck roads and depots without wrecking Hanoi's plan. In 1972 Hanoi switched to a big conventional offensive, as the next chapter notes, and now it needed fuel and ammunition flowing down those roads. Nixon hit much the same targets, the plan starved, and Washington pressured Hanoi into a cease-fire. The classmate can't easily answer, because the Vietnam evidence he would need to rescue balance of forces is the evidence Pape uses to bury it: same targets, different outcome, and only Hanoi's strategy moved.</p>
+  <p><b>A question for the room:</b> On page 3, Pape says the field has to study coercion because "an intellectual vacuum gives free rein to bad ideas and bad policies," and his exhibit is the 1990 power-plant strikes. If the defense community forgot Korea and Vietnam within a generation, whose job was it to remember, and what would make the next crop of planners do better? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-02">
+  <span class="kicker">30-minute plan, stop 2 of 2 · Pape, chapter 2 · Explaining Military Coercion</span>
+  <h3><a href="#ch-pape-02">Ninety-Three Percent of a Small Discount</a></h3>
+  <p>People give up a fight when they decide they can't win it, and pain on its own rarely gets them to that decision. Pape's second chapter turns that into an equation: a state keeps resisting as long as the benefits it hopes for, times the odds of getting them, outweigh the costs it expects, times the odds of suffering them. The coercer can't shrink the benefits, because the prize is usually territory tied to security and nationalism. So the coercer can raise the pain, which Pape calls punishment; raise the risk of pain slowly, which he calls a risk strategy and pins on Schelling; or wreck the odds of winning, which is denial. His verdict on the middle option is brisk: "Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment."</p>
+  <p>The numbers are grim for the punishers. The bombing of Japan, the most devastating campaign against civilians, killed 900,000 people out of a prewar population of 70 million, and Japanese factory absenteeism in 1945 ran about 8 percent. English workers lost an average of only six days after even the largest raids. In Germany, 62 percent of people in unbombed towns trusted their leaders, against 48 percent in heavily bombed ones, which Pape calls "hardly a decisive effect." (Six lost days is a long way from a revolution.) Pape tests his theory on every strategic air campaign of the century, thirty-three disputes split into forty cases, and it calls thirty-seven. When military vulnerability was high, coercion succeeded 82 percent of the time; when it was low, 9 percent.</p>
+  <p><b>What someone might say in seminar:</b> "Page 51 settles it. Thirty-seven out of forty, 93 percent. Denial works, so you go after the enemy's army, they fold, and you skip the expensive part of the war."</p>
+  <p><b>Why that's not quite right:</b> Pape agrees denial works, but on page 32 he says the discount is small and arrives late. Coercion saved the United States, at most, one final round of fighting.</p>
+  <p><b>A stronger response, and why:</b> "Concede the table; page 51 says a few quibbles can't sink it. But look at page 32: 'Outstanding successes in which the coercer achieves objectives while paying only a small fraction of the battlefield costs are virtually unknown.' Denial is expensive, because you 'cannot succeed without paying the costs of preparing for military victory.'" Page 31 shows why. Because Tokyo had decided that Korea, Formosa, and its positions in China were certainly lost, it would give those up by June 1945, and only those; it still thought it could hold the home islands. Because the United States largely stopped ground offensives when talks with China opened in 1951, the talks dragged on two more years. In 1972 the United States stopped bombing North Vietnam before Saigon had agreed to the deal, Hanoi backed out of parts, and the bombers went back. The classmate can't easily answer, because the 93 percent and the warning come from the same author, twenty pages apart in the same chapter.</p>
+  <p><b>A question for the room:</b> At the turn from page 31 to page 32, Pape says traditional theories built on "carefully timed pauses for signaling and negotiation have it exactly backward." If he is right, what does a president tell voters about why the bombing has to keep going while the diplomats are already at the table? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-09">
+  <span class="kicker">60-minute plan, added stop 1 of 1 · Pape, chapter 9 · Beyond Strategic Bombing</span>
+  <h3><a href="#ch-pape-09">One War, One Raid, No Memo</a></h3>
+  <p>Before you sign off on a plan, ask how hitting the target is supposed to produce the result you want; if nobody can write that down, all you have is a target list. Pape's last chapter asks whether air power alone can do the job, and on page 314 he answers in four words: "The answer is no." Remember his four strategies: punishment hurts civilians, risk does it a little at a time, decapitation goes after leaders and their communications, and denial wrecks the enemy's military plan. Only denial works, and its best tool is theater air power, the aircraft that hit forces in the field.</p>
+  <p>Pape read literally thousands of planning documents. He found endless studies of how to destroy a target set and "no document, at any level of government, of more than a page" explaining how destroying it was supposed to set off a coup, a revolt or paralysis. Iraq pulled the key equipment out of its central telephone exchange in Baghdad before the war started, "so we destroyed a building, not a system." An Iraqi corps commander talked to Baghdad directly only once in the war, and his links had not been cut; he was afraid of being intercepted. And Iraq's Interior Minister said of the precision strikes, "We would have understood carpet bombing, but we didn't understand this other." He decided the Americans were just being spiteful. So much for sending a message.</p>
+  <p><b>What someone might say in seminar:</b> "Pape wrote this in 1996, and he admits on page 319 that precision weapons let fewer aircraft destroy more targets. Precision changed the game, so his verdict is dated." <b>Why that's not quite right:</b> The same page says "The premise of these arguments is true, but the logic is faulty." Hitting a leader is a problem of finding him, and on page 322 Pape says decapitation is "primarily a problem of intelligence."</p>
+  <p><b>A stronger response, and why:</b> "Grant the efficiency; page 319 concedes it. Then ask who gets the most out of it." Because a laser-guided bomb like the GBU-12 runs about ten thousand dollars and a Soviet-made T-72 tank costs $1.5 million, a guided bomb is a bargain against armor, page 323. So at least 9,500 of the 15,000 guided weapons American aircraft used in Desert Storm went against theater targets, same page. Because dug-in vehicles are next to impossible to hit from the air without guided weapons, precision made those missions doable, page 325, and Pape says tactical air power went from the weaker member of the combined arms team to "now it is the stronger," page 326. Meanwhile the decapitation planner still has to guess which bunker the leader is in, page 322. His summary on page 326: "In short, strategic bombing advocates have it exactly backward." The classmate can't easily answer, because his best evidence, precision, is the thing that tilted the field toward the tank hunters.</p>
+  <p><b>A question for the room:</b> Pape argues on page 330 that a denial mindset makes leaders deter themselves, because the forces needed are "so obviously expensive ex ante." Is a theory that talks presidents out of cheap options a feature, or does it leave them nothing between a press release and an army corps? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-06">
+  <span class="kicker">120-minute plan, added stop 1 of 2 · Pape, chapter 6 · Vietnam, 1965-1972</span>
+  <h3><a href="#ch-pape-06">The War That Ran on Ten Ounces a Day</a></h3>
+  <p>Pressure only works on the part of a rival's plan that depends on the thing you can hit, so before you squeeze, find out what their plan runs on. Pape argues that Rolling Thunder failed from 1965 to 1968 because Hanoi was fighting a guerrilla war that needed almost nothing from the North, and that the 1972 Linebacker campaigns worked because Hanoi had switched to a tank-and-artillery invasion that needed a great deal. Hanoi, in effect, picked the target.</p>
+  <p>Remember Walt Rostow's quip that "Ho has an industrial complex to protect: he is no longer a guerrilla fighter with nothing to lose." That complex produced about 12 percent of a $1.6 billion economy. When the 1967 raids knocked out its big power plants, Hanoi made do with two thousand portable generators. The Communists in the South picked 88 percent of their fights and needed 15 to 34 tons a day from the North, which Senator Henry Jackson put at ten ounces per soldier, while one American division eats 750 to 2,000 tons a day. It is hard to starve an army that eats like a houseplant. Then on March 30, 1972, Hanoi sent 120,000 troops behind more than six hundred tanks and artillery pieces into the South, and it was burning several thousand tons a day. Linebacker I cut North Vietnam's imports by about 80 percent, and shellfire on An Loc fell from about 8,000 rounds a day in April to under 300 by early June. On October 22 Hanoi agreed to a cease-fire.</p>
+  <p><b>What someone might say in seminar:</b> "Look at the airmen's complaint on page 187 about gradualism. Johnson tied their hands for three years, Nixon let the B-52s loose on Hanoi at Christmas, and Hanoi folded in twelve days."</p>
+  <p><b>Why that's not quite right:</b> Johnson did untie their hands. Pages 188 and 189 show the 1967 "sharp knock" ran at the pace the air chiefs wanted, and by December nearly all of North Vietnam's industrial war potential was gone, with no change in Hanoi's policy.</p>
+  <p><b>A stronger response, and why:</b> "Concede that Linebacker II got Hanoi back to the table on December 29. Now look at what it bought." Because the guerrillas lived off the villages they controlled, which is page 192, Johnson's bombers could wreck every factory without touching the supplies that mattered. Because Hanoi chose in 1972 to fight with tanks, page 200, its army now ran on fuel and shells shipped through Haiphong and down the rail lines from China, and Linebacker I could choke both. By June the offensive had stalled, and in October Hanoi took American terms. When Thieu balked and Hanoi backslid, Linebacker II got about twelve mostly cosmetic changes to the October draft, and on page 204 Pape says it "made no substantial difference in the terms of the agreement." Our classmate can't easily answer this, because the Air Force had a free hand in 1967 and got nothing, and Christmas 1972 mostly bought back the deal Linebacker I won in October.</p>
+  <p><b>A question for the room:</b> On page 210 Pape says Nixon's success "was due more to fortune than to perceptive analysis," since Hanoi happened to hand him a target. If Hanoi had stayed in the jungle in 1972, what would the bombers have aimed at? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-05">
+  <span class="kicker">120-minute plan, added stop 2 of 2 · Pape, chapter 5 · Korea, 1950-1953</span>
+  <h3><a href="#ch-pape-05">The Bomb Took the Bow, but the Infantry Drew the Line</a></h3>
+  <p>A rival gives up what it can no longer hope to hold, and nothing more, so the deal you get is the size of the hope you took away. Pape argues that Korea had two rounds of coercion, and that everyone remembers the wrong one. In 1951 the UN won the big prizes, a dividing line north of the 38th Parallel and a permanent American garrison, by what Pape calls denial, which means convincing the enemy that its military plan cannot work. In 1953 Eisenhower's nuclear threats won the last item, the prisoners, but only once the Soviets stopped covering for China.</p>
+  <p>Remember that in January 1951 the Chinese had shoved the UN back below Seoul. On January 16, Peng Dehuai cabled Mao that the goals were getting foreign troops out and restoring the 38th Parallel, and that other issues, prisoners included, "are only of minor significance and merely concern technical questions." By April the UN had retaken Seoul, and Communist offensives on April 22 and May 15 broke on UN lines. The May attack cost the UN 900 casualties and the Communists 35,000 in three days. On July 25 the Communists accepted an American garrison, and on November 26 they accepted the line of contact. Peng's technical question about prisoners then dragged on for nearly two years and cost 63,200 American casualties, 45 percent of the war's total. That is quite a footnote.</p>
+  <p><b>What someone might say in seminar:</b> "Pape says on page 141 that nuclear coercion explains how the war ended. So Korea's lesson is that the bomb is the closer."</p>
+  <p><b>Why that's not quite right:</b> The ending was the small part. On page 137 Pape says the debate "overlooks the most important instance of coercive success in Korea," and on page 146 he shows that Truman's atomic threats in 1951 failed flat.</p>
+  <p><b>A stronger response, and why:</b> "Grant the 1953 piece; Pape credits Eisenhower with the prisoner deal. Now look at pages 153 to 157." Because the Chinese offensives of April and May collapsed, Chinese commanders decided on June 27 to dig in near the 38th Parallel, on page 155. Truman, discouraged, ordered his nuclear-armed B-29s home late in June, before talks opened on July 10, so the bomb was out of the theater when the Communists made both territorial concessions. Two years later, in May 1953, the Soviets pulled their pilots, and 56 MiGs went down for a single F-86, on page 172. Eisenhower sent his warning through four channels, the UN tabled "final" terms on May 25, and the Communists said yes on June 4. Our classmate can't easily answer this, because bombers that had flown home cannot take credit for concessions made after they left, and the same bomb that failed in 1951 worked in 1953 only after Moscow folded its umbrella.</p>
+  <p><b>A question for the room:</b> Pape closes on page 173 by saying that "even when it succeeds the rewards of military coercion are often meager," and he puts the 1953 prize at about 16,000 Chinese prisoners. Truman and Acheson made voluntary repatriation a moral principle in late 1951. Was that principle worth two more years of war, and who would have been brave enough to say no? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-03">
+  <span class="kicker">Rest of the book, 1 of 4 · Pape, chapter 3 · Coercive Air Power</span>
+  <h3><a href="#ch-pape-03">Rubble Without a Cause</a></h3>
+  <p>Before you grade a plan, ask how it is supposed to change the other side's mind, and measure that, because the easiest number to count is usually the wrong one. Pape sorts every bombing campaign into four kinds. Punishment hurts civilians until they or their government give in. Risk, the Schelling version, hurts a little and promises more. Denial wrecks the enemy's military plan for taking or holding the ground in dispute. Decapitation goes after the leaders. He says to tell them apart by the mechanism, meaning the step by which wreckage is supposed to turn into a political decision, and his scorecard on page 86 is rough on three of the four.</p>
+  <p>His best story is a bookkeeping scandal. In 1944, American precision raids on Japanese factories were written off as failures because they left little visible damage. In March 1945 the fire raids on Japanese cities began, and they were hailed as a triumph, because burned acreage is easy to photograph and quick to add up. Meanwhile the Navy's blockade had already shut down Japan's main industries for lack of raw materials. So, Pape says, burning them "merely made unused rubble bounce." The bombers would have done more good laying mines in the shipping lanes. In other words, whoever kept the books graded on burned acreage and handed out top marks for arson.</p>
+
+  <p><b>What someone might say in seminar:</b> "Pape says on page 68 that air power 'has never driven the masses into the streets to demand anything,' so he's basically saying strategic bombing doesn't work."</p>
+  <p><b>Why that's not quite right:</b> Page 68 is about one mechanism, popular revolt. Pape gives denial real wins, like the Dutch surrender on 14 May 1940, with an army still in the field, because The Hague believed its fronts could not hold under continued Luftwaffe bombing (page 70).</p>
+  <p><b>A stronger response, and why:</b> "I'll concede the punishment record is grim. Trenchard bragged that 'The nation that would stand being bombed longest would win in the end,' and page 68 says nobody ever won that way. But look at page 73." In 1944 British planners went after the French railway, and because the bombers wrecked marshaling yards and bridges, rail movement west of Paris nearly stopped. So German divisions coming from Poland took as long to march the last two hundred miles as to ride the first thirteen hundred by train. Rommel wrote on page 74 that his troops were "almost completely paralyzed, while the enemy can maneuver freely." The same tool failed in Vietnam from 1965 to 1968, because the guerrillas in the South needed only about 380 tons of supplies a day and only some 34 of those came from the North (pages 74 and 75), so the bombers had nothing to choke. The classmate can't easily answer that, because Pape's own table puts denial's successes right next to punishment's row of failures, and "bombing doesn't work" has to argue with the table.</p>
+  <p><b>A question for the room:</b> On page 58 the Luftwaffe was wearing down RAF airfields in 1940, then switched to London and let the defenses recover. Pape insists air superiority is a precondition for every strategy, never a strategy of its own. If the Germans had stayed on the airfields, would that have been coercion yet, or just clearing the runway for it? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-04">
+  <span class="kicker">Rest of the book, 2 of 4 · Pape, chapter 4 · Japan, 1944-1945</span>
+  <h3><a href="#ch-pape-04">You Can't Threaten a Dead Hostage</a></h3>
+  <p>If you want someone to give up a thing, convince them their plan for keeping it will fail, because people who run the show will let others suffer for a long time as long as the plan still looks good. Pape calls Japan the most successful case of coercion in modern war: it surrendered its whole homeland in August 1945 with a two-million-man army still waiting on the home islands. His claim is that military vulnerability did it. The blockade, the fall of Okinawa, and the Soviet rout in Manchuria convinced Japan's leaders that their plan to bleed an American invasion on the beaches, called Ketsu-Go, could not work.</p>
+  <p>The story starts with the worst night of bombing in history. On 9 March 1945, B-29s flying low at night set Tokyo on fire. Eighty-four thousand people died and sixteen square miles, a quarter of the city, burned. By war's end, 178 square miles of Japanese cities were gone, 22 million people were homeless, and about 900,000 civilians were dead (pages 103 and 104). And the government shrugged. Labor absenteeism ran about 8 percent, the same as in the United States, while the military police grew from fourteen hundred men in 1937 to twenty-four thousand in 1945 (page 130). Surrender came five months after Tokyo burned, which is a long time to wait for a mechanism that supposedly works by shock.</p>
+  <p><b>What someone might say in seminar:</b> "Hiroshima was 6 August, the surrender decision came on 9 and 10 August, and on page 122 the Emperor says 'we must bow to the inevitable.' The bomb ended the war."</p>
+  <p><b>Why that's not quite right:</b> The bomb moved the Emperor and some civilians, but the Army held a veto and ignored it. The Army skipped a meeting called to discuss surrender and agreed to talk only after the Soviets invaded Manchuria (page 128).</p>
+  <p><b>A stronger response, and why:</b> "I'll concede Hiroshima tipped the Emperor and Togo. But look at page 124." Because the Meiji constitution needed a War Minister to form a cabinet, General Anami could have killed any surrender just by resigning. On 7 August he flatly rejected Togo's argument from the bomb. Then on 9 August the Soviets shredded the Kwantung Army, which Tokyo thought was its best force, and Suzuki asked, "Is the Kwantung Army that weak?" (page 121). Because the best troops had folded, Pape says the poorly equipped Ketsu-Go forces "had no chance of success" against the Americans (page 117). That night the Emperor asked the cabinet, "how can we repel the invaders?" (page 123). Even Admiral Toyoda said afterward, "I believe the Russian participation in the war against Japan rather than the atom bombs did more to hasten the surrender" (page 125). The classmate can't easily answer that, because Pape's table on page 126 shows the Army's two changes of mind both came with military shocks, and no surrender could happen without the Army.</p>
+  <p><b>A question for the room:</b> On page 136 Pape says the United States should have skipped Luzon and Iwo Jima and gone straight for Okinawa, calling those lives wasted. If invasion threats were what moved Tokyo, was the Army's case for a Kyushu landing right all along, and the Air Force simply bombing the wrong thing with great enthusiasm? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-07">
+  <span class="kicker">Rest of the book, 3 of 4 · Pape, chapter 7 · Iraq, 1991</span>
+  <h3><a href="#ch-pape-07">Forty-Three Heads, Still Attached</a></h3>
+  <p>To make someone give up what they grabbed, break the plan they count on to keep it; going after the person at the top feels decisive and almost never pays. That is Pape's verdict on the Gulf War. Remember that the Coalition flew two air campaigns at once. Instant Thunder was decapitation, meaning it tried to win by cutting off, toppling or killing Saddam Hussein's government. The denial campaign went after the Iraqi army in Kuwait so it could not fight the coming ground war. Pape says the second one did the coercing. He also warns that "Decapitation's worst feature, however, is not its ineffectiveness but its seductiveness." It fails, and people keep buying it anyway.</p>
+  <p>Instant Thunder planned eighty-four targets in six days, and the airmen delivered. By 25 January Iraq's electric power capacity was down more than 75 percent. And the people it was aimed at? Pape counts all forty-three top Iraqi political and military leaders as of 15 January and finds every one alive after 1 March. The army in Kuwait had a much worse month. When two Iraqi divisions moved on Al-Khafji on 29 and 30 January, Coalition aircraft hit them until they retreated in disarray. B-52s went to work on the front-line infantry, and about 100,000 soldiers deserted. Saddam had told his commanders in October to "stay motionless under the ground just a little time." By mid-February a lot of them had walked off, and on 15 February Baghdad mentioned withdrawal for the first time.</p>
+  <p><b>What someone might say in seminar:</b> "Pape says on page 213 that coercion succeeded, and Saddam agreed to leave Kuwait before the ground war started. So the Gulf proves air power alone can make a dictator back down." <b>Why that's not quite right:</b> On page 211 Pape says air power did it "by undermining its ability to defend against the Coalition's ground threat." The bombing paid off because a ground attack was coming to cash it in.</p>
+  <p><b>A stronger response, and why:</b> "Grant that the bombing did the coercing before G-day. Page 213 has Iraq accepting a Soviet plan for 'full and unconditional withdrawal.' But look at Saddam's bet. On page 241 he tells the American ambassador, 'Yours is a society which cannot accept 10,000 dead in one battle.'" His plan was fortress Kuwait: make the ground war so bloody that we would quit. Because his reserves got mauled the moment they moved at Al-Khafji, his counterattack plan was finished, pages 244 and 246. Because the front-line divisions lost half their men to desertion and casualties, averaging four thousand men or fewer, page 249, the front could not bleed anybody. So Saddam started dropping conditions on 15 February, page 250. Meanwhile, after the Al-Firdos bunker strike on 14 February, only five targets in Baghdad were hit for the rest of the war, pages 230 to 232. The classmate can't easily answer, because Saddam softened in exactly the weeks Baghdad all but stopped being bombed.</p>
+  <p><b>A question for the room:</b> Pages 217 and 218 show Washington hurrying the ground war because Powell worried the Soviet peace plan "may be for real." If the coercer was racing to beat the target's yes, is the Gulf a coercion success at all? <span class="by">(S)</span></p>
+</article>
+<article id="ch-pape-08">
+  <span class="kicker">Rest of the book, 4 of 4 · Pape, chapter 8 · Germany, 1942-1945</span>
+  <h3><a href="#ch-pape-08">Losing Slowly Was the Bargain</a></h3>
+  <p>An opponent quits when going on costs more than stopping, so before you raise the price of fighting, check what stopping costs them. Germany is Pape's hardest case, and he says so up front: the Allies wrecked every German military strategy, and Germany still fought until it was overrun. His answer is that the German generals priced surrender with their eyes open. Surrender meant the Red Army, and they had good reason to fear it.</p>
+  <p>Start with the punishment. The Allies dropped 1.3 million tons of bombs on Germany, destroyed over 40 percent of the urban area of the seventy largest cities and killed 305,000 civilians. It produced no mass demonstrations and no political pressure on the regime. German officials told the bombing survey of their "amazement and gratification over the Allied choice of targets," since cities could be rebuilt and the factories sat on the outskirts. Now skip to spring 1945. Field Marshal Model dissolved Army Group B on 17 April and dismissed its 300,000 men. Admiral Doenitz, Hitler's successor, kept fighting anyway; his "first task is to save German men and women from destruction by the advancing Bolshevist enemy." When Jodl reached Eisenhower's headquarters on 6 May, Bedell Smith told him, "You will have to deal with the Russians alone." Jodl got forty-eight hours, and in the last weeks 2.5 to 3 million German soldiers and civilians escaped west.</p>
+  <p><b>What someone might say in seminar:</b> "Pape admits on page 254 that his own denial theory doesn't predict Germany. Hitler was a fanatic. You can't build a theory off a madman." <b>Why that's not quite right:</b> On page 310 Pape points out that Hitler "could have been overthrown had a majority of the senior military leadership opposed his rule." The generals had their own reasons to keep going.</p>
+  <p><b>A stronger response, and why:</b> "Grant that the simple version fails; Pape says so himself on page 256. But it fails the way his logic predicts." Because the Wehrmacht helped carry out the killing in the east, with 2.2 million Soviet Jews murdered with its support and over 60 percent of the 3.5 million Soviet prisoners of 1941 dead by February 1942, page 304, German officers expected vengeance and knew they could not escape it, page 302. Because the Germans had learned the agreed Allied demarcation line during 1944, page 307, they knew a surrender in the west would still leave millions behind Soviet lines. So the commanders held the escape routes open. Look at page 308: units in southwest Germany and Italy, with no refugees to protect, surrendered soonest, while Hamburg, Kiel and the Baltic coast held on the longest. The fear was borne out: of 13,841,000 Germans expelled from the east, 2,111,000 died, page 306. Pape's translation, on page 310: "states will not voluntarily make themselves worse off." The classmate can't easily answer, because a madman explanation doesn't predict a map, and the German surrender followed the refugee routes.</p>
+  <p><b>A question for the room:</b> On page 311 Pape says coercion "may not apply against states that practice genocide," because they want more than territory. How big is that exception? Does it cover any regime whose leaders expect to hang if they lose? If so, how many cases are left? <span class="by">(S)</span></p>
+</article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · Pape</span>
+        <h3><a href="#bed">A Pika's Peak</a></h3>
+        <p>The snowy mountain meadow was dusky and quiet. Inside the little cabin, the window glowed a warm, sleepy yellow.</p>
+        <p>But outside in the cold, Sprout the pika was busy. He was making a snow-tower to reach the sky.</p>
+        <p><i>Silver moon, big and bright. I will get to you tonight.</i></p>
+        <p>Sprout's nose was chilly. His paws were very tired. But he did not stop. He just scooped more snow.</p>
+        <p><i>Silver moon, big and bright. I will get to you tonight.</i></p>
+        <p>He rolled a heavy snowball for the very top. He stood on his tiptoes, stretched out his paws, and pushed.</p>
+        <p><i>Silver moon, big and bright. I will get to you tonight.</i></p>
+        <p>Wobble went the bottom. Wiggle went the middle. Whoosh! The tall tower slid down into a soft, messy pile.</p>
+        <p>Sprout stayed perfectly calm. He looked at the snowy puddle. He looked way, way up at the sky.</p>
+        <p>The moon was still too far away. A snow-tower just would not work tonight.</p>
+        <p>Suddenly, Sprout felt very happy to stop. He gave a wide, squeaky yawn.</p>
+        <p>He left the chilly meadow and hurried inside the warm, glowing cabin.</p>
+        <p>Sprout crawled into his soft mossy bed. Through the glass, the moonlight brought him sweet dreams.</p>
+        <p><i>Silver moon, big and bright. I will get to you tonight.</i></p>
+        <p><b>For the grown-up:</b> A chilly nose and tired paws don't stop Sprout, the way Pape says pain alone rarely stops a country that cares about what it's after. What stops him is seeing that the tower simply can't reach the moon, and then quitting is easy. That is denial in pajamas: once a state is persuaded its goal can't be reached, costs it could bear while there was a chance become intolerable, and it gives in. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's edition.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Pape pages are the printed pages of <i>Bombing to Win: Air Power and Coercion in War</i> (Cornell University Press, 1996), from the course PDF (printed page = PDF page minus 11) and the chapter files with printed-page markers. Acknowledgments pages are roman numerals. Schelling pages are printed pages of <i>Arms and Influence</i> (Yale, 1966; 2008 edition).</p>
+        <h3>Tonight's reading: Break the Plan, Spare the Pep Talk</h3>
+        <ul>
+          <li>Japan 1945 and China 1953 conceded, Britain 1940 and North Vietnam 1965 to 1968 did not: Pape, 1. Accepted wisdom rests on harming civilians: Pape, 1.</li>
+          <li>"The key to success in conventional coercion is not punishment but denial"; thirty-three strategic air campaigns and five case studies: Pape, 10.</li>
+          <li>"Coercion" is Pape's word for Schelling's "compellence": Pape, 4, note 6. Schelling listed among the civilian-vulnerability theorists: Pape, 5, note 10.</li>
+          <li>"Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment": Pape, 20.</li>
+          <li>Can air power alone do the job? "The answer is no": Pape, 314.</li>
+          <li>Rational choice framing; previous theories leaned too hard on costs; Pape taught at the School of Advanced Airpower Studies: 633 syllabus, December 7 page. Course mechanisms: syllabus, 3.</li>
+          <li>"Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory": Pape, 331.</li>
+          <li>Byman and Waxman's Kosovo critique: Venable and Lukasik, <i>War on the Rocks</i>, 2021 (below).</li>
+        </ul>
+        <h3>The World Around the Book: A Memo to the Bomber Barons, From Down the Hall</h3>
+        <ul>
+          <li>PhD Chicago 1988; Dartmouth five years; air power strategy at the USAF School of Advanced Airpower Studies three years; Chicago from 1999: <a href="https://cir.uchicago.edu/directory/robert-pape">University of Chicago, Committee on International Relations profile</a>.</li>
+          <li>Mearsheimer encouraged the question; Clodfelter among those who commented on large parts of the manuscript; MacArthur Foundation fellowships; Earhart Foundation and the Air Force Historical Research Agency, Maxwell, funded archival research; School of Advanced Airpower Studies students and faculty debated and corrected him: Pape, vii to viii.</li>
+          <li>Rice, <i>Global Reach, Global Power</i>, as "the clearest call": Pape, 3, note 3, and 314, note 1. Warden as a principal architect of the strategic air campaign against Iraq and commander of Air Command and Staff College, 1992 to 1995: Pape, 318, note 7. Critical nodes and power generation: 319. "This argument is fatally flawed": 320.</li>
+          <li>August 1990 power-plant strikes approved partly because the defense community did not remember Korea and Vietnam: Pape, 3 to 4.</li>
+          <li>Heather Venable and Sebastian Lukasik, "'Bombing to Win' at 25," <i>War on the Rocks</i>, June 15, 2021: sharpest critiques within a decade; Warden in 1997 on shortchanging decapitation; Watts on an overly linear view of war; Byman and Waxman on Allied Force, 1999; the Rice straw man; Pape right on punishment against totalitarian states; few opponents will mass fielded forces: <a href="https://warontherocks.com/2021/06/bombing-to-win-at-25/">War on the Rocks</a>.</li>
+          <li>Strategic bombing persists because it "serves the bureaucratic interests of air forces"; independence; air forces "like other bureaucracies": Pape, 326 to 327. Air Force and Army should cooperate on the vulnerabilities of field armies: 330 to 331.</li>
+          <li>B-2 at about 600 million dollars, the equivalent of some ten thousand laser-guided bombs or Maverick missiles: Pape, 317, note 5. Invest in detection over stealth: 326, note 36.</li>
+          <li>"Our read" is our interpretation of the acknowledgments, chapter 9, and the timing above. "Bomber barons" is Venable and Lukasik's phrase.</li>
+        </ul>
+        <h3>Your Time Plan, Read For, and Monday's Questions</h3>
+        <ul>
+          <li>Chapter ranges: 1, pages 1 to 11; 2, 12 to 54; 3, 55 to 86; 4 (Japan), 87 to 136; 5 (Korea), 137 to 173; 6 (Vietnam), 174 to 210; 7 (Iraq), 211 to 253; 8 (Germany), 254 to 313; 9, 314 to 331; appendix from 332.</li>
+          <li>Section heads: denial theory, 15; propositions, 19 to 20; when conventional denial works, 29; why success comes late, 32; nuclear coercion, 35; Korea's prisoner-of-war issue, 157; Johnson's air war, 176; Nixon's air war, 195.</li>
+          <li>Schelling's definition "too broad to be helpful": Pape, 13, note 2. Aggressor's handicap and "Threats that deter may not coerce": 6. Equation: 16. Mechanized versus guerrilla vulnerability: 8. Vietnam puzzle: 5. "Virtually unknown": 32. No planning document "of more than a page": 328.</li>
+          <li>Seminar questions: 633 syllabus, December 7 page.</li>
+        </ul>
+        <h3>People and Terms: Who's Who in the Bomb Bay</h3>
+        <ul>
+          <li>Coercion versus deterrence: Pape, 4, 12. Punishment, including killing military personnel in large numbers: 13. Denial: 10, 13. Risk strategies: 18 to 20. Decapitation and Instant Thunder: 212, 316.</li>
+          <li>Warden: Pape, 318 to 319. Theater air power: 318. Ketsu-Go: 112.</li>
+        </ul>
+        <h3>Bridge from Today: Schelling Brought a Rope. Pape Brought Scissors.</h3>
+        <ul>
+          <li>Schelling's ideal compellent action, "causes minimal harm if compliance is forthcoming and great harm if compliance is not forthcoming": Schelling, 89, quoted by Pape, 7, note 18.</li>
+          <li>Conventional munitions can't inflict enough pain; punishment rarely effective: Pape, 9 to 10. Nuclear propositions, risk strategies "can be successful in nuclear disputes": 20. "Right for nuclear disputes but wrong for conventional cases": 11.</li>
+        </ul>
+        <h3>Political Strategy × Pape: Deny the House Its Weekend</h3>
+        <ul>
+          <li>Senate megabill contents; Thune quotes; DeLauro "No way, no way"; December 11 deadline; suspension needs two-thirds and only Monday to Wednesday; lapse until December 14; Welch's summary; backup clean CR: Punchbowl News AM, December 4, 2026 (email edition; <a href="https://punchbowl.news/">punchbowl.news</a>).</li>
+          <li>Huang at Senate Banking; Republicans arguably snippier than Democrats; Trump's post about Warren; "should do whatever they want to do to feel comfortable" to the <i>New York Times</i>; threats could lead to defiance showing the emperor has no clothes: <a href="https://www.electoral-vote.com/">electoral-vote.com</a>, December 4, 2026.</li>
+          <li>Punishment works only when core values are not at stake; denial succeeds when the target's strategy is undermined: Pape, 20. The verdicts are ours.</li>
+        </ul>
+        <h3>The Week Ahead</h3>
+        <ul>
+          <li>Seminar dates and readings: 633 syllabus, 5. Page loads are our estimates from the course text files, notes included.</li>
+        </ul>
+        <h3>The Bedtime Version: A Pika's Peak</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: once a state is persuaded its objectives cannot be achieved, bearable costs become intolerable: Pape, 10.</li>
+        </ul>
+
+<h3>Pape, chapter 1: Same Bombs, Different War</h3>
+<ul><li>Accepted wisdom rests on harming civilians; Pape argues coercion succeeds by exploiting military vulnerabilities: Pape, 1.</li>
+<li>"Threats that deter may not coerce": Pape, 6.</li>
+<li>"the conventional wisdom is right for nuclear disputes but wrong for conventional cases": Pape, 11.</li>
+<li>Denial defined as thwarting the target's military strategy; costs become intolerable once objectives look unattainable: Pape, 10.</li>
+<li>Vietnam puzzle: Johnson 1965-68 failed, Nixon 1972 succeeded; resolve, interests, civilian vulnerability, and "nearly identical" targets: Pape, 5.</li>
+<li>August 1990 Iraqi power-plant strikes and "the American defense community did not remember the failure of such campaigns in Korea and Vietnam": Pape, 3-4.</li>
+<li>Mechanized strategies vulnerable through logistics; guerrillas less vulnerable; "Matching the coercer's strategy to the target state's specific vulnerabilities can be decisive": Pape, 8.</li>
+<li>Hanoi shifted to a conventional war strategy in 1972: Pape, 31.</li>
+<li>Washington pressured Hanoi into a cease-fire in 1972: Pape, 18.</li>
+<li>"an intellectual vacuum gives free rein to bad ideas and bad policies": Pape, 3.</li></ul>
+<h3>Pape, chapter 2: Ninety-Three Percent of a Small Discount</h3>
+<ul><li>The equation R = Bp(B) - Cp(C); concessions when R falls below zero: Pape, 16.</li>
+<li>Benefits not manipulable because territorial interests rest on security and nationalism: Pape, 16.</li>
+<li>Punishment, risk, and denial strategies defined: Pape, 18-19.</li>
+<li>"Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment": Pape, 20.</li>
+<li>Risk strategies identified with Schelling: Pape, 18.</li>
+<li>Japan bombing killed 900,000 of 70 million; absentee rate about 8 percent in 1945: Pape, 23.</li>
+<li>English workers lost six days; German trust 62 vs. 48 percent, "hardly a decisive effect": Pape, 25.</li>
+<li>Thirty-three campaigns, forty cases; theory predicts thirty-seven of forty, a 93 percent success rate; quibbles over a few cases cannot invalidate it: Pape, 48, 51-52.</li>
+<li>Success rates of 82 percent vs. 9 percent across military vulnerability: Pape, 53.</li>
+<li>"Outstanding successes ... are virtually unknown"; at most a final round of military action saved; "cannot succeed without paying the costs of preparing for military victory": Pape, 32.</li>
+<li>Japan, considering them certainly lost, willing by June 1945 to give up Korea, Formosa, and China but not the home islands; 1951 talks dragged on two more years; 1972 bombing halt and resumption: Pape, 31.</li>
+<li>"carefully timed pauses for signaling and negotiation have it exactly backward": Pape, 31-32.</li></ul>
+<h3>Pape, chapter 3: Rubble Without a Cause</h3>
+<ul>
+<li>Four strategies: punishment, risk, denial, decapitation: Pape, 55, 58.</li>
+<li>Tell strategies apart by mechanism; force, targets, mechanism, political change: Pape, 56.</li>
+<li>Scorecard of successes and failures by strategy: Pape, 86.</li>
+<li>Precision raids of 1944 condemned for no visible damage; March 1945 fire raids hailed because burned acreage was easy to observe; "merely made unused rubble bounce"; mine laying would have done more: Pape, 57-58.</li>
+<li>"has never driven the masses into the streets to demand anything"; seventy-five-year record of punishment: Pape, 68.</li>
+<li>Dutch surrender on 14 May 1940 under continued Luftwaffe bombing: Pape, 70.</li>
+<li>Trenchard, "The nation that would stand being bombed longest would win in the end": Pape, 61.</li>
+<li>French railway targeted; rail movement west of Paris shut down; divisions from Poland, last two hundred miles by road versus first thirteen hundred by train: Pape, 73.</li>
+<li>Rommel, "almost completely paralyzed, while the enemy can maneuver freely": Pape, 74.</li>
+<li>Vietnam 1965-1968, about 380 tons a day, some 34 from the North: Pape, 74-75.</li>
+<li>Battle of Britain switch from airfields to London; air superiority as a necessary step in all four strategies: Pape, 58.</li>
+</ul>
+<h3>Pape, chapter 4: You Can't Threaten a Dead Hostage</h3>
+<ul>
+<li>Most successful case of modern coercion; two-million-man army in the home islands: Pape, 87.</li>
+<li>Military vulnerability explanation; blockade, Okinawa, Manchuria: Pape, 89.</li>
+<li>Ketsu-Go plan to inflict heavy losses on invaders: Pape, 112.</li>
+<li>Tokyo fire raid of 9 March 1945: 84,000 dead, sixteen square miles, 25 percent of the city; low altitude, night: Pape, 103.</li>
+<li>178 square miles razed, 22 million homeless, 900,000 fatalities: Pape, 104.</li>
+<li>Absenteeism about 8 percent; military police from 1,400 in 1937 to 24,000 in 1945: Pape, 130.</li>
+<li>Surrender five months after the March fire raids: Pape, 127.</li>
+<li>Emperor, "we must bow to the inevitable": Pape, 122.</li>
+<li>Army refused to attend meeting after Hiroshima; agreed only after the Soviet invasion: Pape, 128.</li>
+<li>No cabinet without a War and Navy minister: Pape, 109.</li>
+<li>Cabinet decisions required unanimity; Anami could have resigned; Anami rejected Togo's bomb argument on 7 August: Pape, 124.</li>
+<li>Suzuki, "Is the Kwantung Army that weak?": Pape, 121.</li>
+<li>Kwantung Army thought premier force; Ketsu-Go forces "had no chance of success": Pape, 116-117.</li>
+<li>Emperor, "how can we repel the invaders?": Pape, 123.</li>
+<li>Toyoda, "I believe the Russian participation in the war against Japan rather than the atom bombs did more to hasten the surrender": Pape, 125.</li>
+<li>Table 7, changes in vulnerabilities and surrender policies: Pape, 126.</li>
+<li>Luzon and Iwo Jima unnecessary; go straight to Okinawa: Pape, 136.</li>
+</ul>
+<h3>Pape, chapter 5: The Bomb Took the Bow, but the Infantry Drew the Line</h3>
+<ul>
+<li>Two instances of coercion, 1951 territorial and 1953 POW: Pape, 140.</li>
+<li>1951 concessions caused by conventional denial; ground and tactical air power: Pape, 137, 140, 151.</li>
+<li>Nuclear coercion explains the 1953 POW concessions: Pape, 141.</li>
+<li>Debate "overlooks the most important instance of coercive success in Korea": Pape, 137.</li>
+<li>Credibility only when the coercer need not fear retaliation; Chinese could no longer depend on Soviet extended deterrence: Pape, 173.</li>
+<li>Limit of UN retreat 25 January 1951, below Seoul; Seoul recaptured by mid-April; offensives of 22 April and 15 May defeated: Pape, 147.</li>
+<li>Peng cable of 16 January 1951, "are only of minor significance and merely concern technical questions": Pape, 154.</li>
+<li>15 May offensive cost UN 900 casualties, Communists 35,000, in three days: Pape, 154 (n. 51).</li>
+<li>Garrison conceded 25 July 1951; line of contact 26 November 1951: Pape, 138, 156-157.</li>
+<li>War extended nearly two years; 63,200 U.S. casualties, 45 percent of the total: Pape, 140.</li>
+<li>Truman's 1951 atomic threats failed; Chinese offensive of 22 April; B-29s ordered home late June 1951: Pape, 146.</li>
+<li>B-29s brought home in June, before negotiations began; could not account for July and November concessions: Pape, 153.</li>
+<li>Negotiations opened 10 July 1951: Pape, 137.</li>
+<li>Chinese leaders' 27 June decision to stay between the 38th and 38.5th parallels: Pape, 155.</li>
+<li>Soviets withdrew pilots May 1953; 56 MiGs downed for one F-86: Pape, 172.</li>
+<li>Four diplomatic channels: Pape, 166.</li>
+<li>"Final" terms 25 May; Communists accepted 4 June: Pape, 169.</li>
+<li>"even when it succeeds the rewards of military coercion are often meager"; some 16,000 Chinese prisoners: Pape, 173.</li>
+<li>Truman and Acheson's voluntary repatriation hardened into moral principle in fall 1951: Pape, 158.</li>
+</ul>
+<h3>Pape, chapter 6: The War That Ran on Ten Ounces a Day</h3>
+<ul>
+<li>Rolling Thunder failed because guerrilla strategy was immune to air attack; Linebacker succeeded because Hanoi switched to conventional war: Pape, 175-176, 195, 209.</li>
+<li>Rostow, "Ho has an industrial complex to protect: he is no longer a guerrilla fighter with nothing to lose": Pape, 178.</li>
+<li>Industry about 12 percent of a $1.6 billion GNP in 1965: Pape, 189.</li>
+<li>Restraints lifted summer 1967; nearly all industrial war potential destroyed by December: Pape, 188.</li>
+<li>Two thousand portable generators replaced lost power plants: Pape, 193.</li>
+<li>Communists initiated 88 percent of engagements; 15 to 34 tons a day from the North; Jackson's ten ounces per soldier; U.S. division 750 to 2,000 tons a day: Pape, 192.</li>
+<li>Easter Offensive launched 30 March 1972; 120,000 NVA troops; over six hundred tanks and artillery pieces: Pape, 197.</li>
+<li>Several thousand tons a day in 1972 versus a few hundred in 1968; imports cut about 80 percent; An Loc shellfire from about 8,000 daily to under 300: Pape, 200.</li>
+<li>Offensive stalled by June: Pape, 199. Hanoi agreed to a cease-fire 22 October: Pape, 201.</li>
+<li>Oil mostly through Haiphong; rail imports from China cut from 160,000 to 30,000 tons a month: Pape, 200.</li>
+<li>Military complaints about gradualism and pauses: Pape, 187-188.</li>
+<li>1967 "sharp knock" approximated the Douhet pace, lasted twelve weeks, no evidence earlier would have worked: Pape, 188-189.</li>
+<li>No indication bombing forced Hanoi to alter its policy: Pape, 194.</li>
+<li>Guerrillas derive material support from the population they control: Pape, 191-192.</li>
+<li>Thieu balked; Hanoi backed away; Hanoi indicated willingness to resume talks 29 December; some twelve changes from October draft; "made no substantial difference in the terms of the agreement": Pape, 203-204.</li>
+<li>"was due more to fortune than to perceptive analysis": Pape, 210.</li>
+</ul>
+<h3>Pape, chapter 7: Forty-Three Heads, Still Attached</h3>
+<ul>
+  <li>Air power coerced Iraq "by undermining its ability to defend against the Coalition's ground threat": Pape, 211.</li>
+  <li>Iraq negotiated 15 to 23 February and accepted a Soviet-brokered peace including "full and unconditional withdrawal"; denial, not decapitation, explains it: Pape, 213.</li>
+  <li>Powell: "This [Soviet] peace initiative may be for real"; pressure to speed up the ground war: Pape, 217-218.</li>
+  <li>Instant Thunder planned to attack eighty-four targets in six days: Pape, 222.</li>
+  <li>Electric power capacity down more than 75 percent by 25 January: Pape, 228.</li>
+  <li>All forty-three top Iraqi political and military leaders on 15 January 1991 still alive after 1 March; Al-Firdos and higher-level control over Baghdad strikes, only five targets hit afterward: Pape, 230.</li>
+  <li>Baghdad attacks halted after Al-Firdos; only 5 Baghdad targets attacked for the rest of the war: Pape, 231-232.</li>
+  <li>Saddam to Glaspie, "Yours is a society which cannot accept 10,000 dead in one battle"; fortress Kuwait strategy: Pape, 241.</li>
+  <li>Al-Khafji, 29-30 January; divisions attacked until they retreated in disarray: Pape, 244.</li>
+  <li>Saddam told commanders to "stay motionless under the ground just a little time"; Al-Khafji showed maneuver under air attack was practically nonexistent: Pape, 246.</li>
+  <li>About 100,000 desertions against 30,000 to 36,000 casualties from air attack: Pape, 247.</li>
+  <li>Average front-line division lost 50 percent and averaged four thousand men or fewer: Pape, 249.</li>
+  <li>Saddam first blinked on 15 February and then dropped conditions: Pape, 250.</li>
+  <li>"Decapitation's worst feature, however, is not its ineffectiveness but its seductiveness": Pape, 253.</li>
+  <li>"A lot of them had walked off" is our plain rendering of the desertion figures; the framing of the room question is ours.</li>
+</ul>
+<h3>Pape, chapter 8: Losing Slowly Was the Bargain</h3>
+<ul>
+  <li>Germany's end is a coercive failure not predicted by the parsimonious denial theory; 1.3 million tons of bombs, over 40 percent of the urban area of the seventy largest cities, 305,000 civilians killed: Pape, 254.</li>
+  <li>The simple theory misses Germany, but the case fits its underlying causal logic; costs of surrender versus costs of resistance: Pape, 256.</li>
+  <li>No mass demonstrations or political pressure from city bombing: Pape, 272.</li>
+  <li>German officials' "amazement and gratification over the Allied choice of targets"; industry on the outskirts, cities could be rebuilt: Pape, 273.</li>
+  <li>Army leaders feared brutal Soviet occupation, knew they could not escape retribution, fought to buy time for refugees: Pape, 302.</li>
+  <li>Einsatzgruppen killed 2.2 million Soviet Jews with Wehrmacht support; over 60 percent of 3.5 million Soviet prisoners captured in 1941 dead by February 1942: Pape, 304.</li>
+  <li>13,841,000 Germans expelled from Eastern and Central Europe, 2,111,000 died: Pape, 306.</li>
+  <li>Demarcation line known to the Germans during 1944 (Keegan); Germans believed the West would leave part of Germany to Soviet control: Pape, 307.</li>
+  <li>Southwest Germany and Italy surrendered soonest, Hamburg, Kiel and the Baltic coast held longest; Model dissolved Army Group B on 17 April, 300,000 men; Doenitz's "first task is to save German men and women from destruction by the advancing Bolshevist enemy": Pape, 308.</li>
+  <li>2.5-3 million escaped in the last weeks; Jodl at SHAEF on 6 May; Bedell Smith, "You will have to deal with the Russians alone"; forty-eight hours: Pape, 309.</li>
+  <li>Hitler "could have been overthrown had a majority of the senior military leadership opposed his rule"; "states will not voluntarily make themselves worse off": Pape, 310.</li>
+  <li>Coercion "may not apply against states that practice genocide": Pape, 311.</li>
+  <li>"A madman explanation doesn't predict a map" and the room question's extension to regimes whose leaders expect to hang are ours.</li>
+</ul>
+<h3>Pape, chapter 9: One War, One Raid, No Memo</h3>
+<ul>
+  <li>Can air power alone do the job? "The answer is no"; strategic bombing for punishment and decapitation does not coerce: Pape, 314.</li>
+  <li>Punishment, risk, decapitation and denial; denial can work but strategic bombing is not the best way to achieve it: Pape, 316.</li>
+  <li>Theater air power is a much stronger coercive tool: Pape, 318.</li>
+  <li>"The premise of these arguments is true, but the logic is faulty"; PGMs let fewer aircraft destroy more targets: Pape, 319.</li>
+  <li>Interior Minister: "We would have understood carpet bombing, but we didn't understand this other"; thought the United States was just being spiteful: Pape, 321.</li>
+  <li>Decapitation is "primarily a problem of intelligence"; Iraq removed key equipment from the central telephone exchange, "so we destroyed a building, not a system"; no theories predict when military pressure causes regime change: Pape, 322.</li>
+  <li>"One war, one raid": Pape, 322.</li>
+  <li>Corps commander had direct contact with Baghdad only once, out of fear of interception; GBU-12 about ten thousand dollars, T-72 $1.5 million; at least 9,500 of 15,000 PGMs used against theater targets: Pape, 323.</li>
+  <li>Dug-in combat vehicles next to impossible to hit without PGMs; with PGMs these missions become feasible: Pape, 325.</li>
+  <li>Tactical air power "now it is the stronger"; "In short, strategic bombing advocates have it exactly backward": Pape, 326.</li>
+  <li>Thousands of planning documents, "no document, at any level of government, of more than a page" on the political mechanism: Pape, 328.</li>
+  <li>Denial forces "so obviously expensive ex ante" that the coercer will be self-deterred: Pape, 330.</li>
+  <li>"So much for sending a message" and the press-release-or-corps framing of the room question are ours.</li>
+</ul>
+      </section>
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>Why does Pape say the balance-of-forces theory cannot explain the difference between Johnson's bombing of North Vietnam and Nixon's?</summary><p>Because the military targets hit in 1965-68 and in 1972 were nearly identical, so the theory predicts the same outcome for both, yet one failed and one succeeded. <span class="pg">5</span></p></details></li>
+<li><details><summary>Why does Pape say even successful coercion by denial produced only minor gains for the United States?</summary><p>Because denial requires paying the costs of preparing for military victory, and in Japan, Korea, North Vietnam, and Iraq coercion saved at most the costs of a final round of military action. <span class="pg">32</span></p></details></li>
+<li><details><summary>Why does Pape say precision weapons did not rescue decapitation, using the Baghdad telephone exchange as his example?</summary><p>Decapitation is mainly an intelligence problem. Iraq had removed the key equipment from its central telephone exchange before the war, so the Coalition destroyed a building, not a system. <span class="pg">Pape 322</span></p></details></li>
+<li><details><summary>How much did the guerrilla forces in the South need from North Vietnam each day during the Johnson years, and why did that doom Rolling Thunder?</summary><p>Only 15 to 34 tons a day, about ten ounces per soldier, because the guerrillas picked their fights and lived off the population they controlled, so bombing the North's industry and roads could not starve them. <span class="pg">192</span></p></details></li>
+<li><details><summary>Why does Pape say the 1951 atomic threats cannot explain the Communists' territorial concessions?</summary><p>Truman ordered the nuclear-armed B-29s home in June 1951, before armistice talks began, so the threat was gone before the Communists conceded the garrison in July and the line of contact in November. <span class="pg">153</span></p></details></li>
+<li><details><summary>Why does Pape say the 1945 fire raids on Japanese cities were overrated even though they produced huge, easy-to-measure damage?</summary><p>The naval blockade had already shut down Japan's main industries for lack of raw materials, so burning them "merely made unused rubble bounce"; combat effectiveness (burned acreage) was mistaken for strategic effectiveness, and mining the shipping lanes would have done more. <span class="pg">57-58</span></p></details></li>
+<li><details><summary>Why does Pape say the atomic bombs could add little as a threat to Japan's civilians?</summary><p>The fire raids had already burned out most major cities, so the atomic bombs could not inflict dramatically more damage; the "hostage" was already dead, and the Army, which held the veto, moved only after the Soviet attack on Manchuria. <span class="pg">88, 106, 128</span></p></details></li>
+<li><details><summary>How many of Iraq's top forty-three political and military leaders did the Instant Thunder decapitation campaign kill?</summary><p>None. Pape checked all forty-three leaders in office on 15 January 1991 and found every one still alive after 1 March. <span class="pg">Pape 230</span></p></details></li>
+<li><details><summary>In spring 1945, which German forces surrendered first and which held out longest, and why does Pape think the pattern matters?</summary><p>Forces in southwest Germany and Italy, with no refugees to protect, surrendered soonest; Hamburg, Kiel and the Baltic coast, key to refugee traffic, held on longest. The pattern shows the generals were buying time for Germans to escape the Soviets, a cost-benefit choice. <span class="pg">Pape 308</span></p></details></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
