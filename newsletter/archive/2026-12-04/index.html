@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2026-12-04 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>633 books: <b>2</b> of 10 read</span>
+    <span>Seminar today: <b>Schelling</b> · Pape Monday</span>
+    <span>TTX and paper due <b>Fri 18 Dec</b> · 14 days</span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Denton with Schelling · about 5 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-04.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-04.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, December 4, 2026 · Seminar today: Schelling, Arms and Influence · Rational Choice and Risk</p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Tonight's reading prep (Pape, for Monday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">The 90-Second Version</a></li>
+          <li class="toc-sub">Today's seminar: Schelling</li>
+          <li><a href="#a1">Four Questions, Four Answers, No Swerving</a></li>
+          <li><a href="#a2">The Bomb You Don't Drop Does the Talking</a></li>
+          <li><a href="#a3">Counterpoint: Hanoi Didn't Treasure the Factories</a></li>
+          <li><a href="#a4">Three Questions to Bring to the Brink</a></li>
+          <li class="toc-sub">The Coercion Lab and the paper</li>
+          <li><a href="#a5">Korea's Trip Wire Gets a Rewiring</a></li>
+          <li><a href="#a6">The 633 Paper: Schelling's Four Ways to Fall Off a Cliff</a></li>
+          <li class="toc-sub">The rest of the day</li>
+          <li><a href="#a7">Accident, Promoted</a></li>
+          <li><a href="#a8">Footnotes Should Whisper</a></li>
+          <li><a href="#a9">The Navy Makes Deterrence a Job Title</a></li>
+          <li><a href="#a10">Space × Sci-Fi: A Doomsday Machine Works Better If You Mention It</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">The 90-Second Version · Friday</span>
+        <h3><a href="#a0">The 90-Second Version</a></h3>
+        <p>Today's seminar is Schelling, and his answer to what coercion needs is easy to say and hard to do: the other side has to see the pain coming, has to be able to avoid it by giving in, and has to believe you, which you arrange either by tying your own hands or by walking close to the edge. The sentence to say at noon is his, from pages 97 and 98: "A country can threaten to stumble into a war even if it cannot credibly threaten to invite one." In the news, the Navy's top officer has ordered his service to treat deterrence as a discipline of its own, which is Schelling's chapter 2 arriving by administrative message about sixty years late. The paper brainstorm starts today with Schelling on Korea, the TTX, the seminar's closing tabletop wargame, and the paper are due in 14 days, and Pape's <i>Bombing to Win</i> is Monday's book, so the weekend is spoken for. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Today's Seminar · Schelling, <i>Arms and Influence</i></p>
+
+      <article id="a1">
+        <span class="kicker">Today's seminar questions, answered · Schelling</span>
+        <h3><a href="#a1">Four Questions, Four Answers, No Swerving</a></h3>
+        <p>The syllabus asks four questions about Schelling, and each answer below picks a position, with chapters named here and pages in Sources.</p>
+        <ol class="qs">
+          <li><b>What are the requirements of coercion?</b> Schelling gives three of them in the first pages of chapter 1, and a fourth in chapter 2. The victim has to see the violence coming, and he has to be able to avoid it by giving in. The coercer has to know what the victim treasures and what scares him, and the victim has to understand exactly which behavior brings the pain and which keeps it away, because, as Schelling puts it, the victim "has to know what is wanted." The fourth is credibility: saying you will act doesn't make it true, and if it is true, saying so doesn't always make it believed. Underneath all four sits the preface's point that the two sides' interests have to overlap somewhere, or there is nothing to bargain over, just a tug-of-war.</li>
+          <li><b>If coercion were possible, what objectives would it let us accomplish?</b> Two kinds, and they are not equally easy. Deterrence keeps someone from starting something: you set the stage, rig the trip wire, and wait, and the first move is his. Compellence, Schelling's coined word, makes someone do something, like stop, leave, or hand it over, and the first move is yours. Compellence works best on demands that are small and clear, like Truman cutting off supplies until de Gaulle's troops left Italy's Aosta Valley in June 1945, a squeeze Schelling likes precisely because it worked slowly and left the decision to the French. We think it works badly on a government's big goals, because, as Schelling says, "Do something" is ambiguous and invites the questions of where, what, and how much. North Vietnam was the hard case, and he calls it "new business" for the United States (chapter 4).</li>
+          <li><b>Why should we consider coercion from a rationalist perspective?</b> Because coercion is a bargain, and you can only bargain with someone who calculates. Schelling's first requirement assumes the victim can connect his own behavior to the pain and change course. The rational model also gives us a baseline: it says where threats ought to work, so a failure tells us something. Schelling bends the model himself. He shows Khrushchev telling Averell Harriman in 1959 that American tanks sent into Berlin "will burn," a display of impulsiveness that made a threat more believable (chapter 2), and in the preface he says he does not approve of cultivating irrationality at the top of a government. Our answer: start rational, and spend the next two weeks finding where it breaks, which is exactly what Jervis and Markwica are on the syllabus to do.</li>
+          <li><b>If Schelling's argument about rationality and risk were true, what would it mean for the practice of military coercion?</b> It would mean a threat no longer needs a leader willing to choose disaster on purpose. It needs a situation that might slip. Schelling's image is two climbers roped together on a cliff edge: on firm ground neither can scare the other, but with "loose ground, gusty winds, and a propensity toward dizziness," standing near the edge becomes a threat (chapter 3). For commanders, that turns military coercion into the deliberate management of shared danger: put forces where events could drag both sides in, the way the small Berlin garrison did (chapter 2), and treat the crisis itself as the weapon. The catch is that the same danger works on you, which is why Schelling's later chapters worry about false alarms and take the hot line seriously. Our answer: the argument is true for crises between nuclear powers, and it makes control and communication as important as firepower.</li>
+        </ol>
+        <p>Chapter lessons for this book are on last night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-03-tonight/">The Long Game: Tonight, December 3</a>. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">The Reading · Schelling · Rational Choice and Risk</span>
+        <h3><a href="#a2">The Bomb You Don't Drop Does the Talking</a></h3>
+        <p>Thomas Schelling's argument fits in one breath: military force is most useful as bargaining power, the pain held in reserve, and a threat works when the other side believes it, which you arrange by giving up your own exits or by walking close enough to the edge that nobody is fully in control. He opens chapter 1 by saying the power to hurt is bargaining power, and using it is diplomacy, "vicious diplomacy, but diplomacy." Or more directly, the bomb you don't drop is doing most of the work, and the bomb you do drop is mostly a message about the next one.</p>
+        <p>Remember Brodie from yesterday. He asked how a big threat could be believed where our interests are not vital, and he answered with forces for limited war. Schelling, his RAND colleague, accepts the question and answers it twice: with commitment, the way Chiang Kai-shek moved a large portion of his best troops to Quemoy so that he had to fight and America probably had to help, and with risk, the threat to stumble into a war you would never choose. Brodie quoted Thucydides on accident as a reason for caution. Schelling turned accident into a lever. (Brodie took extraordinary pains with every chapter, Schelling reports in the preface, and remained dissatisfied. We can see why.) Gaddis gave us the warm-up act: Dulles in 1956 calling the ability to get to the verge without getting into the war "the necessary art." Schelling wrote the manual for that art.</p>
+        <p>Last night's <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-03-tonight/#context">"Our read"</a> adds the layer underneath: we think the book is a bargaining manual for the bombing of North Vietnam, written while the bombing was underway, by an author who told us in the preface he was "not sure yet" about it. That matters at noon, because the Counterpoint below asks whether the manual worked on the case it was written for. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Counterpoint · Schelling against Clodfelter · can bombing compel?</span>
+        <h3><a href="#a3">Counterpoint: Hanoi Didn't Treasure the Factories</a></h3>
+        <p>Clodfelter is right and Schelling is wrong about the bombing of North Vietnam, and the strange part is that Schelling's own first chapter explains why. Remember that compellence means using a threat to make someone do something, as opposed to deterrence, which keeps them from starting. Schelling says compellence "is the business the United States got into in North Vietnam," and Mark Clodfelter, in <i>The Limits of Air Power</i> from our 628 shelf, spends a book showing that the business went bust.</p>
+        <p>Start with Schelling's best case, because he makes a good one. In chapter 4 he says the bombing of the North was not mainly an interdiction campaign, meaning an effort to cut the Viet Cong's supplies. It was coercive. It was meant to inflict plain loss on the North "until he began to behave," and when the Johnson administration talked about hitting factories, it talked about raising the cost of not coming to terms. Schelling argues that this kind of warfare can be run "by degree, in measured doses," because coercion depends more on the threat of what is still to come than on the damage already done. So you keep a large, unspent capacity for damage in reserve, you pace the campaign to the speed of diplomacy, and you give the other government time to find a way to comply that doesn't look like surrender. That is a coherent theory. It explains why the Americans delivered damage instead of just threatening it: the first step in compellence is up to the coercer, so, in Schelling's words, "the Americans communicated the threat by progressive fulfillment."</p>
+        <p>Clodfelter tells what happened when the theory met Hanoi. In February 1965, he writes, President Johnson believed that the threat of destruction from limited bombing would keep North Vietnam from supporting the Viet Cong. Johnson and his advisers had seen the Soviet Union retreat in Cuba in the face of American air power, and they could not imagine North Vietnam holding out against a similar display of resolve. After almost five months of strikes, Johnson changed his mind. By July 1965 he had concluded the bombing could not stop the North's part in the war. Clodfelter's explanation is blunt. The war was mainly a guerrilla war before 1972, and a guerrilla war needs very little from factories. A glut of imports and the Communists' limited needs made most of North Vietnam's industry unimportant, and the North's leaders "had no qualms" about sacrificing the high-value plants Washington was holding hostage.</p>
+        <p>Now go back to Schelling's own requirements. To use the power to hurt, he says on page 3, you need to know what the adversary treasures and what scares him. Washington aimed at the steel mill and the power plant, and Hanoi treasured a unified Vietnam. The demand also failed his requirement that the victim know what is wanted, because a demand to stop supporting a revolution is the vaguest kind of "do something," with no clear line where compliance begins. And the pace he recommended, measured doses, ran into his own deadline rule from chapter 2: too much time, and compliance becomes unnecessary. Five months of graduated pressure gave Hanoi five months to learn it could absorb the pain.</p>
+        <p>What we concede: Schelling never claimed the North Vietnam campaign was working. He called it a new departure in specialized circumstances, and in the preface he said he was not sure yet whether he approved of it. Clodfelter also shows that bombing did work in 1972, when Nixon's goals were limited and Hanoi was fighting a conventional war that needed fuel and supply lines. That is Schelling's theory vindicated in a narrower case: coercion works when the demand is small and the target is something the other side actually values. Pape will push this point hard on Monday.</p>
+        <p>The line for noon is Schelling's own test, from page 3: "one needs to know what an adversary treasures and what scares him." Our verdict: Rolling Thunder, the name of Johnson's bombing campaign against the North, failed that test before the first bomb fell. (The theory was fine. The targeting list had read a different book.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">Questions to ask in seminar · Schelling</span>
+        <h3><a href="#a4">Three Questions to Bring to the Brink</a></h3>
+        <ol class="qs">
+          <li><b>Schelling writes, "We lost thirty thousand dead in Korea to save face" (Schelling, chapter 3, page 124), and says it was worth it. Is reputation worth fighting for?</b>
+            <ul>
+              <li><b>One answer (BLUF):</b> Yes, because commitments are linked. <b>Why:</b> Schelling says we tell the Soviets we must react here because otherwise they won't believe us when we say we'll react there, so losing face in one place costs credibility everywhere (pages 55 and 56).</li>
+              <li><b>The other answer (BLUF):</b> Reputation arguments can justify fighting almost anywhere, and Vietnam shows the bill. <b>Why:</b> Clodfelter quotes Johnson saying he was sure that once America showed weakness, Moscow and Peking would "move in a flash," and that fear helped pull him into a war he couldn't win (Clodfelter, ebook page 58).</li>
+            </ul>
+            <p>Our take: Schelling wins on the principle and Johnson shows its limit. Face is worth fighting for where the adversary is actually watching and the fight is winnable; the subtext matters here, because a book written during the Vietnam bombing had every reason to make face sound like a bargain.</p></li>
+          <li><b>Schelling says he does not approve of "cultivating irrationality at the highest level of government" (Schelling, preface, page xxiii). But his own evidence says it works. Should a state ever cultivate it?</b>
+            <ul>
+              <li><b>One answer (BLUF):</b> Yes, a little, because it makes hard threats believable. <b>Why:</b> Khrushchev's 1959 outburst to Harriman, that American tanks sent into Berlin "will burn," made a threat sound real precisely because it sounded hot-headed (page 39).</li>
+              <li><b>The other answer (BLUF):</b> No, because a frightened enemy may strike first. <b>Why:</b> Brodie warned yesterday that deterrence can overshoot when the enemy fears our over-readiness to react (Brodie, page 397), and Schelling's own chapter 6 shows mobilization in 1914 turning fear into war (Schelling, page 221).</li>
+            </ul>
+            <p>Our take: the second answer wins. A reputation for impulsiveness is a weapon you can't put away after the crisis, and Schelling, to his credit, says in his preface that he does not approve of it.</p></li>
+          <li><b>Schelling writes, "Without uncertainty, deterrent threats of war would take the form of trip-wires" (Schelling, chapter 3, page 99). Is a trip wire safer than brinkmanship?</b>
+            <ul>
+              <li><b>One answer (BLUF):</b> Yes, because a trip wire removes doubt. <b>Why:</b> Schelling says a visible commitment, plainly connected to the machinery of war, works much like a physical barrier, and the side that crosses it knows exactly what happens next (page 99).</li>
+              <li><b>The other answer (BLUF):</b> A trip wire only works because of the uncertainty behind it. <b>Why:</b> Schelling admits the Berlin garrison was "excruciatingly small," able to do little by itself; its power came from making sure the fighting could not stop there (page 47).</li>
+            </ul>
+            <p>Our take: the second answer wins, and it matters for the paper. The trip wire is a way of making the uncertainty unavoidable. Change the wire, as the Korea Lab below describes, and you change the uncertainty with it.</p></li>
+        </ol>
+        <p>(Expect someone to say Schelling is "just game theory." Ask them which game Chiang was playing on Quemoy.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Coercion Lab and the Paper</p>
+
+      <article id="a5">
+        <span class="kicker">The Coercion Lab · Schelling · Korea · our analysis</span>
+        <h3><a href="#a5">Korea's Trip Wire Gets a Rewiring</a></h3>
+        <p>The American commitment to South Korea is changing shape, and Schelling would say the danger lies in the period while it changes, when the other side has to guess. Park Ji-won reports in <i>The Korea Times</i> that Gen. Xavier Brunson, commander of U.S. Forces Korea, said on Wednesday that Seoul and Washington have been preparing for the possibility of China or Russia intervening in a war on the peninsula. The allies have set up a combined "third-party intervention cell" to work out how to keep them out. Brunson also wants drills all year instead of the two big annual exercises. On Friday, Gen. Kim Gyu-ha, the nominee to chair South Korea's Joint Chiefs, agreed the exercises need to change and said that if the two allies reach agreement, he sees no major obstacles to moving wartime operational control, which is command of the combined forces in a war, from Washington to Seoul. Meanwhile, the 2026 National Defense Strategy says South Korea is capable of taking primary responsibility for deterring North Korea "with critical but more limited U.S. support," a shift it calls consistent with updating U.S. force posture on the peninsula.</p>
+        <p>Run it through the course's checklist from the syllabus: who is coercing whom, by which mechanism, and whether capability, credibility, and communication are all present. The deterrers are South Korea and the United States, and the deterred are North Korea and, now explicitly, China and Russia. The mechanism is mostly denial, stopping an attack from succeeding, backed by the threat of American punishment. Capability is not in doubt. Communication is busy: an intervention cell is a public message to Beijing and Moscow. Credibility is where Schelling raises his hand.</p>
+        <p>Remember that Schelling says a commitment is less a policy than a prediction. In May 1950, he writes, nobody could confidently have guessed what the United States would do about South Korea. Secretary of State Acheson had given a speech suggesting South Korea sat outside the American defense perimeter. Schelling notes there is no decisive evidence the speech moved anyone, but the other side apparently miscalculated and got an expensive war for it. We think American troops on the peninsula have worked since then like the American troops in Europe that Schelling describes: too few to stop an army alone, and too many for Washington to watch being overrun. So the question for any change in posture is whether Pyongyang reads it as a new wire or a cut one.</p>
+        <p>Our prediction: deterrence holds through 2027, because the allies are adding visible commitments while they shift responsibility, and the intervention cell tells China and Russia the war would not stay small. What would prove us wrong: an announced cut in U.S. forces with no matching South Korean commitment, followed by a North Korean probe, such as a seizure near the maritime border, to test what the new arrangement covers. That would be May 1950 with better satellites. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a6">
+        <span class="kicker">The 633 Paper · brainstorming only · Schelling</span>
+        <h3><a href="#a6">The 633 Paper: Schelling's Four Ways to Fall Off a Cliff</a></h3>
+        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given the 2026 National Defense Strategy's plan to make South Korea the primary deterrer, and then what the United States should do about it. Schelling hands you four candidate pathways, and the paper has to rank them, so it helps to see them side by side. This is brainstorming only.</p>
+        <ol class="qs">
+          <li><b>The misread commitment.</b> Schelling's May 1950: a commitment the adversary doubts invites a test. A posture change under the strategy's "critical but more limited U.S. support" is the modern version of the gap.</li>
+          <li><b>The interdependent commitment.</b> Face links places, so a crisis elsewhere, say over Taiwan, could make Pyongyang think Washington is busy, which the strategy itself calls the simultaneity problem.</li>
+          <li><b>The slip off the edge.</b> Schelling's "threat that leaves something to chance," a threat that works because events might get out of control, can also take you over the edge. A crisis between two nuclear-armed sides with loose ground and gusty winds is Schelling's chapter 3 in a live setting.</li>
+          <li><b>Mutual alarm.</b> Chapter 6: when getting ready to defend looks the same as getting ready to attack, fear of the first strike can start the war, the way mobilization did in 1914.</li>
+        </ol>
+        <p>The strongest objection to leaning on Schelling: he assumes both sides calculate the way he does, and next week Jervis and Markwica will argue that leaders misperceive and feel their way into decisions. A paper built only on Schelling will meet that objection from your grader, so you'll want to decide whether you answer it or build it in.</p>
+        <p>Questions for you to settle: Which pathway does the evidence make most likely, and what would count as evidence for "most likely" at all? Does the strategy's shift in responsibility make the misread commitment more likely, or does South Korea's own capability close the gap? And which of Schelling's tools, commitment or risk, belongs in the prescription half? <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Rest of the Day</p>
+
+      <article id="a7">
+        <span class="kicker">The Readings So Far · 633, day two</span>
+        <h3><a href="#a7">Accident, Promoted</a></h3>
+        <p>Two days into 633, the two RAND men have already split the course down the middle. Brodie treated accident as the thing to guard against, and Schelling treated it as the thing to use. Every book from here on will pick a side or try to referee.</p>
+        <p>The links run back to 628 as well. Gaddis gave us Dulles praising the art of getting to the verge, and Schelling turned the verge into a theory. Crane showed an Air Force that thought preparing for general war covered limited war, and Schelling's chapter 1 describes Korea as all-out fighting inside dramatic restraints: no nuclear weapons, no Russians, no Chinese territory. Clodfelter, today's Counterpoint, showed what happens when coercion meets an opponent who doesn't value what you are hitting, and Randolph, remember, scored the 1972 Easter Offensive as "a strategic success" for Hanoi, despite its "ambiguous, or even failed, military outcome." Put those together and you have the first warning label on Schelling: coercion is only as good as your read of the other side.</p>
+        <p>The news keeps filing cases into the same folders. Monday's Hormuz denial, Wednesday's drones over Lakenheath, Thursday's Estonian wargame, and today's Korean posture talks are all questions of who has to move first and who gets the last clear chance to swerve, Schelling's legal term for the side that could still have avoided the crash. Our take for the comprehensive exams: Brodie asks what deters, Schelling asks how to make the threat believable, and Pape on Monday will ask whether any of it works once the bombs fall. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a8">
+        <span class="kicker">Technical Writing · Week 6, Day 5 · citations and Chicago style</span>
+        <h3><a href="#a8">Footnotes Should Whisper</a></h3>
+        <p>A citation's job is to give credit and get out of the way. Helen Sword makes the case in <i>Stylish Academic Writing</i>, in her chapter on citation: scholars owe their sources full credit, but a piece weighed down by awkward citations and ponderous footnotes will be less readable and less persuasive than one that "wears its scholarly apparatus lightly." She adds that long, discursive notes lure readers down side paths when the writer's job is to get them from A to B.</p>
+        <p>Chicago-style footnotes add a special risk, because a footnote is a perfect hiding place for an argument. Before, in the text: "Rolling Thunder failed to coerce Hanoi." And in the note: "See Clodfelter, Limits of Air Power, which shows that Johnson thought limited bombing would deter Hanoi but gave up on it by July 1965, because the North's industry mattered little to a guerrilla war; compare Schelling, Arms and Influence, 175, who calls the campaign compellence." After, in the text: "Johnson expected limited bombing to stop Hanoi's support for the Viet Cong, and by July 1965 he had concluded it could not; Clodfelter's explanation is that a glut of imports and the Communists' limited needs made most of the North's industry superfluous." And the note shrinks to the source and the page. The argument moved up where the grader reads it, and the note went back to whispering.</p>
+        <p>Sword's practical advice is the pro tip: write in your required citation style from the first draft, and read your notes aloud to see which ones you can trim or move into the text. An old editor's trick does the same job faster: if a note contains a verb that argues, it belongs in the paragraph. (With 2,500 words, every argument hiding in a footnote is an argument the grader may never read.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a9">
+        <span class="kicker">Leadership × Schelling · via <i>Military Times</i>, December 3</span>
+        <h3><a href="#a9">The Navy Makes Deterrence a Job Title</a></h3>
+        <p>The Chief of Naval Operations, Adm. Daryl Caudle, has announced a "Navy Deterrence Concept" to train sailors and leaders in deterring adversaries. Riley Ceder reports in <i>Military Times</i> that the concept supplements the Navy Warfighting Concept Caudle introduced in January. Its three objectives are to tell sailors what deterrence means and where they fit, to set a method for planning and assessing deterrence with the other services, agencies, and allies, and to plan future capabilities. "Deterrence is not an automatic byproduct of naval presence or warfighting capacity," Caudle wrote. He wants commanders to build it into training and to shift the Navy's culture toward deterrence alongside warfighting. All this arrives while the Navy is enforcing a blockade in the Strait of Hormuz, in place since April 13, paused in June, and reinstated on July 13.</p>
+        <p>Schelling would have signed the message. Remember his line at the start of chapter 2: the military tradition is to study an enemy's capabilities, but deterrence is about intentions, and the hardest part is communicating your own. A ship on station is capability. A sailor who knows what message that ship is sending, and to whom, is deterrence. Caudle is telling his officers that presence without a message is just presence, which is true and, in a service built around winning at sea, takes some nerve to say.</p>
+        <p>Our take: the concept is right, and it is missing a word. A blockade, by Schelling's definition, is compellence: it keeps up pressure until the other side does something, and he notes in chapter 2 that a blockade works slowly and puts the decision up to the other side. The Navy is running the harder of the two jobs in Hormuz right now. A deterrence concept that teaches sailors only how to keep an enemy from starting something will leave them short on the job they are actually doing, which is making one stop. (We would put Schelling's chapter 2 on the rollout's reading list.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a10">
+        <span class="kicker">Space × Sci-Fi × Schelling · via <i>Air &amp; Space Forces Magazine</i>'s Daily Report, December 3</span>
+        <h3><a href="#a10">Space × Sci-Fi: A Doomsday Machine Works Better If You Mention It</a></h3>
+        <p>China recently tested a space-based weapon system, the Pentagon confirmed on December 1. The confirmation, reported by the Associated Press and summarized in <i>Air &amp; Space Forces Magazine</i>'s Daily Report, came as the military competition between the two countries moves further into orbit. The public reporting we could read gives no details about the weapon or the test, so we will stick to the one fact.</p>
+        <p>Schelling saw this coming in 1965, which is a little unnerving. In his chapter on mutual alarm he warns that new weapons, including "weapons in orbit," might make quick action in a crisis more urgent and the temptation to strike first stronger. Remember that his whole chapter 6 runs on 1914: when the steps to get ready for war look exactly like the steps to launch one, fear itself starts the shooting. He also quotes Secretary Herter's 1960 speech suggesting that arrangements for exchanging information might guard against dangerous misunderstandings "about events in outer space." Schelling says that speech foreshadowed the hot line.</p>
+        <p>The sci-fi parallel is Stanley Kubrick's <i>Dr. Strangelove</i> from 1964. The Soviets have built a Doomsday Machine that will destroy the world automatically if their country is attacked, and they have not yet told anyone, because they were saving the announcement. An American general who has never heard of it launches his bombers, and the machine deters exactly nobody. Dr. Strangelove's complaint is pure Schelling: a deterrent that is kept secret is wasted. The weapon only works if the other side knows about it and knows what sets it off.</p>
+        <p>Our take: the Pentagon's announcement is the useful kind of communication, because it tells Beijing that Washington sees what it tests. What space still lacks is the other half, Herter's channel for "this is not an attack." (Herter asked for that channel in 1960. We would like it before the next test, preferably.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. Schelling: Thomas C. Schelling, <i>Arms and Influence</i> (Yale University Press, 1966), printed pages; preface pages in roman numerals. Clodfelter: Mark Clodfelter, <i>The Limits of Air Power</i> (Free Press, 1989), ebook pages. Brodie: <i>Strategy in the Missile Age</i>, printed pages. Gaddis: <i>Strategies of Containment</i>, printed pages. Crane: <i>American Airpower Strategy in Korea</i>, printed pages. Randolph: <i>Powerful and Brutal Weapons</i>, printed pages. Sword: Helen Sword, <i>Stylish Academic Writing</i>, printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>Truman, de Gaulle, and the Aosta Valley, June 1945; supplies stopped until withdrawal: Schelling, 69.</li>
+          <li>"To be coercive, violence has to be anticipated. And it has to be avoidable by accommodation": Schelling, 2. "Vicious diplomacy, but diplomacy": 2.</li>
+          <li>Brute force succeeds when used; the power to hurt "most successful when held in reserve": Schelling, 3. Know what an adversary treasures; "The victim has to know what is wanted": 3–4.</li>
+          <li>"Saying so, unfortunately, does not make it true": Schelling, 35. Chiang's troops on Quemoy: 43.</li>
+          <li>Compellence; setting the stage and waiting: Schelling, 71–72. "Too little time, and compliance becomes impossible": 72.</li>
+          <li>Clodfelter's objection: Johnson's February 1965 belief, change of mind by July 1965, guerrilla war: Clodfelter, ebook 9. Industry superfluous; "no qualms": ebook 157.</li>
+          <li>Compellence "the business the United States got into in North Vietnam"; "new business"; specialized circumstances: Schelling, 175. Measured doses: 172.</li>
+          <li>"This is not a book about policy": Schelling, xxii. Mention does not mean approval; "not sure yet": xxiii.</li>
+          <li>Climbers, loose ground: Schelling, 99. "A country can threaten to stumble into a war even if it cannot credibly threaten to invite one": 97–98.</li>
+          <li>The "Our read" offered by Denton is this newsletter's interpretation (December 3 evening edition); Schelling's answers come only from the book.</li>
+        </ul>
+
+        <h3>The 90-Second Version</h3>
+        <ul>
+          <li>Requirements: Schelling, 2–4, 35. "A country can threaten to stumble…": 97–98. Caudle: <i>Military Times</i>, December 3 (see the news item). TTX and paper December 18: syllabus, 3 and 5. Pape December 7: syllabus, 5.</li>
+        </ul>
+
+        <h3>Four Questions, Four Answers, No Swerving</h3>
+        <ul>
+          <li>Anticipated and avoidable by accommodation: Schelling, 2. Treasures, scares, "has to know what is wanted": 3–4. "Saying so, unfortunately, does not make it true; and if it is true, saying so does not always make it believed": 35. Overlap of interests, "just a tug-of-war": xxii.</li>
+          <li>Deterrence as setting the stage and waiting: Schelling, 71. Compellence defined; first move; "Do something" ambiguous; where, what, how much: 72. Truman and the Aosta Valley: 69. "New business": 175.</li>
+          <li>Khrushchev to Harriman, 1959, "If you send in tanks, they will burn": Schelling, 39. Disapproval of cultivating irrationality: xxiii–xxiv. Jervis and Markwica: syllabus, December 10 and 14.</li>
+          <li>Climbers, "loose ground, gusty winds, and a propensity toward dizziness": Schelling, 99. Berlin garrison: 47. False alarms and the hot line: 247, 260.</li>
+        </ul>
+
+        <h3>The Bomb You Don't Drop Does the Talking</h3>
+        <ul>
+          <li>"Vicious diplomacy, but diplomacy": Schelling, 2. Held in reserve: 3.</li>
+          <li>Brodie's question: Brodie, 255. Chiang on Quemoy: Schelling, 43. Stumbling into war: 97–98. Thucydides on accident: Brodie, 405. Brodie read and remained dissatisfied: Schelling, xxiv.</li>
+          <li>Dulles, 1956, "The ability to get to the verge without getting into the war is the necessary art": Gaddis, 149.</li>
+          <li>"Our read" and "not sure yet": December 3 evening edition; Schelling, xxiii.</li>
+        </ul>
+
+        <h3>Counterpoint: Hanoi Didn't Treasure the Factories</h3>
+        <ul>
+          <li>"Compellence is the business the United States got into in North Vietnam"; "communicated the threat by progressive fulfillment"; "new business"; specialized circumstances: Schelling, 175.</li>
+          <li>Not mainly interdiction; loss of value "until he began to behave"; raising the cost of not coming to terms: Schelling, 171. "By degree, in measured doses"; threat of what is yet to come; capacity kept in reserve; time to comply without seeming submissive: 172.</li>
+          <li>Johnson's February 1965 belief; Cuba precedent; change of heart by July 1965; guerrilla struggle before March 1972; 1972 goals limited and conventional war: Clodfelter, ebook 8–9.</li>
+          <li>Glut of imports and limited needs; "no qualms" about high-value industries: Clodfelter, ebook 157.</li>
+          <li>"One needs to know what an adversary treasures and what scares him": Schelling, 3. "Do something" ambiguous; "too much time, and compliance becomes unnecessary": 72. "Not sure yet": xxiii.</li>
+          <li>Verdict and concessions are ours.</li>
+        </ul>
+
+        <h3>Three Questions to Bring to the Brink</h3>
+        <ul>
+          <li>"We lost thirty thousand dead in Korea to save face…": Schelling, 124. Interdependence of commitments: 55–56. Johnson, "move in a flash": Clodfelter, ebook 58.</li>
+          <li>"Cultivating irrationality at the highest level of government": Schelling, xxiii. Khrushchev: 39. Overshooting, over-readiness to react: Brodie, 397. Mobilization in 1914: Schelling, 221.</li>
+          <li>"Without uncertainty, deterrent threats of war would take the form of trip-wires"; works much like a physical barrier: Schelling, 99. Berlin garrison "excruciatingly small": 47. Chiang on Quemoy: 43.</li>
+        </ul>
+
+        <h3>Korea's Trip Wire Gets a Rewiring</h3>
+        <ul>
+          <li>Park Ji-won, "South Korea, US closely monitor North Korea-China-Russia security cooperation," <a href="https://www.koreatimes.co.kr/southkorea/defense/20261204/south-korea-us-closely-monitor-north-korea-china-russia-security-cooperation"><i>The Korea Times</i>, December 4, 2026</a>: Brunson's remarks Wednesday; "third-party intervention cell"; year-round drills in place of Freedom Shield and Ulchi Freedom Shield; Kim Gyu-ha on changing exercises and on wartime operational control transfer.</li>
+          <li>"Critical but more limited U.S. support"; updating U.S. force posture on the Korean Peninsula: NDS, 20.</li>
+          <li>Commitment as prediction; May 1950; Acheson's defense perimeter speech; miscalculation: Schelling, 53–54. Berlin garrison: 47.</li>
+          <li>The analysis and prediction are ours. Case logged in the running-cases file.</li>
+        </ul>
+
+        <h3>The 633 Paper: brainstorm</h3>
+        <ul>
+          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). "Critical but more limited U.S. support": NDS, 20. Simultaneity problem: NDS, 13.</li>
+          <li>May 1950: Schelling, 53–54. Interdependence and face: 55–56, 124. Threat that leaves something to chance: 121; stumbling: 97–98; climbers: 99. Mutual alarm and 1914: 221–222. Jervis and Markwica: syllabus, December 10 and 14.</li>
+        </ul>
+
+        <h3>Accident, Promoted</h3>
+        <ul>
+          <li>Accident in war: Brodie, 405. Stumbling: Schelling, 97–98. Verge: Gaddis, 149. Limited-war preparation: Crane, 175. Korea's restraints: Schelling, 31. Easter Offensive "a strategic success": Randolph, 339.</li>
+          <li>Hormuz, Lakenheath, Estonia: this newsletter, November 30, December 2, December 3. Last clear chance: Schelling, 44–45.</li>
+        </ul>
+
+        <h3>Footnotes Should Whisper</h3>
+        <ul>
+          <li>Credit due; "wears its scholarly apparatus lightly": Sword, 135. Long discursive notes hamper flow: 139. Write in the required style from the outset; read notes aloud and trim or move them: 145–146.</li>
+          <li>Johnson and July 1965: Clodfelter, ebook 9. Industry superfluous: ebook 157. Compellence in North Vietnam: Schelling, 175. Paper limit of 2,500 words: syllabus, 3.</li>
+        </ul>
+
+        <h3>The Navy Makes Deterrence a Job Title</h3>
+        <ul>
+          <li>Riley Ceder, "Caudle introduces new deterrence initiative aimed at influencing adversaries," <a href="https://www.militarytimes.com/news/your-military/2026/12/03/caudle-introduces-new-deterrence-initiative-aimed-at-influencing-adversaries/"><i>Military Times</i>, December 3, 2026</a>: Navy Deterrence Concept; Navy Warfighting Concept from January; three objectives; "Deterrence is not an automatic byproduct…"; culture shift; Hormuz blockade April 13, paused in June, reinstated July 13.</li>
+          <li>Capabilities versus intentions; communicating our own intentions: Schelling, 35. Blockade works slowly and puts the decision up to the other side: 69. Compellence: 72.</li>
+        </ul>
+
+        <h3>Space × Sci-Fi: A Doomsday Machine Works Better If You Mention It</h3>
+        <ul>
+          <li>"Pentagon Says China Recently Tested a Space Weapon," Associated Press, summarized in <a href="https://www.airandspaceforces.com/daily/20261203/"><i>Air &amp; Space Forces Magazine</i> Daily Report, December 3, 2026</a> (Radar Sweep). We could not open the AP article itself; only the summary's facts are used.</li>
+          <li>"Weapons in orbit"; urgency of quick action, temptation to strike first: Schelling, 247. 1914 mobilization: 221–222. Herter, 1960, misunderstandings "about events in outer space"; the hot line: 260.</li>
+          <li><i>Dr. Strangelove</i> (Stanley Kubrick, 1964): plot points summarized, not quoted.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · from Sword, <i>Stylish Academic Writing</i></h3>
+        <p class="fine">The rule: wear the scholarly apparatus lightly; arguments go in the text, and notes carry the source (pp. 135, 139, 145–146).</p>
+        <p class="protip">Move the argument out of this note and into a sentence: "1. Schelling, Arms and Influence, 53–54, who argues that Acheson's speech may have led the Soviets to miscalculate, which suggests ambiguity invites tests."</p>
+        <div class="mine">
+          <label for="mine-practice">Your version (text sentence plus a short note):</label>
+          <textarea id="mine-practice" placeholder="Schelling argues that…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>One possible answer</summary><p>Text: "Schelling argues that in May 1950 no one could confidently predict what the United States would do about South Korea, and that the Soviets, or whoever decided, apparently miscalculated." Note: "Schelling, <i>Arms and Influence</i>, 53–54."</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>USFK's third-party intervention cell. Link it to Schelling and to Crane.</summary><p>Schelling: Korea was all-out fighting inside dramatic restraints, including "no Russians" and no Chinese territory (31). Crane: the 1950s Air Force assumed preparing for general war covered limited war (175). The cell plans for the restraints failing.</p></details></li>
+          <li><details><summary>The Navy Deterrence Concept during the Hormuz blockade. Link it to Schelling twice.</summary><p>Deterrence is about intentions, and the hardest part is communicating our own (35). A blockade works slowly and puts the decision up to the other side, which makes it compellence (69, 72).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Seminar recall: Schelling</h3>
+        <ul class="recall">
+          <li><details><summary>What two conditions open Schelling's account of coercive violence?</summary><p>It has to be anticipated, and it has to be avoidable by accommodation. <span class="pg">2</span></p></details></li>
+          <li><details><summary>How does deterrence differ from compellence in timing?</summary><p>Deterrence sets the stage and waits, and the first move is the opponent's; compellence starts an action that stops only if the opponent responds, and needs a deadline. <span class="pg">71–72</span></p></details></li>
+          <li><details><summary>What does Schelling say brinkmanship means?</summary><p>Manipulating the shared risk of war, exploiting the danger that somebody may inadvertently go over the brink. <span class="pg">99</span></p></details></li>
+          <li><details><summary>What did Chiang Kai-shek do on Quemoy, and why does Schelling call it shrewd?</summary><p>He moved a large portion of his best troops there, so they had to fight if attacked and the United States probably had to help. <span class="pg">43</span></p></details></li>
+          <li><details><summary>What does Schelling say about the American commitment to South Korea in May 1950?</summary><p>Nobody could confidently have guessed what the United States would do; the commitment was a prediction, and the other side apparently miscalculated. <span class="pg">53–54</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf</h3>
+        <ul class="recall">
+          <li><details><summary>Schelling: what is "face," in his definition?</summary><p>"Merely the interdependence of a country's commitments," its reputation for action (124).</p></details></li>
+          <li><details><summary>Brodie: what does he say about deterrence and superiority?</summary><p>"Deterrence per se does not depend on superiority" (274).</p></details></li>
+          <li><details><summary>Gaddis: what did Eisenhower admit about massive retaliation in 1955?</summary><p>It "offers, of itself, no defense" against the enemy's "political and military nibbling" (176).</p></details></li>
+          <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
+          <li><details><summary>Zhang: where did Chinese Communist airpower concepts come from?</summary><p>Mao's plan for the invasion of Taiwan in 1949 (6).</p></details></li>
+          <li><details><summary>McDougall: what killed the missile gap?</summary><p>Reconnaissance satellites in 1961, which cut the CIA's count of Soviet missiles to at most fourteen (327–330).</p></details></li>
+          <li><details><summary>Schlight: what share of Air Force sorties in South Vietnam hit enemy troops engaged with allied forces, through October 1966?</summary><p>About 3 percent (216).</p></details></li>
+          <li><details><summary>Clodfelter: why did Rolling Thunder's industrial targets matter so little?</summary><p>A glut of imports and the Communists' limited needs made most of the North's industry superfluous (ebook 157).</p></details></li>
+          <li><details><summary>Randolph: how does he score the Easter Offensive for Hanoi?</summary><p>"A strategic success, despite its ambiguous, or even failed, military outcome" (339).</p></details></li>
+          <li><details><summary>Nguyen: what did Zhou Enlai advise Le Duc Tho in January 1973?</summary><p>"The most important [thing] is to let the Americans leave"; the situation would change in six months or a year (ebook 412).</p></details></li>
+          <li><details><summary>Haun: where was air power decisive in 1972, and why did Quang Tri fall?</summary><p>An Loc and Kontum; Quang Tri fell to bad weather and a lack of air superiority (167).</p></details></li>
+          <li><details><summary>Kitfield: why did the Air Force build Red Flag?</summary><p>Vietnam data showed a pilot needed about ten combat missions to have a reasonable chance of survival; from 1975 Red Flag gave them those missions in training (166).</p></details></li>
+          <li><details><summary>Olsen: what share of the air effort went against Warden's inner ring?</summary><p>2 percent; 740 of 43,123 strikes hit the "central nervous system" (167, 295).</p></details></li>
+          <li><details><summary>Fravel: who started eight of China's nine strategies since 1949?</summary><p>Senior military officers, subject only to the chairman's approval (ebook 429).</p></details></li>
+          <li><details><summary>Lambeth: what does he call Operation Deny Flight?</summary><p>"Little more than a costly exercise in converting jet fuel into noise" (179).</p></details></li>
+          <li><details><summary>Henriksen: what did key leaders expect from the bombing, and why?</summary><p>Two to four days would move Milosevic, because they believed Deliberate Force had done so in Bosnia in 1995 (ebook 13).</p></details></li>
+          <li><details><summary>Fuller: what does he call the drone's overlooked defining characteristic?</summary><p>Its endurance, which kept al-Qaeda's core in constant concealment (ebook 303, 308).</p></details></li>
+          <li><details><summary>Wasser: what was the defeat-ISIS strategy built to avoid?</summary><p>Turning the conflict into "a potentially endless commitment" for the United States, through a limited-liability, limited-risk, partner-led approach (298).</p></details></li>
+          <li><details><summary>Sekirin: what does he say drones are, and soldiers should not be?</summary><p>"Drones are discardable, soldiers should not be" (193).</p></details></li>
+          <li><details><summary>Wuthnow and Saunders: what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by persuading third parties to close bases and airspace (e296).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>Argument or citation? "2. Schelling, Arms and Influence, 99, whose climbers show brinkmanship needs uncertainty."</summary><p>The clause after the comma argues. Move it to the text ("Schelling's roped climbers show that brinkmanship needs uncertainty") and leave "Schelling, <i>Arms and Influence</i>, 99" (Sword, 145–146).</p></details></li>
+          <li><details><summary>Read it aloud: "As has been argued by several scholars (see note 4), compellence is harder."</summary><p>Which scholars? Name one in the text: "Schelling argues that compellence is harder than deterrence, because the coercer must move first" (72). The note then carries the page.</p></details></li>
+          <li><details><summary>Review (yesterday, the thesis and the argument): name the naysayer in "Some say Schelling's theory failed in Vietnam."</summary><p>Try: "Clodfelter shows that Johnson gave up on bombing as a way to stop Hanoi by July 1965 (ebook 9)…" (Graff and Birkenstein, 82–83).</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Can bombing compel?", with one page from each side (Schelling, 172; Clodfelter, ebook 157).</label>
+          <textarea id="mine-crane" placeholder="Graduated bombing could compel only if…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+      </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 633</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>3 Dec</td><td>Brodie, <i>Strategy in the Missile Age</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>4 Dec</td><td>Schelling, <i>Arms and Influence</i></td><td><span class="pill now">SEMINAR</span></td></tr>
+            <tr><td>7 Dec</td><td>Pape, <i>Bombing to Win</i></td><td><span class="pill now">NEXT</span></td></tr>
+            <tr><td>8 Dec</td><td>Byman &amp; Waxman, <i>The Dynamics of Coercion</i></td><td></td></tr>
+            <tr><td>10 Dec</td><td>Woods, <i>The Mother of All Battles</i> (and Jervis)</td><td></td></tr>
+            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td></td></tr>
+            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td></td></tr>
+            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td></td></tr>
+            <tr><td>17 Dec</td><td>Cunningham, <i>Under the Nuclear Shadow</i></td><td></td></tr>
+            <tr><td>18 Dec</td><td>TTX, 0830–1430</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">SAASS 628 is complete: all eighteen seminars, Gaddis through Wuthnow and Saunders, <span class="pill done">READ</span>. Dates from the 633 syllabus course calendar.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>Next seminar: Pape (Dec 7)</span><b>3</b></div>
+        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>14</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+</script>
+
+</body>
+</html>
