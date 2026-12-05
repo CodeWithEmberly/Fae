@@ -75,6 +75,10 @@ svg .m{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.06
 .rise[data-show]{transform:translateY(18px)}
 .rise[data-show].on{transform:none}
 
+.def{font-weight:600;color:var(--ink)}
+.verdict{font-family:var(--sans);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;vertical-align:middle;margin-left:.4rem}
+.verdict.no{background:#e05a4a;color:#16110b}.verdict.yes{background:#a8e06a;color:#16110b}
+.deep-toggle{text-align:center;margin-bottom:2rem}
 /* widgets */
 .widget{margin-top:.8rem;padding:.8rem;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-family:var(--sans);font-size:.85rem}
 .widget .row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
@@ -149,7 +153,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 
 <section class="hero">
   <h1>Ten books.<br>One coercion course.</h1>
-  <p class="lede">SAASS 633 told as nine illustrated stories (Woods and Jervis share one). Brodie, Schelling and Pape run chapter by chapter, about six or seven minutes each. The six books still ahead are short previews, two or three minutes each. Every story points you back to the pages to read for seminar. These are retellings and study aids. They don't replace the books.</p>
+  <p class="lede">SAASS 633 told as nine illustrated stories (Woods and Jervis share one). Pape is a key-concepts explainer, about five minutes, with a chapter-by-chapter version underneath. Brodie and Schelling run chapter by chapter, about six or seven minutes each. The six books still ahead are short previews, two or three minutes each. Every story points you back to the pages to read for seminar. These are retellings and study aids. They don't replace the books.</p>
   <p class="tag">Stop doomscrolling. Start coercing.</p>
   <p class="by">By 🎯 · The Long Game · December 2026</p>
   <p class="count" id="count"></p>
@@ -491,9 +495,136 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Monday 7 December · Rational Choice and Denial</div>
     <h2>Bombing to Win</h2>
-    <div class="meta">Robert A. Pape · Cornell, 1996 · chapter by chapter · about 7 minutes</div>
+    <div class="meta">Robert A. Pape · Cornell, 1996 · the key concepts · about 5 minutes</div>
     <p class="thesis">You get the other side to quit by wrecking its plan for winning, which he calls denial, and almost never by hurting its civilians.</p>
   </div>
+  <div class="scrolly explainer">
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <g stroke="#55583c" stroke-width=".5"><path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400 M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"/></g>
+        <!-- 1 coercion -->
+        <g data-show="1">
+          <text x="30" y="44" class="m" fill="#c9b37a">THE TARGET KEEPS FIGHTING WHILE THIS SIDE IS HEAVIER</text>
+          <path d="M200 210 l-16 40 h32z" fill="#6f6a4a"/><path d="M60 150 L340 190" stroke="#e7dbb0" stroke-width="4"/>
+          <rect x="40" y="96" width="120" height="52" rx="4" fill="#a8b46a"/><text x="52" y="118" class="i" fill="#16110b">what I hope to gain</text><text x="52" y="136" class="i" fill="#16110b">× my odds of getting it</text>
+          <rect x="250" y="140" width="120" height="44" rx="4" fill="#6f6a4a"/><text x="262" y="160" class="i" fill="#e7dbb0">what it costs me</text><text x="262" y="176" class="i" fill="#e7dbb0">× odds I'll pay</text>
+          <text x="30" y="282" class="i" fill="#e7dbb0">Coercion means tipping this scale, short of conquest.</text>
+        </g>
+        <!-- 2 punishment -->
+        <g data-show="2">
+          <g fill="#5a5a44"><use href="#ct" transform="translate(60 150) scale(1.4)"/></g>
+          <g class="pulse on" fill="#e8743b"><path d="M70 176 q8 -26 16 0z M100 152 q8 -26 16 0z M134 186 q8 -26 16 0z"/></g>
+          <text x="200" y="110" class="m" fill="#c9b37a">JAPAN, 1945</text><text x="200" y="134" class="i" fill="#e7dbb0">900,000 civilians killed.</text><text x="200" y="154" class="i" fill="#e7dbb0">Factory absenteeism: about 8%.</text>
+          <text x="200" y="196" class="i" fill="#e05a4a" font-size="18">Verdict: fails.</text>
+          <text x="30" y="44" class="m" fill="#e05a4a">PUNISHMENT · RAISE THE COSTS TO CIVILIANS</text>
+        </g>
+        <!-- 3 risk -->
+        <g data-show="3">
+          <text x="30" y="44" class="m" fill="#e05a4a">RISK · HURT A LITTLE, PROMISE MORE</text>
+          <path d="M50 240 h50 v-26 h50 v-26 h50 v-26 h50" stroke="#e05a4a" stroke-width="4" fill="none"/><path d="M250 162 v-26 h50 v-26 h50" stroke="#e05a4a" stroke-width="4" fill="none" stroke-dasharray="6 6"/>
+          <text x="262" y="100" class="i" fill="#e7dbb0">…more tomorrow</text>
+          <text x="30" y="92" class="i" fill="#e7dbb0">"Diluted, and therefore weaker,</text><text x="30" y="110" class="i" fill="#e7dbb0">versions of punishment."</text>
+          <text x="30" y="280" class="i" fill="#e05a4a" font-size="18">Verdict: fails.</text>
+        </g>
+        <!-- 4 decapitation -->
+        <g data-show="4">
+          <text x="30" y="44" class="m" fill="#e05a4a">DECAPITATION · GO AFTER THE LEADERS</text>
+          <g fill="#6f6a4a"><rect x="60" y="130" width="90" height="56"/><path d="M52 130 l53 -34 l53 34z"/></g>
+          <circle cx="105" cy="150" r="46" fill="none" stroke="#e05a4a" stroke-width="2"/><path d="M105 94 v112 M49 150 h112" stroke="#e05a4a" stroke-width="1.5"/>
+          <text x="200" y="110" class="m" fill="#c9b37a">IRAQ, 1991</text><text x="200" y="134" class="i" fill="#e7dbb0">Power down 75%.</text><text x="200" y="154" class="i" fill="#e7dbb0">43 of 43 top leaders alive.</text>
+          <text x="200" y="196" class="i" fill="#e05a4a" font-size="18">Verdict: fails.</text>
+        </g>
+        <!-- 5 denial -->
+        <g data-show="5">
+          <text x="30" y="44" class="m" fill="#a8e06a">DENIAL · WRECK THE PLAN FOR WINNING</text>
+          <g fill="#7f8a52"><use href="#tk" transform="translate(50 130)"/><use href="#tk" transform="translate(60 180)"/><use href="#tk" transform="translate(40 230)"/></g>
+          <path d="M110 140 h120 M110 190 h90 M110 240 h70" stroke="#c9b37a" stroke-width="3" stroke-dasharray="7 6"/>
+          <path d="M240 120 l24 40 M264 120 l-24 40 M214 170 l24 40 M238 170 l-24 40 M190 220 l24 40 M214 220 l-24 40" stroke="#a8e06a" stroke-width="3"/>
+          <circle cx="340" cy="190" r="26" fill="none" stroke="#c9b37a" stroke-width="2"/><text x="318" y="194" class="m" fill="#c9b37a">THE PRIZE</text>
+          <text x="30" y="84" class="i" fill="#a8e06a" font-size="18">Verdict: works.</text>
+        </g>
+        <!-- 6 vulnerability -->
+        <g data-show="6">
+          <text x="30" y="44" class="m" fill="#c9b37a">MILITARY VULNERABILITY · WHAT THE PLAN RUNS ON</text>
+          <rect x="30" y="80" width="6" height="26" fill="#a8e06a"/><text x="46" y="92" class="i" fill="#e7dbb0">Guerrillas, 1965–68</text><text x="46" y="108" class="m" fill="#a8e06a">15–34 TONS A DAY FROM THE NORTH</text>
+          <rect x="30" y="140" width="340" height="26" fill="#e05a4a"/><text x="30" y="186" class="i" fill="#e7dbb0">Tank offensive, 1972</text><text x="30" y="202" class="m" fill="#e05a4a">SEVERAL THOUSAND TONS A DAY</text>
+          <text x="30" y="260" class="i" fill="#e7dbb0">Same bombs. Only one plan could be starved.</text>
+        </g>
+        <!-- 7 price -->
+        <g data-show="7">
+          <text x="30" y="44" class="m" fill="#c9b37a">THE PRICE OF DENIAL</text>
+          <rect x="60" y="90" width="110" height="150" fill="#6f6a4a"/><text x="74" y="262" class="m" fill="#e7dbb0">MILITARY VICTORY</text>
+          <rect x="230" y="108" width="110" height="132" fill="#a8b46a"/><text x="256" y="262" class="m" fill="#e7dbb0">COERCION</text>
+          <text x="236" y="98" class="i" fill="#a8e06a">a little less</text>
+          <text x="30" y="286" class="i" fill="#e7dbb0">"…only sometimes cheaper, and never much cheaper."</text>
+        </g>
+        <!-- 8 link -->
+        <g data-show="8">
+          <rect x="20" y="110" width="100" height="60" rx="6" fill="#8c3b22"/><text x="34" y="136" class="i" fill="#f6efe2">Schelling</text><text x="34" y="154" class="m" fill="#f6efe2">RISK, HURT</text>
+          <rect x="150" y="110" width="100" height="60" rx="6" fill="#5b6130" stroke="#a8e06a" stroke-width="2"/><text x="180" y="136" class="i" fill="#f6efe2">Pape</text><text x="174" y="154" class="m" fill="#f6efe2">DENIAL</text>
+          <rect x="280" y="110" width="104" height="60" rx="6" fill="#1f5a5a"/><text x="288" y="136" class="i" fill="#f6efe2" font-size="12">Byman, Waxman</text><text x="290" y="154" class="m" fill="#f6efe2">COMBINATIONS</text>
+          <path d="M150 140 h-26 m8 -6 l-8 6 l8 6 M280 140 h-26 m8 -6 l-8 6 l8 6" stroke="#e7dbb0" stroke-width="2" fill="none"/>
+          <text x="52" y="96" class="m" fill="#c9b37a">ARGUES WITH</text><text x="296" y="96" class="m" fill="#c9b37a">ARGUED WITH BY</text>
+        </g>
+      </svg>
+      <div class="caption">Bombing to Win · the key concepts</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><h3>Coercion</h3>
+        <p class="def">Getting an enemy to change its behavior by changing its calculations, without having to conquer it.</p>
+        <p>Pape says in a footnote that it's the same thing as Schelling's compellence. His model of the target is simple. A state keeps resisting as long as what it hopes to gain, times its odds of getting it, outweighs what it expects to suffer, times the odds of suffering it.</p>
+        <p>Every strategy that follows is a bet on which side of that scale you can move.</p>
+        <p class="pg">Read: ch. 1, pp. 5–10 · ch. 2</p></div>
+
+      <div class="step" data-step="2"><h3>Punishment <span class="verdict no">fails</span></h3>
+        <p class="def">Hurt civilians until they, or their government, give in.</p>
+        <p>This was the accepted wisdom, and Pape puts Schelling on that list. The record is grim. The bombing of Japan killed 900,000 civilians, and factory absenteeism ran about 8 percent. In Germany, 62 percent of people in unbombed towns trusted their leaders against 48 percent in heavily bombed ones, "hardly a decisive effect."</p>
+        <p>Air power "has never driven the masses into the streets to demand anything."</p>
+        <p class="pg">Read: ch. 2 · ch. 3, p. 68 · Japan, ch. 4, pp. 103–104, 130</p></div>
+
+      <div class="step" data-step="3"><h3>Risk <span class="verdict no">fails</span></h3>
+        <p class="def">Hurt a little and promise more, raising the pain one notch at a time.</p>
+        <p>This is Schelling's favorite tool, the gradual squeeze. Pape gives it two sentences.</p>
+        <blockquote>"Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment."</blockquote>
+        <p>If full punishment can't move a government, a slower and smaller dose of it won't either.</p>
+        <p class="pg">Read: ch. 2 and ch. 3</p></div>
+
+      <div class="step" data-step="4"><h3>Decapitation <span class="verdict no">fails</span></h3>
+        <p class="def">Strike the leaders and the links they use to command, so the state is paralyzed or the regime falls.</p>
+        <p>This was the hope after the Gulf War. Instant Thunder cut Iraq's electric power by more than 75 percent, and all forty-three top Iraqi leaders were alive when it ended. Iraq had pulled the key equipment out of its Baghdad telephone exchange before the war, "so we destroyed a building, not a system."</p>
+        <p>Pape calls decapitation "primarily a problem of intelligence." Precision doesn't help if you can't find the man.</p>
+        <p class="pg">Read: ch. 7 · ch. 9, pp. 319, 322</p></div>
+
+      <div class="step" data-step="5"><h3>Denial <span class="verdict yes">works</span></h3>
+        <p class="def">Use force against the enemy's military strategy, so it can no longer expect to take or hold what it's fighting for.</p>
+        <blockquote>"The key to success in conventional coercion is not punishment but denial."</blockquote>
+        <p>In 1944 bombers wrecked the French railway, and Rommel wrote that his troops were "almost completely paralyzed." In 1951 Chinese offensives broke on UN lines, and the Communists accepted the line of contact. People quit when they can see they're going to lose.</p>
+        <p class="pg">Read: ch. 1, p. 10 · ch. 3, pp. 73–74 · Korea, ch. 5, pp. 153–157</p></div>
+
+      <div class="step" data-step="6"><h3>Military vulnerability</h3>
+        <p class="def">How much the enemy's plan depends on things you can actually hit. This is what decides whether denial is possible.</p>
+        <p>It's why Johnson failed and Nixon succeeded against nearly identical targets. Guerrillas needed 15 to 34 tons a day from the North. The 1972 tank offensive burned several thousand.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="82" data-msg="Coercion succeeded 82 percent of the time." aria-pressed="true">Vulnerability high</button><button class="chip" data-v="9" data-msg="Coercion succeeded 9 percent of the time." aria-pressed="false">Vulnerability low</button></div>
+          <div class="meter"><i style="width:82%"></i></div>
+          <div class="out">Coercion succeeded 82 percent of the time.</div>
+        </div>
+        <p class="pg">Read: ch. 1, p. 8 · the table, ch. 2, p. 51 · Vietnam, ch. 6, pp. 192, 200</p></div>
+
+      <div class="step" data-step="7"><h3>The price</h3>
+        <p class="def">Denial isn't a discount. To make it work you must be able to win the war anyway.</p>
+        <p>You "cannot succeed without paying the costs of preparing for military victory." The target also gives up only what it can no longer hope to hold. And there's a limit case: Germany's strategies were all wrecked and it fought on, because its generals feared surrender to the Red Army more.</p>
+        <blockquote>"Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory."</blockquote>
+        <p class="pg">Read: ch. 2, pp. 31–32 · Germany, ch. 8 · verdict, ch. 9, p. 331</p></div>
+
+      <div class="step" data-step="8"><h3>Where Pape sits in the course</h3>
+        <p><b>He answers Schelling.</b> Schelling says the power to hurt, held in reserve, is what bargains. Pape says hurting rarely moves governments, and that what moves them is losing.</p>
+        <p><b>Byman and Waxman answer him</b> on Tuesday. They argue he gives strategic bombing too little credit for reinforcing other pressures. Warden said he shortchanged decapitation, and Watts said he made war too linear.</p>
+        <p>Bring one question: does denial still work against enemies who don't mass tanks in the open?</p></div>
+    </div>
+  </div>
+  <div class="coda deep-toggle"><button class="mark deep-btn" aria-expanded="false" data-deep="pape-deep">Go deeper: chapter by chapter (about 7 minutes)</button></div>
+  <div class="deep" id="pape-deep" hidden>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
@@ -640,6 +771,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
         <p>He says strategic bombing persists partly because it "serves the bureaucratic interests of air forces." His closing verdict is on the screen.</p>
         <p class="pg">Read: pp. 314, 319, 322, 330 · verdict p. 331</p></div>
     </div>
+  </div>
   </div>
   <div class="coda">
     <div class="card"><h4>Carry to seminar</h4><p>Pape stays inside rational choice but moves the furniture: leaders care less about costs than about whether they can still win. The critics came within a decade. Warden (1997) said he shortchanged decapitation, Watts said he made war too linear, and Byman and Waxman (Tuesday) said he didn't credit bombing for reinforcing other pressures.</p></div>
@@ -1002,18 +1134,23 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 
   // scrollytelling
   function setStep(story,n){
+    if(!story) return;
     story.querySelectorAll('[data-show]').forEach(function(el){
       var on=el.getAttribute('data-show').split(' ').indexOf(String(n))>-1;
       el.classList.toggle('on',on);
     });
     story.querySelectorAll('.step').forEach(function(s){s.classList.toggle('active',s.dataset.step==String(n))});
   }
-  document.querySelectorAll('article.story').forEach(function(story){setStep(story,1)});
+  document.querySelectorAll('.scrolly').forEach(function(sc){setStep(sc,1)});
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ setStep(e.target.closest('.story'),e.target.dataset.step); } });
+    entries.forEach(function(e){ if(e.isIntersecting){ setStep(e.target.closest('.scrolly'),e.target.dataset.step); } });
   },{rootMargin: matchMedia('(max-width:820px)').matches ? '-70% 0px -25% 0px' : '-45% 0px -45% 0px'});
   document.querySelectorAll('.step').forEach(function(s){io.observe(s)});
 
+  document.querySelectorAll('.deep-btn').forEach(function(b){
+    var label=b.textContent;
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.deep); d.hidden=!d.hidden; b.setAttribute('aria-expanded',String(!d.hidden)); b.textContent=d.hidden?label:'Hide the chapter-by-chapter version'; if(!d.hidden) d.scrollIntoView();});
+  });
   function chips(w,fn){
     var cs=w.querySelectorAll('.chip');
     cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){x.setAttribute('aria-pressed','false')}); c.setAttribute('aria-pressed','true'); fn(c);});});
