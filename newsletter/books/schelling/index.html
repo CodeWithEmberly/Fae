@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="🎯">
+<title>The Long Game: Book Sheet · Schelling, Arms and Influence</title>
+<style>
+/* Book sheet: a comps reference page. Same dark Times look as the course map; prints white. */
+:root{
+  --paper:#121417;--ink:#e8e6e1;--muted:#a3a7ae;--rule:#2d3138;
+  --accent:#9cc2ee;--accent-soft:#1b2430;--stamp:#e3a56f;
+  --font:"Times New Roman",Times,Georgia,serif;
+  --data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:19px;line-height:1.55}
+.wrap{max-width:76ch;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+header{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(30px,5.5vw,44px);line-height:1.05;margin:4px 0 6px}
+.meta{font-family:var(--data);font-size:13px;color:var(--muted);margin:0}
+.nav{font-size:15px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.claim{background:var(--accent-soft);padding:12px 14px;margin:18px 0;font-size:18px}
+.claim b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+nav.toc{font-size:15.5px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+nav.toc ol{margin:4px 0 0;padding-left:1.4em;columns:2;column-gap:28px}
+@media (max-width:620px){nav.toc ol{columns:1}}
+h2{font-size:23px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+h3{font-size:19px;margin:18px 0 4px}
+p{margin:0 0 12px}
+.pg{font-family:var(--data);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ours{font-family:var(--data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--stamp);color:var(--stamp);border-radius:3px;padding:0 4px;margin-right:4px;white-space:nowrap}
+dl{margin:0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0 0}
+table{width:100%;border-collapse:collapse;font-size:16.5px;margin:6px 0 12px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+blockquote{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid var(--accent)}
+ol.outline,ul{padding-left:1.3em;margin:4px 0 12px}
+li{margin-bottom:5px}
+details{border-top:1px solid var(--rule);padding:6px 0}
+summary{cursor:pointer;font-weight:700}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding-top:10px;font-size:14px;color:var(--muted)}
+@media print{
+  :root{--paper:#fff;--ink:#000;--muted:#444;--rule:#bbb;--accent:#000;--accent-soft:#f1f1f1;--stamp:#000;color-scheme:light}
+  body{font-size:11.5pt}
+  .nav,nav.toc{display:none}
+  details{border:0}
+  details>*{display:block}
+  h2{break-after:avoid}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">The Long Game · Book Sheet · SAASS 633</p>
+  <h1>Schelling, <i>Arms and Influence</i></h1>
+  <p class="meta">Thomas C. Schelling · Yale, 1966 (2008 ed. with afterword) · Seminar: Fri 4 Dec 2026, Rational Choice and Risk · Sheet by 🎯</p>
+</header>
+<div class="nav"><a href="../../map/">Course map</a> · <a href="../../archive/2026-12-03-tonight/">Dec 3 evening (reading prep)</a> · <a href="../../archive/2026-12-04/">Dec 4 morning (seminar)</a> · <a href="../../archive/2026-12-04-tonight/">Dec 4 evening (Pape bridge)</a></div>
+
+<div class="claim"><b>One sentence</b>The power to hurt is bargaining power and is "most successful when held in reserve," and a threat becomes believable either by commitment (giving up your own exits) or by risk, since "a country can threaten to stumble into a war even if it cannot credibly threaten to invite one." <span class="pg">3; 43; 97–98</span></div>
+
+<nav class="toc" aria-label="Contents"><ol>
+<li><a href="#argument">The argument</a></li>
+<li><a href="#concepts">Key concepts</a></li>
+<li><a href="#cases">Cases and evidence</a></li>
+<li><a href="#context">Context and subtext</a></li>
+<li><a href="#critiques">Critiques</a></li>
+<li><a href="#connections">Connections to other books</a></li>
+<li><a href="#seminar">Seminar questions and answers</a></li>
+<li><a href="#comps">Comps prompts</a></li>
+<li><a href="#quotes">Quotes to know</a></li>
+<li><a href="#recall">Recall drill</a></li>
+<li><a href="#gaps">What this sheet does not cover</a></li>
+</ol></nav>
+
+<h2 id="argument">The argument</h2>
+<p>Schelling splits military power in two. Brute force takes and holds things and needs nothing from the enemy; it succeeds when used. The power to hurt takes nothing, so its only use is to change what the enemy decides, which makes it bargaining power, "vicious diplomacy, but diplomacy." <span class="pg">1–3</span> For that to work, the pain must be anticipated, avoidable by giving in, and tied to a demand the victim understands, and the two sides' interests must overlap somewhere. <span class="pg">2–4; xxii</span></p>
+<p>The hard part is credibility: "saying so does not make it true; and if it is true, saying so does not always make it believed." <span class="pg">35</span> Schelling gives two answers. Commitment makes backing down impossible or costly (Chiang's troops on Quemoy, the Berlin garrison). <span class="pg">43; 47</span> Risk makes disaster possible even if nobody would choose it: brinkmanship is "manipulating the shared risk of war." <span class="pg">99</span> He separates deterrence (set the stage and wait; the first move is theirs) from compellence (you move first and need a deadline), and says compellence is harder. <span class="pg">69–72</span> Nuclear weapons matter because "victory is no longer a prerequisite for hurting the enemy." <span class="pg">22</span></p>
+
+<h2 id="concepts">Key concepts</h2>
+<p>Each concept has a definition, an example from the book, and where it breaks.</p>
+
+<h3>Power to hurt vs. brute force <span class="pg">1–3, 22</span></h3>
+<p><b>Definition:</b> brute force takes and holds; the power to hurt destroys value and works only by changing the victim's choices. <b>Example:</b> Scott shelled Vera Cruz for 48 hours in 1847 and refused the consuls' truce, counting on internal pressure; a month later Mexico City served as a hostage for Texas, New Mexico and California. <span class="pg">10, 32</span> <b>Limit:</b> before the bomb, Schelling himself says military victory usually decided the great wars, and blockade and bombing "were not quite up to the job" in either world war in Europe. <span class="pg">15, 17</span> He is a punishment theorist with a start date of 1945.</p>
+
+<h3>Deterrence vs. compellence <span class="pg">69–72</span></h3>
+<p><b>Definition:</b> deterrence keeps someone from starting something; compellence (his coined word) makes someone act, so the threatener moves first and needs a deadline. "Too little time, and compliance becomes impossible; too much time, and compliance becomes unnecessary." <span class="pg">72</span> <b>Example:</b> in June 1945 Truman cut off supplies to the French army until de Gaulle's troops left Italy's Aosta Valley. <span class="pg">69</span> <b>Limit:</b> "Do something" is ambiguous, and "Go back" invites "How far?" <span class="pg">72</span> Large or vague demands, like ending support for a revolution, fail this test.</p>
+
+<h3>Commitment and the last clear chance <span class="pg">35–48</span></h3>
+<p><b>Definition:</b> credibility bought by giving up your own exits. "The problem is to demonstrate that we would have to." <span class="pg">35</span> The last clear chance is the legal doctrine that blames whoever could still have avoided the crash; you win by leaving it to the other side. <span class="pg">44–45</span> <b>Example:</b> 7,000 US troops in West Berlin: "Bluntly, they can die," in a way that keeps the fight from stopping there, and the Soviets never crossed that line. Where the commitment was looser (the whole city), the Wall went up. <span class="pg">47–48</span> <b>Limit:</b> a commitment is less a policy than a prediction. In May 1950 nobody could confidently say what the US would do about South Korea, and the other side apparently miscalculated. <span class="pg">53–54</span></p>
+
+<h3>Threat that leaves something to chance / brinkmanship <span class="pg">92–125</span></h3>
+<p><b>Definition:</b> manipulating the shared risk of war; the image is two climbers roped together, where only "loose ground, gusty winds, and a propensity toward dizziness" give either one leverage. <span class="pg">99</span> <b>Example:</b> Cuba, October 1962: Soviet missile threats were not credible, but each side could keep piling up steps until someone decided war had begun, and Khrushchev could say he backed away from the brink, not from Kennedy. <span class="pg">96–98, 121–122</span> <b>Limit:</b> the danger works on you too. Hence his concern with false alarms, the premium on haste and the hot line. <span class="pg">221–247, 260</span></p>
+
+<h3>Tacit bargaining and salient limits <span class="pg">126–189</span></h3>
+<p><b>Definition:</b> in limited war, actions carry the messages, so the limits that last are simple differences of kind (a river, "no nuclears"). "Ten nuclears? Why not eleven?" <span class="pg">132–138, 164</span> <b>Example:</b> Gulf of Tonkin, August 1964: 64 aircraft hit five ports twelve hours after the second attack; "that night's diplomacy was carried out principally by pilots, not speech-writers." <span class="pg">141–145</span> <b>Limit:</b> Tonkin was an extreme case, and maneuver is usually clumsier. <span class="pg">151</span> Bombing "by degree, in measured doses" has no natural stopping place, and two sides can "bleed each other to death, drop by drop." <span class="pg">172, 168, 183</span></p>
+
+<h3>Stability and the premium on haste <span class="pg">221–259</span></h3>
+<p><b>Definition:</b> the advantage of striking first is, in Schelling's view, the greatest piece of mischief that can be built into a military force; deterrence needs safety in waiting, and the character of weapons matters more than their number. <b>Example:</b> Russia's 1914 mobilization plans could not be switched from Austria to Germany once rolling. <span class="pg">221–223</span> Minuteman and Polaris replaced vulnerable forces. <span class="pg">232–233</span> <b>Limit:</b> "the impressive demonstrations are probably the dangerous ones," so coercion (making waiting risky) works against stability (making waiting safe). <span class="pg">238–239</span></p>
+
+<h2 id="cases">Cases and evidence</h2>
+<table>
+<thead><tr><th>Case</th><th>What it shows</th><th>Pages</th></tr></thead>
+<tbody>
+<tr><td>Vera Cruz and Mexico City, 1847</td><td>Pain as a hostage; the message is sent once and then held in reserve</td><td class="pg">10, 32</td></tr>
+<tr><td>Aosta Valley, June 1945</td><td>Compellence with a small, clear demand works slowly and leaves the decision to the target</td><td class="pg">69</td></tr>
+<tr><td>Quemoy</td><td>Commitment: Chiang's best troops had to fight, so the US probably had to help</td><td class="pg">43</td></tr>
+<tr><td>Berlin garrison</td><td>A trip wire whose power is that the fighting can't stop there</td><td class="pg">47–48</td></tr>
+<tr><td>Korea, May 1950</td><td>An ambiguous commitment invites miscalculation</td><td class="pg">53–54</td></tr>
+<tr><td>Khrushchev to Harriman, 1959</td><td>Displayed impulsiveness made a threat more believable ("they will burn")</td><td class="pg">39</td></tr>
+<tr><td>Cuba, October 1962</td><td>Quarantine as compellence that could wait; last clear chance handed to Moscow; risk as a lever</td><td class="pg">77–82, 96–98</td></tr>
+<tr><td>Gulf of Tonkin, August 1964</td><td>A matched reprisal as an unambiguous message</td><td class="pg">141–151</td></tr>
+<tr><td>Rolling Thunder, from February 1965</td><td>Coercive bombing "in measured doses"; "new business" for the US</td><td class="pg">170–176</td></tr>
+<tr><td>McNamara at Ann Arbor, June 1962</td><td>No-cities: the enemy's unhit cities are hostages</td><td class="pg">190–220</td></tr>
+<tr><td>Mobilization, 1914</td><td>The premium on haste turns fear into war</td><td class="pg">221–223</td></tr>
+<tr><td>Churchill's dreadnoughts, 1912; Kennedy's 1961 budget</td><td>Arms race as bargaining, "negotiation in pantomime"</td><td class="pg">260–286</td></tr>
+</tbody>
+</table>
+
+<h2 id="context">Context and subtext</h2>
+<p>An economist (Marshall Plan, Truman White House, Yale 1953, Harvard 1958, RAND for nearly 50 years, Nobel 2005). The draft was given as eleven seminars at the Institute for Defense Analyses, and the preface is dated 15 November 1965. Brodie read every chapter and "remain[ed] dissatisfied." <span class="pg">xxiv</span> The preface says "this is not a book about policy," says he approved of the 1964 Tonkin strikes, is "not sure yet" about the 1965 bombing, and does not approve of cultivating irrationality. <span class="pg">xxii–xxiv</span></p>
+<p><span class="ours">Our read</span> The book is a bargaining manual for the bombing of North Vietnam, written while that bombing was underway, by an author who hedged in the preface. Evidence: the timing, chapter 4's long treatment of the campaign as compellence, and the "not sure yet." Kaplan (<i>Slate</i>, 2005) claims Johnson and McNamara adopted Schelling's ideas in early 1964. That is his claim, and we read only an excerpt.</p>
+<p>Reviews: Leites (<i>World Politics</i>, 1967) called it "a brilliant and important study." Hammond (RAND, 1966) said it missed how violence is used in political persuasion. Steel (<i>NYRB</i>, 1967) said compellence by air power was not working in Vietnam.</p>
+
+<h2 id="critiques">Critiques</h2>
+<h3>Clodfelter: Hanoi didn't treasure the factories</h3>
+<p>Johnson expected limited bombing in February 1965 to stop Hanoi's support for the Viet Cong and had given up on that by July 1965. <span class="pg">Clodfelter ebook 8–9</span> A guerrilla war needed little industry, and the North's leaders "had no qualms" about losing the plants Washington held hostage. <span class="pg">ebook 157</span> Rolling Thunder failed Schelling's own test: "one needs to know what an adversary treasures and what scares him." <span class="pg">3</span> The demand was also vague, and the slow pace gave Hanoi time to learn it could absorb the pain. <span class="pg">72</span> <span class="ours">Concede</span> Bombing worked in 1972, when goals were limited and Hanoi was fighting a conventional war, so the theory holds in that narrower case.</p>
+<h3>Pape: right for nuclear, wrong for conventional</h3>
+<p>Pape treats his "coercion" as Schelling's "compellence," files Schelling under the punishment and risk school, and calls his definition "too broad to be helpful." <span class="pg">Pape 4 n6, 5 n10, 13 n2, 18</span> Gradual risk fails in conventional wars because conventional bombs can't hurt a modern state enough, but risk strategies "can be successful in nuclear disputes." The accepted wisdom "is right for nuclear disputes but wrong for conventional cases." <span class="ours">Our read</span> Pape fences off the conventional half rather than refuting Schelling.</p>
+<h3>Jervis and Markwica (pending, Dec 10 and 14)</h3>
+<p>The rationalist premise: leaders may misperceive threats or decide on emotion. Add notes after those seminars.</p>
+
+<h2 id="connections">Connections to other books</h2>
+<table>
+<thead><tr><th>Book</th><th>Relation</th><th>Course map theme</th></tr></thead>
+<tbody>
+<tr><td>Brodie, <i>Strategy in the Missile Age</i></td><td>Asked how a general threat is believed "where our interests are not vital" (Brodie 255) and answered with limited-war forces (396). Schelling keeps the question and answers with commitment and risk. Brodie guarded against accident (405); Schelling uses it as a lever.</td><td>Limits and escalation control</td></tr>
+<tr><td>Gaddis, <i>Strategies of Containment</i></td><td>Dulles, 1956: getting to the verge without going over is "the necessary art" (Gaddis 149). Schelling gave that art a theory. Eisenhower's "nibbling" (176) is Schelling's salami tactics (66–67).</td><td>Ends and means</td></tr>
+<tr><td>Crane, <i>American Airpower Strategy in Korea</i></td><td>"The best preparation for limited war is proper preparation for general war" (Crane 175). Schelling treats limited war as bargaining with its own idiom, and Korea as fighting inside "dramatic restraints" (31).</td><td>Limits and escalation control</td></tr>
+<tr><td>Clodfelter, <i>The Limits of Air Power</i></td><td>Main counter-case (see Critiques). Linebacker II, "a unique campaign for very limited ends" (ebook 227), fits Schelling's small-demand rule.</td><td>Coercion</td></tr>
+<tr><td>Randolph, <i>Powerful and Brutal Weapons</i></td><td>Easter Offensive "a strategic success" for Hanoi despite the military outcome (339): coercion depends on reading the other side.</td><td>Coercion</td></tr>
+<tr><td>Pape, <i>Bombing to Win</i></td><td>Denial over punishment and risk in conventional wars (see Critiques).</td><td>Coercion</td></tr>
+<tr><td>Price (chemical weapons taboo, next week)</td><td>The afterword (287–303, from the 2005 Nobel lecture) on the nuclear taboo makes a bridge.</td><td>Limits and escalation control</td></tr>
+</tbody>
+</table>
+
+<h2 id="seminar">Seminar questions and answers</h2>
+<p>From the 633 syllabus, with the positions the newsletter took on Dec 4.</p>
+<details open><summary>What are the requirements of coercion?</summary>
+<p>Pain anticipated and avoidable by giving in <span class="pg">2</span>; the coercer knows what the victim treasures and fears, and the victim "has to know what is wanted" <span class="pg">3–4</span>; credibility <span class="pg">35</span>; and interests that overlap, or it is "just a tug-of-war." <span class="pg">xxii</span></p></details>
+<details open><summary>If coercion were possible, what objectives would it let us accomplish?</summary>
+<p>Deterrence, which is easier, and compellence, which is harder. Compellence works on small, clear demands (Aosta Valley <span class="pg">69</span>) and badly on big or vague ones. "Do something" is ambiguous <span class="pg">72</span>. North Vietnam was "new business." <span class="pg">175</span></p></details>
+<details open><summary>Why consider coercion from a rationalist perspective?</summary>
+<p>Coercion is a bargain, and you can only bargain with someone who calculates. The model also sets a baseline, so failures are informative. Schelling bends it himself (Khrushchev, "they will burn" <span class="pg">39</span>) but does not approve of cultivating irrationality <span class="pg">xxiii</span>. Position: start rational and find where it breaks (Jervis, Markwica).</p></details>
+<details open><summary>If his argument about rationality and risk were true, what would it mean for military coercion?</summary>
+<p>A threat would no longer need a leader willing to choose disaster, only a situation that might slip <span class="pg">99</span>. Coercion becomes the management of shared danger: place forces where events could drag both sides in (Berlin <span class="pg">47</span>). The danger cuts both ways, so control and communication matter as much as firepower <span class="pg">247, 260</span>. Position: true for crises between nuclear powers.</p></details>
+
+<h2 id="comps">Comps prompts</h2>
+<p><span class="ours">Ours</span> Likely shapes of a comps question, each with an answer outline. Thesis first, then evidence across books.</p>
+<h3>1. Can airpower compel? Use at least three authors.</h3>
+<ol class="outline">
+<li>Thesis: it can, against small, clear demands on targets the enemy actually values. Gradual pain against a vague demand fails.</li>
+<li>Schelling's theory: measured doses, capacity held in reserve, "progressive fulfillment." <span class="pg">172, 175</span></li>
+<li>Rolling Thunder against his own test <span class="pg">3, 72</span>: Clodfelter, industry superfluous, "no qualms." <span class="pg">ebook 157</span></li>
+<li>Linebacker II, limited ends <span class="pg">Clodfelter ebook 227</span>. Pape: denial beats punishment in conventional wars, while risk can work in nuclear disputes.</li>
+<li>The limit: Randolph shows that the target's own scoring decides the outcome <span class="pg">339</span>.</li>
+</ol>
+<h3>2. How do states make threats credible when the stakes are not vital?</h3>
+<ol class="outline">
+<li>Brodie's question <span class="pg">Brodie 255</span> and his answer, limited-war forces <span class="pg">396</span>.</li>
+<li>Schelling's answers: commitment (Quemoy, Berlin <span class="pg">43, 47</span>) and risk <span class="pg">97–99</span>. Interdependence: face in one place buys credibility elsewhere, "thirty thousand dead in Korea to save face." <span class="pg">55–56, 124</span></li>
+<li>The cost: reputation arguments justify fighting anywhere (Johnson's "move in a flash" <span class="pg">Clodfelter ebook 58</span>).</li>
+<li>Application: Korea 2026, with the NDS shift to "critical but more limited U.S. support" <span class="pg">NDS 20</span>, set against May 1950 <span class="pg">53–54</span>.</li>
+</ol>
+<h3>3. Does coercion theory depend on rational actors?</h3>
+<ol class="outline">
+<li>Schelling's baseline needs a victim who links behavior to pain <span class="pg">2–4</span>.</li>
+<li>He already uses non-rational elements: displayed impulsiveness <span class="pg">39–42</span> and a threat that leaves something to chance <span class="pg">99</span>.</li>
+<li>Challenges: misperception and emotion (Jervis, Markwica; fill in after Dec 10 and 14). Brodie on overshooting <span class="pg">Brodie 397</span>; 1914 <span class="pg">221</span>.</li>
+<li>Position to defend: rationality is the useful starting point, and the failures show where to add perception.</li>
+</ol>
+
+<h2 id="quotes">Quotes to know</h2>
+<blockquote>"A country can threaten to stumble into a war even if it cannot credibly threaten to invite one." <span class="pg">97–98</span></blockquote>
+<blockquote>"One needs to know what an adversary treasures and what scares him." <span class="pg">3</span></blockquote>
+<blockquote>"The power to hurt is bargaining power" … "vicious diplomacy, but diplomacy." <span class="pg">2</span></blockquote>
+
+<h2 id="recall">Recall drill</h2>
+<p>Answer from memory, then open.</p>
+<details><summary>What two conditions open Schelling's account of coercive violence?</summary><p>It has to be anticipated, and it has to be avoidable by accommodation. <span class="pg">2</span></p></details>
+<details><summary>How do deterrence and compellence differ in timing?</summary><p>Deterrence sets the stage and waits, and the first move is the opponent's. Compellence starts an action that stops only if the opponent complies, and it needs a deadline. <span class="pg">71–72</span></p></details>
+<details><summary>What does brinkmanship mean?</summary><p>Manipulating the shared risk of war, exploiting the danger that somebody may go over the brink by accident. <span class="pg">99</span></p></details>
+<details><summary>What did Chiang do on Quemoy, and why is it shrewd?</summary><p>He moved a large portion of his best troops there, so they had to fight if attacked and the US probably had to help. <span class="pg">43</span></p></details>
+<details><summary>What does Schelling say about the US commitment to South Korea in May 1950?</summary><p>Nobody could confidently have guessed what the US would do. A commitment is a prediction, and the other side apparently miscalculated. <span class="pg">53–54</span></p></details>
+<details><summary>Why did the Tonkin reprisal read clearly when the 1965 bombing did not?</summary><p>Tonkin was linked in target and time to a specific attack <span class="pg">145</span>. The February 1965 campaign answered no particular act. <span class="pg">170</span></p></details>
+<details><summary>What is the premium on haste, and what reduced it in the 1960s?</summary><p>The advantage of striking first. Less vulnerable forces (Minuteman, Polaris) made waiting safer. <span class="pg">227, 232–233, 246–247</span></p></details>
+
+<h2 id="gaps">What this sheet does not cover</h2>
+<ul>
+<li>Chapters 5 and 7 appear only through their headline cases (no-cities, arms-race bargaining). There's no detail on intra-war bargaining or the arms-control argument.</li>
+<li>The afterword on the nuclear taboo <span class="pg">287–303</span>. Pick it up with Price.</li>
+<li>The Jervis and Markwica critiques, after Dec 10 and 14.</li>
+<li>Your own seminar notes and what the room argued on Dec 4.</li>
+<li>The reviews and Kaplan's Vietnam claim come from abstracts and excerpts, not full texts.</li>
+</ul>
+
+<footer>
+Schelling pages are printed pages of <i>Arms and Influence</i> (Yale, 1966; 2008 ed.), with the preface in roman numerals. Clodfelter pages are ebook pages of <i>The Limits of Air Power</i> (1989). Pape pages are printed pages of <i>Bombing to Win</i> (1996). Everything here was compiled from the <a href="../../archive/2026-12-03-tonight/">Dec 3 evening</a>, <a href="../../archive/2026-12-04/">Dec 4 morning</a> and <a href="../../archive/2026-12-04-tonight/">Dec 4 evening</a> editions, where the full source notes are. Items marked "ours" are this newsletter's interpretation. The views are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University.
+</footer>
+</div>
+</body>
+</html>
