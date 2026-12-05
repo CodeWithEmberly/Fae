@@ -67,6 +67,8 @@ button{font:inherit;cursor:pointer}
 .step .pg{font-family:var(--sans);font-size:.78rem;color:var(--mute)}
 blockquote{margin:.7rem 0;padding-left:.9rem;border-left:2px solid var(--accent);font-style:italic}
 
+svg .i{font-family:Georgia,serif;font-style:italic;font-size:13px}
+svg .m{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.06em}
 /* svg reveal system */
 [data-show]{opacity:0;transition:opacity .7s ease,transform .9s ease}
 [data-show].on{opacity:1}
@@ -133,6 +135,12 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pl"><path d="M0 10 l46 0 l8 -5 l-8 -3 l-46 0 z M18 5 l10 -14 l6 0 l-5 14z M20 10 l10 12 l6 0 l-5 -12z"/></g>
+<g id="tk"><rect width="34" height="12" rx="3"/><rect x="8" y="-8" width="16" height="9" rx="2"/><rect x="22" y="-6" width="18" height="3"/></g>
+<g id="sh"><path d="M0 0 h64 l-9 13 h-46z"/><rect x="20" y="-12" width="22" height="12"/><rect x="28" y="-22" width="5" height="10"/></g>
+<g id="ct"><rect x="0" y="20" width="14" height="40"/><rect x="16" y="6" width="18" height="54"/><rect x="36" y="30" width="14" height="30"/><rect x="52" y="14" width="20" height="46"/></g>
+</defs></svg>
 <div id="bar" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#">633 <b>Reads</b></a>
@@ -141,7 +149,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 
 <section class="hero">
   <h1>Ten books.<br>One coercion course.</h1>
-  <p class="lede">SAASS 633 told as nine illustrated stories (Woods and Jervis share one). Each takes about five minutes to scroll, then points you back to the exact pages to read for seminar. These are retellings and study aids. They don't replace the books.</p>
+  <p class="lede">SAASS 633 told as nine illustrated stories (Woods and Jervis share one). Brodie, Schelling and Pape run chapter by chapter, about six or seven minutes each. The six books still ahead are short previews, two or three minutes each. Every story points you back to the pages to read for seminar. These are retellings and study aids. They don't replace the books.</p>
   <p class="tag">Stop doomscrolling. Start coercing.</p>
   <p class="by">By 🎯 · The Long Game · December 2026</p>
   <p class="count" id="count"></p>
@@ -158,64 +166,174 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Thursday 3 December · Principles of Coercion</div>
     <h2>Strategy in the Missile Age</h2>
-    <div class="meta">Bernard Brodie · RAND, 1959 · about 5 minutes</div>
+    <div class="meta">Bernard Brodie · RAND, 1959 · chapter by chapter · about 7 minutes</div>
     <p class="thesis">Once both sides can wreck each other, stop planning to win by hitting first. Plan to survive being hit first.</p>
   </div>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
         <g fill="#f3e3b5" opacity=".7"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="18" r="1.2"/><circle cx="210" cy="40" r="1"/><circle cx="300" cy="22" r="1.3"/><circle cx="360" cy="55" r="1"/><circle cx="80" cy="70" r=".8"/></g>
-        <!-- city -->
-        <g fill="#2d3550"><rect x="290" y="190" width="16" height="50"/><rect x="308" y="170" width="20" height="70"/><rect x="330" y="200" width="14" height="40"/><rect x="346" y="180" width="22" height="60"/><rect x="370" y="205" width="20" height="35"/></g>
-        <g fill="#f0c36a" opacity=".6"><rect x="312" y="180" width="3" height="3"/><rect x="320" y="195" width="3" height="3"/><rect x="350" y="190" width="3" height="3"/><rect x="358" y="210" width="3" height="3"/></g>
         <rect x="0" y="240" width="400" height="60" fill="#1e1a14"/>
-        <!-- runway -->
-        <rect x="20" y="246" width="230" height="10" fill="#2e2a22"/>
-        <g data-show="3 4"><g fill="#9aa3b5"><path d="M50 240 l30 0 l6 -4 l-6 -2 l-30 0 z"/><path d="M62 236 l6 -10 l4 0 l-3 10z"/><path d="M110 240 l30 0 l6 -4 l-6 -2 l-30 0 z"/><path d="M122 236 l6 -10 l4 0 l-3 10z"/><path d="M170 240 l30 0 l6 -4 l-6 -2 l-30 0 z"/><path d="M182 236 l6 -10 l4 0 l-3 10z"/></g></g>
-        <!-- step1: bombers aloft -->
-        <g data-show="1" class="fly"><g fill="#c9d1e0"><path d="M60 90 l46 0 l8 -5 l-8 -3 l-46 0 z"/><path d="M78 85 l10 -14 l6 0 l-5 14z"/><path d="M80 90 l10 12 l6 0 l-5 -12z"/><path d="M130 120 l46 0 l8 -5 l-8 -3 l-46 0 z"/><path d="M148 115 l10 -14 l6 0 l-5 14z"/><path d="M150 120 l10 12 l6 0 l-5 -12z"/></g>
-          <text x="60" y="160" fill="#e0b35a" font-family="Georgia" font-style="italic" font-size="13">Douhet: the bomber will win it</text></g>
-        <!-- step2: H-bomb flash -->
-        <g data-show="2"><circle cx="330" cy="170" r="70" fill="#ffd27a" opacity=".25" class="pulse"/><circle cx="330" cy="170" r="36" fill="#fff1c9" opacity=".55"/>
-          <text x="200" y="60" fill="#ffe3a6" font-family="Georgia" font-style="italic" font-size="13">One bomb, one city.</text><text x="200" y="78" fill="#ffe3a6" font-family="Georgia" font-style="italic" font-size="13">Target lists stop mattering.</text></g>
-        <!-- step3: incoming missiles -->
-        <g data-show="3"><path class="arc" data-show="3" d="M400 40 Q 260 10 160 232" stroke="#ff6a5a" stroke-width="2" fill="none" stroke-dasharray="300"/><path class="arc" data-show="3" d="M400 70 Q 220 30 95 232" stroke="#ff6a5a" stroke-width="2" fill="none" stroke-dasharray="300"/>
-          <text x="20" y="40" fill="#ff8a7a" font-family="Georgia" font-style="italic" font-size="13">Surprise attack: catch the bombers on the ground</text></g>
-        <!-- step4: shelters, sub, civil shelter -->
-        <g data-show="4" class="rise"><path d="M44 242 a22 18 0 0 1 48 0z" fill="#5d6a7e"/><path d="M104 242 a22 18 0 0 1 48 0z" fill="#5d6a7e"/><path d="M164 242 a22 18 0 0 1 48 0z" fill="#5d6a7e"/>
-          <rect x="0" y="262" width="400" height="38" fill="#14304a"/><g class="bob"><path d="M250 282 l70 0 q10 0 10 -5 q0 -5 -10 -5 l-70 0 q-8 0 -8 5 q0 5 8 5z" fill="#0b1520"/><rect x="282" y="266" width="10" height="7" fill="#0b1520"/></g>
-          <rect x="300" y="240" width="40" height="14" fill="#3a3326"/><text x="296" y="236" fill="#e0b35a" font-family="system-ui" font-size="8">FALLOUT SHELTER</text>
-          <text x="20" y="40" fill="#e0b35a" font-family="Georgia" font-style="italic" font-size="13">Protect the force that hits back.</text></g>
+
+        <!-- 1: principles card -->
+        <g data-show="1" class="rise">
+          <g transform="rotate(-4 150 130)"><rect x="60" y="70" width="180" height="120" rx="4" fill="#f3ead2"/><text x="74" y="94" class="m" fill="#3a2f1c">PRINCIPLES OF WAR</text><g class="i" fill="#3a2f1c"><text x="74" y="118">1. Mass</text><text x="74" y="138">2. Surprise</text><text x="74" y="158">3. The offensive</text><text x="74" y="178">4. …</text></g></g>
+          <text x="262" y="130" class="i" fill="#ff8a7a" font-size="20">"and for</text><text x="262" y="154" class="i" fill="#ff8a7a" font-size="20">what?"</text>
+          <text x="262" y="176" class="m" fill="#f3e3b5">HAIG, OCTOBER 1918</text>
+        </g>
+
+        <!-- 2: Douhet's arithmetic -->
+        <g data-show="2">
+          <g fill="#c9d1e0"><use href="#pl" transform="translate(30 40) scale(.45)"/><use href="#pl" transform="translate(70 52) scale(.45)"/><use href="#pl" transform="translate(110 40) scale(.45)"/><use href="#pl" transform="translate(150 52) scale(.45)"/><use href="#pl" transform="translate(190 40) scale(.45)"/></g>
+          <rect x="60" y="90" width="230" height="140" fill="none" stroke="#7d87a3" stroke-width="1.5"/>
+          <g stroke="#3d4663" stroke-width=".6"><path d="M60 125 h230 M60 160 h230 M60 195 h230 M106 90 v140 M152 90 v140 M198 90 v140 M244 90 v140"/></g>
+          <rect x="160" y="146" width="20" height="20" fill="#ff6a5a"/>
+          <text x="300" y="150" class="m" fill="#ff8a7a">500 TONS</text><text x="300" y="164" class="m" fill="#ff8a7a">≈ 2 SQ MI</text>
+          <text x="60" y="84" class="m" fill="#f3e3b5">A LARGE CITY</text>
+          <text x="60" y="262" class="i" fill="#e0b35a">Douhet never showed his work.</text>
+        </g>
+
+        <!-- 3: oil -->
+        <g data-show="3">
+          <g fill="#55607a"><rect x="40" y="170" width="40" height="70"/><rect x="88" y="150" width="30" height="90"/><circle cx="150" cy="212" r="28"/><rect x="100" y="110" width="8" height="40"/></g>
+          <rect x="230" y="70" width="46" height="170" fill="#e0b35a"/><text x="222" y="62" class="m" fill="#f3e3b5">662,000 T/MO</text>
+          <rect x="310" y="219" width="46" height="21" fill="#ff6a5a"/><text x="304" y="211" class="m" fill="#ff8a7a">80,000</text>
+          <text x="226" y="258" class="m" fill="#f3e3b5">AVERAGE</text><text x="302" y="258" class="m" fill="#f3e3b5">MARCH 1945</text>
+          <text x="30" y="60" class="i" fill="#e0b35a">German oil output</text>
+        </g>
+
+        <!-- 4: Mike -->
+        <g data-show="4">
+          <circle cx="160" cy="150" r="88" fill="#ffd27a" opacity=".22" class="pulse"/><circle cx="160" cy="150" r="88" fill="none" stroke="#ffd27a" stroke-width="1.5"/>
+          <text x="104" y="146" class="m" fill="#ffe3a6">"MIKE," 1952</text><text x="92" y="162" class="m" fill="#ffe3a6">FIREBALL ≈ 3.5 MILES</text>
+          <circle cx="330" cy="150" r="4.2" fill="#ffd27a"/><text x="286" y="176" class="m" fill="#ffe3a6">NAGASAKI-SIZE</text><text x="300" y="190" class="m" fill="#ffe3a6">1/6 MILE</text>
+          <text x="30" y="272" class="i" fill="#e0b35a">The island of Elugelab disappeared.</text>
+        </g>
+
+        <!-- 5: shelters -->
+        <g data-show="5">
+          <rect x="20" y="246" width="230" height="10" fill="#2e2a22"/>
+          <g fill="#9aa3b5"><use href="#pl" transform="translate(40 232) scale(.6)"/><use href="#pl" transform="translate(110 232) scale(.6)"/><use href="#pl" transform="translate(180 232) scale(.6)"/></g>
+          <path d="M30 242 a30 24 0 0 1 60 0z M100 242 a30 24 0 0 1 60 0z M170 242 a30 24 0 0 1 60 0z" fill="#5d6a7e" opacity=".85"/>
+          <circle cx="300" cy="200" r="110" fill="none" stroke="#ff6a5a" stroke-dasharray="5 5"/><text x="278" y="82" class="m" fill="#ff8a7a">7 MILES</text>
+          <text x="20" y="50" class="i" fill="#e0b35a">Tirpitz: a battleship has three jobs.</text><text x="20" y="68" class="i" fill="#e0b35a">Stay afloat, stay afloat, stay afloat.</text>
+        </g>
+
+        <!-- 6: Dulles -->
+        <g data-show="6">
+          <path d="M70 240 v-50 h50 v50z" fill="#3a3326"/><circle cx="95" cy="160" r="14" fill="#c9d1e0"/><rect x="82" y="174" width="26" height="20" fill="#c9d1e0"/>
+          <path d="M130 90 h220 v64 h-190 l-22 18 l6 -18 h-14z" fill="#f3ead2"/>
+          <text x="140" y="112" class="i" fill="#3a2f1c" font-size="12">"…at places and with means</text><text x="140" y="130" class="i" fill="#3a2f1c" font-size="12">of its own choosing."</text>
+          <path d="M138 121 h200" stroke="#c0392b" stroke-width="2"/>
+          <text x="140" y="148" class="m" fill="#7a2a1f">12 JAN 1954 · RETRACTED IN MONTHS</text>
+          <path d="M200 232 l40 -16 l40 -10 l40 -20 l40 -14" stroke="#e0b35a" stroke-width="3" fill="none"/><text x="150" y="262" class="m" fill="#e0b35a">THE BUDGET KEPT FOLLOWING THE SPEECH</text>
+        </g>
+
+        <!-- 7: 4 percent -->
+        <g data-show="7">
+          <g fill="#6f7890"><g id="br-ground"></g></g>
+          <g fill="#e0b35a" class="fly on"><use href="#pl" transform="translate(150 70) scale(.8)"/></g>
+          <rect x="20" y="246" width="360" height="8" fill="#2e2a22"/>
+          <text x="20" y="140" class="i" fill="#e0b35a">One bomber in twenty-five, aloft.</text>
+          <text x="20" y="286" class="m" fill="#f3e3b5">SYMINGTON COMMITTEE HEARINGS, 1956</text>
+        </g>
+
+        <!-- 8: Korea -->
+        <g data-show="8">
+          <path d="M150 50 q40 -10 60 20 q20 30 10 60 q30 40 0 80 q-20 30 -50 20 q-20 -30 -10 -60 q-30 -40 -20 -80z" fill="#3b4a66"/>
+          <path d="M120 142 h150" stroke="#ff8a7a" stroke-width="2" stroke-dasharray="6 4"/><text x="276" y="146" class="m" fill="#ff8a7a">38TH PARALLEL</text>
+          <rect x="296" y="60" width="74" height="54" rx="4" fill="none" stroke="#e0b35a"/><ellipse cx="333" cy="84" rx="20" ry="9" fill="#e0b35a"/><text x="308" y="108" class="m" fill="#e0b35a">UNUSED</text>
+          <text x="20" y="272" class="i" fill="#e0b35a">Wise, but "blundered into for the wrong reasons."</text>
+        </g>
+
+        <!-- 9: budget -->
+        <g data-show="9">
+          <rect x="90" y="181" width="60" height="59" fill="#e0b35a"/><text x="96" y="172" class="i" fill="#f3e3b5" font-size="16">14%</text><text x="92" y="258" class="m" fill="#f3e3b5">KOREA PEAK</text>
+          <rect x="230" y="72" width="60" height="168" fill="#7d87a3"/><text x="236" y="62" class="i" fill="#f3e3b5" font-size="16">40%</text><text x="222" y="258" class="m" fill="#f3e3b5">WORLD WAR II</text>
+          <text x="60" y="36" class="m" fill="#e0b35a">SHARE OF NATIONAL OUTPUT SPENT ON THE WAR</text>
+          <text x="60" y="284" class="i" fill="#ff8a7a">"We can't afford it": "simply not true."</text>
+        </g>
+
+        <!-- 10: two missiles -->
+        <g data-show="10" class="rise">
+          <path d="M260 60 v180" stroke="#ff8a7a" stroke-dasharray="6 5"/><text x="266" y="72" class="m" fill="#ff8a7a">SOVIET BORDER</text>
+          <rect x="60" y="240" width="30" height="46" fill="#3a3326"/><path d="M70 284 v-34 l5 -8 l5 8 v34z" fill="#c9d1e0"/><text x="30" y="232" class="m" fill="#e0b35a">BURIED, DEEP AT HOME</text><text x="30" y="218" class="i" fill="#e0b35a">reads as a guard</text>
+          <path d="M224 240 v-44 l6 -10 l6 10 v44z" fill="#ff8a7a"/><text x="130" y="170" class="i" fill="#ff8a7a">reads as a starting gun</text><text x="150" y="186" class="m" fill="#ff8a7a">EXPOSED, NEXT DOOR</text>
+          <text x="30" y="110" class="i" fill="#f3e3b5">Force works best "when it is known</text><text x="30" y="128" class="i" fill="#f3e3b5">to exist but is not brandished."</text>
+        </g>
       </svg>
       <div class="caption">RAND R-335 · 1959</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>Keep Clausewitz, correct Douhet</h3>
-        <p>Brodie keeps one rule from Clausewitz: policy controls operations, never the reverse. He says Foch and Douhet lost that rule entirely. From Douhet, the Italian prophet of bombing, he takes a warning. Douhet reasoned well from bad facts and overrated what a ton of bombs could do.</p>
-        <p class="pg">Read: ch. 2, "dominance of the aim over the action," p. 37 · Douhet's arithmetic, ch. 3, pp. 73, 88–90</p></div>
-      <div class="step" data-step="2"><h3>The H-bomb fixes Douhet's math</h3>
-        <p>One big bomb over a city erases its industry, so choosing which factories to hit stops mattering. In total war, Douhet's arithmetic is finally right. The bomb also creates a new danger: whoever strikes first gains a huge edge, which gives both sides a reason to shoot.</p>
-        <p class="pg">Read: ch. 5, pp. 147–156 (skim)</p></div>
-      <div class="step" data-step="3"><h3>The 4 percent problem</h3>
-        <p>America had ruled out preventive war, so it couldn't count on landing the first blow. Deterrence had to work every time. Yet a surprise attack could catch SAC's bombers parked on the runway.</p>
-        <div class="widget" data-widget="airborne">
-          <div class="row"><button class="chip" data-v="33" aria-pressed="true">What the public assumed</button><button class="chip" data-v="4" aria-pressed="false">What 1956 Senate hearings showed</button></div>
-          <div class="meter"><i style="width:33%"></i></div>
-          <div class="out">About a third of SAC's bombers airborne at any time.</div>
+      <div class="step" data-step="1"><h3>Chapters 1–2 · Victory, definition sold separately</h3>
+        <p>Brodie puts the "principles of war" (mass, surprise, the offensive) on trial. He keeps them, but says soldiers boiled the great theorists down to slogans and threw away the reasons. France entered the First World War with two machine guns per battalion to Germany's six because Foch's school taught that will beats firepower.</p>
+        <p>His exhibit is Haig. In 1916 Haig feared peace talks. In October 1918 he recommended much the same terms and asked why spend more British lives, "and for what?" The generals fought four years for victory and never said what victory was for.</p>
+        <p class="pg">Read: maxims pp. 21–27 · Foch p. 48 · Clausewitz's question, "what is to be attained by and in war?", p. 53 · Haig pp. 62–63</p></div>
+
+      <div class="step" data-step="2"><h3>Chapter 3 · Douhet's math was off by one bomb</h3>
+        <p>Douhet's "unit of bombardment" was ten planes with two tons each, enough, he said, to destroy everything in a circle 500 meters across. He claimed 500 tons could destroy a large city. Brodie does the sum Douhet skipped: about two square miles, a minor slice of any big city.</p>
+        <p>World War II proved Douhet wrong on almost every point. Then the nuclear bomb rescued him from his gravest error, and Brodie calls his framework "peculiarly pertinent" to general war in the nuclear age.</p>
+        <p class="pg">Read: pp. 73, 85, 88–92, 101, 106</p></div>
+
+      <div class="step" data-step="3"><h3>Chapter 4 · A crude awakening, six months late</h3>
+        <p>Before May 1944, about 1 percent of the bombs dropped on Germany went at oil. More than half went at cities. Then the Americans hit the synthetic fuel plants, which couldn't be moved or hidden.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="100" data-msg="662,000 tons a month, the average before the oil campaign." aria-pressed="true">Before</button><button class="chip" data-v="12" data-msg="80,000 tons, 12 percent of the old level. German pilots went into combat with 40 to 45 flying hours." aria-pressed="false">March 1945</button></div>
+          <div class="meter"><i style="width:100%"></i></div>
+          <div class="out">662,000 tons a month, the average before the oil campaign.</div>
         </div>
+        <p>Even so, Brodie calls victory by bombing alone "neither proved nor provable." The lesson he keeps: knocking out one essential industry beat spreading pain across cities.</p>
+        <p class="pg">Read: pp. 113–114, 127, 132</p></div>
+
+      <div class="step" data-step="4"><h3>Chapter 5 · The hydrogen bomb has no back to break</h3>
+        <p>The 1952 "Mike" test erased an island and left a crater over a mile across. Its fireball was about three and a half miles wide, against a sixth of a mile for a Nagasaki-sized bomb. One such weapon over a city ends the argument about which factories to hit.</p>
+        <p>Britain's 1954 White Paper imagined "broken-backed" war, a long slog after the first exchange. London dropped the idea within a year. Brodie says it kept muddling American planning anyway.</p>
+        <p class="pg">Read: pp. 147–156 (skim) · pp. 164–172</p></div>
+
+      <div class="step" data-step="5"><h3>Chapter 6 · The best defense is a good shelter</h3>
+        <p>The pre-war Navy's rule was never to sacrifice offensive armament for defensive, so its ships met Pearl Harbor with few antiaircraft guns. Brodie sees the same reflex in SAC. Airmen feared a "Maginot Line mentality" and preferred "relying upon initiative rather than concrete."</p>
+        <p>One Soviet megaton bomb could wreck every parked plane within seven miles. Shelters change the math, and a secure SAC also frees the President: an insecure one makes him "trigger-happy."</p>
+        <p class="pg">Read: pp. 185, 203, 217–220</p></div>
+
+      <div class="step" data-step="6"><h3>Chapter 7 · The speech was retracted. The budget wasn't.</h3>
+        <p>Dulles announced massive retaliation on January 12, 1954. Within months his clarifications amounted virtually to a retraction, yet defense programs followed the original speech for years.</p>
         <blockquote>"Where our interests are not vital, how can a general threat of this kind be believed?"</blockquote>
-        <p class="pg">Read: ch. 7 on massive retaliation, pp. 248–263, quote p. 255 · ch. 8 on deterrence, pp. 271–285</p></div>
-      <div class="step" data-step="4"><h3>Three things to buy, one thing to avoid</h3>
-        <p><b>Protect the retaliatory force</b>: shelters now, missile submarines and mobile missiles later. <b>Build forces for limited war</b>, so no President has to choose between losing locally and total war. <b>Build fallout shelters</b> for civilians.</p>
-        <p>The caution is <b>stability</b>. Don't make the enemy fear our over-readiness to react, because a frightened enemy may decide to shoot first.</p>
-        <p class="pg">Read: ch. 11, pp. 390–409 · principles pp. 394–397 · stability pp. 397–398</p></div>
+        <p>It was not believed in 1950, Brodie notes. He predicts a President given the choice will almost surely fight a limited war, and that planners who built only for the big one will be caught short.</p>
+        <p class="pg">Read: pp. 248–263 · quote p. 255 · prediction p. 259</p></div>
+
+      <div class="step" data-step="7"><h3>Chapter 8 · Sky-high expectations, four percent in the sky</h3>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="33" data-msg="About a third of SAC’s bombers airborne at any time." aria-pressed="true">What the public assumed</button><button class="chip" data-v="4" data-msg="About 4 percent. The Air Force hoped to reach about 6 in a couple of years." aria-pressed="false">What the 1956 hearings showed</button></div>
+          <div class="meter"><i style="width:33%"></i></div>
+          <div class="out">About a third of SAC’s bombers airborne at any time.</div>
+        </div>
+        <p>"Deterrence per se does not depend on superiority," and each extra bit of threatened damage buys less. But Brodie is no minimalist: it may take a large force to guarantee even a modest retaliation, because what counts is how much survives the first blow.</p>
+        <p class="pg">Read: pp. 271–285 · curve pp. 274–276 · minimum deterrence p. 277 · Schelling quoted, p. 303</p></div>
+
+      <div class="step" data-step="8"><h3>Chapter 9 · Means well, ends modestly</h3>
+        <p>Korea is the test of limited war. The United States held nearly a monopoly on atomic bombs and didn't use them. Brodie calls that wise but "blundered into for the wrong reasons," such as officers believing atomic bombs were useless against bridges.</p>
+        <p>His "cardinal error" in Korea isn't restraint. It's halting the offensive when the Communists offered to talk, which let the talks drag on. Limited war means limiting objectives too, and the public's sourness on it produced the Dulles speech.</p>
+        <p class="pg">Read: pp. 305–320 · MacArthur p. 315 · the cardinal error p. 318 · p. 330</p></div>
+
+      <div class="step" data-step="9"><h3>Chapter 10 · We can't afford it (translation: we won't tax for it)</h3>
+        <p>The administration said America couldn't afford more Koreas. Brodie calls that "simply not true." At its peak Korea took about 14 percent of national output. World War II took 40. The defense budget fell anyway, from $53 billion in Korea's last year to $42 billion in fiscal 1955.</p>
+        <p>He admires systems analysis but says its models rest on estimates never tested in war. And when missiles needed money, the services paid by cutting forces for limited war.</p>
+        <p class="pg">Read: pp. 366, 371, 384–389</p></div>
+
+      <div class="step" data-step="10"><h3>Chapter 11 · Speak softly and carry a buried stick</h3>
+        <p>Three things to buy: <b>protect the retaliatory force</b>, <b>build forces for limited war</b>, <b>build fallout shelters</b>. Studies he cites put protecting the bombers at about ten percent of what the country already spent on them.</p>
+        <p>Then the caution, <b>stability</b>. An ICBM deep at home and a missile parked on the Soviet border send different messages. The exposed one announces it's meant to strike first, since it wouldn't survive to strike second. Brodie mocks the urge to pre-empt as "We must, therefore we can."</p>
+        <p class="pg">Read: pp. 390–409 · principles pp. 394–397 · stability pp. 397–401 · how to stop a total war, p. 404</p></div>
     </div>
   </div>
   <div class="coda">
     <div class="card"><h4>Carry to seminar</h4><p><b>Credibility</b> is Brodie's lasting gift: a threat your own government would never carry out is a bluff with a budget line. He tells you how to stop an enemy from acting. He says much less about making an enemy act, and that is Schelling's job.</p></div>
     <div class="card"><h4>Recall</h4>
-      <details><summary>Why does Brodie say deterrence doesn't depend on superiority?</summary><p>Past a certain point, more weapons buy diminishing returns. What deters is a force that survives to hit back, not a bigger one (ch. 8, pp. 274–276).</p></details>
-      <details><summary>What does Brodie admit limited wars can achieve?</summary><p>Little more than keeping the world from getting worse (ch. 11, his last page).</p></details>
+      <details><summary>What question did the "principles of war" leave off the card?</summary><p>Clausewitz's: "what is to be attained by and in war?" (p. 53).</p></details>
+      <details><summary>How did the nuclear bomb change the verdict on Douhet?</summary><p>World War II proved him wrong on nearly every point; the bomb fixed his arithmetic, so his framework fits general nuclear war (pp. 73, 101, 106).</p></details>
+      <details><summary>Why does Brodie say deterrence doesn't depend on superiority, yet reject minimum deterrence?</summary><p>More weapons buy diminishing returns, but it may take a large force to guarantee that enough survives a first blow to retaliate (pp. 274–277).</p></details>
+      <details><summary>What was the "cardinal error" in Korea?</summary><p>Halting the offensive when the Communists offered to talk. Brodie blames political leadership, not the decision to keep the war limited (p. 318).</p></details>
+      <details><summary>Why does where a missile sits matter?</summary><p>Placement is communication. An unprotected missile near the enemy can only be meant for a first strike, which makes the enemy more likely to shoot first (ch. 11).</p></details>
     </div>
     <button class="mark" data-mark="brodie" aria-pressed="false">Mark as finished</button>
   </div>
@@ -226,69 +344,143 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Friday 4 December · Rational Choice and Risk</div>
     <h2>Arms and Influence</h2>
-    <div class="meta">Thomas C. Schelling · Yale, 1966 (preface signed November 1965) · about 5 minutes</div>
+    <div class="meta">Thomas C. Schelling · Yale, 1966 · chapter by chapter · about 6 minutes</div>
     <p class="thesis">Force is most useful as bargaining power, the threat of pain held in reserve. A threat works when the other side believes it.</p>
   </div>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <path d="M0 230 L250 230 L262 300 L0 300z" fill="#b98b5c"/>
-        <path d="M330 230 L400 230 L400 300 L318 300z" fill="#b98b5c"/>
-        <path d="M250 230 L262 300 L318 300 L330 230z" fill="#7a5233" opacity=".25"/>
-        <text x="270" y="290" fill="#7a5233" font-family="Georgia" font-style="italic" font-size="11">the edge</text>
-        <!-- figures (movable) -->
-        <g id="sch-figs">
-          <g fill="none" stroke="#3a2516" stroke-width="3" stroke-linecap="round">
-            <circle cx="120" cy="178" r="8" fill="#3a2516"/><path d="M120 186 v24 M120 210 l-8 18 M120 210 l8 18 M120 194 l-10 10 M120 194 l12 6"/>
-            <circle cx="170" cy="178" r="8" fill="#8c3b22" stroke="#8c3b22"/><path d="M170 186 v24 M170 210 l-8 18 M170 210 l8 18 M170 194 l-12 6 M170 194 l10 10" stroke="#8c3b22"/>
-          </g>
-          <path d="M132 200 Q145 215 158 200" stroke="#5a3b22" stroke-width="2" fill="none" data-show="4" class=""/>
+        <!-- 1: Vera Cruz -->
+        <g data-show="1">
+          <rect x="0" y="230" width="400" height="70" fill="#b98b5c"/>
+          <path d="M250 230 v-40 h12 v-10 h12 v10 h30 v-10 h12 v10 h30 v-10 h12 v10 h12 v40z" fill="#e9d3ad" stroke="#3a2516" stroke-width="2"/><rect x="304" y="204" width="16" height="26" fill="#3a2516"/>
+          <g fill="#3a2516"><circle cx="70" cy="218" r="10"/><rect x="66" y="196" width="60" height="9" rx="3" transform="rotate(-14 66 200)"/><circle cx="130" cy="218" r="10"/><rect x="126" y="196" width="60" height="9" rx="3" transform="rotate(-14 126 200)"/></g>
+          <path d="M186 180 Q220 130 260 176" stroke="#8c3b22" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <text x="20" y="56" class="i" fill="#5a3b22" font-size="14">Vera Cruz, 1847. Mexico City never</text><text x="20" y="74" class="i" fill="#5a3b22" font-size="14">had to be told what could happen to it.</text>
         </g>
-        <!-- step1: hostage house + club -->
-        <g data-show="1"><path d="M30 230 v-26 l18 -14 l18 14 v26z" fill="#e9d3ad" stroke="#3a2516" stroke-width="2"/><rect x="42" y="212" width="10" height="18" fill="#3a2516"/>
-          <path d="M108 196 l-14 -26" stroke="#3a2516" stroke-width="5" stroke-linecap="round"/>
-          <text x="20" y="60" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">The bomb you don't drop</text><text x="20" y="78" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">does the talking.</text></g>
-        <!-- step2: line vs push -->
-        <g data-show="2"><path d="M145 236 v-90" stroke="#8c3b22" stroke-width="3" stroke-dasharray="6 5"/><text x="60" y="130" fill="#5a3b22" font-family="Georgia" font-size="12">Deterrence:</text><text x="60" y="146" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="12">"don't cross"</text>
-          <path d="M200 160 h60 m-10 -8 l10 8 l-10 8" stroke="#8c3b22" stroke-width="3" fill="none"/><text x="200" y="130" fill="#5a3b22" font-family="Georgia" font-size="12">Compellence:</text><text x="200" y="146" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="12">"move, and keep moving"</text></g>
-        <!-- step3: burning bridge -->
-        <g data-show="3"><path d="M0 222 h70" stroke="#6b4426" stroke-width="5"/><path d="M8 222 v8 M24 222 v8 M40 222 v8 M56 222 v8" stroke="#6b4426" stroke-width="3"/>
-          <g class="pulse on"><path d="M20 218 q6 -18 12 0 q4 -12 10 0 q6 -20 12 0z" fill="#e8743b"/></g>
-          <text x="20" y="60" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">Commitment: burn the bridge</text><text x="20" y="78" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">so retreat isn't an option.</text></g>
-        <!-- step4 -->
-        <g data-show="4"><text x="20" y="60" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">Roped together near the edge,</text><text x="20" y="78" fill="#5a3b22" font-family="Georgia" font-style="italic" font-size="14">nobody fully controls the fall.</text>
-          <text x="20" y="110" fill="#8c3b22" font-family="ui-monospace,monospace" font-size="12" id="sch-risk">CHANCE OF A SLIP: 2%</text></g>
+
+        <!-- 2: Cuba quarantine -->
+        <g data-show="2">
+          <rect x="0" y="200" width="400" height="100" fill="#7fa3b5"/>
+          <path d="M300 190 q30 -18 60 -6 q24 8 30 26 h-100z" fill="#8a9a5c"/><text x="318" y="182" class="m" fill="#3a2516">CUBA</text>
+          <g fill="#3a2516"><use href="#sh" transform="translate(200 196)"/><use href="#sh" transform="translate(214 232)"/><use href="#sh" transform="translate(196 266)"/></g>
+          <g fill="#8c3b22"><use href="#sh" transform="translate(40 226)"/></g>
+          <path d="M106 222 q30 -30 -10 -44 l-40 0 m10 -8 l-10 8 l10 8" stroke="#8c3b22" stroke-width="2.5" fill="none"/>
+          <text x="20" y="50" class="i" fill="#5a3b22" font-size="14">A quarantine can't remove a missile.</text><text x="20" y="68" class="i" fill="#5a3b22" font-size="14">It can wait.</text>
+          <text x="20" y="100" class="m" fill="#8c3b22">THE "LAST CLEAR CHANCE" TO TURN ASIDE: MOSCOW'S</text>
+        </g>
+
+        <!-- 3: the brink -->
+        <g data-show="3">
+          <path d="M0 230 L250 230 L262 300 L0 300z" fill="#b98b5c"/><path d="M330 230 L400 230 L400 300 L318 300z" fill="#b98b5c"/>
+          <text x="270" y="290" class="i" fill="#7a5233" font-size="11">the edge</text>
+          <g id="sch-figs">
+            <g fill="none" stroke="#3a2516" stroke-width="3" stroke-linecap="round">
+              <circle cx="120" cy="178" r="8" fill="#3a2516"/><path d="M120 186 v24 M120 210 l-8 18 M120 210 l8 18 M120 194 l-10 10 M120 194 l12 6"/>
+              <circle cx="170" cy="178" r="8" fill="#8c3b22" stroke="#8c3b22"/><path d="M170 186 v24 M170 210 l-8 18 M170 210 l8 18 M170 194 l-12 6 M170 194 l10 10" stroke="#8c3b22"/>
+            </g>
+            <path d="M132 200 Q145 215 158 200" stroke="#5a3b22" stroke-width="2" fill="none"/>
+          </g>
+          <text x="20" y="56" class="i" fill="#5a3b22" font-size="14">Roped together near the edge,</text><text x="20" y="74" class="i" fill="#5a3b22" font-size="14">nobody fully controls the fall.</text>
+          <text x="20" y="106" fill="#8c3b22" font-family="ui-monospace,monospace" font-size="12" id="sch-risk">CHANCE OF A SLIP: 2%</text>
+        </g>
+
+        <!-- 4: Tonkin -->
+        <g data-show="4">
+          <rect x="0" y="210" width="400" height="90" fill="#7fa3b5"/>
+          <g fill="#3a2516" class="fly on"><use href="#pl" transform="translate(60 70) scale(.7)"/><use href="#pl" transform="translate(130 100) scale(.7)"/><use href="#pl" transform="translate(40 120) scale(.7)"/></g>
+          <g fill="#8c3b22"><path d="M250 214 h30 l-5 8 h-20z M300 228 h30 l-5 8 h-20z M340 210 h30 l-5 8 h-20z"/></g>
+          <text x="20" y="40" class="i" fill="#5a3b22" font-size="14">"…diplomacy was carried out principally</text><text x="20" y="58" class="i" fill="#5a3b22" font-size="14">by pilots, not speechwriters."</text>
+          <text x="236" y="262" class="m" fill="#3a2516">BOATS ANSWERED BOATS</text>
+        </g>
+
+        <!-- 5: no cities -->
+        <g data-show="5">
+          <rect x="0" y="240" width="400" height="60" fill="#b98b5c"/>
+          <g fill="#5a3b22"><use href="#ct" transform="translate(40 180)"/><use href="#ct" transform="translate(280 180)"/></g>
+          <path d="M30 244 a52 70 0 0 1 104 0 M270 244 a52 70 0 0 1 104 0" fill="none" stroke="#2f7a6a" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <text x="46" y="268" class="m" fill="#2f7a6a">HOSTAGE, ALIVE</text><text x="286" y="268" class="m" fill="#2f7a6a">HOSTAGE, ALIVE</text>
+          <g fill="#3a2516"><rect x="170" y="226" width="10" height="14"/><rect x="194" y="226" width="10" height="14"/><rect x="218" y="226" width="10" height="14"/></g>
+          <path d="M120 60 Q170 90 176 222 M290 60 Q230 100 222 222" stroke="#8c3b22" stroke-width="2" fill="none"/>
+          <text x="150" y="40" class="i" fill="#5a3b22" font-size="14">Hit forces. Spare cities.</text>
+          <circle cx="200" cy="130" r="20" fill="none" stroke="#5a3b22" stroke-width="2"/><path d="M200 130 v-13 M200 130 l9 5" stroke="#5a3b22" stroke-width="2"/><text x="176" y="166" class="m" fill="#5a3b22">20 MIN</text>
+        </g>
+
+        <!-- 6: 1914 -->
+        <g data-show="6">
+          <rect x="0" y="240" width="400" height="60" fill="#b98b5c"/>
+          <g stroke="#3a2516" stroke-width="3" fill="none"><path d="M20 200 h120 q30 0 60 -40 l70 -90"/><path d="M140 200 h240"/></g>
+          <g stroke="#3a2516" stroke-width="1.5"><path d="M40 194 v12 M70 194 v12 M100 194 v12 M130 194 v12 M180 194 v12 M220 194 v12 M260 194 v12 M300 194 v12 M340 194 v12"/></g>
+          <rect x="40" y="176" width="46" height="22" rx="3" fill="#8c3b22"/><rect x="88" y="182" width="30" height="16" fill="#3a2516"/>
+          <text x="282" y="66" class="m" fill="#3a2516">VS. GERMANY</text><text x="300" y="190" class="m" fill="#3a2516">VS. AUSTRIA</text>
+          <text x="20" y="50" class="i" fill="#5a3b22" font-size="14">Two plans, two timetables,</text><text x="20" y="68" class="i" fill="#5a3b22" font-size="14">and no switching once rolling.</text>
+          <text x="20" y="276" class="i" fill="#3a2516" font-size="16">"When in doubt, wait."</text>
+        </g>
+
+        <!-- 7: keels -->
+        <g data-show="7">
+          <rect x="0" y="190" width="400" height="110" fill="#7fa3b5"/>
+          <g fill="#8c3b22"><use href="#sh" transform="translate(40 200)"/></g><text x="30" y="166" class="m" fill="#8c3b22">ONE EXTRA GERMAN SHIP</text>
+          <g fill="#3a2516"><use href="#sh" transform="translate(220 196)"/><use href="#sh" transform="translate(300 220)"/></g><text x="230" y="162" class="m" fill="#3a2516">TWO BRITISH KEELS</text>
+          <text x="20" y="50" class="i" fill="#5a3b22" font-size="14">Churchill, 1912: hold to your plan and</text><text x="20" y="68" class="i" fill="#5a3b22" font-size="14">we hold to ours. Or two keels to one.</text>
+          <text x="20" y="276" class="m" fill="#3a2516">AN ARMS RACE IS A CONVERSATION</text>
+        </g>
       </svg>
       <div class="caption">Arms and Influence · 1966</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>Brute force vs. the power to hurt</h3>
-        <p>Brute force takes and holds things, and it succeeds when you use it. The power to hurt is the opposite: it works best held in reserve, and once you spend it, it stops buying anything.</p>
-        <blockquote>The power to hurt is bargaining power. To use it is diplomacy: "vicious diplomacy, but diplomacy."</blockquote>
-        <p class="pg">Read: ch. 1, pp. 1–6</p></div>
-      <div class="step" data-step="2"><h3>Deterrence's awkward sibling</h3>
-        <p><b>Deterrence</b> stops someone from starting something. <b>Compellence</b> makes them stop, leave, or hand it over. Schelling coined the word, and warns that compellence is harder because the threatener has to move first and keep moving until the other side gives in.</p>
-        <p class="pg">Read: ch. 2, pp. 69–76</p></div>
-      <div class="step" data-step="3"><h3>Tie your own hands</h3>
-        <p>A threat is hard to believe when carrying it out would hurt you too. One fix is <b>commitment</b>: arrange things so you can't back down. Burn the bridge, and the threat becomes believable because retreat is gone.</p>
-        <p>The course vocabulary is all here: <b>capability</b> (the power to hurt), <b>credibility</b> (they believe you'd use it), <b>communication</b> (they know what you want, and that the pain stops if they comply).</p>
-        <p class="pg">Read: ch. 2 (the load-bearing wall)</p></div>
-      <div class="step" data-step="4"><h3>The threat that leaves something to chance</h3>
-        <p>You don't have to convince the other side you'd coolly choose disaster. You only have to convince them disaster might happen anyway once you both crowd the edge. Drag the slider.</p>
+      <div class="step" data-step="1"><h3>Chapter 1 · Nice capital you've got there</h3>
+        <p>Schelling splits military power in two. <b>Brute force</b> takes things and needs nothing from the enemy. <b>The power to hurt</b> takes nothing, so its only use is to change what the enemy decides.</p>
+        <blockquote>"The power to hurt is bargaining power."</blockquote>
+        <p>In 1847 General Scott shelled Vera Cruz and refused to let civilians leave. A month later the United States traded Mexico City back for everything it wanted. For a century the hurting had to wait behind the winning. Nuclear weapons cut the line: "Victory is no longer a prerequisite for hurting the enemy."</p>
+        <p class="pg">Read: pp. 1–6 · pp. 15–17 · quote p. 22</p></div>
+
+      <div class="step" data-step="2"><h3>Chapter 2 · Commitment issues</h3>
+        <p><b>Deterrence</b> stops someone from starting. <b>Compellence</b> makes them stop, leave or hand it over, and it's harder because the threatener must move first and keep moving. In October 1962 Kennedy chose a quarantine that couldn't remove a missile but could wait, and left Moscow the "last clear chance" to turn aside.</p>
+        <p>Commitment makes a threat believable by removing your own exit. What could seven thousand American troops in West Berlin do? "Bluntly, they can die," in a way that guarantees the fighting can't stop there. Khrushchev played the madman. Schelling's answer for America: "We have to substitute brains and skill for obstinacy or insanity."</p>
+        <p class="pg">Read: pp. 69–76 for the word "compellence" · Khrushchev p. 39 · p. 42</p></div>
+
+      <div class="step" data-step="3"><h3>Chapter 3 · Hold the rope, I might trip</h3>
+        <p>The Russians would have been out of their minds to start a major war on purpose over Cuba. Their threat still had substance, because each side could keep piling up steps until somebody decided the war had already started. Drag the slider.</p>
         <div class="widget" data-widget="brink">
           <label for="brink">How close to the edge?</label>
           <input id="brink" type="range" min="0" max="100" value="0">
           <div class="out" id="brink-out">Safe ground. No pressure on anyone.</div>
         </div>
         <blockquote>"A country can threaten to stumble into a war even if it cannot credibly threaten to invite one."</blockquote>
-        <p class="pg">Read: ch. 3, quote pp. 97–98</p></div>
+        <p>That's why NATO's troops are more than a tripwire. Schelling makes them a minefield where neither side controls which mine goes off. Afterward Khrushchev could say he backed away from the brink of war, not from Kennedy.</p>
+        <p class="pg">Read: pp. 96–98 · minefield p. 106 · p. 112 · pp. 121–122</p></div>
+
+      <div class="step" data-step="4"><h3>Chapter 4 · Say it with pilots</h3>
+        <p>Actions talk. After the Gulf of Tonkin attacks in August 1964, sixty-four Navy aircraft hit five North Vietnamese ports within twelve hours. Boats answered boats, so nobody had to wonder what the strike meant.</p>
+        <p>Schelling calls Tonkin an extreme case; signaling by maneuver is usually clumsier. The bombing that began in February 1965 answered no particular act. He calls it compellence, "new business" for the United States, and warns that two sides can "bleed each other to death, drop by drop," each sure the other will fold first.</p>
+        <p class="pg">Read: pp. 145, 151, 168–172, 183</p></div>
+
+      <div class="step" data-step="5"><h3>Chapter 5 · No cities, please, we're bargaining</h3>
+        <p>At Ann Arbor in June 1962, McNamara said that even in all-out war American forces should hit Soviet forces, not civilians, giving Moscow every reason to spare American cities. Nearly everybody hated it.</p>
+        <p>Schelling pulls two ideas apart. Destroying the enemy's weapons needs superiority. Keeping his cities alive as hostages doesn't, and that half should appeal at least as much to the weaker side. The hard part is stopping: it could take twenty minutes just to notice the other side has quit launching.</p>
+        <p class="pg">Read: pp. 192–197 · p. 220</p></div>
+
+      <div class="step" data-step="6"><h3>Chapter 6 · Haste makes warfare</h3>
+        <p>In 1914 Russia had one mobilization plan aimed at Austria and another aimed at Germany. The railroads were organized differently for each, so the first couldn't become the second once rolling. Speed trapped the Czar.</p>
+        <p>The urge to go first is the worst mischief in military forces. Schelling's fix isn't fewer weapons. A small or insecure force makes its owner jumpy. The fix is forces that can survive and so can afford to wait: Minuteman in hardened silos, Polaris in hidden submarines.</p>
+        <blockquote>"When in doubt, wait."</blockquote>
+        <p class="pg">Read: pp. 227, 231–233, 246–247</p></div>
+
+      <div class="step" data-step="7"><h3>Chapter 7 and afterword · Two keels to one</h3>
+        <p>In 1912 Churchill told Germany that Britain would lay down two keels for every extra German dreadnought. That's bargaining through building programs. Arms races are conversations, and much arms control happens outside the treaty room.</p>
+        <p>Schelling's proof: apart from the test ban, the formal disarmament talks came to little, yet understandings were reached anyway. In the afterword, from his 2005 Nobel lecture, he points to an arrangement nobody admitted. Moscow officially denied a non-nuclear war in Europe was possible, yet spent heavily on non-nuclear forces there. He ranks that the most important East-West arms understanding of the era, with the possible exception of the ABM Treaty.</p>
+        <p class="pg">Read: pp. 266, 270, 279 · afterword pp. 296–297</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>Every author for the next two weeks builds on Schelling or tries to knock him down. Pape says risk strategies fail. Jervis asks whether leaders even perceive threats the way Schelling's cool bargainers would. Schelling wrote the book in 1965, the year the United States began bombing North Vietnam, and in chapter 4 he calls that campaign compellence.</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>The course vocabulary lives here: <b>capability</b> (the power to hurt), <b>credibility</b> (they believe you'd use it), <b>communication</b> (they know what you want, and that the pain stops if they comply). Every author for the next two weeks builds on Schelling or tries to knock him down. Pape says risk strategies fail. Jervis asks whether leaders even perceive threats the way Schelling's cool bargainers would.</p></div>
     <div class="card"><h4>Recall</h4>
-      <details><summary>Why is compellence harder than deterrence?</summary><p>The threatener must act first and keep acting, the target must visibly do something (and lose face), and the demand has to be clear about what counts as compliance (ch. 2).</p></details>
       <details><summary>What's the difference between brute force and coercion?</summary><p>Brute force takes what you want regardless of the enemy's choices. Coercion works through the enemy's choices, by threatening pain held in reserve (ch. 1).</p></details>
+      <details><summary>Why is compellence harder than deterrence?</summary><p>The threatener must act first and keep acting, the target must visibly do something, and the demand has to be clear about what counts as compliance (ch. 2).</p></details>
+      <details><summary>What did the troops in West Berlin do for credibility?</summary><p>They couldn't win, but "Bluntly, they can die," which guaranteed American involvement. That's commitment: removing your own exit (ch. 2).</p></details>
+      <details><summary>Why was Tonkin clear and the 1965 bombing not?</summary><p>Tonkin answered a specific act in kind within hours. The 1965 bombing answered no particular act, so each raid had to be decoded (ch. 4, pp. 145, 170).</p></details>
+      <details><summary>Why isn't "fewer weapons" Schelling's cure for the urge to strike first?</summary><p>Small or vulnerable forces make both sides jumpy. Survivable forces let each side wait (ch. 6, pp. 231–233).</p></details>
     </div>
     <button class="mark" data-mark="schelling" aria-pressed="false">Mark as finished</button>
   </div>
@@ -299,64 +491,164 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Monday 7 December · Rational Choice and Denial</div>
     <h2>Bombing to Win</h2>
-    <div class="meta">Robert A. Pape · Cornell, 1996 · about 5 minutes</div>
+    <div class="meta">Robert A. Pape · Cornell, 1996 · chapter by chapter · about 7 minutes</div>
     <p class="thesis">You get the other side to quit by wrecking its plan for winning, which he calls denial, and almost never by hurting its civilians.</p>
   </div>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
         <g stroke="#55583c" stroke-width=".5"><path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400 M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"/></g>
-        <path d="M150 0 C 170 60, 130 120, 160 180 S 150 260, 170 300" stroke="#c9b37a" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
-        <text x="165" y="20" fill="#c9b37a" font-family="ui-monospace,monospace" font-size="9">FRONT</text>
-        <!-- tanks -->
-        <g id="pape-tanks" fill="#7f8a52"><g transform="translate(60 100)"><rect width="34" height="12" rx="3"/><rect x="8" y="-8" width="16" height="9" rx="2"/><rect x="22" y="-6" width="18" height="3"/></g>
-          <g transform="translate(70 170)"><rect width="34" height="12" rx="3"/><rect x="8" y="-8" width="16" height="9" rx="2"/><rect x="22" y="-6" width="18" height="3"/></g>
-          <g transform="translate(40 230)"><rect width="34" height="12" rx="3"/><rect x="8" y="-8" width="16" height="9" rx="2"/><rect x="22" y="-6" width="18" height="3"/></g></g>
-        <!-- city -->
-        <g fill="#5a5a44"><rect x="280" y="210" width="14" height="40"/><rect x="296" y="196" width="18" height="54"/><rect x="316" y="220" width="14" height="30"/><rect x="332" y="204" width="20" height="46"/></g>
-        <text x="282" y="268" fill="#c9b37a" font-family="ui-monospace,monospace" font-size="9">CITIES</text>
-        <!-- palace -->
-        <g fill="#6f6a4a"><rect x="300" y="70" width="50" height="30"/><path d="M296 70 l29 -20 l29 20z"/></g><text x="300" y="116" fill="#c9b37a" font-family="ui-monospace,monospace" font-size="9">LEADERS</text>
-        <!-- step1 -->
-        <g data-show="1"><text x="190" y="160" fill="#e7dbb0" font-family="Georgia" font-style="italic" font-size="13">Japan 1945, China 1953: quit.</text><text x="190" y="178" fill="#e7dbb0" font-family="Georgia" font-style="italic" font-size="13">Britain 1940, Hanoi 1965–68: didn't.</text><text x="190" y="196" fill="#e7dbb0" font-family="Georgia" font-style="italic" font-size="13">Why?</text></g>
-        <!-- step2 highlights driven by widget -->
-        <g data-show="2 3 4">
+
+        <!-- 1: same bombs -->
+        <g data-show="1">
+          <rect x="30" y="70" width="150" height="130" fill="#1d1e14" opacity=".85"/><rect x="220" y="70" width="150" height="130" fill="#1d1e14" opacity=".85"/>
+          <text x="42" y="92" class="m" fill="#c9b37a">JOHNSON · 1965–68</text><text x="232" y="92" class="m" fill="#c9b37a">NIXON · 1972</text>
+          <g fill="#7f8a52"><use href="#pl" transform="translate(50 116) scale(.6)"/><use href="#pl" transform="translate(240 116) scale(.6)"/></g>
+          <text x="42" y="170" class="i" fill="#e05a4a" font-size="16">Hanoi didn't budge.</text><text x="232" y="170" class="i" fill="#a8e06a" font-size="16">Hanoi came to terms.</text>
+          <text x="30" y="240" class="i" fill="#e7dbb0">Targets "nearly identical in the two periods."</text>
+        </g>
+
+        <!-- 2: the equation -->
+        <g data-show="2">
+          <text x="30" y="70" class="m" fill="#c9b37a">A STATE KEEPS RESISTING WHILE</text>
+          <text x="30" y="110" class="i" fill="#e7dbb0" font-size="17">benefits × odds of getting them</text>
+          <text x="180" y="140" class="i" fill="#a8e06a" font-size="20">&gt;</text>
+          <text x="30" y="170" class="i" fill="#e7dbb0" font-size="17">costs × odds of suffering them</text>
+          <text x="30" y="230" class="m" fill="#c9b37a">TESTED ON 40 CASES. THE THEORY CALLS 37.</text>
+        </g>
+
+        <!-- 3: four strategies -->
+        <g data-show="3">
+          <path d="M150 0 C 170 60, 130 120, 160 180 S 150 260, 170 300" stroke="#c9b37a" stroke-width="3" stroke-dasharray="8 6" fill="none"/><text x="165" y="20" class="m" fill="#c9b37a">FRONT</text>
+          <g fill="#7f8a52"><use href="#tk" transform="translate(60 100)"/><use href="#tk" transform="translate(70 170)"/><use href="#tk" transform="translate(40 230)"/></g>
+          <g fill="#5a5a44"><use href="#ct" transform="translate(280 190)"/></g><text x="282" y="268" class="m" fill="#c9b37a">CITIES</text>
+          <g fill="#6f6a4a"><rect x="300" y="70" width="50" height="30"/><path d="M296 70 l29 -20 l29 20z"/></g><text x="300" y="116" class="m" fill="#c9b37a">LEADERS</text>
           <circle id="pp-punish" cx="316" cy="225" r="46" fill="none" stroke="#e05a4a" stroke-width="2" opacity=".2"/>
           <circle id="pp-decap" cx="325" cy="80" r="40" fill="none" stroke="#e05a4a" stroke-width="2" opacity=".2"/>
           <circle id="pp-deny" cx="80" cy="170" r="80" fill="none" stroke="#a8e06a" stroke-width="2" opacity=".2"/>
-          <g id="pp-risk" opacity=".2" transform="translate(240 150)"><circle r="22" fill="none" stroke="#e05a4a" stroke-width="2"/><path d="M0 0 L12 -12" stroke="#e05a4a" stroke-width="2"/><text x="-14" y="36" fill="#e05a4a" font-family="ui-monospace,monospace" font-size="8">RISK DIAL</text></g>
+          <g id="pp-risk" opacity=".2" transform="translate(240 150)"><circle r="22" fill="none" stroke="#e05a4a" stroke-width="2"/><path d="M0 0 L12 -12" stroke="#e05a4a" stroke-width="2"/><text x="-22" y="36" class="m" fill="#e05a4a">RISK DIAL</text></g>
         </g>
-        <!-- step3: tanks crossed -->
-        <g data-show="3 4"><path d="M55 90 l50 30 M105 90 l-50 30 M65 160 l50 30 M115 160 l-50 30 M35 220 l50 30 M85 220 l-50 30" stroke="#a8e06a" stroke-width="3"/></g>
-        <g data-show="4"><rect x="180" y="20" width="210" height="44" fill="#1d1e14" opacity=".9"/><text x="190" y="38" fill="#e7dbb0" font-family="Georgia" font-style="italic" font-size="11">"Coercion is no easier, only sometimes</text><text x="190" y="54" fill="#e7dbb0" font-family="Georgia" font-style="italic" font-size="11">cheaper, and never much cheaper…"</text></g>
+
+        <!-- 4: Japan -->
+        <g data-show="4">
+          <path d="M150 230 q-20 -50 20 -90 q30 -30 50 -70 q20 10 10 40 q-10 40 -30 70 q-10 40 -50 50z" fill="#55583c"/>
+          <g fill="#c9b37a"><use href="#sh" transform="translate(40 150) scale(.6)"/><use href="#sh" transform="translate(70 230) scale(.6)"/><use href="#sh" transform="translate(250 220) scale(.6)"/><use href="#sh" transform="translate(300 170) scale(.6)"/></g>
+          <text x="30" y="140" class="m" fill="#c9b37a">BLOCKADE</text>
+          <g class="pulse on"><path d="M196 132 q5 -16 10 0 q4 -10 8 0z" fill="#e8743b"/></g><text x="222" y="130" class="m" fill="#e8743b">TOKYO, 9 MARCH</text>
+          <path d="M60 40 l70 40 m-14 -2 l14 2 l-6 -13" stroke="#e05a4a" stroke-width="3" fill="none"/><text x="30" y="30" class="m" fill="#e05a4a">9 AUGUST: SOVIETS HIT THE KWANTUNG ARMY</text>
+          <text x="30" y="282" class="i" fill="#e7dbb0">"How can we repel the invaders?"</text>
+        </g>
+
+        <!-- 5: Korea -->
+        <g data-show="5">
+          <path d="M170 30 q40 -10 60 20 q20 30 10 60 q30 40 0 80 q-20 30 -50 20 q-20 -30 -10 -60 q-30 -40 -20 -80z" fill="#55583c"/>
+          <path d="M140 124 h150" stroke="#a8e06a" stroke-width="3"/><text x="296" y="128" class="m" fill="#a8e06a">LINE HELD, 1951</text>
+          <path d="M210 60 v50 m-7 -12 l7 12 l7 -12" stroke="#e05a4a" stroke-width="2.5" fill="none"/><text x="226" y="84" class="m" fill="#e05a4a">OFFENSIVES BREAK</text>
+          <g fill="#c9b37a" opacity=".7"><use href="#pl" transform="translate(40 230) scale(-.6 .6)"/></g><text x="56" y="262" class="m" fill="#c9b37a">B-29s ORDERED HOME, JUNE 1951</text>
+        </g>
+
+        <!-- 6: Vietnam supply -->
+        <g data-show="6">
+          <text x="30" y="50" class="m" fill="#c9b37a">TONS OF SUPPLY PER DAY</text>
+          <rect x="30" y="80" width="6" height="26" fill="#a8e06a"/><text x="46" y="92" class="i" fill="#e7dbb0">Guerrilla war in the South</text><text x="46" y="108" class="m" fill="#a8e06a">15–34 TONS FROM THE NORTH</text>
+          <rect x="30" y="140" width="340" height="26" fill="#e05a4a"/><text x="30" y="186" class="i" fill="#e7dbb0">1972: 120,000 troops, 600+ tanks and guns</text><text x="30" y="202" class="m" fill="#e05a4a">SEVERAL THOUSAND TONS</text>
+          <g fill="#7f8a52"><use href="#tk" transform="translate(60 250)"/><use href="#tk" transform="translate(120 250)"/><use href="#tk" transform="translate(180 250)"/><use href="#tk" transform="translate(240 250)"/></g>
+        </g>
+
+        <!-- 7: Iraq -->
+        <g data-show="7">
+          <text x="30" y="46" class="m" fill="#c9b37a">43 TOP IRAQI LEADERS, 15 JANUARY</text>
+          <g id="pp-heads" fill="#c9b37a"></g>
+          <text x="30" y="150" class="i" fill="#a8e06a">All 43 alive after 1 March.</text>
+          <g fill="#7f8a52" opacity=".5"><use href="#tk" transform="translate(50 220)"/><use href="#tk" transform="translate(120 230)"/><use href="#tk" transform="translate(190 216)"/></g>
+          <path d="M45 208 l50 30 M95 208 l-50 30 M115 218 l50 30 M165 218 l-50 30 M185 204 l50 30 M235 204 l-50 30" stroke="#a8e06a" stroke-width="2.5"/>
+          <text x="250" y="232" class="m" fill="#a8e06a">~100,000 DESERTED</text>
+        </g>
+
+        <!-- 8: Germany -->
+        <g data-show="8">
+          <path d="M160 90 q50 -30 90 10 q20 40 -10 80 q-50 30 -90 -10 q-20 -40 10 -80z" fill="#55583c"/><text x="176" y="140" class="m" fill="#e7dbb0">GERMANY</text>
+          <path d="M30 136 h100 m-12 -8 l12 8 l-12 8" stroke="#c9b37a" stroke-width="4" fill="none"/><text x="30" y="122" class="m" fill="#c9b37a">WESTERN ALLIES</text>
+          <path d="M380 136 h-100 m12 -8 l-12 8 l12 8" stroke="#e05a4a" stroke-width="4" fill="none"/><text x="300" y="122" class="m" fill="#e05a4a">RED ARMY</text>
+          <text x="30" y="230" class="i" fill="#e7dbb0">Surrender west: survivable.</text><text x="30" y="250" class="i" fill="#e05a4a">Surrender east: not, they believed.</text>
+        </g>
+
+        <!-- 9: verdict -->
+        <g data-show="9">
+          <rect x="250" y="40" width="110" height="140" fill="#f3ead2" transform="rotate(4 300 110)"/><g stroke="#b9ab95" stroke-width="2" transform="rotate(4 300 110)"><path d="M264 70 h80 M264 90 h80 M264 110 h60"/></g>
+          <text x="262" y="160" class="m" fill="#7a2a1f" transform="rotate(4 300 110)">HOW IT WORKS: ___</text>
+          <text x="30" y="80" class="i" fill="#e7dbb0" font-size="15">Can air power</text><text x="30" y="100" class="i" fill="#e7dbb0" font-size="15">alone do the job?</text>
+          <text x="30" y="140" class="i" fill="#a8e06a" font-size="20">"The answer is no."</text>
+          <text x="30" y="230" class="i" fill="#e7dbb0" font-size="12">"Coercion is no easier, only sometimes cheaper,</text><text x="30" y="248" class="i" fill="#e7dbb0" font-size="12">and never much cheaper, than imposing demands</text><text x="30" y="266" class="i" fill="#e7dbb0" font-size="12">by military victory."</text>
+        </g>
       </svg>
       <div class="caption">33 strategic air campaigns · 5 case studies</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>The pub-quiz question</h3>
-        <p>Why did Japan give in in 1945 and China in 1953, while Britain in 1940 and North Vietnam from 1965 to 1968 did not? Pape's evidence is every strategic air campaign of the twentieth century, thirty-three of them, plus five long cases: Japan, Germany, Korea, Vietnam and Iraq.</p>
-        <p class="pg">Read: ch. 1 (30-minute stop 1)</p></div>
-      <div class="step" data-step="2"><h3>Four ways to coerce. Tap each one.</h3>
+      <div class="step" data-step="1"><h3>Chapter 1 · Same bombs, different war</h3>
+        <p>Johnson bombed North Vietnam from 1965 to 1968 and Hanoi didn't budge. Nixon bombed it in 1972 and Hanoi came to terms. The standard explanations all trip: resolve, interests, and civilian vulnerability hadn't shifted the right way, and the military targets were "nearly identical in the two periods."</p>
+        <p>What changed was Hanoi's strategy. A guerrilla war needs little supply. A mechanized offensive depends on massive flows that make excellent targets.</p>
+        <blockquote>"Matching the coercer's strategy to the target state's specific vulnerabilities can be decisive."</blockquote>
+        <p class="pg">Read: pp. 5–10 · quote p. 8 · denial p. 10</p></div>
+
+      <div class="step" data-step="2"><h3>Chapter 2 · Ninety-three percent of a small discount</h3>
+        <p>A state keeps resisting as long as the benefits it hopes for, times the odds of getting them, outweigh the costs it expects, times the odds of suffering them. Punishment works on costs. Denial works on the odds of winning.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="82" data-msg="When the target’s military strategy was highly vulnerable, coercion succeeded 82 percent of the time." aria-pressed="true">Military vulnerability high</button><button class="chip" data-v="9" data-msg="When it was low, 9 percent." aria-pressed="false">Low</button></div>
+          <div class="meter"><i style="width:82%"></i></div>
+          <div class="out">When the target’s military strategy was highly vulnerable, coercion succeeded 82 percent of the time.</div>
+        </div>
+        <p>The catch is that denial is expensive. You "cannot succeed without paying the costs of preparing for military victory," and the target gives up only what it can no longer hope to hold.</p>
+        <p class="pg">Read: pp. 31–32 · the table, p. 51</p></div>
+
+      <div class="step" data-step="3"><h3>Chapter 3 · Rubble without a cause</h3>
+        <p>Pape sorts every bombing campaign into four strategies. Tap each one.</p>
         <div class="widget" data-widget="pape">
           <div class="row"><button class="chip" data-k="punish">Punishment</button><button class="chip" data-k="risk">Risk</button><button class="chip" data-k="decap">Decapitation</button><button class="chip" data-k="deny">Denial</button></div>
           <div class="out">Pick a strategy to see Pape's verdict.</div>
         </div>
-        <p class="pg">Read: ch. 2 (30-minute stop 2). Pape's "coercion" is Schelling's compellence; he says so in a footnote.</p></div>
-      <div class="step" data-step="3"><h3>Break the plan, spare the pep talk</h3>
-        <blockquote>"The key to success in conventional coercion is not punishment but denial."</blockquote>
-        <p>People quit when they can see they're going to lose. A few more burned cities rarely changes what they can see.</p>
-        <p class="pg">Read: ch. 6 and ch. 5 (the 120-minute stops)</p></div>
-      <div class="step" data-step="4"><h3>Can air power alone do it?</h3>
-        <p>Pape's last chapter asks it point-blank and answers in four words: "The answer is no." He says strategic bombing persists partly because it "serves the bureaucratic interests of air forces."</p>
-        <blockquote>"Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory."</blockquote>
-        <p class="pg">Read: ch. 9, verdict p. 331</p></div>
+        <p>Air power "has never driven the masses into the streets to demand anything." But in 1944 bombers wrecked the French railway, and German divisions took as long to march the last two hundred miles as to ride the first thirteen hundred. Rommel wrote that his troops were "almost completely paralyzed."</p>
+        <p class="pg">Read: p. 68 · pp. 73–75. Pape's "coercion" is Schelling's compellence; he says so in a footnote.</p></div>
+
+      <div class="step" data-step="4"><h3>Chapter 4 · You can't threaten a dead hostage</h3>
+        <p>On 9 March 1945, B-29s burned a quarter of Tokyo and killed eighty-four thousand people. By war's end about 900,000 civilians were dead. Surrender came five months after Tokyo burned, and factory absenteeism ran about 8 percent, the same as in the United States.</p>
+        <p>What moved Tokyo was the collapse of its plan to defend the home islands. The blockade had already shut its industries. On 9 August the Soviets shredded the Kwantung Army, and that night the Emperor asked, "how can we repel the invaders?"</p>
+        <p class="pg">Read: pp. 103–104, 117, 121–124, 130</p></div>
+
+      <div class="step" data-step="5"><h3>Chapter 5 · The bomb took the bow, the infantry drew the line</h3>
+        <p>Korea had two rounds of coercion, and everyone remembers the wrong one. In 1951 the Chinese offensives broke on UN lines; the May attack cost the UN 900 casualties and the Communists 35,000 in three days. The Communists then accepted an American garrison and the line of contact. Truman's nuclear-armed B-29s had already gone home.</p>
+        <p>The 1953 nuclear warning bought only the prisoner deal, an issue Peng Dehuai had called a "technical question." It took nearly two more years and 63,200 American casualties.</p>
+        <p class="pg">Read: p. 141 · pp. 153–157 · p. 172</p></div>
+
+      <div class="step" data-step="6"><h3>Chapter 6 · The war that ran on ten ounces a day</h3>
+        <p>Rolling Thunder failed because there was nothing to deny. The Communists in the South picked 88 percent of their fights and needed 15 to 34 tons a day from the North, about ten ounces per soldier. One American division used 750 to 2,000 tons.</p>
+        <p>On March 30, 1972, Hanoi sent 120,000 troops and more than six hundred tanks and guns south, burning several thousand tons a day. Linebacker I cut imports by about 80 percent and the offensive stalled. Linebacker II, the Christmas bombing, "made no substantial difference in the terms of the agreement."</p>
+        <p class="pg">Read: pp. 187, 192, 200, 204</p></div>
+
+      <div class="step" data-step="7"><h3>Chapter 7 · Forty-three heads, still attached</h3>
+        <p>The Gulf War ran two air campaigns at once. Instant Thunder was decapitation, aimed at leaders, power and communications. It cut Iraq's electric capacity by more than 75 percent, and all forty-three top Iraqi leaders were alive when it ended.</p>
+        <p>The other campaign went after the army in Kuwait. B-52s worked over the front-line infantry and about 100,000 soldiers deserted. On 15 February Baghdad mentioned withdrawal for the first time. Air power succeeded "by undermining its ability to defend against the Coalition's ground threat."</p>
+        <p class="pg">Read: pp. 211, 213, 217–218</p></div>
+
+      <div class="step" data-step="8"><h3>Chapter 8 · Losing slowly was the bargain</h3>
+        <p>Germany is Pape's hardest case, and he says so. The Allies dropped 1.3 million tons of bombs and killed 305,000 civilians. That produced no mass demonstrations and no pressure on the regime. They also wrecked every German military strategy, and Germany still fought until it was overrun.</p>
+        <p>His answer: check what stopping costs the target. The German generals priced surrender with their eyes open: it meant the Red Army, and they had reason to fear it. Doenitz's "first task" was to save Germans "from destruction by the advancing Bolshevist enemy." Pape adds that coercion "may not apply against states that practice genocide."</p>
+        <p class="pg">Read: pp. 254, 310–311</p></div>
+
+      <div class="step" data-step="9"><h3>Chapter 9 · One war, one raid, no memo</h3>
+        <p>Pape read thousands of planning documents and found "no document, at any level of government, of more than a page" explaining how destroying a target set was supposed to produce a coup, a revolt or paralysis. Precision doesn't rescue the idea: decapitation is "primarily a problem of intelligence."</p>
+        <p>He says strategic bombing persists partly because it "serves the bureaucratic interests of air forces." His closing verdict is on the screen.</p>
+        <p class="pg">Read: pp. 314, 319, 322, 330 · verdict p. 331</p></div>
     </div>
   </div>
   <div class="coda">
     <div class="card"><h4>Carry to seminar</h4><p>Pape stays inside rational choice but moves the furniture: leaders care less about costs than about whether they can still win. The critics came within a decade. Warden (1997) said he shortchanged decapitation, Watts said he made war too linear, and Byman and Waxman (Tuesday) said he didn't credit bombing for reinforcing other pressures.</p></div>
     <div class="card"><h4>Recall</h4>
-      <details><summary>Why does Pape say risk strategies fail?</summary><p>"They are diluted, and therefore weaker, versions of punishment." And punishment itself rarely works against states willing to absorb pain.</p></details>
-      <details><summary>Which two of the course mechanisms does Pape test against punishment?</summary><p>Denial and decapitation. Only denial survives.</p></details>
+      <details><summary>Why did the same targets produce different results in 1965–68 and 1972?</summary><p>Hanoi's strategy changed from guerrilla war, which needed almost no supply, to a mechanized offensive that bombing could starve (chs. 1 and 6).</p></details>
+      <details><summary>Why does Pape say risk strategies fail?</summary><p>"They are diluted, and therefore weaker, versions of punishment." And punishment itself rarely works.</p></details>
+      <details><summary>What does Pape credit for Japan's surrender?</summary><p>The collapse of its plan to defend the home islands: the blockade and, above all, the Soviet attack on the Kwantung Army, more than the fire raids (ch. 4).</p></details>
+      <details><summary>Which round of coercion in Korea won the big concessions?</summary><p>The 1951 round, won by breaking Chinese offensives on the ground, after the nuclear-armed bombers had gone home (ch. 5).</p></details>
+      <details><summary>Why is Germany the hard case for denial theory?</summary><p>Its military strategy was wrecked and it fought on, because its leaders judged that stopping, which meant surrender to the Soviets, would cost more than continuing (ch. 8).</p></details>
     </div>
     <button class="mark" data-mark="pape" aria-pressed="false">Mark as finished</button>
   </div>
@@ -367,7 +659,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Tuesday 8 December</div>
     <h2>The Dynamics of Coercion</h2>
-    <div class="meta">Daniel Byman &amp; Matthew Waxman · Cambridge, 2002 · about 5 minutes</div>
+    <div class="meta">Daniel Byman &amp; Matthew Waxman · Cambridge, 2002 · preview · about 3 minutes</div>
     <p class="thesis">Coercion isn't one threat and one answer. It's a contest in which both sides keep moving, and the adversary gets a vote at every turn.</p>
     <p class="preview-note">Preview: built from the book's widely cited argument, before tonight's reading prep. Page pointers will come from the prep page. Check specifics against the text.</p>
   </div>
@@ -417,7 +709,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Thursday 10 December</div>
     <h2>The Mother of All Battles <span style="font-size:.5em">(and Jervis)</span></h2>
-    <div class="meta">Kevin M. Woods · Naval Institute Press, 2008 · with Robert Jervis · about 5 minutes</div>
+    <div class="meta">Kevin M. Woods · Naval Institute Press, 2008 · with Robert Jervis · preview · about 3 minutes</div>
     <p class="thesis">Read the Gulf War from Baghdad's side of the table, using Saddam's own captured records, and the coercion story looks different.</p>
     <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. The Jervis selection isn't named on our syllabus extract, so his part is kept general. Check specifics against the text.</p>
   </div>
@@ -462,7 +754,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Friday 11 December</div>
     <h2>The Chemical Weapons Taboo</h2>
-    <div class="meta">Richard M. Price · Cornell, 1997 · about 5 minutes</div>
+    <div class="meta">Richard M. Price · Cornell, 1997 · preview · about 3 minutes</div>
     <p class="thesis">The restraint on chemical weapons is not mainly about military utility or fear of retaliation. It's a norm that was built, and it shapes what states even consider.</p>
     <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check specifics against the text.</p>
   </div>
@@ -505,7 +797,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Monday 14 December</div>
     <h2>Emotional Choices</h2>
-    <div class="meta">Robin Markwica · Oxford, 2018 · about 5 minutes</div>
+    <div class="meta">Robin Markwica · Oxford, 2018 · preview · about 3 minutes</div>
     <p class="thesis">Targets of coercive diplomacy don't only calculate. Fear, anger, hope, pride and humiliation shape whether they give in, what he calls the logic of affect.</p>
     <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check the case studies and emotion list against the text.</p>
   </div>
@@ -551,7 +843,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Tuesday 15 December</div>
     <h2>A Small State's Guide to Influence in World Politics</h2>
-    <div class="meta">Tom Long · Oxford, 2022 · about 5 minutes</div>
+    <div class="meta">Tom Long · Oxford, 2022 · preview · about 3 minutes</div>
     <p class="thesis">Small states aren't just targets. "Small" describes an unequal relationship, and the weaker side has real ways to get what it wants.</p>
     <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check specifics against the text.</p>
   </div>
@@ -592,7 +884,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Thursday 17 December</div>
     <h2>Under the Nuclear Shadow</h2>
-    <div class="meta">Fiona S. Cunningham · Princeton, 2025 · about 5 minutes</div>
+    <div class="meta">Fiona S. Cunningham · Princeton, 2025 · preview · about 3 minutes</div>
     <p class="thesis">China built conventional missiles, counterspace and cyber capabilities as coercive tools that can escalate a crisis without crossing the nuclear threshold.</p>
     <p class="preview-note">Preview: built from the book's published summary and argument, before the reading prep. Check specifics against the text.</p>
   </div>
@@ -727,11 +1019,16 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
     cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){x.setAttribute('aria-pressed','false')}); c.setAttribute('aria-pressed','true'); fn(c);});});
   }
 
-  // Brodie airborne meter
-  var air=document.querySelector('[data-widget=airborne]');
-  chips(air,function(c){var v=+c.dataset.v; air.querySelector('.meter i').style.width=v+'%';
-    air.querySelector('.out').textContent= v>10 ? 'About a third of SAC’s bombers airborne at any time.' : 'About 4 percent. The rest sat on runways a surprise attack could reach.';});
-
+  // meters
+  document.querySelectorAll('[data-widget=meter]').forEach(function(w){
+    chips(w,function(c){w.querySelector('.meter i').style.width=c.dataset.v+'%'; w.querySelector('.out').textContent=c.dataset.msg;});
+  });
+  // generated marks
+  var NS='http://www.w3.org/2000/svg';
+  var bg=document.getElementById('br-ground');
+  for(var i=0;i<24;i++){var u=document.createElementNS(NS,'use'); u.setAttribute('href','#pl'); u.setAttribute('transform','translate('+(24+(i%12)*30)+' '+(i<12?214:236)+') scale(.4)'); bg.appendChild(u);}
+  var hd=document.getElementById('pp-heads');
+  for(var j=0;j<43;j++){var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',36+(j%15)*22); c.setAttribute('cy',66+Math.floor(j/15)*24); c.setAttribute('r',7); hd.appendChild(c);}
   // Schelling brink slider
   var brink=document.getElementById('brink'), figs=document.getElementById('sch-figs'), riskT=document.getElementById('sch-risk'), bout=document.getElementById('brink-out');
   brink.addEventListener('input',function(){
