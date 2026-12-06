@@ -4,510 +4,448 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="author" content="🎯">
-<title>Bombing to Win: Airfield Hollow</title>
+<title>Bombing to Win: Air Tactics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cozy farm-sim, warm and plain-spoken; the book taught by villagers.
-   IDEA: a 16-bit village where each villager is a chapter and each war is a lever puzzle.
-   PICTURE: the pixel village itself fills the phone; parchment dialog boxes over it.
-   COLOUR and TYPE: forest-green housing, parchment #f7dfb0 in walnut frames, Pixelify Sans.
-   LAYOUT: HUD strip, game canvas, dialog docked at the bottom; panels slide over. */
-:root{color-scheme:light dark;--forest:#1d3324;--forest2:#294a31;--parch:#f7dfb0;--parch2:#efcd92;--wood:#7a4a26;--wood2:#4a2a14;--ink:#3b2412;--red:#c0503a;--gold:#f2b632;--green:#3f8a3a;--blue:#3f7fc2}
+/* VOICE: a bright turn-based war game; terse dispatches, no lectures.
+   IDEA: Advance Wars on a phone, where the enemy quits when Pape's equation flips.
+   PICTURE: the 8x10 tactics map fills the screen; a Hope vs Pain meter rides on top.
+   COLOUR and TYPE: navy housing, red enemy, blue you, gold for the meter; Pixelify Sans + Nunito.
+   LAYOUT: header, will meter, map, action bar; briefing/debrief sheets slide over. */
+:root{color-scheme:light dark;--navy:#14213d;--navy2:#22345e;--cream:#fdf3dc;--ink:#1d1a16;--red:#d8432f;--blue:#2f6fd6;--gold:#f5c542;--muted:#8a94b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--forest);overflow:hidden}
-body{font:500 17px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--navy);overflow:hidden}
+body{font:600 16px/1.4 Nunito,system-ui,sans-serif;color:var(--cream);display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
-#hud{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--wood2);color:var(--parch);border-bottom:3px solid #2a170a}
-#hud h1{font-family:"Pixelify Sans",sans-serif;font-size:18px;margin:0;flex:1;line-height:1.1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hud h1 small{display:block;font-family:Nunito,sans-serif;font-size:13px;font-weight:400;color:#d9b98a}
-.pill{font-family:"Pixelify Sans",sans-serif;background:var(--wood);border:2px solid #2a170a;box-shadow:inset 0 -3px 0 #5a3418,inset 0 2px 0 #9b6a3c;border-radius:6px;padding:6px 10px;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--parch);font-weight:600}
-.pill:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#stars{color:var(--gold)}
-#stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--forest2),var(--forest) 70%)}
-#cv{image-rendering:pixelated;image-rendering:crisp-edges;display:block;border:4px solid var(--wood2);box-shadow:0 0 0 3px var(--wood),0 10px 30px #0008;touch-action:none}
-#hint{font-family:"Pixelify Sans",sans-serif;position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#e9d8b4;font-size:14px;pointer-events:none;text-shadow:0 2px 0 #0008}
-.frame{background:var(--parch);border:4px solid var(--wood);box-shadow:0 0 0 3px var(--wood2),inset 0 0 0 3px var(--parch2),0 12px 30px #0009;border-radius:8px}
-#dlg{position:absolute;left:8px;right:8px;bottom:8px;max-width:640px;margin:0 auto;padding:12px 14px 12px;display:none;z-index:5}
-#dlg.on{display:block}
-#dlg .top{display:flex;gap:10px;align-items:flex-start}
-#por{width:60px;height:70px;flex:none;image-rendering:pixelated;background:var(--parch2);border:3px solid var(--wood);border-radius:4px}
-#who{font-family:"Pixelify Sans",sans-serif;font-weight:700;color:var(--wood);font-size:15px}
-#txt{font-size:17px;min-height:4.4em;max-height:42vh;overflow:auto;white-space:pre-line}
-#opts{display:grid;gap:8px;margin-top:10px}
-.opt{text-align:left;background:#fff3d6;border:3px solid var(--wood);border-radius:6px;padding:10px 12px;min-height:44px;font-size:16px}
-.opt.ok{background:#cfe9b8;border-color:#3f7a2a}.opt.no{background:#f3c0b0;border-color:#9a3424}
-.opt[disabled]{cursor:default}
-#more{position:absolute;right:14px;bottom:6px;font-size:14px;color:var(--wood);animation:bob 1s steps(2) infinite}
-@keyframes bob{50%{transform:translateY(3px)}}
-#panel{position:absolute;inset:0;z-index:8;display:none;background:#0007;padding:10px;overflow:auto}
-#panel.on{display:block}
-#card{max-width:640px;margin:0 auto;padding:16px 16px 18px}
-#card h2{font-family:"Pixelify Sans",sans-serif;font-size:28px;line-height:1.05;margin:0 0 2px;color:var(--wood2)}
-#card .sub{font-size:14px;color:#7a5a3a;margin:0 0 10px}
-#card p{margin:8px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{font-family:"Pixelify Sans",sans-serif;background:var(--red);color:#fff6e4;border:3px solid #6e2a1c;box-shadow:inset 0 -4px 0 #8e3426;border-radius:6px;padding:8px 14px;min-height:44px;font-weight:600}
-.btn.alt{background:var(--wood);border-color:var(--wood2);box-shadow:inset 0 -4px 0 #5a3418}
-.btn[disabled]{opacity:.5;cursor:default}
-.brief{background:#fff3d6;border:2px dashed #c49a62;border-radius:6px;padding:8px 10px;font-size:16px}
-.ledger{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;gap:6px 8px;align-items:center;font-size:15px;margin:10px 0 4px}
-.bar{height:16px;background:#e0c08a;border:2px solid var(--wood2);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;transition:width .6s steps(8)}
-.bar .h{background:var(--red)}.bar .p{background:var(--blue)}
-.num{text-align:right;font-weight:700}
-#rline{font-weight:700;text-align:center;margin:4px 0 0}
-#bal{width:100%;max-width:300px;height:90px;display:block;margin:6px auto 0;image-rendering:pixelated}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin-top:8px}
-.lever{text-align:left;background:#fff3d6;border:3px solid var(--wood);border-radius:6px;padding:8px 10px;min-height:56px}
-.lever b{display:block;font-size:16px}
-.lever.used{background:#e6d2a8;opacity:.75}
-.tag{display:inline-block;font-size:13px;padding:0 6px;border-radius:4px;color:#fff;margin-bottom:2px}
-.t-pun{background:#a8402e}.t-risk{background:#b07a1e}.t-den{background:#2f6e8e}.t-dec{background:#6a4a8e}.t-nuc{background:#3a3a3a}
-.log{margin-top:10px;display:grid;gap:8px}
-.log div{background:#fff8e6;border-left:5px solid var(--wood);padding:6px 10px;font-size:15px}
-.verdict{background:#2a170a;color:var(--parch);border-radius:6px;padding:10px 12px;margin-top:12px}
-.verdict b{color:var(--gold)}
-.case{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff3d6;border:3px solid var(--wood);border-radius:6px;padding:10px 12px;min-height:56px;margin-top:8px}
-.case .s{margin-left:auto;color:#b88a12;font-size:20px;flex:none}
-.jr{border-top:2px dashed #c49a62;padding-top:8px;margin-top:10px}
-.jr h3{font-family:"Pixelify Sans",sans-serif;margin:0;font-size:19px;color:var(--wood2)}
-.jr ul{margin:4px 0 0;padding-left:20px}.jr li{margin:3px 0;font-size:16px}
-.jr.lock{opacity:.55}
-#toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-250%);visibility:hidden;font-size:15px;width:max-content;z-index:9;background:var(--wood2);color:var(--gold);border:3px solid var(--gold);border-radius:6px;padding:8px 14px;font-weight:600;transition:transform .35s;max-width:92%;text-align:center}
-#toast.on{transform:translate(-50%,0);visibility:visible}
-@media (prefers-reduced-motion:reduce){#more{animation:none}.bar i,#toast{transition:none}}
+#top{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#0c1528;border-bottom:3px solid #000}
+#top .t{flex:1;line-height:1.1}#top .t b{font-family:Nunito;font-weight:800;font-size:18px;display:block}
+#top .t span{font-size:13px;color:var(--muted)}
+.chip{background:var(--navy2);border:2px solid #000;box-shadow:inset 0 -3px 0 #0b1530,inset 0 2px 0 #3a5290;border-radius:6px;min-height:44px;padding:6px 12px;font-family:"Pixelify Sans";font-weight:700}
+#turn{font-family:Nunito;font-weight:800;font-size:17px;color:var(--gold);white-space:nowrap}
+#will{display:grid;grid-template-columns:auto minmax(0,1fr) 2.6ch;gap:3px 8px;align-items:center;width:100%;padding:6px 12px;background:#101b33;border:0;border-bottom:3px solid #000;text-align:left}
+#will .l{font-size:13px;color:#c9d2ea}
+.bar{height:12px;background:#2a3554;border:2px solid #000;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .5s steps(6)}
+#hb{background:var(--red)}#pb{background:var(--blue)}
+#will b{font-family:Nunito;font-weight:800;text-align:right}
+#rv{grid-column:1/-1;font-size:13px;color:var(--gold);text-align:center}
+#stage{flex:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a3f73,var(--navy) 70%)}
+#wrap{position:relative}
+#cv{display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid #000;box-shadow:0 0 0 3px #3a5290,0 12px 30px #000a;touch-action:none}
+#fx{position:absolute;inset:3px;pointer-events:none;overflow:visible}
+.pop{position:absolute;transform:translate(-50%,-100%);font-family:Nunito;font-weight:800;font-size:15px;white-space:nowrap;padding:1px 6px;border-radius:4px;background:#000c;color:#fff;animation:up 1.5s forwards}
+.pop.r{color:#ff9a8a}.pop.b{color:#9cc8ff}.pop.g{color:var(--gold)}
+@keyframes up{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-18px}}
+#bar{background:#0c1528;border-top:3px solid #000;padding:8px 10px 10px;min-height:104px}
+#info{font-size:15px;min-height:2.8em;color:#e9eefc}
+#info b{color:#fff}#info .e{color:#ff9a8a}#info .p{color:#9cc8ff}
+#btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{background:var(--red);border:2px solid #000;box-shadow:inset 0 -4px 0 #8e2418,inset 0 2px 0 #ff7a62;border-radius:6px;min-height:44px;padding:6px 14px;font-family:Nunito;font-weight:800;font-size:16px;color:#fff}
+.btn.blue{background:var(--blue);box-shadow:inset 0 -4px 0 #1a3f8a,inset 0 2px 0 #6a9cff}
+.btn.gray{background:#4a5576;box-shadow:inset 0 -4px 0 #2a3354,inset 0 2px 0 #7a86aa}
+.btn.gold{background:var(--gold);color:#2a1d00;box-shadow:inset 0 -4px 0 #b88a12,inset 0 2px 0 #ffe9a0}
+.btn.pulse{animation:pl 1s steps(2) infinite}@keyframes pl{50%{filter:brightness(1.3)}}
+.btn:focus-visible,.chip:focus-visible,.ms:focus-visible,#will:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#ov{position:fixed;inset:0;z-index:10;background:#050a18cc;display:none;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+#ov.on{display:block}
+#sheet{max-width:560px;margin:0 auto;background:var(--cream);color:var(--ink);border:3px solid #000;box-shadow:0 0 0 4px var(--navy2),0 16px 40px #000;border-radius:10px;padding:16px}
+#sheet h2{font-family:Nunito;font-weight:800;font-size:30px;line-height:1.05;margin:0 0 4px;color:#14213d}
+#sheet h3{font-family:"Pixelify Sans";font-size:18px;margin:14px 0 4px;color:#14213d}
+#sheet .sub{color:#6a5a40;font-size:14px;margin:0 0 8px}
+#sheet p{margin:6px 0}#sheet ul{margin:4px 0;padding-left:20px}#sheet li{margin:4px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;background:#fff8e8;border:2px solid #e0cfa8;border-radius:8px;padding:10px;margin:8px 0}
+.kv b{font-family:"Pixelify Sans";color:#8e2418}
+.ms{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8e8;border:3px solid #14213d;border-radius:8px;padding:10px 12px;min-height:60px;margin-top:8px;color:var(--ink)}
+.ms[disabled]{opacity:.5;cursor:default}
+.ms .n{font-family:Nunito;font-weight:800;font-size:18px;display:block;color:#14213d}
+.ms .st{margin-left:auto;color:#d19a00;font-size:20px;letter-spacing:2px;flex:none}
+.big{font-family:"Pixelify Sans";font-size:40px;margin:0;line-height:1}
+.won{color:#1f7a3a}.lost{color:#b0301e}
+.quote{border-left:5px solid var(--gold);background:#fff8e8;padding:8px 10px;margin:10px 0;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px;margin-top:6px;font-size:14px}
+.legend span b{color:#14213d}
+@media (prefers-reduced-motion:reduce){.pop{animation-duration:.01s}.btn.pulse{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header id="hud">
-  <h1>Airfield Hollow<small>Pape, <i>Bombing to Win</i></small></h1>
-  <span class="pill" id="stars" aria-live="polite">★ 0/9</span>
-  <button class="pill" id="jbtn" type="button">Journal</button>
-</header>
-<main id="stage">
-  <canvas id="cv" width="240" height="272" aria-label="Village map. Tap villagers to talk."></canvas>
-  <div id="hint">Tap a villager to talk. Tap the ground to walk.</div>
-  <section id="dlg" class="frame" aria-live="polite">
-    <div class="top"><canvas id="por" width="12" height="14"></canvas>
-      <div style="flex:1"><div id="who"></div><div id="txt"></div></div></div>
-    <div id="opts"></div><div id="more">▼</div>
-  </section>
-  <section id="panel"><div id="card" class="frame"></div></section>
-  <div id="toast"></div>
-</main>
+<header id="top"><button class="chip" id="menu" type="button">Missions</button><div class="t"><b id="mname">Bombing to Win</b><span id="mdate">Air tactics from Pape's book</span></div><div id="turn"></div></header>
+<button id="will" type="button" aria-label="Enemy will to fight. Tap for details.">
+  <span class="l">Their hope · B·p(B)</span><span class="bar"><i id="hb"></i></span><b id="hv">0</b>
+  <span class="l">Their pain · C·p(C)</span><span class="bar"><i id="pb"></i></span><b id="pv">0</b>
+  <span id="rv"></span>
+</button>
+<main id="stage"><div id="wrap"><canvas id="cv" width="128" height="160" aria-label="Battle map"></canvas><div id="fx"></div></div></main>
+<footer id="bar"><div id="info"></div><div id="btns"></div></footer>
+<div id="ov"><div id="sheet"></div></div>
 <script>
 {
-/* ================= CONTENT (from Pape, Bombing to Win, 1996; pages are the printed pages) ================= */
-const LESSONS=['puzzle','seeds','japan','korea','vietnam','iraq','germany','critics','final'];
-const TITLES={puzzle:'The Puzzle & the Equation',seeds:'The Four Seeds',japan:'Japan, 1944–45',korea:'Korea, 1950–53',vietnam:'Vietnam, 1965–72',iraq:'Iraq, 1991',germany:'Germany, 1942–45',critics:'The Pushback',final:'Final Sortie'};
-const FLOWER={puzzle:'#f2b632',seeds:'#e86a8a',japan:'#ffffff',korea:'#7fc4ff',vietnam:'#ff8a3a',iraq:'#f4e04d',germany:'#b48cff',critics:'#ff5a5a',final:'#ffd700'};
+/* ======================= RULES ======================= */
+const TS=16,W=8,H=10;
+const TY={
+ fighter:{air:1,mv:5,n:'Fighter',d:'Fast. Hits units hard. Double damage on enemies massed next to your infantry. Can\'t hit buildings.'},
+ bomber:{air:1,mv:4,n:'Bomber',d:'Hits bridges, depots, ports, cities, HQs and industry. Weaker against units.'},
+ line:{ground:1,n:'Your infantry',d:'Holds the line. Enemies next to it are massed, so your fighters do double damage to them.'},
+ tank:{mv:3,atk:4,val:10,mech:1,n:'Tank',d:'Strong, but it runs on fuel. Two turns without supply and it stalls.'},
+ art:{mv:2,atk:3,val:8,mech:1,rng:2,n:'Artillery',d:'Fires 2 tiles. It runs on shells, so without supply it stalls.'},
+ inf:{mv:2,atk:3,val:6,foot:1,n:'Infantry',d:'Needs a little supply. Without it, it weakens a bit each turn.'},
+ guer:{mv:1,atk:2,val:2,guer:1,n:'Guerrillas',d:'Live off the land and need almost no supply. Hard to hit in forest.'},
+ flak:{val:0,flak:1,n:'Flak',d:'Shoots any plane that ends the enemy turn next to it (3 damage).'}};
+const TD={'.':['Plains',''],'f':['Forest','Units here are hard to hit. Guerrillas hide here.'],'~':['Water',''],'m':['Mountains','No ground unit can cross.'],'=':['Road','Carries supply from the rear.'],'b':['Bridge','On the supply line. Bomb it and everything beyond it loses supply, and tanks can\'t cross.'],'x':['Broken bridge','Nothing crosses. Supply is cut.'],'C':['City','Civilians. Bombing adds a little to their Pain. Modern states absorb a lot.'],'H':['Leadership HQ','Where the leaders are. Supposedly.'],'D':['Supply depot','Feeds units within 3 tiles if a road still links it to the rear.'],'d':['Wrecked depot','No supply here now.'],'P':['Port','Supply by sea. A bomber can mine it shut.'],'p':['Mined port','Closed to shipping.'],'S':['Supply from the rear','Out of reach. Cut the roads, bridges and depots instead.'],'F':['Industry','Factories and power plants. Bombing adds a little Pain.'],'O':['Objective','The ground they want. If they hold it for two turns, you lose.']};
+const NET='=bDPSC';
 
-const SCRIPTS={
-puzzle:[
-"Hoo! You must be the new strategist. Welcome to Airfield Hollow. I'm Professor Hoot.",
-"Our book is Robert Pape's Bombing to Win: Air Power and Coercion in War (Cornell, 1996). He taught air strategy at the School of Advanced Airpower Studies before he wrote it. Your own schoolhouse.",
-"He opens with a puzzle. Japan gave in during 1945. China gave in during 1953. Britain in 1940 and North Vietnam from 1965 to 1968 did not. Why?",
-"First, a word. COERCION means forcing a state to stop or change what it is ALREADY doing. Deterrence only has to keep it from starting. Pape says his 'coercion' is Schelling's 'compellence' (p. 4, note 6).",
-"And coercing is harder. People value their own homeland more than any attacker does. His line: 'Threats that deter may not coerce' (p. 6).",
-"Now the math, page 16. A state keeps fighting while R stays above zero:\n\nR = B·p(B) − C·p(C)",
-"B is the prize it hopes to win. p(B) is its odds of winning it.\nC is the cost of fighting on. p(C) is the odds of suffering that cost.\nWhen R drops below zero, it concedes.",
-"The coercer can't shrink B. The prize is usually territory tied to security and nationalism. So you have three levers: raise the pain, raise the odds of pain... or CUT p(B), their odds of winning.",
-"Pape's thesis, page 10: 'The key to success in conventional coercion is not punishment but denial.' Break their plan for winning. Pain is a distant second.",
-"His evidence: every strategic air campaign of the century. That's 33 disputes split into 40 cases, and his theory calls 37 of the 40. When military vulnerability was high, coercion worked 82% of the time. When it was low, 9%.",
-"The small print, page 32: wins at 'a small fraction of the battlefield costs are virtually unknown.' Denial is expensive, and it comes late.",
-"One exemption. For NUCLEAR disputes he says the old wisdom is right: punishment and risk can work there. His fight is over conventional bombs.",
-{q:"In R = B·p(B) − C·p(C), which lever does Pape say reliably pays?",o:["Raise C: more pain","Cut p(B): their odds of winning","Shrink B: make the prize worth less"],a:1,why:"Denial cuts p(B). The prize can't be shrunk, and pain alone rarely flips R below zero."},
-{q:"Coercion differs from deterrence because coercion…",o:["makes a state stop or change what it's already doing","only works with nuclear weapons","requires bombing the enemy first"],a:0,why:"Deterrence keeps a state from starting. Coercion makes it reverse course, and that is harder (p. 6)."},
-{q:"Where does Pape say the old 'punish the civilians' wisdom is RIGHT?",o:["Conventional wars against democracies","Nuclear disputes","Guerrilla wars"],a:1,why:"'The conventional wisdom is right for nuclear disputes but wrong for conventional cases' (p. 11)."}
-],
-seeds:[
-"Howdy! I'm Mags. I keep the seed barn. Pape sorts every bombing campaign into four kinds of seed. Plant the wrong one and nothing grows.",
-"You tell them apart by the MECHANISM: the step where the wreckage is supposed to turn into a political decision. Ask 'how is this supposed to change their mind?'",
-"Seed one: PUNISHMENT. Hurt civilians until they, or their government, give in. It can also mean killing soldiers in large numbers to work on a country's sensitivity to casualties (p. 13).",
-"Why it won't grow: conventional bombs can't hurt a modern state enough. Bombing killed about 900,000 Japanese civilians out of 70 million, and factory absenteeism in 1945 ran about 8%. English workers lost about six days after the biggest raids.",
-"In Germany, 62% of people in unbombed towns trusted their leaders, against 48% in heavily bombed ones. Pape calls that 'hardly a decisive effect' (p. 25).",
-"Seed two: RISK. That's Schelling's seed: hurt a little, pause, promise worse. Pape: 'Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment' (p. 20).",
-"Seed three: DENIAL. Wreck the enemy's military plan for taking or holding the ground in dispute, so more fighting looks pointless. Once a state sees it can't win, costs it could bear become intolerable.",
-"Denial only grows in the right soil. Tank armies need fuel and shells that make fine targets. Guerrillas need very little. 'Matching the coercer's strategy to the target state's specific vulnerabilities can be decisive' (p. 8).",
-"Its best tool is THEATER air power, the aircraft hitting forces and supply lines in the war zone, working with the army on the ground.",
-"Seed four: DECAPITATION. Strike the leaders and their communications to topple or paralyze a government. That's John Warden's 'critical nodes.' Pape calls the argument 'fatally flawed' (p. 320).",
-"Leaders are hard to find. It's 'primarily a problem of intelligence' (p. 322). And 'Decapitation's worst feature is not its ineffectiveness but its seductiveness.'",
-"Last thing: air superiority comes before every seed, but it's never a seed of its own. Now sort these packets for me.",
-{q:"Packet: 'Burn the cities until the people demand peace.'",o:["Punishment","Risk","Denial","Decapitation"],a:0,why:"Pain to civilians, aimed at their will. That's punishment, the old Douhet seed."},
-{q:"Packet: 'Bomb a little, pause, and signal that worse is coming.'",o:["Punishment","Risk","Denial","Decapitation"],a:1,why:"Gradual pain with pauses to signal. That's Schelling's risk strategy, and Rolling Thunder ran on it."},
-{q:"Packet: 'Cut the fuel and shells the tank columns need to take the province.'",o:["Punishment","Risk","Denial","Decapitation"],a:2,why:"It breaks their plan for winning the disputed ground. That's denial."},
-{q:"Packet: 'Hit the palace and the phone exchange so the regime falls.'",o:["Punishment","Risk","Denial","Decapitation"],a:3,why:"Leaders and communications. That's decapitation, Instant Thunder's seed in 1991."},
-{q:"Why was North Vietnam, 1965–68, poor soil for denial?",o:["Its guerrilla war needed very little supply","The North had no roads to bomb","The U.S. never hit military targets"],a:0,why:"Guerrillas in the South needed only about 15–34 tons a day from the North. There wasn't much to choke."}
-],
-critics:[
-"Ahem. I'm Crane. I read the reviews so you don't get ambushed in seminar.",
-"The sharpest critiques came within a decade. John Warden, in 1997, said Pape shortchanged decapitation.",
-"Barry Watts said Pape treats war as too linear, with too little room for chance and friction.",
-"Daniel Byman and Matthew Waxman, your next authors, argued after Kosovo in 1999 that Pape fails to credit strategic bombing for reinforcing other pressures. In their view the mechanisms combine.",
-"Venable and Lukasik (War on the Rocks, 2021) say he set up a straw man, because Secretary Rice's white paper also stressed supporting ground forces. But they grant he was right about punishment against totalitarian states.",
-"A quieter worry: denial works best on enemies who mass tanks in the open. That kind of enemy has mostly stopped volunteering.",
-"Pape's own hard case is Germany. The Allies wrecked every German strategy, and Germany still fought until it was overrun. So is denial always the answer? Not quite.",
-"Chapter 9 asks if air power alone can do the job. Page 314: 'The answer is no.'",
-"He read thousands of planning documents and found 'no document, at any level of government, of more than a page' explaining how destroying the targets was supposed to produce the political result (p. 328).",
-"His closing verdict, page 331: 'Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory.'",
-"A question to bring: has Pape refuted Schelling, or has he only fenced off the conventional half of the yard?",
-{q:"Who argued after Kosovo that Pape fails to credit bombing for reinforcing other pressures?",o:["Byman & Waxman","John Warden","Giulio Douhet"],a:0,why:"Byman and Waxman, in 2000. You read them next, and they argue with Pape directly."},
-{q:"Pape's closing verdict (p. 331) says coercion is…",o:["no easier, only sometimes cheaper, and never much cheaper than military victory","a cheap substitute for a ground war","impossible without nuclear weapons"],a:0,why:"Denial works, but it costs nearly as much as winning outright."},
-{q:"Watts's main complaint was that Pape…",o:["treats war as too linear, with too little friction","ignores nuclear weapons","likes decapitation too much"],a:0,why:"Watts thought Pape left too little room for chance and friction."}
-],
-final:[
-"The engine coughs, sputters... and roars. Professor Hoot climbs onto the wing.",
-"\"One last sortie, strategist. Six questions across the whole book. Fly it clean.\"",
-{q:"Japan, 1945: what tipped Tokyo, in Pape's account?",o:["The fire raids on the cities","The blockade and the Soviet rout in Manchuria, which showed Ketsu-Go would fail","Hiroshima, on its own"],a:1,why:"It was military vulnerability. Admiral Toyoda said the Russian entry 'rather than the atom bombs' did more to hasten surrender (p. 125)."},
-{q:"Same targets, different result: Vietnam 1965–68 against 1972. Why?",o:["Hanoi switched from guerrilla war to a tank invasion","Nixon used much bigger bombs","Hanoi's resolve collapsed"],a:0,why:"Hanoi picked the target. A tank army burns thousands of tons a day, and Linebacker I could choke that."},
-{q:"Iraq 1991: which air campaign did the coercing?",o:["Instant Thunder against Baghdad","The campaign against the army in Kuwait","The strikes on the power grid"],a:1,why:"All 43 top Iraqi leaders survived. The army in Kuwait broke, and Baghdad started dropping conditions."},
-{q:"Korea: what did Eisenhower's 1953 nuclear threat win?",o:["The line near the 38th Parallel","The prisoner-of-war issue","A U.S. garrison"],a:1,why:"Denial won the big prizes in 1951. The 1953 threat won the last item, the prisoners."},
-{q:"Can air power alone do the job? Pape, p. 314:",o:["'The answer is no.'","'Usually, with precision weapons.'","'Only against democracies.'"],a:0,why:"Four words. Its best tool is theater air power working with the army."},
-{q:"Germany never conceded because…",o:["Its commanders feared surrendering to the Red Army more than they feared fighting on","Allied bombing never touched its military","The bombers never found the Ruhr"],a:0,why:"Surrender meant the Red Army. Units with no refugees to protect surrendered first."},
-"Wheels up. Below you, nine crops sway in Airfield Hollow. You know the book now. Go win the seminar."
-]};
+/* ======================= MISSIONS ======================= */
+const MS=[
+{id:'school',name:'Flight School',date:'Training range',ch:'Chapters 1–2',B:50,C0:10,limit:6,par:4,
+ map:['..S.....','..=..ff.','.f=...f.','~~b~~~~~','..=..C..','.f=.....','.f=.....','mm=..mmm','mm..mmmm','mmO.mmmm'],
+ units:[['tank',2,4,{mode:'adv'}],['tank',2,5,{mode:'adv'}],['line',2,8],['line',3,8],['bomber',4,6],['fighter',5,8]],
+ plane:{fighter:'Fighter',bomber:'Bomber'},
+ brief:'Two enemy tanks are rolling toward your infantry. They\'re running on fuel that comes down the road from the north, across a bridge.',
+ plan:'Smash through your infantry and take the flag.',
+ lines:{C:['Town hit. They grit their teeth and keep coming.']},
+ tut:true,
+ win:{lesson:'You didn\'t make them hurt. You made their plan fail. That\'s denial, and it\'s Pape\'s whole book in one drill.',
+  bul:['The meter is Pape\'s equation: R = B·p(B) − C·p(C). They keep fighting while hope beats pain (p. 16).','The coercer can\'t shrink the prize, so the lever that pays is cutting their odds of winning, p(B).','Tank armies need fuel and shells that make excellent targets (p. 8).'],
+  quote:'"The key to success in conventional coercion is not punishment but denial." (p. 10)'}},
+{id:'japan',name:'Japan, 1945',date:'Ketsu-Go · the home islands',ch:'Chapter 4',B:60,C0:15,limit:8,par:6,supply:'ports',
+ map:['~~~~~~~~','~P.mC..~','~..mm.C~','~C.f..P~','~..ff..~','~.f..f.~','~......~','~~~~~~~~','~~~~~~~~','~~~~~~~~'],
+ units:[['inf',1,6,{dug:1}],['inf',3,6,{dug:1}],['inf',5,6,{dug:1}],['inf',6,6,{dug:1}],['inf',2,5,{dug:1}],['tank',1,4,{dug:1}],['tank',4,5,{dug:1}],['flak',5,1],['flak',2,2],['fighter',2,8],['fighter',5,8],['bomber',3,9],['bomber',4,9]],
+ plane:{fighter:'P-51',bomber:'B-29'},mods:[{n:'Kwantung Army in Manchuria',v:15,k:'kw'}],
+ brief:'Japan\'s home army is dug in on the beaches, and it is supplied by sea through two ports. Its leaders also count on their best army, the Kwantung Army in Manchuria.',
+ plan:'Ketsu-Go: bleed the American invasion so badly that Washington offers better terms (p. 112).',
+ lines:{C:['Tokyo burns: about 84,000 dead in one night. The cabinet doesn\'t move (pp. 103–104).','Absenteeism runs about 8%. The military police grow to 24,000 (p. 130).','More cities burn. 22 million homeless. Ketsu-Go is unchanged.']},
+ events:[{t:3,title:'Okinawa falls',msg:'June 1945. The last island before the homeland is gone.',mod:{n:'Okinawa lost',v:-5}},
+  {t:5,title:'The Soviets invade Manchuria',msg:'9 August 1945. The Kwantung Army, Tokyo\'s best force, is shredded. Suzuki asks: "Is the Kwantung Army that weak?" (p. 121)',del:'kw'}],
+ cards:[{id:'abomb',n:'Atomic bomb',from:6,fx:'pain',v:5,msg:'Hiroshima. On 7 August War Minister Anami flatly rejects the argument from the bomb, and he can veto surrender by resigning (p. 124).'}],
+ win:{lesson:'Pain alone didn\'t move Tokyo. A failing plan did.',
+  bul:['Pape calls Japan the most successful coercion in modern war: it gave up its homeland with a two-million-man army still waiting.','The fire raids killed about 900,000 civilians and didn\'t move the cabinet. The blockade had already idled the factories, so burning them "merely made unused rubble bounce" (ch. 3).','Admiral Toyoda: the Russian entry "rather than the atom bombs" did more to hasten the surrender (p. 125).'],
+  quote:'Once the leaders could see Ketsu-Go would fail, costs they had borne for months became intolerable.'}},
+{id:'korea',name:'Korea, 1951',date:'The spring offensives',ch:'Chapter 5',B:60,C0:15,limit:9,par:7,light:1,
+ map:['mC.S...m','m..=..Fm','m..D.f.m','m..=...m','mf.=..fm','m..=...m','mmm...mm','m......m','m......m','m.O....m'],
+ units:[['inf',3,3,{mode:'adv'}],['inf',2,2,{mode:'adv'}],['inf',5,3,{mode:'adv'}],['flak',5,1],['line',3,6],['line',4,6],['line',5,6],['fighter',2,8],['fighter',5,8],['bomber',4,9]],
+ plane:{fighter:'F-80',bomber:'B-26'},
+ brief:'Chinese armies are coming south in waves to push the UN off the peninsula. Your infantry holds the only pass. Their troops need very little supply.',
+ plan:'Drive the UN out, then hold out at the talks for better terms.',
+ lines:{C:['Air Pressure: Pyongyang hit. The talks don\'t move.'],F:['Hydro plants dark across the North. The talks don\'t move.']},
+ events:[{t:3,title:'Second wave',msg:'22 April 1951. More Chinese divisions pour south.',spawn:[['inf',2,0],['inf',3,0],['inf',4,0]]},
+  {t:5,title:'Third wave',msg:'15 May 1951. One more push.',spawn:[['inf',2,1],['inf',4,1],['inf',5,0]]}],
+ cards:[{id:'truman',n:'Atomic threat (1951)',from:1,fx:'none',msg:'Truman\'s 1951 atomic threats "failed flat" (p. 146). Nothing changes on the ground.'}],
+ win:{lesson:'Hammer and anvil: the enemy had to mass against your line, and that\'s when air power could break it.',
+  bul:['The April and May 1951 offensives broke on UN lines. The May attack cost the Communists 35,000 in three days (pp. 153–157).','Denial won the big prizes: a line north of the 38th Parallel and a U.S. garrison, accepted in 1951.','Eisenhower\'s 1953 nuclear warning won only the last item, the prisoners, after the Soviets stopped covering for China (p. 172).'],
+  quote:'A rival gives up what it can no longer hope to hold, and nothing more.'}},
+{id:'vietnam',name:'Vietnam, 1965–72',date:'Same targets, different war',ch:'Chapter 6',B:60,C0:18,limit:11,par:8,
+ map:['S==.F.=P','..=.H.=.','..=====.','~~~~b~~~','ff..=.ff','f.f.=.ff','ff..=..f','.f..=.f.','ffm...mf','mm..O.mm'],
+ units:[['guer',0,4,{mode:'adv'}],['guer',6,5,{mode:'adv'}],['guer',1,7,{mode:'adv'}],['guer',7,6,{mode:'adv'}],['flak',3,1],['flak',5,1],['line',3,8],['line',4,8],['line',5,8],['fighter',2,9],['fighter',6,9],['bomber',3,9]],
+ plane:{fighter:'F-4',bomber:'F-105'},
+ brief:'It\'s 1965. Hanoi runs a guerrilla war in the South. The North has a capital, factories, a port and a rail line from China. Everything is in range.',
+ plan:'1965: a people\'s war in the South that lives off the villages. Hanoi may change plans later.',
+ lines:{F:['Industry flattened. Hanoi brings in 2,000 portable generators (pp. 188–189).','Nearly all the North\'s industry is gone. Policy doesn\'t change.'],H:['Hanoi hit. No change in policy.'],C:['Town hit. Hanoi doesn\'t budge.']},
+ events:[{t:5,title:'The Easter Offensive',msg:'30 March 1972. Hanoi switches plans: 120,000 troops behind more than 600 tanks and guns roll south. Now they need thousands of tons of supply a day.',spawn:[['tank',2,1],['tank',2,2],['tank',1,0],['art',3,2]]}],
+ cards:[{id:'pause',n:'Bombing pause',from:1,to:4,fx:'pause',msg:'You pause to signal restraint. Hanoi uses the pause to resupply. Pape: carefully timed pauses for signaling "have it exactly backward" (pp. 31–32).'}],
+ win:{lesson:'The target\'s own strategy decides what you can hit. Hanoi, in effect, picked the target.',
+  bul:['Rolling Thunder hit targets "nearly identical" to 1972\'s and failed (p. 5). The guerrillas needed only 15–34 tons a day from the North, about ten ounces per soldier.','In 1972 Hanoi switched to tanks. Linebacker I cut imports about 80%, and on 22 October Hanoi agreed to a cease-fire.','"Matching the coercer\'s strategy to the target state\'s specific vulnerabilities can be decisive" (p. 8).'],
+  quote:'"Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment." (p. 20)'}},
+{id:'iraq',name:'Iraq, 1991',date:'Fortress Kuwait',ch:'Chapter 7',B:65,C0:10,limit:9,par:6,b52:1,desert:1,exposed:1,
+ map:['H.F...S.','......=.','.m....=.','.m..D==.','....=...','........','........','........','........','...O....'],
+ units:[['inf',0,6,{dug:1}],['inf',1,6,{dug:1}],['inf',3,6,{dug:1}],['inf',5,6,{dug:1}],['inf',6,6,{dug:1}],['inf',7,6,{dug:1}],['tank',2,4,{dug:1}],['tank',6,4,{dug:1}],['flak',1,1],['flak',3,1],['line',3,8],['line',4,8],['fighter',1,9],['fighter',6,9],['bomber',0,9],['bomber',7,9]],
+ plane:{fighter:'F-15E',bomber:'B-52'},
+ brief:'Iraq\'s army is dug in across Kuwait, fed from a depot behind the lines. Baghdad, its leaders and its power grid are in range too. Bombers ignore dug-in positions.',
+ plan:'"Fortress Kuwait": make the ground war so bloody the Americans quit. Saddam: "Yours is a society which cannot accept 10,000 dead in one battle" (p. 241).',
+ lines:{H:['Bunker destroyed. The leader wasn\'t there. "We destroyed a building, not a system."','Another leadership strike. All 43 top leaders will still be alive on 1 March.'],F:['Power grid down 75%. Interior Minister: "We would have understood carpet bombing, but we didn\'t understand this other."'],C:['City hit. No uprising.']},
+ events:[{t:3,title:'Al-Khafji',msg:'29 January. Iraqi armor leaves its holes and moves on Al-Khafji. Units on the move are exposed: your fighters do double damage to them.',go:'tank'}],
+ win:{lesson:'Break the army\'s plan, not the leader\'s bunker.',
+  bul:['Instant Thunder hit all its targets, but every one of the 43 top Iraqi leaders was alive after 1 March.','Al-Khafji finished the counterattack plan. About 100,000 soldiers deserted, and on 15 February Baghdad mentioned withdrawal for the first time (p. 250).','Decapitation is "primarily a problem of intelligence" (p. 322).'],
+  quote:'"Decapitation\'s worst feature, however, is not its ineffectiveness but its seductiveness."'}},
+{id:'germany',name:'Germany, 1944–45',date:'The hardest case',ch:'Chapter 8',B:60,C0:15,limit:10,par:7,fixed:1,
+ map:['S==CF.=S','..=...=.','C.=...=.','~~b~~~b~','..=...=.','.f=.f.=f','........','........','mm....mm','mmm.O.mm'],
+ units:[['tank',2,6,{mode:'adv'}],['tank',6,6,{mode:'adv'}],['inf',3,6,{mode:'adv'}],['inf',5,6,{mode:'adv'}],['art',4,5,{mode:'adv'}],['flak',3,1],['flak',5,1],['flak',1,4],['line',3,8],['line',4,8],['line',5,8],['fighter',0,9],['fighter',7,9],['bomber',1,8],['bomber',6,8]],
+ plane:{fighter:'P-47',bomber:'B-17'},mods:[{n:'Fear of the Red Army',v:40}],cityPain:[6,4,2],oil:1,
+ brief:'You can wreck every German plan: two Rhine bridges, an oil refinery, the armies themselves. Watch their will to fight while you do.',
+ plan:'Hold the line long enough for soldiers and civilians to escape the Red Army.',
+ lines:{C:['1.3 million tons of bombs. 305,000 civilians dead. No demonstrations, no pressure on the regime.','Officials report "amazement and gratification over the Allied choice of targets."'],F:['Oil refinery hit. Fuel runs short: tanks now stall after one turn without supply.']},
+ win:{lesson:'When surrender looks worse than defeat, only force decides.',
+  bul:['The Allies wrecked every German strategy, and Germany still fought until it was overrun. Pape admits it is his hardest case.','Surrender meant the Red Army. Units with no refugees to protect surrendered first; Hamburg, Kiel and the Baltic coast held longest (p. 308).','Of 13.8 million Germans expelled from the east, 2.1 million died (p. 306).'],
+  quote:'"Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory." (p. 331)'}}];
 
-/* Campaign cases: hope = B·p(B) (reasons to fight on), pain = C·p(C) (reasons to give in) */
-const CASES={
-japan:{ch:'Chapter 4 · pp. 87–136',pick:2,hope:70,pain:20,
- demand:'Surrender and accept Allied terms.',plan:'Ketsu-Go: bleed the American invasion on the beaches of Kyushu so badly that Washington offers better terms (p. 112).',
- cards:[
-  {n:'Fire raids on the cities',t:'pun',dh:0,dp:14,x:'9 March 1945: low-level B-29 fire raid on Tokyo. About 84,000 dead, a quarter of the city burned. By war\'s end about 900,000 civilians were dead and 22 million homeless. Absenteeism ran about 8%, and the military police grew from 1,400 to 24,000. Tokyo did not move (pp. 103–104, 130).'},
-  {n:'Naval blockade and aerial mining',t:'den',dh:-22,dp:0,x:'The blockade had already shut Japan\'s main industries for lack of raw materials. Burning those factories "merely made unused rubble bounce" (ch. 3). Japan could not equip its homeland army.'},
-  {n:'Atomic bombs, 6 and 9 August',t:'pun',dh:0,dp:12,x:'On 7 August, War Minister Anami flatly rejected the argument from the bomb. Under the Meiji constitution he could kill any surrender just by resigning (p. 124).'},
-  {n:'Soviet invasion of Manchuria, 9 August',t:'den',dh:-35,dp:0,x:'The Kwantung Army, Tokyo\'s best force, was shredded. Suzuki asked, "Is the Kwantung Army that weak?" (p. 121). With its best troops gone, Ketsu-Go "had no chance of success" (p. 117). Not air power, but it is military vulnerability.'}],
- key:[1,3],
- win:'Japan gave up its whole homeland with a two-million-man army still waiting on the home islands. Pape calls it the most successful coercion in modern war, and military vulnerability did it: the blockade, Okinawa and the Soviet rout convinced Japan\'s leaders that Ketsu-Go could not work. Admiral Toyoda: "the Russian participation in the war against Japan rather than the atom bombs did more to hasten the surrender" (p. 125).',
- lose:'Surrender came five months after Tokyo burned. That is a long time to wait for a mechanism that supposedly works by shock. The Army only agreed to discuss surrender after the Soviets invaded Manchuria (p. 128).',
- notes:['Pape\'s first big case: Japan surrendered when its plan failed, not when its cities burned.','Ketsu-Go: bleed the invasion for better terms. The blockade plus the Soviet rout in Manchuria killed it.','Tokyo fire raid, 9 March 1945: about 84,000 dead, with no policy change. Total civilian dead about 900,000.','Atomic bomb: Anami rejected it on 7 August. Toyoda credited the Soviet entry more (p. 125).','"Unused rubble bounce": the blockade had already idled the factories the fire raids burned.'],
- quiz:[{q:'What did Japan\'s leaders need to believe before they would surrender?',o:['That their plan to bleed the invasion (Ketsu-Go) could not work','That their cities were burning','That the Emperor would be tried'],a:0,why:'Once they could see their plan for winning had failed, costs they had borne for months became intolerable.'},
-  {q:'Pape\'s "rubble bounce" line mocks…',o:['Fire-bombing factories the blockade had already idled','The atomic bomb','The Soviet invasion'],a:0,why:'Burned acreage was easy to photograph and count, so the fire raids got graded as a triumph (ch. 3).'}]},
-korea:{ch:'Chapter 5 · pp. 137–173',pick:2,hope:60,pain:15,
- demand:'Accept an armistice on UN terms: a line near the 38th Parallel, a U.S. garrison, and voluntary repatriation of prisoners.',plan:'January 1951: push the UN off the peninsula, then hold out at the talks for better terms.',
- cards:[
-  {n:'Break the spring 1951 offensives',t:'den',dh:-30,dp:0,x:'The Communist offensives of 22 April and 15 May broke on UN lines. The May attack cost the UN 900 casualties and the Communists 35,000 in three days. On 27 June Chinese commanders decided to dig in. They later accepted a U.S. garrison (25 July) and the line of contact (26 November) (pp. 153–157).'},
-  {n:'Operation Strangle: interdict roads and rail',t:'den',dh:-4,dp:0,x:'Once the front froze, dug-in troops needed little. Cutting rail and roads did not break any plan, and the talks did not budge.'},
-  {n:'Air Pressure: hydro plants, Pyongyang, dams',t:'pun',dh:0,dp:8,x:'1952–53 pressure on the North\'s economy and cities. It was punishment, and it did not move the talks on the one issue left, the prisoners.'},
-  {n:'Eisenhower\'s nuclear warning, May 1953',t:'nuc',dh:-30,dp:0,x:'The warning went out through four channels. The UN tabled "final" terms on 25 May, and the Communists said yes on 4 June. It worked once the Soviets stopped covering for China. Soviet pilots were pulled, and 56 MiGs fell for a single F-86 (p. 172). Truman\'s 1951 atomic threats had failed flat (p. 146).'}],
- key:[0,3],
- win:'There were two rounds. In 1951, denial won the big prizes: a dividing line north of the 38th Parallel and a permanent American garrison. In 1953 the nuclear threat won the last item, the prisoners. Pape says the debate "overlooks the most important instance of coercive success in Korea" (p. 137). A rival gives up what it can no longer hope to hold, and nothing more.',
- lose:'The prisoner question that Peng Dehuai had called "only of minor significance" dragged on for nearly two years. It cost 63,200 American casualties, 45% of the war\'s total.',
- notes:['Two rounds. In 1951, denial (broken offensives) won the line and the garrison. In 1953, the nuclear threat won the prisoners.','Truman\'s 1951 atomic threats failed (p. 146). Eisenhower\'s 1953 threat worked once the Soviets stopped covering for China (p. 172).','The prisoner issue took about 2 more years and 63,200 U.S. casualties, 45% of the war\'s total.','This is the one case where Pape gives nuclear threats some credit, and the Korea chapter bears on your Korea paper.'],
- quiz:[{q:'What did denial win in 1951?',o:['The line of contact and a U.S. garrison','The prisoner-of-war issue','A unified Korea'],a:0,why:'After the spring offensives broke, the Communists accepted the garrison (July) and the line (November).'},
-  {q:'Why did the 1953 nuclear threat work when Truman\'s 1951 threats failed?',o:['The Soviets had stopped covering for China','The bombs were bigger','Eisenhower actually used one'],a:0,why:'Soviet pilots were pulled in May 1953 (p. 172). China\'s military position was suddenly exposed.'}]},
-vietnam:{ch:'Chapter 6 · pp. 174–210',pick:2,hope:60,pain:15,
- demand:'Stop the war in the South and accept a cease-fire on U.S. terms.',plan:'1965–68: a people\'s war in the South that lives off the villages. 1972: a tank-and-artillery invasion, the Easter Offensive.',
- cards:[
-  {n:'Rolling Thunder: the slow squeeze (1965–68)',t:'risk',dh:0,dp:6,x:'Schelling\'s ladder: bomb, pause, signal. Hanoi did not budge. "Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment" (p. 20).'},
-  {n:'The 1967 "sharp knock" on industry',t:'pun',dh:0,dp:8,x:'By December 1967 nearly all of North Vietnam\'s industrial war potential was gone. Hanoi made do with 2,000 portable generators, and policy did not change (pp. 188–189). That industry was about 12% of a $1.6 billion economy.'},
-  {n:'Interdict the trail against the guerrillas',t:'den',dh:-4,dp:0,x:'Communist forces picked 88% of their fights and needed 15–34 tons a day from the North. Senator Jackson put that at ten ounces per soldier. One U.S. division eats 750–2,000 tons a day. It is hard to starve an army that eats like a houseplant.'},
-  {n:'Linebacker I against the Easter Offensive (1972)',t:'den',dh:-48,dp:0,x:'30 March 1972: 120,000 troops behind 600+ tanks and artillery pieces now burned thousands of tons a day. Linebacker I mined Haiphong and cut rail from China. Imports fell about 80%, and shelling at An Loc fell from about 8,000 rounds a day to under 300.'},
-  {n:'Linebacker II: B-52s over Hanoi (Dec 1972)',t:'pun',dh:-4,dp:8,x:'The Christmas bombing came after Hanoi backed out of parts of the October deal. The coercing had already happened. Hanoi agreed to a cease-fire on 22 October, after Linebacker I starved the offensive.'}],
- key:[3],
- win:'On 22 October 1972 Hanoi agreed to a cease-fire. Pape\'s point is that the targets were "nearly identical in the two periods" (p. 5). What changed was Hanoi\'s strategy. A guerrilla war lives on almost nothing, while a tank invasion lives on fuel and shells. Hanoi, in effect, picked the target.',
- lose:'From 1965 to 1968, Johnson\'s bombers could wreck every factory without touching the supplies that mattered. The guerrillas lived off the villages they controlled (p. 192).',
- notes:['Same targets, different outcome. Only Hanoi\'s strategy changed: guerrilla (1965–68), then conventional (1972).','Rolling Thunder was risk/punishment and failed. Guerrillas needed only 15–34 tons a day from the North, about ten ounces a soldier.','Linebacker I against the tank offensive: imports down about 80%, An Loc shelling from 8,000 to under 300 rounds a day. Cease-fire terms came 22 October.','"Matching the coercer\'s strategy to the target state\'s specific vulnerabilities can be decisive" (p. 8).'],
- quiz:[{q:'Why did Rolling Thunder fail?',o:['Hanoi\'s guerrilla war needed almost nothing the bombers could hit','The bombers missed their targets','Congress cut the funding'],a:0,why:'The bombers destroyed the industry, but the war in the South didn\'t run on it.'},
-  {q:'What changed in 1972 that made bombing work?',o:['Hanoi launched a conventional tank invasion that needed huge supply','The U.S. switched to punishment','Hanoi\'s civilians revolted'],a:0,why:'Tanks and artillery need thousands of tons a day. Now the supply lines mattered.'}]},
-iraq:{ch:'Chapter 7 · pp. 211–253',pick:2,hope:65,pain:15,
- demand:'Get out of Kuwait.',plan:'"Fortress Kuwait": dig in and make the ground war so bloody the Americans quit. Saddam to the U.S. ambassador: "Yours is a society which cannot accept 10,000 dead in one battle" (p. 241).',
- cards:[
-  {n:'Instant Thunder: hit Saddam and command',t:'dec',dh:-2,dp:0,x:'84 targets in six days, and the airmen delivered. Pape counts all 43 top Iraqi leaders as of 15 January, and every one was alive after 1 March. Baghdad pulled the key equipment out of its phone exchange beforehand: "we destroyed a building, not a system."'},
-  {n:'Knock out the power grid',t:'pun',dh:0,dp:6,x:'Capacity was down more than 75% by 25 January. Iraq\'s Interior Minister said: "We would have understood carpet bombing, but we didn\'t understand this other." He decided the Americans were just being spiteful.'},
-  {n:'Pound the army in Kuwait',t:'den',dh:-35,dp:0,x:'B-52s worked over the front-line infantry, and about 100,000 soldiers deserted. Front divisions fell to about 4,000 men or fewer, so the front could no longer bleed anybody (p. 249).'},
-  {n:'Catch the reserves at Al-Khafji',t:'den',dh:-20,dp:0,x:'29–30 January: two Iraqi divisions moved on Al-Khafji and were hit until they retreated in disarray. The counterattack plan was finished (pp. 244, 246).'}],
- key:[2,3],
- win:'On 15 February Baghdad mentioned withdrawal for the first time and began dropping conditions (p. 250). Pape says denial in the theater did the coercing, not the strikes on Baghdad. "Decapitation\'s worst feature, however, is not its ineffectiveness but its seductiveness."',
- lose:'After the Al-Firdos bunker strike on 14 February, only five targets in Baghdad were hit for the rest of the war (pp. 230–232). The leadership never cracked.',
- notes:['Two campaigns ran at once: Instant Thunder (decapitation) and denial against the army in Kuwait. The denial campaign did the coercing.','All 43 top Iraqi leaders were alive after 1 March. "We destroyed a building, not a system."','Al-Khafji ended the counterattack plan, and about 100,000 deserted. Withdrawal was first mentioned on 15 February.','"Decapitation\'s worst feature… is not its ineffectiveness but its seductiveness."'],
- quiz:[{q:'Of the 43 top Iraqi leaders Pape counts, how many did Instant Thunder kill?',o:['None','About half','All but Saddam'],a:0,why:'Every one was alive after 1 March. Finding leaders is "primarily a problem of intelligence."'},
-  {q:'What was Saddam\'s plan that denial broke?',o:['Make the ground war so bloody the Coalition would quit','Win the air war','Overthrow the Saudi monarchy'],a:0,why:'Fortress Kuwait needed a front that could bleed attackers. Air attacks gutted it before the ground war.'}]},
-germany:{ch:'Chapter 8 · pp. 254–313',pick:2,hope:80,pain:20,fixed:true,
- demand:'Unconditional surrender.',plan:'Hold every front. By 1945: hold the east long enough for soldiers and civilians to escape the Red Army.',
- cards:[
-  {n:'RAF area bombing of the cities',t:'pun',dh:0,dp:10,x:'1.3 million tons dropped on Germany. Over 40% of the urban area of the 70 largest cities was destroyed, and 305,000 civilians were killed. There were no mass demonstrations. German officials told the survey of their "amazement and gratification over the Allied choice of targets."'},
-  {n:'Wreck the French rail net before D-Day',t:'den',dh:-25,dp:0,x:'German divisions took as long to march the last 200 miles as to ride the first 1,300 by train. Rommel wrote that his troops were "almost completely paralyzed, while the enemy can maneuver freely" (pp. 73–74).'},
-  {n:'Theater air attacks on the armies',t:'den',dh:-25,dp:0,x:'Air power helped wreck every German military strategy, east and west. Germany still fought until it was overrun.'},
-  {n:'Go after Hitler and the leadership',t:'dec',dh:0,dp:0,x:'No bomb found Hitler. Decapitation is "primarily a problem of intelligence" (p. 322).'}],
- key:[1,2],
- win:'',
- lose:'Germany is Pape\'s hardest case, and he says so up front. The Allies wrecked every German strategy and Germany fought on anyway, because surrender meant the Red Army. On 6 May Bedell Smith told Jodl, "You will have to deal with the Russians alone." Units with no refugees to protect surrendered first, while Hamburg, Kiel and the Baltic coast held longest (p. 308). Of 13.8 million Germans expelled from the east, 2.1 million died (p. 306).',
- notes:['Pape\'s hardest case: denial wrecked every German strategy, and Germany fought until overrun.','Why: the commanders priced surrender with eyes open. Surrender meant the Red Army, and they expected vengeance.','Punishment failed: 1.3 million tons, 305,000 civilians dead, no political pressure on the regime.','Seminar question: "Is it safe to conclude denial is always the right approach?" Germany is the answer (pp. 254–256, 310–311).'],
- quiz:[{q:'Germany is a problem case for Pape because…',o:['Denial wrecked its strategies, yet it fought until overrun','Punishment worked there','It surrendered early'],a:0,why:'He admits it up front. His explanation is that surrender meant the Red Army.'},
-  {q:'Which German units surrendered soonest?',o:['Units with no refugees to protect, in the southwest and Italy','Units on the Baltic coast','Units in Berlin'],a:0,why:'Where nobody needed to escape the Soviets, there was no reason to hold. That fits the cost-benefit logic (p. 308).'}]}
-};
-const TAG={pun:['Punishment','t-pun'],risk:['Risk','t-risk'],den:['Denial','t-den'],dec:['Decapitation','t-dec'],nuc:['Nuclear threat','t-nuc']};
+/* ======================= SAVE ======================= */
+let SV={stars:{}};
+try{const r=localStorage.getItem('btw-tactics-v1');if(r)SV=Object.assign(SV,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('btw-tactics-v1',JSON.stringify(SV))}catch(e){}};
+const unlocked=i=>i===0||(SV.stars[MS[i-1].id]||0)>0;
 
-const JOURNAL={
-puzzle:['Coercion: forcing a state to stop or change what it is already doing (Schelling\'s "compellence"). "Threats that deter may not coerce" (p. 6).','R = B·p(B) − C·p(C) (p. 16). The target concedes when R < 0. You can\'t shrink B, so denial cuts p(B).','Thesis (p. 10): "The key to success in conventional coercion is not punishment but denial."','33 disputes, 40 cases, and the theory calls 37. High military vulnerability: 82% success. Low: 9%.','Small print (p. 32): cheap wins are "virtually unknown." Denial is expensive and late.','Nuclear exception: punishment and risk can work in nuclear disputes (p. 20).'],
-seeds:['Punishment: pain to civilians, or mass casualties among soldiers. It fails because conventional bombs can\'t hurt a modern state enough.','Risk (Schelling): gradual pain with pauses. "Diluted, and therefore weaker, versions of punishment" (p. 20).','Denial: break the military plan for the disputed ground. It works best against mechanized forces, with theater air power and ground pressure.','Decapitation (Warden): leaders and communications. "Fatally flawed." Its worst feature is "its seductiveness."','Tell the seeds apart by the mechanism. Air superiority is a precondition, not a strategy.'],
-critics:['Warden (1997): Pape shortchanged decapitation. Watts: war is too linear in Pape. Byman & Waxman (after Kosovo): mechanisms reinforce each other.','Venable & Lukasik (2021): Rice straw man, but Pape was right on punishment against totalitarian states. Denial needs enemies who mass tanks in the open.','Ch. 9: "The answer is no." No planning document "of more than a page" explained how destroying targets would make the political result (p. 328).','p. 331: "Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory."'],
-final:['Seminar Q1, coercion vs. Schelling: ch. 1 p. 4 n. 6; ch. 2 pp. 12–13 n. 2.','Q2, nuclear vs. conventional: pp. 9–11; nuclear propositions p. 20; from p. 35; Korea POWs from p. 157.','Q3, requirements for success: p. 10; propositions p. 20; pp. 29–35; pp. 315–316.','Q4, is denial always right?: p. 32; Germany pp. 254–256, 310–311; p. 330.','Q5, implications for practice: pp. 326–331. Theater air power, Air Force and Army working together.']
-};
-for(const k of ['japan','korea','vietnam','iraq','germany'])JOURNAL[k]=CASES[k].notes;
+/* ======================= STATE ======================= */
+let M,G=null,uid=0;
+const $=id=>document.getElementById(id);
+const inB=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
+const tile=(x,y)=>inB(x,y)?G.map[y][x]:'m';
+const setT=(x,y,c)=>{G.map[y][x]=c;G.dirty=true};
+const unitAt=(x,y)=>G.units.find(u=>u.x===x&&u.y===y);
+const enemies=()=>G.units.filter(u=>u.side==='e');
+const planes=()=>G.units.filter(u=>TY[u.type].air);
+const lines=()=>G.units.filter(u=>u.type==='line');
+const md=(a,b,c,d)=>Math.abs(a-c)+Math.abs(b-d);
+const N4=[[1,0],[-1,0],[0,1],[0,-1]];
+function mk(type,x,y,o={}){const t=TY[type];return{id:++uid,type,x,y,rx:x*TS,ry:y*TS,hp:10,side:(t.air||t.ground)?'p':'e',acted:false,fuel:2,hunger:0,sup:true,dug:!!o.dug,mode:o.mode||'hold',exposed:false}}
+function start(i){M=MS[i];uid=0;
+ G={mi:i,map:M.map.map(r=>[...r]),units:M.units.map(([t,x,y,o])=>mk(t,x,y,o)),turn:1,mods:(M.mods||[]).map(m=>({...m})),painAcc:0,hits:{},hold:0,phase:'player',sel:null,over:false,lost:0,used:{},oil:false,dirty:true,flashes:[],tweens:[],pendingVal:0,fired:{}};
+ G.pendingVal=(M.events||[]).reduce((s,e)=>s+(e.spawn||[]).reduce((a,[t])=>a+TY[t].val,0),0);
+ G.plan0=enemies().reduce((s,u)=>s+TY[u.type].val,0)+G.pendingVal;
+ $('mname').textContent=M.name;$('mdate').textContent=M.date;
+ updSupply();ui();fit()}
 
-/* ================= SAVE ================= */
-let S={done:{}};
-try{const r=localStorage.getItem('btw-save-v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem('btw-save-v1',JSON.stringify(S))}catch(e){}};
-const nDone=()=>LESSONS.filter(k=>S.done[k]).length;
+/* ======================= SUPPLY & WILL ======================= */
+let SUP={net:new Set(),dep:new Set(),all:false};
+const K=(x,y)=>y*W+x;
+function updSupply(){const net=new Set(),dep=new Set(),q=[];
+ if(M.supply==='ports'){SUP={net,dep,all:G.map.some(r=>r.includes('P'))};return}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if('SP'.includes(tile(x,y))){net.add(K(x,y));q.push([x,y])}
+ while(q.length){const [x,y]=q.shift();for(const [a,b] of N4){const nx=x+a,ny=y+b;if(inB(nx,ny)&&!net.has(K(nx,ny))&&NET.includes(tile(nx,ny))){net.add(K(nx,ny));q.push([nx,ny])}}}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tile(x,y)==='D'&&net.has(K(x,y)))for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(inB(x+i,y+j))dep.add(K(x+i,y+j));
+ SUP={net,dep,all:false}}
+function supplied(u){if(SUP.all)return true;if(SUP.net.has(K(u.x,u.y))||SUP.dep.has(K(u.x,u.y)))return true;return N4.some(([a,b])=>inB(u.x+a,u.y+b)&&SUP.net.has(K(u.x+a,u.y+b)))}
+const cls=u=>TY[u.type].mech?'mech':TY[u.type].guer?'guer':'foot';
+const pass=t=>!(t==='~'||t==='x'||t==='m');
+const cost=(t,c)=>t==='f'&&c==='mech'?2:1;
+function distField(c){const d=new Array(W*H).fill(1e9),q=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tile(x,y)==='O'){d[K(x,y)]=0;q.push([x,y])}
+ while(q.length){q.sort((a,b)=>d[K(...a)]-d[K(...b)]);const [x,y]=q.shift();for(const [a,b] of N4){const nx=x+a,ny=y+b;if(!inB(nx,ny)||!pass(tile(nx,ny)))continue;const nd=d[K(x,y)]+cost(tile(x,y),c);if(nd<d[K(nx,ny)]){d[K(nx,ny)]=nd;q.push([nx,ny])}}}
+ return d}
+function blocked(u){if(u.mode!=='adv')return false;return distField(cls(u))[K(u.x,u.y)]>=1e9}
+function eff(u){const t=TY[u.type];let e=1;
+ if(t.mech)e=u.fuel<=0?.3:(!u.sup?.8:1);else if(t.foot)e=Math.max(.5,1-u.hunger*(M.light?.05:.15));
+ if(blocked(u))e*=.5;return e}
+function will(){let ps=G.pendingVal;for(const u of enemies())ps+=TY[u.type].val*Math.max(0,u.hp)/10*eff(u);
+ const base=Math.round(M.B*ps/G.plan0),mod=G.mods.reduce((s,m)=>s+m.v,0),occ=G.hold?15:0;
+ return{hope:Math.max(0,base+mod+occ),base,pain:M.C0+G.painAcc}}
 
-/* ================= MAP ================= */
-const TS=16,MW=15,MH=17;
-const MAP=[
-'TTTTTTTTTTTTTTT',
-'THHHHfLLLfBBBBT',
-'THHHHGLLLGBBBBT',
-'THHHHGGPGGBBBBT',
-'TGPGGPPPPPPGPGT',
-'TGPPPPGGGGPPPGT',
-'TGGGGPGCCCGPGfT',
-'TfGGGPGCCCGEEET',
-'TWWWGPGCCCGEEET',
-'TWWDDPPPPPPPPGT',
-'TWWWGPGGGGGPGfT',
-'TWWWGPGfGGGPGGT',
-'TGGGGPPPPPPPGGT',
-'TFFFFFFPFFFFFFT',
-'TRRRRRRRRRRRRRT',
-'TRRRRRRRRRRRRRT',
-'TTTTTTTTTTTTTTT'];
-const SOLID='THLBEWFC';
-const NPCS=[
- {id:'hoot',x:2,y:4,name:'Professor Hoot',spr:'owl',lesson:'puzzle'},
- {id:'mags',x:11,y:4,name:'Mags, the seed keeper',spr:'goat',lesson:'seeds'},
- {id:'sprout',x:7,y:3,name:'Sprout, the librarian',spr:'pika'},
- {id:'wren',x:12,y:9,name:'Sergeant Wren',spr:'wren'},
- {id:'crane',x:3,y:9,name:'Crane, the critic',spr:'crane',lesson:'critics'},
- {id:'plane',x:9,y:14,w:2,name:'The old trainer plane'}];
-const tile=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?'T':MAP[y][x];
-const npcAt=(x,y)=>NPCS.find(n=>n.y===y&&(n.x===x||(n.w===2&&n.x+1===x)));
-const walk=(x,y)=>!SOLID.includes(tile(x,y))&&!npcAt(x,y);
-
-/* ================= SPRITES ================= */
-const PAL={o:'#e07a2e',c:'#6b3e1e',g:'#7fd0d8',k:'#1e140c',w:'#fbf3e4',s:'#c0392b',b:'#7a5a3a',u:'#8a5a36',l:'#e8cf9e',y:'#f2c84b',m:'#2a2a2a',t:'#f2b632',h:'#e9c35a',e:'#bdb6a8',p:'#f2a0a8',v:'#3f6fb0',i:'#5e6e2e',n:'#9a6a3a',r:'#c98a6a',a:'#b49a7a',q:'#8f8a86'};
-const SPR={
-fox:['..o......o..','..oo....oo..','..cccccccc..','.cggccccggc.','..oooooooo..','..okooooko..','..owwkkwwo..','...wwwwww...','..ssssssss..','.bbbbsbbbbb.','.bbbbbbbbbb.','.obbbbbbbbo.','..bb....bb..','..kk....kk..'],
-owl:['.mmmmmmmmmm.','...mmmmmm.t.','..uuuuuuuut.','.uyyyuuyyyu.','.uykyuuykyu.','.uyyyuuyyyu.','..uuuttuuu..','.uulllllluu.','uuulllllluuu','uuulllllluuu','.uulllllluu.','..uuuuuuuu..','...tt..tt...','............'],
-goat:['....hhhh....','..hhhhhhhh..','hhhhhhhhhhhh','..ewwwwwwe..','..wkwwwwkw..','..wwwwwwww..','...wwppww...','....wwww....','..vvvvvvvv..','.wvvtvvtvvw.','.wvvvvvvvvw.','..vvvvvvvv..','..vv....vv..','..kk....kk..'],
-wren:['............','....iiii....','...iiiiii...','..iiiiiiii..','..nnnnnnnn..','..nknnnnkn..','..nnnttnnn..','..nllllllnn.','.nnllllllnn.','nnnllllllnnn','.nnllllllnn.','..nnnnnnnn..','...t....t...','...tt...tt..'],
-crane:['.....ss.....','....wwww....','....wkww....','....wwwttt..','.....ww.....','.....ww.....','....wwww....','...wwwwwww..','..wwwwwwkkk.','...wwwwwww..','.....qq.....','.....q.q....','.....q.q....','....qq.qq...'],
-pika:['............','............','...rr..rr...','..raaaaaar..','.aaaaaaaaaa.','.aakaaaakaa.','.aaaakkaaaa.','.aaaaaaaaaa.','.aaallllaaa.','..aallllaa..','..aaaaaaaa..','...aa..aa...','............','............']};
-const sprCache={};
-function sprite(name,flip){const key=name+(flip?'f':'');if(sprCache[key])return sprCache[key];
- const rows=SPR[name],c=document.createElement('canvas');c.width=12;c.height=14;const x=c.getContext('2d');
- rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=PAL[ch];x.fillRect(flip?11-i:i,j,1,1)}}));
- return sprCache[key]=c;}
-
-/* ================= DRAW WORLD ================= */
-const cv=document.getElementById('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const bg=document.createElement('canvas');bg.width=MW*TS;bg.height=MH*TS;const b=bg.getContext('2d');
+/* ======================= DRAWING ======================= */
+const cv=$('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const bg=document.createElement('canvas');bg.width=W*TS;bg.height=H*TS;const b=bg.getContext('2d');
 const R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
-function disc(c,cx,cy,r,col){c.fillStyle=col;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(r*r-dy*dy));c.fillRect(cx-w,cy+dy,w*2,1)}}
-function grass(x,y){R(b,x,y,16,16,'#6ab04c');for(let i=0;i<5;i++){const a=x+Math.floor(rnd()*14),c=y+Math.floor(rnd()*14);R(b,a,c,1,2,'#4e8f3a');R(b,a+1,c+1,1,1,'#4e8f3a')}if(rnd()<.3)R(b,x+Math.floor(rnd()*14),y+Math.floor(rnd()*14),1,1,'#8fd06a')}
+const hash=(x,y,s=0)=>{let h=(x*374761393+y*668265263+s*982451653)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+function plains(x,y,tx,ty){R(b,x,y,16,16,'#8fd16a');for(let i=0;i<4;i++){const a=x+Math.floor(hash(tx,ty,i)*14),c=y+Math.floor(hash(ty,tx,i+9)*14);R(b,a,c,1,2,'#6fb550')}}
+function pine(x,y){R(b,x+2,y+6,1,2,'#6b3e1e');R(b,x+1,y+3,3,4,'#2f7a3a');R(b,x,y+5,5,2,'#2f7a3a');R(b,x+2,y+1,1,2,'#2f7a3a');R(b,x+1,y+3,1,3,'#4fa04a')}
+const roadish=c=>'=bxDdSCPOHF'.includes(c);
+function road(x,y,tx,ty,col){R(b,x+5,y+5,6,6,col);if(roadish(tile(tx,ty-1)))R(b,x+5,y,6,6,col);if(roadish(tile(tx,ty+1)))R(b,x+5,y+10,6,6,col);if(roadish(tile(tx-1,ty)))R(b,x,y+5,6,6,col);if(roadish(tile(tx+1,ty)))R(b,x+10,y+5,6,6,col)}
+function water(x,y){R(b,x,y,16,16,'#3d8be0');R(b,x,y,16,1,'#2f74c4')}
 function drawTile(t,tx,ty){const x=tx*TS,y=ty*TS;
- if(t==='P'){R(b,x,y,16,16,'#d9b27c');for(let i=0;i<4;i++)R(b,x+Math.floor(rnd()*14),y+Math.floor(rnd()*14),2,1,'#c49a62');return}
- if(t==='W'){R(b,x,y,16,16,'#3f8fd2');return}
- if(t==='D'){R(b,x,y,16,16,'#3f8fd2');R(b,x,y+2,16,12,'#b07a45');for(let i=0;i<16;i+=4)R(b,x+i,y+2,1,12,'#7a4a26');R(b,x,y+13,16,1,'#5a3418');return}
- if(t==='R'){R(b,x,y,16,16,'#6b6f76');for(let i=0;i<3;i++)R(b,x+Math.floor(rnd()*15),y+Math.floor(rnd()*15),1,1,'#80858c');if(ty===14)R(b,x+4,y+15,8,1,'#f4f1e6');if(ty===15)R(b,x+4,y,8,1,'#f4f1e6');if(ty===14)R(b,x,y,16,1,'#55595f');return}
- grass(x,y);
- if(t==='f'){const cols=['#f4d03f','#e86a8a','#ffffff','#b48cff'];for(let i=0;i<4;i++){const a=x+2+Math.floor(rnd()*11),c=y+2+Math.floor(rnd()*11);R(b,a,c,2,2,cols[i]);R(b,a,c+2,1,1,'#3f7a2a')}}
- if(t==='F'){R(b,x,y+5,16,2,'#9b6a3c');R(b,x,y+10,16,2,'#9b6a3c');R(b,x+2,y+3,3,11,'#7a4a26');R(b,x+11,y+3,3,11,'#7a4a26');R(b,x+2,y+3,3,1,'#b8875a');R(b,x+11,y+3,3,1,'#b8875a')}
- if(t==='C'){R(b,x,y,16,16,'#8a5a34');for(let i=2;i<16;i+=5)R(b,x,y+i,16,2,'#6e4426');R(b,x,y,16,1,'#a87448')}
-}
-function tree(tx,ty){const x=tx*TS,y=ty*TS;R(b,x+7,y+10,3,6,'#6b3e1e');disc(b,x+8,y+7,7,'#24502a');disc(b,x+8,y+7,6,'#3f8a3a');disc(b,x+6,y+5,3,'#5aa84a');R(b,x+5,y+3,2,1,'#7cc05e')}
-function farmhouse(x,y){// 64x48
- R(b,x+2,y+44,62,4,'#00000033');
- R(b,x+4,y+22,56,24,'#e9c89a');for(let i=y+25;i<y+46;i+=4)R(b,x+4,i,56,1,'#c9a57a');
- for(let i=0;i<12;i++)R(b,x+i*2,y+22-i*2+0,64-i*4,2,i%2?'#b0442f':'#c0503a');
- R(b,x,y+20,64,3,'#8e3426');R(b,x+26,y+2,12,2,'#8e3426');
- R(b,x+40,y+0,6,10,'#8a8580');R(b,x+40,y+0,6,2,'#5a5550');
- R(b,x+26,y+30,12,16,'#7a4a26');R(b,x+27,y+31,10,15,'#9b6a3c');R(b,x+34,y+38,2,2,'#f2b632');
- for(const wx of[x+9,x+45]){R(b,wx,y+29,11,10,'#5a3418');R(b,wx+1,y+30,9,8,'#9fd3f0');R(b,wx+5,y+30,1,8,'#5a3418');R(b,wx+1,y+33,9,1,'#5a3418');R(b,wx+2,y+31,2,2,'#e6f6ff')}
- R(b,x+26,y+46,12,2,'#c49a62')}
-function library(x,y){// 48x32
- R(b,x+2,y+29,46,3,'#00000033');R(b,x+3,y+12,42,18,'#efe0c0');for(let i=y+15;i<y+30;i+=4)R(b,x+3,i,42,1,'#d6c49e');
- for(let i=0;i<6;i++)R(b,x+i*2,y+12-i*2,48-i*4,2,i%2?'#3f5f9e':'#4f6fb0');R(b,x,y+11,48,2,'#2f4580');
- R(b,x+19,y+18,10,12,'#5a3418');R(b,x+20,y+19,8,11,'#7a4a26');
- R(b,x+6,y+17,9,8,'#5a3418');R(b,x+7,y+18,7,6,'#9fd3f0');R(b,x+33,y+17,9,8,'#5a3418');R(b,x+34,y+18,7,6,'#9fd3f0');
- R(b,x+17,y+3,14,7,'#7a4a26');R(b,x+19,y+4,5,5,'#fbf3e4');R(b,x+24,y+4,5,5,'#fbf3e4');R(b,x+24,y+4,1,5,'#7a4a26')}
-function barn(x,y){// 64x48
- R(b,x+2,y+44,62,4,'#00000033');R(b,x+4,y+16,56,30,'#b23a2e');for(let i=x+6;i<x+60;i+=5)R(b,i,y+16,1,30,'#962e24');
- for(let i=0;i<8;i++)R(b,x+i*3,y+16-i*2,64-i*6,2,'#6e2a22');R(b,x+24,y+0,16,3,'#6e2a22');
- R(b,x+20,y+26,24,20,'#fbf3e4');R(b,x+22,y+28,20,18,'#b23a2e');
- for(let i=0;i<18;i++){R(b,x+22+Math.round(i*20/18),y+28+i,2,1,'#fbf3e4');R(b,x+40-Math.round(i*20/18),y+28+i,2,1,'#fbf3e4')}
- R(b,x+28,y+6,8,7,'#fbf3e4');R(b,x+29,y+7,6,5,'#3a2012');
- R(b,x+6,y+40,10,6,'#e9c35a');R(b,x+7,y+38,8,2,'#d9b04a')}
-function tent(x,y){// 48x32
- R(b,x+2,y+29,46,3,'#00000033');
- for(let i=0;i<14;i++)R(b,x+20-i*1.5|0,y+4+i*2,8+i*3,2,i%2?'#6f7c40':'#7d8a4a');
- R(b,x+21,y+14,6,18,'#3a4220');R(b,x+23,y+14,2,18,'#2a3016');
- R(b,x+23,y-8,1,13,'#5a3418');R(b,x+24,y-8,8,5,'#c0503a');R(b,x+27,y-7,2,3,'#fbf3e4');
- R(b,x+33,y+24,12,7,'#9b6a3c');R(b,x+34,y+25,10,3,'#e9d7b5');R(b,x+36,y+26,4,1,'#3f7fc2')}
-function buildBG(){seed=11;
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=tile(x,y);drawTile('HLBET'.includes(t)?'G':t,x,y)}
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(tile(x,y)==='T')tree(x,y);
- farmhouse(16,0+16);library(96,16);barn(160,16);tent(176,112)}
-buildBG();
-
-function drawPlane(x,y,t){R(g,x+2,y+12,30,3,'#00000033');
- R(g,x+6,y+5,22,6,'#e9e2d0');R(g,x+6,y+10,22,1,'#b9b2a0');R(g,x+27,y+2,4,6,'#c0503a');
- R(g,x+10,y+2,12,3,'#c0503a');R(g,x+10,y+11,12,3,'#c0503a');R(g,x+14,y+5,4,2,'#5aa0d0');
- R(g,x+4,y+6,2,4,'#5a3418');const p=Math.floor(t/60)%2;R(g,x+3,p?y+3:y+6,1,p?10:4,'#3a3a3a');
- R(g,x+9,y+13,2,2,'#2a2a2a');R(g,x+22,y+13,2,2,'#2a2a2a')}
-function drawCrops(t){const plots=[[7,6],[8,6],[9,6],[7,7],[8,7],[9,7],[7,8],[8,8],[9,8]];
- LESSONS.forEach((k,i)=>{const [px,py]=plots[i],x=px*TS,y=py*TS,d=S.done[k];
-  if(!d){R(g,x+7,y+10,2,2,'#5a8a3a');return}
-  const sway=Math.round(Math.sin(t/500+i))*1;R(g,x+7,y+5,2,10,'#3f7a2a');R(g,x+4,y+9,3,2,'#4f9a3a');R(g,x+9,y+7,3,2,'#4f9a3a');
-  disc(g,x+8+sway,y+4,3,'#5a3418');disc(g,x+8+sway,y+4,2,FLOWER[k]);
-  if(d.perfect&&Math.floor(t/400+i)%3===0)R(g,x+13,y+1,1,3,'#fff'),R(g,x+12,y+2,3,1,'#fff')})}
-function waterShimmer(t){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(tile(x,y)==='W'){const o=Math.floor(t/300+x*3+y*5)%8;R(g,x*TS+o+2,y*TS+4,4,1,'#7cc4f2');R(g,x*TS+((o+5)%12)+1,y*TS+11,3,1,'#6ab4e8')}}
-function bubble(x,y,t){const o=Math.floor(t/300)%2;R(g,x+5,y-9-o,6,8,'#fbf3e4');R(g,x+4,y-8-o,8,6,'#fbf3e4');R(g,x+7,y-8-o,2,4,'#c0503a');R(g,x+7,y-3-o,2,1,'#c0503a')}
-
-/* ================= PLAYER & INPUT ================= */
-const P={x:4,y:5,px:64,py:80,dir:1,path:[],act:null,flip:false,moving:false};
-let tapMark=null,busy=false;
-function bfs(sx,sy,goals){const key=(x,y)=>y*MW+x,prev=new Map([[key(sx,sy),null]]),q=[[sx,sy]];
- const isGoal=(x,y)=>goals.some(([a,c])=>a===x&&c===y);if(isGoal(sx,sy))return[];
- while(q.length){const [x,y]=q.shift();for(const [dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(prev.has(k)||!walk(nx,ny))continue;prev.set(k,key(x,y));
-  if(isGoal(nx,ny)){const path=[];let c=k;while(c!==key(sx,sy)){path.unshift([c%MW,Math.floor(c/MW)]);c=prev.get(c)}return path}q.push([nx,ny])}}
- return null}
-function goTo(tx,ty){if(busy)return;const n=npcAt(tx,ty);
- if(n){const cells=n.w===2?[[n.x,n.y],[n.x+1,n.y]]:[[n.x,n.y]],goals=[];cells.forEach(([a,c])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(walk(a+dx,c+dy))goals.push([a+dx,c+dy])}));
-  const p=bfs(P.x,P.y,goals);if(p){P.path=p;P.act=n;tapMark={x:tx,y:ty,t:performance.now()}}return}
- if(walk(tx,ty)){const p=bfs(P.x,P.y,[[tx,ty]]);if(p){P.path=p;P.act=null;tapMark={x:tx,y:ty,t:performance.now()}}}}
-cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const tx=Math.floor((e.clientX-r.left)/r.width*MW),ty=Math.floor((e.clientY-r.top)/r.height*MH);goTo(tx,ty)});
-const keys={};
-addEventListener('keydown',e=>{if(document.getElementById('panel').classList.contains('on')){if(e.key==='Escape')closePanel();return}
- if(dlgOn){if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();advance()}return}
- const m={ArrowUp:[0,-1,0],ArrowDown:[0,1,1],ArrowLeft:[-1,0,2],ArrowRight:[1,0,3],w:[0,-1,0],s:[0,1,1],a:[-1,0,2],d:[1,0,3]}[e.key];
- if(m){e.preventDefault();keys.d=m}
- if(e.key==='Enter'||e.key===' '){e.preventDefault();const dv=[[0,-1],[0,1],[-1,0],[1,0]][P.dir],n=npcAt(P.x+dv[0],P.y+dv[1]);if(n&&!P.moving)interact(n)}});
-addEventListener('keyup',e=>{keys.d=null});
-function face(n){const cx=n.w===2?(P.x<n.x?n.x:n.x+1):n.x;const dx=cx-P.x,dy=n.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?0:1);if(P.dir===2)P.flip=true;if(P.dir===3)P.flip=false}
-function update(dt){
- if(!P.moving&&!P.path.length&&keys.d&&!busy){const [dx,dy,dr]=keys.d;P.dir=dr;if(dr===2)P.flip=true;if(dr===3)P.flip=false;if(walk(P.x+dx,P.y+dy))P.path=[[P.x+dx,P.y+dy]];P.act=null}
- if(!P.moving&&P.path.length){const [nx,ny]=P.path[0];if(!walk(nx,ny)){P.path=[];return}if(nx<P.x){P.flip=true;P.dir=2}else if(nx>P.x){P.flip=false;P.dir=3}else P.dir=ny<P.y?0:1;P.moving=true}
- if(P.moving){const [nx,ny]=P.path[0],tx=nx*TS,ty=ny*TS,sp=dt*0.09;
-  P.px+=Math.sign(tx-P.px)*Math.min(sp,Math.abs(tx-P.px));P.py+=Math.sign(ty-P.py)*Math.min(sp,Math.abs(ty-P.py));
-  if(P.px===tx&&P.py===ty){P.x=nx;P.y=ny;P.path.shift();P.moving=false;if(!P.path.length&&P.act){const n=P.act;P.act=null;face(n);interact(n)}}}}
-function hasNews(n){if(n.id==='wren')return S.done.puzzle&&S.done.seeds&&['japan','korea','vietnam','iraq','germany'].some(k=>!S.done[k]);
- if(n.id==='plane')return nDone()>=8&&!S.done.final;if(n.id==='sprout')return false;
- if(n.id==='hoot')return!S.done.puzzle;if(n.id==='mags')return S.done.puzzle&&!S.done.seeds;if(n.id==='crane')return S.done.seeds&&!S.done.critics;return false}
-let last=performance.now();
-function frame(t){const dt=Math.min(50,t-last);last=t;update(dt);
- g.drawImage(bg,0,0);waterShimmer(t);drawCrops(t);
- if(tapMark&&t-tapMark.t<500){g.strokeStyle='#fbf3e4';g.strokeRect(tapMark.x*TS+1.5,tapMark.y*TS+1.5,13,13)}
- const ents=NPCS.map(n=>({y:n.y*TS,d:()=>{if(n.id==='plane'){drawPlane(n.x*TS,n.y*TS,t);if(hasNews(n))bubble(n.x*TS+8,n.y*TS+2,t);return}
-   const bobY=Math.floor(t/600+n.x)%2;R(g,n.x*TS+3,n.y*TS+13,10,3,'#00000040');g.drawImage(sprite(n.spr,n.id==='crane'||n.id==='wren'),n.x*TS+2,n.y*TS+1-bobY);if(hasNews(n))bubble(n.x*TS,n.y*TS,t)}}));
- ents.push({y:P.py,d:()=>{const bob=P.moving?Math.floor(t/120)%2:0;R(g,P.px+3,P.py+13,10,3,'#00000040');g.drawImage(sprite('fox',P.flip),Math.round(P.px)+2,Math.round(P.py)+1-bob)}});
- ents.sort((a,c)=>a.y-c.y).forEach(e=>e.d());
+ if(t==='~'){water(x,y);return}
+ if(t==='b'||t==='x'){water(x,y);if(t==='b'){R(b,x+4,y,8,16,'#a8743c');for(let i=0;i<16;i+=3)R(b,x+4,y+i,8,1,'#7a4a26');R(b,x+3,y,1,16,'#5a3418');R(b,x+12,y,1,16,'#5a3418')}else{R(b,x+4,y,8,4,'#a8743c');R(b,x+4,y+12,8,4,'#a8743c');R(b,x+5,y+6,2,3,'#333');R(b,x+9,y+7,2,2,'#333')}return}
+ if(t==='P'||t==='p'){water(x,y);R(b,x,y,16,7,'#b9b09a');R(b,x+6,y+6,4,8,'#a8743c');R(b,x+2,y+1,2,6,'#d8432f');R(b,x+2,y+1,8,2,'#d8432f');if(t==='p'){for(const [a,c] of[[2,10],[11,9],[12,13]]){R(b,x+a,y+c,3,3,'#222');R(b,x+a+1,y+c-1,1,5,'#222');R(b,x+a-1,y+c+1,5,1,'#222')}}return}
+ plains(x,y,tx,ty);
+ if(t==='f'){pine(x+1,y+1);pine(x+8,y+3);pine(x+3,y+8);pine(x+10,y+9)}
+ if(t==='m'){R(b,x+2,y+12,12,2,'#6f665e');for(let i=0;i<6;i++)R(b,x+7-i,y+2+i*2,2+i*2,2,'#9a8f86');R(b,x+6,y+2,3,3,'#fff');R(b,x+9,y+6,3,6,'#7f766e')}
+ if('=DdSCOHF'.includes(t))road(x,y,tx,ty,'#d9c9a0');
+ if(t==='D'){R(b,x+3,y+4,5,5,'#a8743c');R(b,x+8,y+6,5,5,'#a8743c');R(b,x+3,y+4,5,1,'#7a4a26');R(b,x+8,y+6,5,1,'#7a4a26');R(b,x+5,y+9,6,4,'#8a5a2c')}
+ if(t==='d'){R(b,x+3,y+8,10,4,'#666');R(b,x+5,y+6,3,3,'#555');R(b,x+9,y+7,3,2,'#777')}
+ if(t==='S'){R(b,x+2,y+2,12,12,'#6b1d14');R(b,x+4,y+4,8,8,'#d8432f');R(b,x+7,y+5,2,6,'#fff');R(b,x+5,y+9,6,2,'#fff')}
+ if(t==='C'){R(b,x+1,y+5,6,9,'#f1e6cc');R(b,x+1,y+3,6,2,'#c0503a');R(b,x+9,y+3,6,11,'#e8dcc0');R(b,x+9,y+1,6,2,'#9a3a2a');R(b,x+3,y+8,2,2,'#4a7ac0');R(b,x+11,y+6,2,2,'#4a7ac0');R(b,x+11,y+10,2,2,'#4a7ac0')}
+ if(t==='H'){R(b,x+1,y+4,14,10,'#cfc8b8');R(b,x+1,y+3,14,2,'#7a6a5a');for(let i=2;i<15;i+=3)R(b,x+i,y+6,1,8,'#9a9080');R(b,x+7,y,1,4,'#333');R(b,x+8,y,4,3,'#d8432f')}
+ if(t==='F'){R(b,x+1,y+7,14,7,'#8a7a6a');for(let i=1;i<15;i+=5){R(b,x+i,y+5,4,2,'#8a7a6a')}R(b,x+11,y+1,3,6,'#5a4a3a');R(b,x+3,y+10,2,2,'#f5c542');R(b,x+8,y+10,2,2,'#f5c542')}
+ if(t==='O'){R(b,x+5,y+2,1,12,'#5a3418');R(b,x+6,y+2,7,5,'#f5c542');R(b,x+6,y+6,7,1,'#c99a12');R(b,x+3,y+13,6,2,'#6f9a4a')}}
+function buildBG(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)drawTile(tile(x,y),x,y);G.dirty=false}
+const PC={p:{m:'#2f6fd6',d:'#1a3f8a',l:'#9cc8ff'},e:{m:'#d8432f',d:'#8e2418',l:'#ff9a7a'}};
+function soldier(a,y,c,skin){R(g,a,y,4,3,c.d);R(g,a+1,y+3,2,1,skin||'#f1c9a0');R(g,a,y+4,4,4,c.m);R(g,a,y+8,1,2,'#222');R(g,a+3,y+8,1,2,'#222')}
+function drawUnit(u,t){const x=Math.round(u.rx),y=Math.round(u.ry),c=PC[u.side],ty=TY[u.type];
+ if(ty.air){const bob=Math.floor(t/400+u.id)%2;R(g,x+4,y+12,9,2,'#0004');const yy=y-2-bob;
+  if(u.type==='fighter'){R(g,x+7,yy+2,2,11,c.m);R(g,x+7,yy+1,2,1,c.l);R(g,x+3,yy+7,10,3,c.m);R(g,x+3,yy+9,10,1,c.d);R(g,x+5,yy+12,6,2,c.d);R(g,x+7,yy+4,2,2,'#e6f6ff')}
+  else{R(g,x+7,yy+1,2,13,c.m);R(g,x+1,yy+6,14,3,c.m);R(g,x+1,yy+8,14,1,c.d);R(g,x+3,yy+5,2,2,'#333');R(g,x+11,yy+5,2,2,'#333');R(g,x+4,yy+12,8,2,c.d);R(g,x+7,yy+3,2,2,'#e6f6ff')}
+  return}
+ const hide=u.type==='guer'&&tile(u.x,u.y)==='f';if(hide)g.globalAlpha=.55;
+ if(u.type==='tank'){R(g,x+2,y+3,12,11,'#2a2a2a');R(g,x+4,y+3,8,11,c.m);R(g,x+4,y+3,8,1,c.l);R(g,x+5,y+5,6,5,c.d);R(g,x+7,y+9,2,6,'#333')}
+ else if(u.type==='art'){R(g,x+3,y+8,10,4,c.m);R(g,x+2,y+10,3,4,'#2a2a2a');R(g,x+11,y+10,3,4,'#2a2a2a');R(g,x+7,y+1,2,9,'#444');R(g,x+5,y+7,6,2,c.d)}
+ else if(u.type==='inf'||u.type==='line'){soldier(x+2,y+2,c);soldier(x+9,y+4,c);if(u.type==='line'){R(g,x+1,y+13,14,3,'#c9b27a');R(g,x+1,y+13,14,1,'#e6d29a')}}
+ else if(u.type==='guer'){const cc={m:'#5f7f3a',d:'#3f5a24'};soldier(x+2,y+3,cc,'#d9a878');soldier(x+9,y+5,cc,'#d9a878');R(g,x+2,y+7,4,1,c.m);R(g,x+9,y+9,4,1,c.m)}
+ else if(u.type==='flak'){R(g,x+2,y+9,12,5,'#c9b27a');R(g,x+2,y+9,12,1,'#e6d29a');R(g,x+5,y+6,6,4,'#444');R(g,x+9,y+2,2,6,'#555');R(g,x+5,y+2,2,6,'#555')}
+ g.globalAlpha=1;
+ if(u.dug&&!ty.flak)R(g,x,y+14,16,2,'#7a5a2c');
+ if(u.side==='e'&&!ty.flak){
+  if(ty.mech&&u.fuel<=0){R(g,x,y,6,6,'#000');R(g,x+1,y+1,4,4,'#ff3b30')}else if(!u.sup&&!ty.guer){R(g,x,y,5,5,'#000');R(g,x+1,y+1,3,3,'#ff9f0a')}
+  if(u.exposed&&M.exposed){R(g,x+11,y,5,5,'#000');R(g,x+12,y+1,3,3,'#f5c542')}}}
+const DIG={1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
+function hpTag(u){const n=Math.ceil(u.hp-0.01);if(n>=10||n<1)return;const x=Math.round(u.rx)+10,y=Math.round(u.ry)+9;R(g,x,y,5,7,'#000');[...DIG[n]].forEach((v,i)=>{if(v==='1')R(g,x+1+i%3,y+1+Math.floor(i/3),1,1,'#fff')})}
+function frame(t){if(!G){requestAnimationFrame(frame);return}
+ if(G.dirty)buildBG();g.drawImage(bg,0,0);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=tile(x,y);
+  if(c==='~'){const o=Math.floor(t/350+x*3+y*5)%10;R(g,x*TS+o+2,y*TS+5,4,1,'#8cc6ff')}
+  if(G.hits[K(x,y)]&&'CFH'.includes(c)){const f=Math.floor(t/150+x)%2;R(g,x*TS+3,y*TS+6-f,3,4,'#ff6a1a');R(g,x*TS+10,y*TS+4+f,3,4,'#ffb31a');R(g,x*TS+6,y*TS+1,4,3,'#5555')}}
+ const s=G.sel;
+ if(s&&s.stage==='move')for(const k of s.range){const x=k%W,y=Math.floor(k/W);g.fillStyle='#4f8fff66';g.fillRect(x*TS,y*TS,TS,TS);g.strokeStyle='#bcd6ff';g.strokeRect(x*TS+.5,y*TS+.5,15,15)}
+ if(s&&s.stage==='act')for(const k of s.tg){const x=k%W,y=Math.floor(k/W),f=Math.floor(t/250)%2;g.fillStyle=f?'#ff3b3070':'#ff3b3045';g.fillRect(x*TS,y*TS,TS,TS);g.strokeStyle='#ffd0c8';g.strokeRect(x*TS+.5,y*TS+.5,15,15)}
+ G.tweens=G.tweens.filter(w=>{const p=Math.min(1,(t-w.t0)/w.ms);w.u.rx=w.fx+(w.tx-w.fx)*p;w.u.ry=w.fy+(w.ty-w.fy)*p;if(p>=1){w.res();return false}return true});
+ const order=[...G.units].sort((a,c)=>(TY[a.type].air?1:0)-(TY[c.type].air?1:0)||a.ry-c.ry);
+ for(const u of order){if(TY[u.type].air&&u.acted&&G.phase==='player')g.globalAlpha=.5;drawUnit(u,t);g.globalAlpha=1;hpTag(u)}
+ if(s){const u=s.u,x=Math.round(u.rx),y=Math.round(u.ry),o=Math.floor(t/300)%2;
+  for(const [a,c] of[[0,0],[12,0],[0,12],[12,12]]){const ax=x+a+(a?o:-o),ay=y+c+(c?o:-o);R(g,ax,ay+(c?3:0),4,1,'#fff');R(g,ax+(a?3:0),ay,1,4,'#fff')}}
+ G.flashes=G.flashes.filter(f=>{const p=(t-f.t0)/300;if(p>1)return false;const r=Math.round(2+p*8);g.strokeStyle=f.c;g.lineWidth=2;g.strokeRect(f.x*TS+8-r+.5,f.y*TS+8-r+.5,r*2,r*2);g.lineWidth=1;return true});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tween=(u,x,y,ms)=>new Promise(res=>G.tweens.push({u,fx:u.rx,fy:u.ry,tx:x*TS,ty:y*TS,t0:performance.now(),ms,res}));
+const flash=(x,y,c)=>G.flashes.push({x,y,c:c||'#fff',t0:performance.now()});
+function pop(x,y,txt,k){const d=document.createElement('div');d.className='pop '+(k||'');d.textContent=txt;d.style.left=Math.min(85,Math.max(15,(x+.5)/W*100))+'%';d.style.top=(y+.1)/H*100+'%';$('fx').append(d);setTimeout(()=>d.remove(),1600)}
 
-/* ================= LAYOUT ================= */
-const stage=document.getElementById('stage');
-function fit(){const w=stage.clientWidth-20,h=stage.clientHeight-40;let s=Math.min(w/240,h/272);if(s>=2)s=Math.floor(s);s=Math.max(1,s);cv.style.width=240*s+'px';cv.style.height=272*s+'px'}
-const ro=new ResizeObserver(fit);ro.observe(stage);fit();
-
-/* ================= DIALOG ================= */
-const dlg=document.getElementById('dlg'),txt=document.getElementById('txt'),who=document.getElementById('who'),opts=document.getElementById('opts'),more=document.getElementById('more'),por=document.getElementById('por').getContext('2d');
-let dlgOn=false,Q=[],qi=0,onEnd=null,typing=null,full='',score={r:0,n:0},waitTap=false;
-function setSpeaker(n){who.textContent=n.name;por.clearRect(0,0,12,14);if(n.spr)por.drawImage(sprite(n.spr),0,0);else{por.fillStyle='#c0503a';por.fillRect(1,5,10,4);por.fillStyle='#e9e2d0';por.fillRect(3,6,7,2)}}
-function runScript(n,steps,end){busy=true;dlgOn=true;dlg.classList.add('on');setSpeaker(n);Q=steps;qi=0;onEnd=end;score={r:0,n:0};document.getElementById('hint').style.display='none';next()}
-function closeDlg(){dlg.classList.remove('on');dlgOn=false;busy=false;document.getElementById('hint').style.display=''}
-function type(s){full=s;txt.textContent='';opts.innerHTML='';more.style.display='none';waitTap=true;let i=0;clearInterval(typing);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){txt.textContent=s;typing=null;more.style.display='';return}
- typing=setInterval(()=>{i+=2;txt.textContent=s.slice(0,i);if(i>=s.length){clearInterval(typing);typing=null;more.style.display=''}},16)}
-function advance(){if(!waitTap)return;if(typing){clearInterval(typing);typing=null;txt.textContent=full;more.style.display='';return}next()}
-dlg.addEventListener('click',e=>{if(e.target.closest('button'))return;advance()});
-function next(){if(qi>=Q.length){closeDlg();const f=onEnd;onEnd=null;f&&f(score);return}const s=Q[qi++];
- if(typeof s==='string'){type(s);return}
- if(s.menu){waitTap=false;clearInterval(typing);txt.textContent=s.text;more.style.display='none';opts.innerHTML='';s.menu.forEach(([l,fn])=>{const bt=document.createElement('button');bt.className='opt';bt.type='button';bt.textContent=l;bt.onclick=()=>fn();opts.append(bt)});return}
- waitTap=false;clearInterval(typing);typing=null;txt.textContent=s.q;more.style.display='none';opts.innerHTML='';score.n++;
- s.o.forEach((l,i)=>{const bt=document.createElement('button');bt.className='opt';bt.type='button';bt.textContent=l;bt.onclick=()=>{
-  [...opts.children].forEach((c,j)=>{c.disabled=true;if(j===s.a)c.classList.add('ok')});
-  if(i===s.a){score.r++;txt.textContent='Right! '+s.why}else{bt.classList.add('no');txt.textContent='Not quite. '+s.why}
-  const nb=document.createElement('button');nb.className='btn';nb.type='button';nb.textContent='Next ▸';nb.onclick=next;opts.append(nb);nb.focus()};opts.append(bt)});
- opts.firstChild.focus()}
-function finish(id,sc){const prev=S.done[id];const perfect=sc.n>0&&sc.r===sc.n;
- S.done[id]={r:Math.max(sc.r,prev?prev.r:0),n:sc.n,perfect:perfect||(prev&&prev.perfect)};save();renderStars();
- toast(prev?`${TITLES[id]}: ${sc.r}/${sc.n} this time`:`★ ${TITLES[id]}: ${sc.r}/${sc.n}. Journal page added, and a crop is growing.`)}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
-function renderStars(){document.getElementById('stars').textContent=`★ ${nDone()}/9`}
-renderStars();
-
-/* ================= INTERACTIONS ================= */
-function lessonOrReview(n,id,intro){
- if(S.done[id]){runScript(n,[{text:intro,menu:[['Replay the lesson',()=>runScript(n,SCRIPTS[id],sc=>finish(id,sc))],['Show my journal page',()=>{closeDlg();openJournal(id)}],['Bye for now',()=>closeDlg()]]}]);return}
- runScript(n,SCRIPTS[id],sc=>finish(id,sc))}
-function interact(n){if(busy)return;
- if(n.id==='hoot')return lessonOrReview(n,'puzzle','Back again? Hoo. Want to run the puzzle and the equation again?');
- if(n.id==='mags'){if(!S.done.puzzle)return runScript(n,["Howdy! Go hear Professor Hoot out first. He's by the farmhouse, top left. The seeds make more sense once you know the equation."]);return lessonOrReview(n,'seeds','Want to sort the four seeds again?')}
- if(n.id==='crane'){if(!S.done.seeds)return runScript(n,["Ahem. I critique arguments. Learn the argument first: Hoot, then Mags. Then come back to the dock."]);return lessonOrReview(n,'critics','Shall I read you the reviews again?')}
- if(n.id==='sprout')return runScript(n,[nDone()?`Every lesson you finish becomes a page in your Field Journal. You have ${nDone()} of 9. It's your cheat sheet before seminar.`:"Hi! I'm Sprout. Every lesson you finish becomes a page in your Field Journal. Start with Professor Hoot, the owl by the farmhouse."],()=>openJournal());
- if(n.id==='wren'){if(!(S.done.puzzle&&S.done.seeds))return runScript(n,["Sergeant Wren, map table. You're not cleared yet, recruit. Get the equation from Hoot and the four seeds from Mags, then report back."]);
-  return runScript(n,["Map table's open. There are five wars from the book. In each one, pick the levers you think broke the enemy's plan, then watch their ledger.","Keep the equation in mind. Red is their reasons to fight on, B·p(B). Blue is their reasons to give in, C·p(C). Blue has to outweigh red."],()=>openTable())}
- if(n.id==='plane'){if(nDone()<8)return runScript(n,[`The old trainer won't start. It runs on stars, and it needs 8 before the final sortie. You have ${nDone()}.`]);
-  return runScript(n,SCRIPTS.final,sc=>{finish('final',sc);openJournal('final')})}}
-
-/* ================= PANELS ================= */
-const panel=document.getElementById('panel'),card=document.getElementById('card');
-function openPanel(html){card.innerHTML=html;panel.classList.add('on');busy=true;panel.scrollTop=0;const f=card.querySelector('button');f&&f.focus()}
-function closePanel(){panel.classList.remove('on');busy=dlgOn}
-panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
+/* ======================= UI ======================= */
+const stage=$('stage');
+function fit(){const w=stage.clientWidth-16,h=stage.clientHeight-16;let s=Math.min(w/128,h/160);if(s>=2)s=Math.floor(s);s=Math.max(1,s);cv.style.width=128*s+'px';cv.style.height=160*s+'px'}
+const ro=new ResizeObserver(fit);ro.observe(stage);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function openTable(){
- const list=['japan','korea','vietnam','iraq','germany'].map(k=>`<button class="case" type="button" data-c="${k}"><span><b>${TITLES[k]}</b><br><small>${CASES[k].ch}</small></span><span class="s">${S.done[k]?'★':'☆'}</span></button>`).join('');
- openPanel(`<h2>The map table</h2><p class="sub">Book order is Japan, Korea, Vietnam, Iraq, Germany. Play them in any order.</p>${list}<div class="row"><button class="btn alt" type="button" id="cls">Back to the village</button></div>`);
- card.querySelectorAll('.case').forEach(bt=>bt.onclick=()=>playCase(bt.dataset.c));card.querySelector('#cls').onclick=closePanel}
-function playCase(id){const C=CASES[id];let hope=C.hope,pain=C.pain,picks=[];
- openPanel(`<h2>${TITLES[id]}</h2><p class="sub">${C.ch}</p>
- <div class="brief"><b>The demand:</b> ${esc(C.demand)}<br><b>Their plan:</b> ${esc(C.plan)}</div>
- <canvas id="bal" width="120" height="36" aria-hidden="true"></canvas>
- <div class="ledger"><span>Fight on · B·p(B)</span><span class="bar"><i class="h" id="bh"></i></span><span class="num" id="nh"></span>
- <span>Give in · C·p(C)</span><span class="bar"><i class="p" id="bp"></i></span><span class="num" id="np"></span></div>
- <p id="rline"></p><p id="ins"><b>Pick ${C.pick} levers.</b> Which ones did Pape say broke the enemy's plan?</p>
- <div class="cards">${C.cards.map((c,i)=>`<button class="lever" type="button" data-i="${i}"><span class="tag ${TAG[c.t][1]}">${TAG[c.t][0]}</span><b>${esc(c.n)}</b></button>`).join('')}</div>
- <div class="log" id="log"></div><div id="end"></div>`);
- const upd=()=>{const mx=100;card.querySelector('#bh').style.width=Math.max(0,hope)/mx*100+'%';card.querySelector('#bp').style.width=pain/mx*100+'%';card.querySelector('#nh').textContent=Math.max(0,hope);card.querySelector('#np').textContent=pain;
-  const r=Math.max(0,hope)-pain;card.querySelector('#rline').textContent=`R = ${Math.max(0,hope)} − ${pain} = ${r>0?'+':''}${r} → ${r>0||C.fixed?'they fight on':'they give in'}`;drawBal(Math.max(0,hope),pain)};
- upd();
- card.querySelectorAll('.lever').forEach(bt=>bt.onclick=()=>{if(picks.length>=C.pick||bt.classList.contains('used'))return;const i=+bt.dataset.i,c=C.cards[i];picks.push(i);bt.classList.add('used');bt.disabled=true;
-  hope+=c.dh;pain+=c.dp;upd();const d=document.createElement('div');d.innerHTML=`<b>${esc(c.n)}</b><br>${esc(c.x)}`;card.querySelector('#log').append(d);
-  card.querySelector('#ins').innerHTML=picks.length<C.pick?`<b>Pick ${C.pick-picks.length} more.</b>`:'<b>The ledger is set.</b>';
-  if(picks.length===C.pick)endCase()});
- function endCase(){card.querySelectorAll('.lever').forEach(b=>b.disabled=true);
-  const gaveIn=!C.fixed&&hope<pain,hit=C.key.every(k=>picks.includes(k));
-  const rest=C.cards.map((c,i)=>picks.includes(i)?'':`<div><b>${esc(c.n)}</b> <span class="tag ${TAG[c.t][1]}">${TAG[c.t][0]}</span><br>${esc(c.x)}</div>`).join('');
-  card.querySelector('#end').innerHTML=`<div class="verdict"><b>${C.fixed?'They never gave in.':gaveIn?'They gave in.':'They fought on.'}</b> ${esc(C.fixed||!gaveIn?C.lose:C.win)}${!C.fixed&&!gaveIn?'<br><br>'+esc(C.win):''}
-   <br><br><b>Pape's levers:</b> ${C.key.map(k=>esc(C.cards[k].n)).join(' + ')}. ${hit?'You found them.':'Not quite your picks. Read the rest of the history below.'}</div>
-   <p class="sub" style="margin-top:12px">The levers you didn't pull:</p><div class="log">${rest}</div>
-   <div class="row"><button class="btn" type="button" id="deb">Debrief with Wren ▸</button><button class="btn alt" type="button" id="again">Try again</button></div>`;
-  card.querySelector('#again').onclick=()=>playCase(id);
-  card.querySelector('#deb').onclick=()=>{closePanel();const w=NPCS.find(n=>n.id==='wren');runScript(w,[hit?'Good eye. You pulled the levers Pape credits.':'You learn more from the misses. Here are two questions to lock it in.',...C.quiz],sc=>{sc.r+=hit?1:0;sc.n+=1;finish(id,sc);openTable()})};
-  card.querySelector('#end').scrollIntoView({behavior:'smooth',block:'start'})}}
-function drawBal(h,p){const c=card.querySelector('#bal');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,120,36);
- const ang=Math.max(-1,Math.min(1,(p-h)/50))*0.28,cx=60,cy=10,L=44,dx=Math.cos(ang)*L,dy=Math.sin(ang)*L;
- x.fillStyle='#4a2a14';x.fillRect(58,10,4,22);x.fillRect(48,31,24,3);
- x.strokeStyle='#4a2a14';x.lineWidth=2;x.beginPath();x.moveTo(cx-dx,cy-dy);x.lineTo(cx+dx,cy+dy);x.stroke();
- const pan=(px,py,col,lab)=>{x.strokeStyle='#4a2a14';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px-7,py+9);x.moveTo(px,py);x.lineTo(px+7,py+9);x.stroke();x.fillStyle=col;x.fillRect(px-9,py+9,18,4)};
- pan(cx-dx,cy-dy,'#c0503a');pan(cx+dx,cy+dy,'#3f7fc2')}
-function openJournal(focus){
- const pages=LESSONS.map(k=>S.done[k]?`<div class="jr" id="j-${k}"><h3>${TITLES[k]} <span style="color:#b88a12">★ ${S.done[k].r}/${S.done[k].n}</span></h3><ul>${JOURNAL[k].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`
-  :`<div class="jr lock"><h3>${TITLES[k]}</h3><p style="margin:2px 0">Locked. ${k==='final'?'Earn 8 stars, then fly the plane on the runway.':'Finish this lesson to add the page.'}</p></div>`).join('');
- openPanel(`<h2>Field Journal</h2><p class="sub">Your cheat sheet: ${nDone()} of 9 pages. Page numbers are Pape's printed pages.</p>
- <div class="brief"><b>How to play.</b> Tap the ground to walk, or tap a villager to walk over and talk. Suggested order: Hoot (owl, farmhouse), Mags (goat, barn), Wren (map table tent), Crane (dock), then the plane. On a keyboard, use the arrows and Enter.</div>
- ${pages}<div class="row"><button class="btn alt" type="button" id="cls">Close</button><button class="btn alt" type="button" id="rst">Reset progress</button></div>`);
- card.querySelector('#cls').onclick=closePanel;
- const rb=card.querySelector('#rst');rb.onclick=()=>{if(rb.dataset.sure){S={done:{}};save();renderStars();closePanel();toast('Progress reset. Fresh soil.')}else{rb.dataset.sure=1;rb.textContent='Tap again to erase all stars'}};
- if(focus){const el=card.querySelector('#j-'+focus);el&&el.scrollIntoView({block:'start'})}}
-document.getElementById('jbtn').onclick=()=>{if(dlgOn)return;openJournal()};
-if(!nDone())setTimeout(()=>{if(!busy)toast('Welcome! Tap the owl by the farmhouse to begin.')},700);
+let infoMsg='';
+function meter(){if(!G)return;const w=will(),r=w.hope-w.pain;
+ $('hb').style.width=Math.min(100,w.hope)+'%';$('pb').style.width=Math.min(100,w.pain)+'%';$('hv').textContent=w.hope;$('pv').textContent=w.pain;
+ $('rv').textContent=M.fixed?`R = ${w.hope} − ${w.pain} = +${r}. They won't quit. Destroy or stall every unit.`:r>0?`R = ${w.hope} − ${w.pain} = +${r}. They fight on. Tap for why.`:`R = ${r}. They give in!`;
+ $('turn').textContent=`Turn ${Math.min(G.turn,M.limit)}/${M.limit}`}
+function tutHint(){const br=G.map.some(r=>r.includes('b'));const bm=planes().find(u=>u.type==='bomber'),fi=planes().find(u=>u.type==='fighter');
+ if(G.sel)return G.sel.stage==='move'?'Tap a blue square to fly there. Tap the plane again to stay put.':'Tap a red square to strike it, or Skip.';
+ if(br&&bm&&!bm.acted)return'Tap your <b class="p">bomber</b> (the big plane). Fly it next to the <b>bridge</b> and bomb it. That cuts the tanks\' fuel.';
+ if(fi&&!fi.acted)return'Tap your <b class="p">fighter</b> and hit a tank. Tanks next to your infantry are <b>massed</b>: double damage.';
+ if(planes().every(u=>u.acted))return'Tap <b>End turn</b>. Then watch their <b>Hope</b> bar at the top.';
+ return'Out of supply, tanks burn their last fuel and stall (red mark). Hope falls. Get it below Pain.'}
+function ui(){if(!G)return;meter();const bt=$('btns');bt.innerHTML='';
+ $('info').innerHTML=infoMsg||(G.phase==='enemy'?'<b class="e">Enemy turn…</b>':M.tut?tutHint():'Tap a plane to fly it. Tap anything else to see what it does.');
+ if(G.over||G.phase!=='player')return;
+ const add=(l,c,f)=>{const e=document.createElement('button');e.type='button';e.className='btn '+(c||'');e.textContent=l;e.onclick=f;bt.append(e);return e};
+ if(G.sel){if(G.sel.stage==='move')add('Cancel','gray',()=>{G.sel=null;infoMsg='';ui()});
+  else{add('Skip strike','gray',()=>{G.sel.u.acted=true;G.sel=null;infoMsg='';ui()});add('Undo move','gray',()=>{const u=G.sel.u;u.x=G.sel.ox;u.y=G.sel.oy;u.rx=u.x*TS;u.ry=u.y*TS;G.sel=null;infoMsg='';ui()})}
+  return}
+ const e=add('End turn ▸','',()=>endTurn());if(planes().every(u=>u.acted))e.classList.add('pulse');
+ for(const c of M.cards||[]){if(G.used[c.id]||G.turn<c.from||(c.to&&G.turn>c.to))continue;add(c.n,'gold',()=>useCard(c))}}
+$('will').onclick=()=>{if(!G)return;const w=will();
+ sheet(`<h2>Their will to fight</h2><p class="sub">Pape's equation, p. 16</p>
+ <div class="kv"><b>R</b><span>= B·p(B) − C·p(C). While R is above zero, they fight on.</span><b>Hope</b><span>B·p(B): the prize times their odds of winning it. It falls when their units die, run out of supply, or can't reach their goal.</span><b>Pain</b><span>C·p(C): what fighting on costs them. Bombing cities and industry adds to it, a little.</span></div>
+ <h3>Right now</h3><ul><li>Their plan's strength: ${w.base}</li>${G.mods.map(m=>`<li>${esc(m.n)}: ${m.v>0?'+':''}${m.v}</li>`).join('')}${G.hold?'<li>Holding the objective: +15</li>':''}<li>Pain: ${w.pain}</li></ul>
+ <p>Get Hope below Pain and they give in.${M.fixed?' <b>Not this time.</b>':''}</p><div class="row"><button class="btn blue" type="button" data-x>Back to the map</button></div>`)};
+
+/* ======================= PLAYER ACTIONS ======================= */
+function moveRange(u){const s=new Set([K(u.x,u.y)]);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(md(u.x,u.y,x,y)<=TY[u.type].mv&&!unitAt(x,y))s.add(K(x,y));return s}
+function targets(u){const s=new Set();for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(md(u.x,u.y,x,y)>1)continue;const e=unitAt(x,y);
+ if(e&&e.side==='e'){s.add(K(x,y));continue}
+ const t=tile(x,y),n=G.hits[K(x,y)]||0;
+ if(u.type==='bomber'&&!e&&'bDPCFH'.includes(t)&&!(t==='C'&&n>=3)&&!(t==='F'&&n>=2))s.add(K(x,y))}
+ return s}
+const massed=e=>N4.some(([a,c])=>{const f=unitAt(e.x+a,e.y+c);return f&&f.type==='line'});
+cv.addEventListener('pointerdown',ev=>{if(!G||G.over||G.phase!=='player'||G.busy)return;const r=cv.getBoundingClientRect();const x=Math.floor((ev.clientX-r.left)/r.width*W),y=Math.floor((ev.clientY-r.top)/r.height*H);if(inB(x,y))tap(x,y)});
+function tap(x,y){const s=G.sel,u=unitAt(x,y);
+ if(s&&s.stage==='move'){if(s.range.has(K(x,y))){moveTo(s.u,x,y);return}G.sel=null}
+ else if(s&&s.stage==='act'){if(s.tg.has(K(x,y)))strike(s.u,x,y);return}
+ if(u&&TY[u.type].air){if(u.acted){infoMsg=`<b class="p">${esc(M.plane[u.type])}</b> has already flown this turn.`;ui();return}
+  G.sel={u,stage:'move',range:moveRange(u),ox:u.x,oy:u.y};describe(u,true);return}
+ G.sel=null;if(u){describe(u);return}
+ const t=tile(x,y),d=TD[t];let nm=d[0],ds=d[1];if(t==='F'&&M.oil){nm='Oil refinery';ds='Fuel for every German tank. Hit it and tanks stall faster.'}
+ if('CFH'.includes(t)&&G.hits[K(x,y)])ds+=' Already burning.';infoMsg=`<b>${nm}</b>${ds?' · '+ds:''}`;ui()}
+function describe(u,sel){const t=TY[u.type];let st='';
+ if(u.side==='e'&&!t.flak){if(t.mech)st=u.fuel<=0?' <b class="e">Stalled: no fuel.</b>':u.sup?' Supplied.':` <b class="e">Out of supply (fuel ${u.fuel}).</b>`;else if(t.foot)st=u.sup?' Supplied.':' <b class="e">Out of supply.</b>';
+  if(blocked(u))st+=' <b class="e">Blocked from its goal.</b>';if(u.dug)st+=' Dug in: half damage'+(M.b52?' (bombers ignore it).':'.');if(massed(u))st+=' <b>Massed!</b>';if(u.exposed&&M.exposed)st+=' <b>On the move: exposed!</b>'}
+ const nm=t.air?M.plane[u.type]:t.n;
+ infoMsg=`<b class="${u.side==='e'?'e':'p'}">${esc(nm)}</b> · ${Math.ceil(u.hp-0.01)} HP · ${t.d}${st}${sel?'<br>Tap a blue square to fly there.':''}`;ui()}
+async function moveTo(u,x,y){G.busy=true;const sx=G.sel.ox,sy=G.sel.oy;await tween(u,x,y,Math.min(300,60+40*md(u.x,u.y,x,y)));u.x=x;u.y=y;
+ const tg=targets(u);G.busy=false;if(!tg.size){u.acted=true;G.sel=null;infoMsg='Nothing in range from here. Plane parked.';ui();return}
+ G.sel={u,stage:'act',tg,ox:sx,oy:sy};infoMsg='Tap a red square to strike it.';ui()}
+function dmg(p,e){let d=p.type==='fighter'?5:3;const why=[];
+ if(e.dug&&!(p.type==='bomber'&&M.b52)){d*=.5;why.push('dug in')}
+ if(p.type==='fighter'&&massed(e)){d*=2;why.push('massed')}
+ if(p.type==='fighter'&&M.exposed&&e.exposed){d*=2;why.push('exposed')}
+ return[d,why]}
+async function strike(p,x,y){G.busy=true;const e=unitAt(x,y);flash(x,y,'#fff');p.acted=true;G.sel=null;let msg='';
+ if(e){if(e.type==='guer'&&tile(x,y)==='f'&&Math.random()<.5){pop(x,y,'Lost in the canopy','b');msg='The guerrillas melt into the forest. Missed.'}
+  else{const [d,why]=dmg(p,e);e.hp-=d;pop(x,y,'-'+(Math.round(d*10)/10)+(why.length?' '+why.join(', '):''),'r');
+   if(e.hp<=0.01){G.units=G.units.filter(z=>z!==e);await sleep(150);pop(x,y,'Destroyed!','g');msg=`${TY[e.type].n} destroyed.`}else msg=`${TY[e.type].n} hit${why.length?' ('+why.join(', ')+')':''}.`}}
+ else{const t=tile(x,y),k=K(x,y),n=G.hits[k]||0;
+  if(t==='b'){setT(x,y,'x');pop(x,y,'Bridge down!','g');msg='<b>Bridge down.</b> Everything beyond it is cut off from supply.'}
+  else if(t==='D'){setT(x,y,'d');pop(x,y,'Depot destroyed','g');msg='<b>Depot destroyed.</b> Nearby units lose their supply.'}
+  else if(t==='P'){setT(x,y,'p');pop(x,y,'Port mined','g');msg='<b>Port mined.</b> Nothing comes in by sea here.'}
+  else if(t==='C'){const v=(M.cityPain||[4,2,1])[n]||1;G.painAcc+=v;G.hits[k]=n+1;pop(x,y,'+'+v+' Pain','b');msg=pick('C')}
+  else if(t==='F'){G.painAcc+=2;G.hits[k]=n+1;pop(x,y,'+2 Pain','b');msg=pick('F');if(M.oil)G.oil=true}
+  else if(t==='H'){G.hits[k]=n+1;pop(x,y,'No effect','b');msg=pick('H',['Leadership struck. The leader wasn\'t there.','Another strike on the leadership. Still no one important.'])}
+  updSupply()}
+ infoMsg=esc('')+msg;await sleep(200);G.busy=false;ui();check()}
+function pick(k,def){const a=(M.lines&&M.lines[k])||def||['Hit.'];G.li=G.li||{};G.li[k]=G.li[k]||0;return esc(a[Math.min(G.li[k]++,a.length-1)])}
+function useCard(c){G.used[c.id]=true;
+ if(c.fx==='pain'){G.painAcc+=c.v;pop(3,4,'+'+c.v+' Pain','b')}
+ dispatch(c.n,c.msg,()=>{if(c.fx==='pause'){planes().forEach(u=>u.acted=true);endTurn(true)}else{ui();check()}})}
+
+/* ======================= ENEMY TURN ======================= */
+async function endTurn(pause){if(G.phase!=='player'||G.busy)return;G.sel=null;infoMsg='';G.phase='enemy';ui();
+ updSupply();
+ for(const u of enemies()){const t=TY[u.type];if(t.flak)continue;u.sup=supplied(u);
+  if(t.mech){u.fuel=u.sup?(G.oil?1:2):Math.max(0,u.fuel-1);if(u.fuel===0&&!u.stallSaid){u.stallSaid=1;pop(u.x,u.y,'Out of fuel!','g')}}
+  else if(t.foot){u.hunger=u.sup?0:u.hunger+1;if(M.desert&&!u.sup&&u.dug){u.hp-=1;pop(u.x,u.y,'Desertions','g');if(u.hp<=0.01)G.units=G.units.filter(z=>z!==u)}}
+  if(pause===true){u.hp=Math.min(10,u.hp+2);u.hunger=0;if(t.mech)u.fuel=2}}
+ if(pause===true)pop(3,2,'Hanoi resupplies','r');
+ ui();await sleep(350);
+ const df={mech:distField('mech'),foot:distField('foot'),guer:distField('guer')};
+ const list=enemies().filter(u=>!TY[u.type].flak).sort((a,c)=>df[cls(a)][K(a.x,a.y)]-df[cls(c)][K(c.x,c.y)]);
+ for(const u of list){if(!G.units.includes(u)||G.over)continue;await act(u,df[cls(u)])}
+ for(const f of enemies().filter(u=>TY[u.type].flak))for(const p of planes())if(Math.max(Math.abs(p.x-f.x),Math.abs(p.y-f.y))<=1){p.hp-=3;flash(p.x,p.y,'#ff3b30');pop(p.x,p.y,'Flak -3','r');await sleep(220);if(p.hp<=0.01){G.units=G.units.filter(z=>z!==p);G.lost++;pop(p.x,p.y,'Plane lost','r')}}
+ const onO=enemies().find(u=>tile(u.x,u.y)==='O');G.hold=onO?G.hold+1:0;if(onO)pop(onO.x,onO.y,'They hold the flag!','r');
+ if(G.hold>=2)return finish(false,'They took the ground they wanted.');
+ if(!planes().length)return finish(false,'Every plane was lost.');
+ if(check())return;
+ G.turn++;if(G.turn>M.limit)return finish(false,'Out of time. They outlasted you.');
+ planes().forEach(u=>u.acted=false);
+ const evs=(M.events||[]).filter(e=>e.t===G.turn&&!G.fired[e.t+e.title]);
+ for(const e of evs){G.fired[e.t+e.title]=1;
+  if(e.mod)G.mods.push({...e.mod});if(e.del)G.mods=G.mods.filter(m=>m.k!==e.del);
+  if(e.spawn)for(const [t,x,y] of e.spawn){const [sx,sy]=freeNear(x,y);const u=mk(t,sx,sy,{mode:'adv'});u.sup=true;G.units.push(u);G.pendingVal-=TY[t].val;flash(sx,sy,'#ff3b30')}
+  if(e.go)enemies().filter(u=>u.type===e.go).forEach(u=>{u.mode='adv';u.dug=false})}
+ G.phase='player';updSupply();ui();
+ for(const e of evs)await new Promise(r=>dispatch(e.title,e.msg,r));
+ ui();check()}
+function freeNear(x,y){for(let r=0;r<6;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const a=x+i,c=y+j;if(inB(a,c)&&!unitAt(a,c)&&pass(tile(a,c)))return[a,c]}return[x,y]}
+async function act(u,d){const t=TY[u.type];u.exposed=false;
+ if(t.mech&&u.fuel<=0)return;
+ const e=eff(u);
+ if(t.rng){const tg=lines().find(l=>md(l.x,l.y,u.x,u.y)<=2);if(tg)return fire(u,tg,e)}
+ if(u.mode==='adv'){const best=reach(u,cls(u),d);if(best[0]!==u.x||best[1]!==u.y){await tween(u,best[0],best[1],260);u.x=best[0];u.y=best[1];u.exposed=true;await sleep(60)}}
+ const tg=lines().filter(l=>md(l.x,l.y,u.x,u.y)<=(t.rng||1)).sort((a,c)=>a.hp-c.hp)[0];if(tg)await fire(u,tg,e)}
+function reach(u,c,d){const mv=TY[u.type].mv,score=(x,y)=>d[K(x,y)]*10-(c==='guer'&&tile(x,y)==='f'?3:0);
+ const best={k:K(u.x,u.y),s:score(u.x,u.y)},seen=new Map([[K(u.x,u.y),0]]),q=[[u.x,u.y]];
+ while(q.length){const [x,y]=q.shift(),cc=seen.get(K(x,y));for(const [a,b2] of N4){const nx=x+a,ny=y+b2;if(!inB(nx,ny)||!pass(tile(nx,ny)))continue;const nc=cc+cost(tile(nx,ny),c);if(nc>mv)continue;const o=unitAt(nx,ny);if(o&&o.side==='p'&&!TY[o.type].air)continue;if(seen.has(K(nx,ny))&&seen.get(K(nx,ny))<=nc)continue;seen.set(K(nx,ny),nc);q.push([nx,ny]);if(!o){const s=score(nx,ny);if(s<best.s){best.s=s;best.k=K(nx,ny)}}}}
+ return[best.k%W,Math.floor(best.k/W)]}
+async function fire(u,tg,e){const d=Math.round(TY[u.type].atk*e*10)/10;tg.hp-=d;flash(tg.x,tg.y,'#ff3b30');pop(tg.x,tg.y,'-'+d,'r');await sleep(260);
+ if(tg.hp<=0.01){G.units=G.units.filter(z=>z!==tg);pop(tg.x,tg.y,'Line broken!','r');await sleep(200)}}
+function check(){if(!G||G.over)return true;const w=will();ui();
+ if(!M.fixed&&w.hope<w.pain){finish(true);return true}
+ if(M.fixed&&!G.pendingVal&&enemies().filter(u=>!TY[u.type].flak).every(u=>TY[u.type].mech&&u.fuel<=0)){finish(true,'force');return true}
+ return false}
+
+/* ======================= SHEETS ======================= */
+const ov=$('ov'),sh=$('sheet');
+function sheet(html){sh.innerHTML=html;ov.classList.add('on');ov.scrollTop=0;sh.querySelectorAll('[data-x]').forEach(x=>x.onclick=closeSheet);const f=sh.querySelector('button');f&&f.focus()}
+function closeSheet(){ov.classList.remove('on')}
+function dispatch(title,msg,cb){sheet(`<p class="sub">Dispatch · Turn ${G.turn}</p><h2>${esc(title)}</h2><p>${esc(msg)}</p><div class="row"><button class="btn blue" type="button" id="ok">Continue</button></div>`);$('ok').onclick=()=>{closeSheet();cb&&cb()}}
+function finish(won,why){if(G.over)return;G.over=true;G.sel=null;ui();
+ const stars=won?1+(G.turn<=M.par?1:0)+(G.lost===0?1:0):0;
+ if(won&&stars>(SV.stars[M.id]||0)){SV.stars[M.id]=stars;save()}
+ setTimeout(()=>debrief(won,why,stars),800)}
+function debrief(won,why,stars){const w=will(),i=G.mi,nx=MS[i+1];
+ const title=won?(why==='force'?'Overrun.':'They gave in!'):'They fought on.';
+ const sub=won?(why==='force'?'Victory by force, not coercion. Their will never broke: R stayed above zero the whole time.':`R fell below zero on turn ${G.turn}: Hope ${w.hope}, Pain ${w.pain}.`):esc(why);
+ sheet(`<p class="sub">${esc(M.name)} · ${esc(M.ch)}</p><p class="big ${won?'won':'lost'}">${title}</p><p>${sub}</p>
+ ${won?`<p style="font-size:26px;color:#d19a00;margin:4px 0">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p><p class="sub">★ win · ★ by turn ${M.par} · ★ no planes lost</p>`:''}
+ <h3>What you just learned</h3><p><b>${esc(M.win.lesson)}</b></p>
+ <h3>What happened in the book</h3><ul>${M.win.bul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="quote">${esc(M.win.quote)}</div>
+ <div class="row">${won&&nx?'<button class="btn" type="button" id="nx">Next mission ▸</button>':''}<button class="btn ${won?'gray':''}" type="button" id="re">Retry</button><button class="btn gray" type="button" id="mm">Missions</button></div>`);
+ $('re').onclick=()=>brief(i);$('mm').onclick=menu;if($('nx'))$('nx').onclick=()=>brief(i+1)}
+function brief(i){const m=MS[i];const ens=[...new Set(m.units.filter(u=>!TY[u[0]].air&&!TY[u[0]].ground).map(u=>TY[u[0]].n))].join(', ');
+ sheet(`<p class="sub">Mission ${i} · ${esc(m.ch)}</p><h2>${esc(m.name)}</h2><p class="sub">${esc(m.date)}</p><p>${esc(m.brief)}</p>
+ <div class="kv"><b>Their plan</b><span>${esc(m.plan)}</span><b>You win</b><span>${m.fixed?'Destroy or stall every enemy army.':'When their Hope drops below their Pain, they give in.'}</span><b>You lose</b><span>If turn ${m.limit} ends first${m.map.some(r=>r.includes('O'))?', or they hold the flag for two turns':''}.</span><b>Enemy</b><span>${esc(ens)}</span><b>Yours</b><span>${esc(m.plane.fighter)} fighters, ${esc(m.plane.bomber)} bombers${m.units.some(u=>u[0]==='line')?', infantry':''}</span></div>
+ ${i===0?`<h3>How to play</h3><div class="legend"><span><b>Tap a plane</b>, tap a blue square to fly, tap a red square to strike.</span><span><b>Tap anything else</b> to see what it does.</span><span><b>Red mark</b> on an enemy: stalled. <b>Orange:</b> out of supply.</span><span><b>Tap the meter</b> at the top to see why they fight.</span></div>`:''}
+ <div class="row"><button class="btn" type="button" id="go">Start mission ▸</button><button class="btn gray" type="button" id="mm">Missions</button></div>`);
+ $('go').onclick=()=>{closeSheet();infoMsg='';start(i)};$('mm').onclick=menu}
+function menu(){sheet(`<h2>Bombing to Win</h2><p class="sub">Air tactics from Robert Pape's <i>Bombing to Win</i> (1996)</p>
+ <p>Each mission is a war from the book. The enemy quits when its <b>Hope</b> of winning drops below its <b>Pain</b>. Find out what actually moves it.</p>
+ ${MS.map((m,i)=>`<button class="ms" type="button" data-i="${i}" ${unlocked(i)?'':'disabled'}><span><span class="n">${i}. ${esc(m.name)}</span><small>${unlocked(i)?esc(m.date)+' · '+esc(m.ch):'Win the mission before to unlock'}</small></span><span class="st">${'★'.repeat(SV.stars[m.id]||0)}${'☆'.repeat(3-(SV.stars[m.id]||0))}</span></button>`).join('')}
+ ${G&&!G.over?'<div class="row"><button class="btn blue" type="button" data-x>Back to the battle</button></div>':''}`);
+ sh.querySelectorAll('.ms').forEach(x=>x.onclick=()=>brief(+x.dataset.i))}
+$('menu').onclick=menu;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&G&&!G.over)closeSheet()});
+start(0);menu();
+if(location.hash==='#debug')window.dbg={get G(){return G},get M(){return M},tap,endTurn,start,will,targets,moveRange,closeSheet};
 }
 </script>
 </body>
