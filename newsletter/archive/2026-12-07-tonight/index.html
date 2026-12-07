@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-07 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Monday, December 7, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Byman and Waxman, for Tuesday</h2>
+        <ol>
+          <li><a href="#t1">The Biggest Kid on the Playground Keeps Losing the Argument</a></li>
+          <li><a href="#context">The Policy Shop Writes Back</a></li>
+          <li><a href="#t3">Thirty Minutes, an Hour, or the Long Way Around</a></li>
+          <li><a href="#t4">Six Things to Underline Before Tuesday Underlines Them for You</a></li>
+          <li><a href="#t5">Five Questions and Where the Answers Live</a></li>
+          <li><a href="#t6">Who's Who at the Bargaining Table</a></li>
+          <li><a href="#t7">Pape Graded the Bombs. These Two Graded the Bombers.</a></li>
+          <li><a href="#t8">Escalation Dominance Expires in January</a></li>
+          <li class="toc-sub">Chapter by Chapter: Byman and Waxman, in reading-path order</li>
+          <li><a href="#ch-byman-09">The Cheap Tool Gets the Hardest Jobs</a> (30-minute plan, stop 1 of 2, Part Three)</li>
+          <li><a href="#ch-byman-02">Won Every Raid, Lost the War</a> (30-minute plan, stop 2 of 2, chapter 2)</li>
+          <li><a href="#ch-byman-01">A Bridge Hand at the Poker Table</a> (60-minute plan, stop 1 of 2, chapter 1)</li>
+          <li><a href="#ch-byman-03">Hurting the Wrong People, Very Efficiently</a> (60-minute plan, stop 2 of 2, chapter 3)</li>
+          <li><a href="#ch-byman-05">The Public Held Its Nerve. Washington Flinched Anyway.</a> (120-minute plan, stop 1 of 2, chapter 5)</li>
+          <li><a href="#ch-byman-08">Careful What You Brandish</a> (120-minute plan, stop 2 of 2, chapter 8)</li>
+          <li><a href="#ch-byman-04">Nothing in This Toolbox Works Alone, Including the Scorecard</a> (Rest of the book, 1 of 3, chapter 4)</li>
+          <li><a href="#ch-byman-06">Too Many Keys Spoil the Strike</a> (Rest of the book, 2 of 3, chapter 6)</li>
+          <li><a href="#ch-byman-07">Feed the Hungry, Bomb the... Whom?</a> (Rest of the book, 3 of 3, chapter 7)</li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#bed">The Bedtime Version: Tug and Snug</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight's Reading · Byman and Waxman, for Tuesday, December 8 · Rational Choice and Escalation</span>
+        <h3><a href="#t1">The Biggest Kid on the Playground Keeps Losing the Argument</a></h3>
+        <p>Daniel Byman and Matthew Waxman's thesis fits in one sentence: coercion works when the coercer can keep raising the pain faster than the target can dodge it or hit back, and the United States usually can't, because its weak spots are political, at home and among its allies, and its enemies aim right at them. They open with a puzzle that should embarrass a superpower. After the Soviet Union fell, the United States had no rival in military, political or economic strength, and yet Somali militants, Serb nationalists and an Iraqi dictator kept telling it no. Their closing section gives the answer in plain terms: success in these contests "seldom turns on superior firepower." Or more directly, having the biggest army helps only if you can use it where the other side is weak, and the other side gets a vote on where that is.</p>
+        <p>Remember that coercion, in their definition, means threatening force, and sometimes using a little of it, so that an adversary changes what it's doing while it still has the power to refuse. Their four-word version is "Coercion is not destruction." The big idea, and the word in tomorrow's seminar title, is escalation dominance. That means the coercer can keep turning up the costs while the target has no way to cancel them or turn up costs of its own. The authors insist the edge has to hold at every rung: wherever the target pushes back, the coercer has to be able to win that particular fight. The target's pushback has its own name, counter-coercion, and most of the book is a catalog of how America's enemies do it: kill a few soldiers, put civilians near the targets, split the coalition, or wave a chemical weapon around.</p>
+        <p>What they argue against is anybody who treats coercion as a one-way street where the strong side threatens and the weak side calculates. That includes Pape, whom we read today, and they say so politely. They accept his cost-and-benefit formula as a "starting point," borrow his denial mechanism with open praise, and then complain that his critique of bombing civilians has been "wrongly used" to argue air power doesn't coerce at all. They also refuse to grade coercion pass or fail; what counts is how much a threat moved the odds.</p>
+        <p>Why it matters for 633: the syllabus calls this "Rational Choice and Escalation," and Byman and Waxman stay in the rational-choice camp while stretching the idea of escalation to cover domestic politics, coalitions and weapons of mass destruction. They walk through the course's whole list of mechanisms, from power base erosion and unrest to decapitation, weakening and denial, and conclude there is no best one. They also write about North Korea repeatedly, which matters for the paper. The line to bring tomorrow is on page 237: the United States can determine "only the level of pain it inflicts, not the adversary's willingness to accept that pain." That's the whole book in fifteen words. Underneath, as <a href="#context">our read of the subtext</a> says below, the book is RAND defending the people who pick the tools and blaming Washington's nerves more than its bombs, which is a brave thing to publish in Washington. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="context">
+        <span class="kicker">The World Around the Book · Byman and Waxman · our interpretation, labeled</span>
+        <h3><a href="#context">The Policy Shop Writes Back</a></h3>
+        <p>Both authors were RAND analysts when they wrote this, and both were on their way into government. The book jacket says Daniel Byman was research director of RAND's Center for Middle East Public Policy and had worked as a political analyst for the U.S. government before that. Matthew Waxman was a Yale-trained lawyer who had clerked for Justice David Souter. The two had written studies together for the Defense Department and the Air Force, including <i>Air Power as a Coercive Instrument</i> in 1999. The preface says this book began as a RAND study on how air power could become a better coercive tool, and grew from there through articles on Iraq and Serbia. Byman then spent 2002 to 2004 on the staff of the congressional 9/11 inquiry and the 9/11 Commission, and later ran Georgetown's security studies program. Waxman became a National Security Council aide, was involved in the White House response to the September 11 attacks, and later served at the Pentagon and the State Department before going to Columbia Law School. So the people explaining why policy makers choose what they choose were about to become policy makers.</p>
+        <p>The moment is the gap between the Cold War and September 11. The preface says the book is meant to revive the old Cold War argument about limited war, because the limits on American wars now came from low stakes for the United States instead of the fear of nuclear escalation. The series editor's foreword is dated September 30, 2001, and notes the book was written before the attacks. Remember that Pape's book came out in 1996 and was still the one everybody argued with about coercive air power; Byman and Waxman had also written a 2000 article titled "Kosovo and the Great Air Power Debate," and pieces of it went into chapters 2 and 4.</p>
+        <p>The reception was warm and mostly quiet. Two scholars praise it on the opening pages, Uri Bar-Joseph of the University of Haifa and Daryl Press of Dartmouth (Press, in fairness to everybody, also appears in the acknowledgments as one of the readers of the manuscript). Ian Hall reviewed it in <i>Government and Opposition</i> in 2004 in an essay titled "The Return to Limited War." The essay itself sits behind a paywall, so we could read only its notes, and one of them observes that Bernard Brodie, whom we read last Thursday, is curiously never mentioned anywhere in the book. We checked our copy, and Hall is right. Our view: the warning about cheap tools, and the point that the target usually has far more at stake than Washington, have both aged very well. Our syllabus takes it seriously too, offering it as one prominent rationalist answer to why coercion keeps failing and then suddenly succeeds.</p>
+        <p><b>Our read:</b> underneath the theory, <i>The Dynamics of Coercion</i> is RAND answering Pape on behalf of the people who actually choose the tools: air power works better in combination than its critics admit, and when American coercion fails, look first at the politics in Washington and allied capitals, not at the bombs. The evidence is threefold. First, the origin: the book grew out of a RAND study on making air power a better coercive instrument, by two analysts who had written studies for the Defense Department and the Air Force. Second, the target: on page 31 they say Pape's critique of bombing civilians is "often wrongly used" to dismiss coercive air power, which has led to "an underestimation of air power's value." Third, the defense of the decision makers: in the last chapter they explain why presidents keep choosing air strikes and sanctions even though analysts keep criticizing both, conclude that the analysts' criticism will have "little impact on future policy," and end with a fix that is entirely political, building public and allied support long before the crisis. A book that tells critics to think like the people in the room was written by people who expected to be in the room, and both of them soon were. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">Your Time Plan · Byman and Waxman</span>
+        <h3><a href="#t3">Thirty Minutes, an Hour, or the Long Way Around</a></h3>
+        <p>Read Byman and Waxman as a path, and the chapter lessons below follow the same path, so if you stop listening early you've still covered what you'd have read first. With thirty minutes, take two stops. Start at the end: Part Three, pages 227 to 240, only fourteen pages, where the authors answer their own riddle, explain why presidents keep reaching for air strikes and sanctions, and lay out what they call credibility traps. Then go back to chapter 2 for page 30 and pages 37 to 41, where escalation dominance gets defined and coercion becomes a game with two players who both move.</p>
+        <p>With an hour, keep that path and add two more stops. Read chapter 1, pages 1 to 6 for the definition and the brute-force line, and pages 17 to 23 for the four challenges that organize the rest of the book. Then read chapter 3, pages 48 to 50 for the list of five mechanisms, and pages 78 to 86, where they praise Pape's denial argument, show where denial runs out of things to hit, and conclude there is no best mechanism.</p>
+        <p>With two hours, add two chapters that do the most work for your paper. Chapter 5, pages 142 to 151, shows how enemies work on American nerves, from the Al Firdos bunker in Baghdad to the Red River dikes in North Vietnam. Chapter 8, pages 212 to 226, asks what happens to escalation dominance when the other side has chemical, biological or nuclear weapons, which is exactly the Korea question. Chapters 4, 6 and 7, on instruments, coalitions and humanitarian missions, come last in the lessons below for the drive home. (Nobody reads a chapter on coalition rules of engagement for fun. That's what the car is for.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">Read For · Byman and Waxman</span>
+        <h3><a href="#t4">Six Things to Underline Before Tuesday Underlines Them for You</a></h3>
+        <ol class="qs">
+          <li>The definition everything hangs on. Escalation dominance is defined on page 30, then sharpened on pages 38 and 39: the edge has to be "relevant to every form of possible escalation." Footnote 20 on page 40 explains how they stretched Herman Kahn's older version.</li>
+          <li>The polite shot at Pape. On page 31 they say his critique of punishment bombing gets misused to write off air power, and on pages 33 to 37 they attack scoring coercion as a yes or a no. Ask whether that is a correction or a change of subject.</li>
+          <li>Overcoercing. A public threat can raise a regime's audience costs, the price its leaders pay at home for backing down, so high that it can't back down at all. Chapter 2, pages 36 and 37.</li>
+          <li>Instrument, mechanism, outcome. Their framework on pages 27 and 28 separates the tool, like air strikes, from the process that is supposed to make the target give in, like elites turning on the leader. Watch how often a case fails because the tool never reached the mechanism.</li>
+          <li>North Korea, again and again. Four American goals toward Pyongyang on page 34; Eisenhower's atomic threat and the Korean armistice on page 39; why denial couldn't stop the North's nuclear program in 1993 and 1994 on page 80; and the North's chemical arsenal as a way to threaten South Korea while outclassed, on page 206.</li>
+          <li>The defense of the decision makers. Pages 234 to 236 explain why policy makers keep using tools analysts call weak, and page 236 says restrictions on force may be what makes force politically possible at all. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Tuesday's Seminar Questions · mapped, not answered</span>
+        <h3><a href="#t5">Five Questions and Where the Answers Live</a></h3>
+        <ol class="qs">
+          <li>How does their theory of coercion compare with that of Pape? Chapter 1, pages 10, 11 and 16; chapter 2, pages 31 to 33 and 37 to 39; chapter 3, pages 78 to 80.</li>
+          <li>Why does coercion sometimes succeed, and sometimes fail? Chapter 1, pages 18 and 19; chapter 2, pages 30 and 38 to 41; Part Three, pages 227 to 231 and 236 to 239.</li>
+          <li>How well does their theory explain Pape's cases, or other cases you have read? Korea on pages 39 and 122; Vietnam on pages 41 and 80; World War II bombing on pages 69 to 71; the Gulf War on pages 34 and 147.</li>
+          <li>Which mechanisms and instruments of coercion are most effective, and under what circumstances? Chapter 3, pages 50 and 85; chapter 4, pages 87 to 89 and 120 to 124.</li>
+          <li>If their argument about escalation were true, what would it mean for the practice of military coercion? Chapter 5, pages 150 and 151; Part Three, pages 234 to 240. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t6">
+        <span class="kicker">People and Terms · Byman and Waxman</span>
+        <h3><a href="#t6">Who's Who at the Bargaining Table</a></h3>
+        <ol class="qs">
+          <li><b>Coercion:</b> threatening force, and sometimes using a little, to make an adversary act differently while it can still resist; it covers both compellence and deterrence in this book (pages 1, 3 and 9).</li>
+          <li><b>Brute force:</b> taking what you want regardless of what the other side decides, like Operation Barbarossa or Israel's 1981 strike on Iraq's Osiraq reactor (page 4).</li>
+          <li><b>Escalation dominance:</b> the ability to keep raising the threatened costs while denying the adversary any way to cancel them or escalate in return (pages 30 and 38 to 39).</li>
+          <li><b>Pressure points:</b> things the adversary cares about and also can't fully guard (page 30).</li>
+          <li><b>Counter-coercion:</b> the target's moves to raise the coercer's costs or split its support, such as working on American fear of casualties (pages 19 and 142).</li>
+          <li><b>Audience costs:</b> what a leader pays at home for being seen to give in; public threats raise them (page 36).</li>
+          <li><b>Lowest common denominator effect:</b> a coalition drifts toward what its most cautious member will accept, which emboldens the adversary (page 162).</li>
+          <li><b>David Baldwin:</b> the political scientist whose "paradox of unrealized power" and bridge-hand-at-a-poker-game line frame the book's puzzle (pages 18 and 19). <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Bridge from Today · Pape to Byman and Waxman</span>
+        <h3><a href="#t7">Pape Graded the Bombs. These Two Graded the Bombers.</a></h3>
+        <p>Pape told us today that a target gives in when it sees its own plan for winning won't work, and that hurting civilians almost never gets you there. Byman and Waxman agree with more of that than you'd expect. In their chapter on mechanisms they say history "offers strong support" for denial and that Pape makes a convincing case for bombing fielded forces. They also borrow his cost-benefit formula to start their own book. Remember that Pape's formula weighs what the target hopes to gain, and the odds of getting it, against the costs of resisting and the odds of suffering them.</p>
+        <p>Then they turn the camera around. Pape studied what bombs did to the target. Byman and Waxman study what the target did back, and what the coercer's own politics did to the campaign. In their telling, Saddam didn't have to beat the coalition's air forces; he had to make the coalition's leaders nervous about using them, and after the Al Firdos bunker strike killed civilians in 1991, Washington held off on Baghdad for several days and then made every Baghdad target go through the Chairman of the Joint Chiefs. They also object to Pape's scorecard. A campaign that moves the odds without forcing a surrender still counts for something in their book, and air power that works only alongside a ground threat or a diplomatic squeeze still did its job.</p>
+        <p>The question to keep in mind tomorrow: is escalation dominance, the power to keep raising the pain while the other side can't answer, just Pape's denial pointed in both directions, so that each side tries to wreck the other's plan for winning, including the plan's political half? We think so, and we think Byman and Waxman's version is the better theory for the wars America actually fights, which also fits <a href="#context">our read</a> that this book was written by people who expected to sit at the table where the tools get chosen. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Political Strategy × Byman and Waxman · via Punchbowl News AM and electoral-vote.com, December 7</span>
+        <h3><a href="#t8">Escalation Dominance Expires in January</a></h3>
+        <p>The administration's plan for a giant defense increase just lost its best weapon, and Byman and Waxman would have seen it coming. Punchbowl reports that the White House budget director, Russ Vought, used the Reagan National Defense Forum on Saturday to bury the planned 350-billion-dollar defense reconciliation package, the special budget procedure that lets a majority pass spending without the other party. A year earlier, on the same stage, he had touted a "Republican-only strategy." Now Democrats take over in January, and Vought said reconciliation is off the table next year, though the administration stays committed to 1.5 trillion dollars for the Pentagon in fiscal 2027 and will find "different vehicles."</p>
+        <p>Remember that escalation dominance means you can raise the pressure and the other side can't cancel it or answer it. Reconciliation was exactly that: one party could move the money, and the other had no veto to counter with. Without it, every road to a bigger defense budget runs through people who can say no, and they have already named a price. Senator Kevin Cramer, a Republican, told Punchbowl that "the price is going to go up," because Democrats generally demand an equal increase for nondefense spending. Senator Ruben Gallego called the 1.5 trillion figure "just not realistic." In Byman and Waxman's terms, the administration still has the bigger number. It no longer has the one move the other side couldn't answer.</p>
+        <p>Electoral-vote.com, meanwhile, offers a coercion story where the threat, if there was one, never had to be carried out. Senator Chuck Schumer, about to become majority leader, announced he won't run in 2028. EV calls the official reason nonsense, since 76 is middle-aged by Senate standards, and guesses that he feared a primary from Representative Alexandria Ocasio-Cortez or was quietly told she would run. That is EV's guess, labeled as one, and we can't confirm it. But if EV has it right, Schumer's exit looks like coercion at its best, as Byman and Waxman describe it on page 3: the threat never had to be carried out, and the target gave in while it still had the power to resist.</p>
+        <p>Our take: the defense hawks will still get a bigger budget, just not the one they announced, because a side that loses escalation dominance still gets to fight; what it gives up is the right to set the price. And if EV has Schumer right, the most effective threat in Washington this month is one nobody ever had to carry out, which is a rare thing in a town that runs on press releases. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Chapter by Chapter: Byman and Waxman, <i>The Dynamics of Coercion</i></p>
+
+
+<article id="ch-byman-09">
+  <span class="kicker">30-minute plan, stop 1 of 2 · Byman and Waxman, Part Three · The future of U.S. coercion</span>
+  <h3><a href="#ch-byman-09">The Cheap Tool Gets the Hardest Jobs</a></h3>
+  <p>The tool you pick because it is cheap is usually the tool you pick when nobody is very committed, and using it then teaches the other side that you are not very committed. Byman and Waxman close the book by answering their opening riddle, which is why the strongest country on earth keeps failing to push around much weaker ones. Success, they say, "seldom turns on superior firepower." The worst American problems are political: casualty sensitivity as the enemy perceives it, shaky coalitions, and a reluctance to send heavy force. Strength even repels its own opportunities, because "Only the desperate and the foolish pick a fight they know they will lose." In other words, after what happened to Iraq's tank army in the open desert in 1991, the next opponent will pick different terrain.</p>
+  <p>In Somalia, Mohammed Farah Aideed's rag-tag militia "lost" the battle of Mogadishu at perhaps a 50-to-1 casualty ratio and still forced the United States to back down. In 1998, when Washington struck terrorist camps in Afghanistan, it used cruise missiles partly because they put no American at risk, even though manned bombers could have done more damage. The authors' uncomfortable lesson is that the more Washington leans on technology to soothe casualty worries, the more enemies doubt it, and both Aideed and Saddam Husayn concluded that America would quit once soldiers died. Saddam, looking at Vietnam and the 1984 withdrawal from Lebanon, probably reasoned that Americans could not stomach casualties. He misjudged how hard they would fight for Gulf interests, an expensive way to learn that history has more than two chapters.</p>
+  <p><b>What someone might say in seminar:</b> "On page 234 they admit policy makers keep using air power and sanctions even though analysts keep saying those tools don't work. So the punchline of the book is that politicians pick the wrong tools for domestic reasons."</p>
+  <p><b>Why that's not quite right:</b> The authors defend the choice. On pages 234 to 236 they say analysts score a tool only on whether the enemy backs down, while policy makers must also hold the public and coalition together, and "often are, and should be, thinking several moves ahead."</p>
+  <p><b>A stronger response, and why:</b> "You're half right. Look at page 238. The superpower is always under pressure to 'do something,' and page 239 says the cheap tools get called on when public or allied commitment is weak, 'the very situation that makes coercion harder.'" Walk it forward. Because air strikes and sanctions look low-risk, presidents use them where Americans care least. Because those crises bring burdensome rules of engagement, the target learns that America stops at air strikes, the lesson page 238 fears adversaries will draw from humanitarian missions. Our guess is that the next dictator then gambles in a crisis that really matters, the way Saddam did. The classmate can't easily answer this, because the authors' fix on pages 239 and 240 is building public and allied backing long before the crisis, and no bomb, however precise, can do that job for a politician.</p>
+  <p><b>A question for the room:</b> On page 237 the authors say the United States can determine "only the level of pain it inflicts," and never the enemy's willingness to bear it, which was Ho Chi Minh's whole boast. Pape would answer that you aim at the enemy's military strategy instead. Do the closing pages back him, and is "strong powers must act with restraint" a strategy or a polite way of saying the giant keeps losing to the little guys? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-02">
+  <span class="kicker">30-minute plan, stop 2 of 2 · Byman and Waxman, chapter 2 · The theory of coercion</span>
+  <h3><a href="#ch-byman-02">Won Every Raid, Lost the War</a></h3>
+  <p>Before you push on someone, write down their best answers to your push, because a threat works only if you can top every one of them. Byman and Waxman call that escalation dominance, which means being able to keep raising the costs you threaten while the other side has no way to cancel them or hit back harder. Their big point is that coercion is a game with two players, and the adversary moves too, so the edge has to be "relevant to every form of possible escalation." Wherever the adversary pushes back, the coercer must still be able to overwhelm it there.</p>
+  <p>The best scene in the chapter is Israel's War of Attrition with Egypt in 1969 and 1970. Israeli deep-bombing raids worked about as well as raids can work, wrecking Egyptian air defense and artillery positions and rattling Egypt's leaders. Egypt did not concede. It called Moscow, and the Soviets sent more air defenses, then Soviet crews to run them, then Soviet personnel to fly against Israeli aircraft. Israel was now fighting a superpower, and it eventually accepted a ceasefire that cut into its command of the air over the canal zone. One account quoted in the chapter gives the verdict: "despite the appearance of a draw, Israel had lost her first war." Israel had the better air force the whole time. Egypt had the better next move.</p>
+  <p><b>What someone might say in seminar:</b> "Pape showed that bombing civilians doesn't make countries quit, and Byman and Waxman open the section on page 31 with him. So air power is a weak coercive tool." <b>Why that's not quite right:</b> Page 31 says that reading of Pape is the mistake. It has led to "an underestimation of air power's value," because analysts grade one instrument in isolation when coercive tools work in combination.</p>
+  <p><b>A stronger response, and why:</b> "Pape is right about bombing cities, and page 31 doesn't argue with him. Ask instead what the bombing did to the other side's options." In Kosovo in 1999, a ground war threatened huge costs for Serbia, but at the start "the likelihood of a ground war was small," page 32. Because NATO's air attacks kept wearing down Serb forces and infrastructure, an invasion got cheaper for NATO and costlier for Serbia, and Milosevic's best answer, killing a lot of NATO soldiers, ran into NATO's command of the air, same page. Serb leaders saw the strikes could grow and that they had no way to respond, page 40. Hanoi, short of air defenses, watched Linebacker II and concluded Washington could keep it going; the North Vietnamese "perceived them as sustainable," page 41. The classmate can't easily answer, because he is grading air power on a test of acting alone, and the authors' cases show it winning by taking away the adversary's next move.</p>
+  <p><b>A question for the room:</b> Page 37 says the real measure of a threat is "a marginal change in the probability" that the adversary behaves differently, and page 34 shows Janice Gross Stein calling the Desert Storm air campaign a failure the moment the ground war began, while others call it a success. If success is a shift in odds that nobody can observe, who gets to grade a coercion campaign, and does that standard mostly help the people who ran it? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-01">
+  <span class="kicker">60-minute plan, stop 1 of 2 · Byman and Waxman, chapter 1 · Introduction</span>
+  <h3><a href="#ch-byman-01">A Bridge Hand at the Poker Table</a></h3>
+  <p>A big stack of chips is worth something only in the game you are actually sitting in, so before you threaten anyone, ask what you can hurt that they care about and cannot protect. Byman and Waxman's puzzle: since the Soviet Union fell, the United States has had no rival in military, political, or economic weight, and yet Somali militants, Serb nationalists, and an Iraqi dictator kept telling it no. What Washington keeps trying is coercion, which the authors define as threatening force, and sometimes using a little of it, so that an adversary changes what it is doing. In their own four words, "Coercion is not destruction." You win when the other side "gives in while it still has the power to resist."</p>
+  <p>Two cases bracket the problem. In 1994 the United States told the junta running Haiti that an invasion was coming, and the generals stepped down before any force was used. The whole bill was one credible threat. Five years later it took "78 days of intensive NATO bombing" to get Slobodan Milosevic out of Kosovo, and even then NATO failed to stop his regime's ethnic terror. David Baldwin calls this gap between strength and results "the paradox of unrealized power," and his summary is the best line in the chapter: the coercer "had a great bridge hand but happened to be playing poker." We would add that the other player usually picks the game. Adversaries stay away from American strengths, use guerrilla warfare, and work on the coercer's conscience to split its public.</p>
+  <p><b>What someone might say in seminar:</b> "Page 10 quotes Pape's cost-benefit formula word for word, and page 11 says, 'We too use a cost-benefit model as a starting point.' So this is Pape's book with more case studies." <b>Why that's not quite right:</b> The key words are "starting point." Pages 11 through 14 list what the model gets wrong, and on page 14 the authors call it a "heuristic device," a thinking aid, and promise to spend the rest of the book on its limits.</p>
+  <p><b>A stronger response, and why:</b> "Grant the starting point; they say so on page 11. Then ask whose numbers go into the formula, because page 11 says the costs that count are the ones the adversary perceives." Because Saddam had committed himself to holding Kuwait in 1990, he probably saw backing down as a danger to his position at home, a price that never showed up on the coalition's ledger, page 11. Because he may also have underestimated the coalition's resolve, he likely marked down the cost of a ground invasion, same page. Jack Levy's work on prospect theory helps explain it: leaders "take more risks to preserve their position than to enhance it," page 12. Pape's formula can be perfectly correct and still predict wrong when the coercer fills it in with its own guesses. The classmate can't easily answer, because the formula never says whose numbers to plug in, and this whole book is about the gap between ours and theirs.</p>
+  <p><b>A question for the room:</b> On page 21 the authors say American conventional superiority has raised adversaries' incentives to get weapons of mass destruction, yet American resolve and credibility "may reach their apex against such adversaries." If the bomb makes Washington more determined, is a weak state that builds one buying insurance or painting a target on itself? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-03">
+  <span class="kicker">60-minute plan, stop 2 of 2 · Byman and Waxman, chapter 3 · Coercive mechanisms</span>
+  <h3><a href="#ch-byman-03">Hurting the Wrong People, Very Efficiently</a></h3>
+  <p>Before you squeeze anyone, figure out who actually feels the squeeze and whether that person is the one who can say yes. Byman and Waxman call the path from pain to concession a coercive mechanism, and their third chapter walks through five of them: eroding the regime's power base, stirring up the public, threatening the leader personally (they call that decapitation), weakening the country as a whole, and denial, which means convincing the other side it simply cannot win. In their made-up Freedonia, knocking out the southern power grid might leave the north shrugging and the black marketeers delighted. In other words, pain on its own "does not automatically translate into coercive leverage."</p>
+  <p>Remember that after World War I, Giulio Douhet promised that bombing cities would make populations crack. World War II ran the experiment at full scale. American raids killed over 900,000 Japanese civilians. Allied bombing killed over 300,000 German civilians, injured another 780,000, left more than 1.8 million Germans homeless, and destroyed 40 percent of Germany's major urban areas. Neither regime fell, and unbombed German towns were almost as ready to surrender as bombed ones. Air Marshal Harris, who ran the British bomber offensive, admitted afterward that bombing to break morale "proved to be wholly unsound." The Nazis and Japan's militarists never asked the public, and they crushed opposition early. Unrest is a blunt tool, where "many are punished to change the minds of a few," and in a police state the few are not taking calls.</p>
+  <p><b>What someone might say in seminar:</b> "Byman and Waxman basically sign on to Pape. On page 78 they say history offers strong support for denial, so the takeaway is: go after the fielded forces and skip the rest."</p>
+  <p><b>Why that's not quite right:</b> They do extend Pape, but then they spend pages 80 to 82 on cases where denial had nothing to grab because the enemy's plan for winning was political, and they close the chapter on page 85 with "There is no best mechanism for successful coercion."</p>
+  <p><b>A stronger response, and why:</b> "Fair, they like denial; page 78 says Pape makes a convincing case. But look at page 81. In 1973 Anwar Sadat knew his army would lose a long war with Israel, so he used surprise to grab quick gains. Israel eventually beat Egypt's forces, but Sadat's early success won him credibility at home and the world's attention, so he negotiated the Sinai back. The authors say Israel 'did not, and indeed could not, produce the desired concessions' by beating Egypt's army. Years later, in 1997 and 1998, Saddam Husayn kept blocking UN inspectors, likely to show his power base he was still defiant. Because the crisis itself was his win, U.S. threats fed it, and inspections collapsed in December 1998." Pape's own rule says bombing works only on forces essential to victory, so when victory runs through a press conference, the classmate has nothing left to aim at.</p>
+  <p><b>A question for the room:</b> On page 63 the authors argue that a leader in trouble at home can "quite credibly vow to hold out," because backing down could cost him his job, or his neck. If shakiness at home is strength at the bargaining table, should a coercer ever want the target regime to feel shaky, and who in Washington wants to be the one to say that out loud? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-05">
+  <span class="kicker">120-minute plan, stop 1 of 2 · Byman and Waxman, chapter 5 · Domestic politics and coercion</span>
+  <h3><a href="#ch-byman-05">The Public Held Its Nerve. Washington Flinched Anyway.</a></h3>
+  <p>Your opponent bargains with the version of you he believes in, and if your own leaders act as though his picture is true, he can win even when it's false. Byman and Waxman argue that American domestic politics, meaning the need to justify a war, the fear of American casualties, and the fear of killing enemy civilians, fences in U.S. coercion, and that adversaries know it and plan around it. They call that counter-coercion, the target pushing back on the coercer, here by working on American nerves. The nastiest part is a loop: the enemy exploits civilian deaths, Washington tightens its own rules, and the tighter rules reward the enemy for doing it again.</p>
+  <p>The best scene is the Al Firdos bunker in Baghdad. Iraqi leaders put civilians inside a site U.S. intelligence believed was a command and control facility, and on the night of February 13, 1991, F-117s destroyed it, killing dozens of civilians, which the Iraqis worked hard in the media. In the authors' words, "The U.S. political leadership took no further chances." Attacks on Baghdad stopped for several days, and afterward Baghdad targets had to be cleared with the Chairman of the Joint Chiefs, this from an administration that had sworn off the target-picking that plagued Lyndon Johnson. And the public? A USA Today poll two days later found only 14 percent said the strike changed their support, while 41 percent backed the war more. Public opinion of the air war "was actually unmoved by the incident." Washington flinched in front of an audience that wasn't flinching.</p>
+  <p><b>What someone might say in seminar:</b> "On page 142 Erdmann says reports of the demise of American will 'have been greatly exaggerated,' and the Al Firdos poll proves it. Casualty aversion is a myth, so any dictator who bets on it loses."</p>
+  <p><b>Why that's not quite right:</b> The authors grant the evidence is mixed, but on page 143 they call the debate close to moot, because adversaries act on their perceptions of U.S. resolve, "accurate or not." A wrong bet can still sink the coercion if the bettor holds out long enough.</p>
+  <p><b>A stronger response, and why:</b> "I'll concede the public is tougher than its reputation; page 131 says about three-quarters approved of Desert Fox in 1998. But look at pages 143 and 144." Because Saddam believed Americans couldn't stomach losses, he told Ambassador April Glaspie before invading Kuwait, "Yours is a society which cannot accept 10,000 dead in one battle." Because the Somali warlord Mohamed Farah Aideed drew the same lesson, he told envoy Robert Oakley, "We have studied Vietnam and Lebanon and know how to get rid of Americans." Because Milosevic thought NATO wouldn't sacrifice lives, he held out for months against overwhelming force. And because North Vietnam kept claiming U.S. planes were hitting the Red River dikes, the Johnson administration put the dikes off limits, and the North Vietnamese then parked anti-aircraft guns right at them, as page 150 tells it. The classmate can't easily answer this, because his own best evidence, the Al Firdos poll, shows the soft spot sat inside the administration while the voters stayed put.</p>
+  <p><b>A question for the room:</b> On page 151 the authors want public support built "sufficiently high and robust" that a sudden dip won't trigger the very restrictions the enemy is fishing for. If the public held steady after Al Firdos and the restrictions came anyway, is the weak point in the electorate or the White House, and who is going to tell a president the soft spot is him? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-08">
+  <span class="kicker">120-minute plan, stop 2 of 2 · Byman and Waxman, chapter 8 · Weapons of mass destruction and U.S. coercion</span>
+  <h3><a href="#ch-byman-08">Careful What You Brandish</a></h3>
+  <p>A threat that raises your opponent's costs can also raise your opponent's stakes, and stakes are what make people willing to pay costs. Byman and Waxman apply that to weapons of mass destruction, their catch-all for nuclear, chemical, and biological arms. Even a small arsenal denies the United States escalation dominance, the ability to out-raise the other side at every rung, because no American counterblow undoes the loss of one American city. But the arsenal also drags vital American interests into the fight, so a foe holding these weapons, in their words, "changes the entire face of the crisis."</p>
+  <p>Their only real test case is the 1990-1991 Gulf War, when Saddam Husayn faced the coalition with chemical weapons and with biological ones the coalition underestimated. Remember the scale: from 1991 to 1994, UN inspectors oversaw the destruction of nearly 700 tons of Iraqi chemical agents, and Iraq may have made up to 10 billion doses of biological arms. Saddam fired missiles at Israel, which the authors read as a message to Washington: stop, or your Gulf partners pay at home and Israel pays in lives. The United States hinted at a nuclear answer to any Iraqi chemical strike, and the hint worked, although President Bush and his National Security Advisor later said they would have answered chemicals with conventional force only. Meanwhile the Scud hunt ate some 1,500 sorties and may not have killed a single launcher, which is a lot of jet fuel for an empty game bag.</p>
+  <p><b>What someone might say in seminar:</b> "Look at page 212. They say it's almost impossible for us to get escalation dominance against a WMD-armed foe. So once a dictator gets the bomb, American coercion is basically finished."</p>
+  <p><b>Why that's not quite right:</b> The very next page says WMD threats "inject additional, vital stakes" for the United States, which can stiffen American resolve, and page 225 argues the foe has reasons to keep the weapon holstered.</p>
+  <p><b>A stronger response, and why:</b> "You're right about page 212: we could flatten Iraq after a smallpox attack on New York, and New York would still be gone. But look at page 217. If a foe used them, the authors expect a 'Pearl Harbor effect,' and on page 218 they say that after a nuclear strike 'the gloves might be off.' The real danger is the dictator misreading us." Because U.S. forces in Operation Desert Fox, in December 1998, skipped some suspected chemical sites for fear the fumes would hurt Iraqi civilians, a future dictator may decide Americans will never punish a population, and page 224 warns he may misjudge us. Pape fans, note page 220: a denial campaign against the arsenal itself meets foes who hide, disperse, and hand launch authority to local commanders, which raises the odds of an accident. The classmate can't easily answer this, because the deterrence he describes runs on low American stakes, and the bomb is the one thing most likely to raise them.</p>
+  <p><b>A question for the room:</b> On page 224 the authors quote Barry Posen: "A cornered rat with a nuclear weapon is a pretty dangerous animal." Regimes often build these weapons to survive, so how do we coerce a regime whose survival is what we want to take, and still leave the rat a way out it believes in? Washington has not always been good at drawing exit signs. <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-04">
+  <span class="kicker">Rest of the book, 1 of 3 · Byman and Waxman, chapter 4 · Coercive instruments</span>
+  <h3><a href="#ch-byman-04">Nothing in This Toolbox Works Alone, Including the Scorecard</a></h3>
+  <p>Before you kill a program for weak results, ask what it does for the programs around it, because a tool that looks useless by itself can be the one blocking the other side's best move. Byman and Waxman walk through the coercer's toolbox, from air strikes and invasions to nuclear threats, sanctions, diplomatic isolation, and arming somebody else's rebels, and conclude flatly, "There is no best coercive instrument." Remember that coercion means threatening pain so a foe changes course while it can still refuse. Their argument is that instruments add to each other, sometimes multiply each other, and now and then sabotage each other, so grading each one alone gets the grade wrong. Even air power, close to the instrument of first resort these days, gets Eliot Cohen's dry verdict that it offers "gratification without commitment." No wonder Washington keeps swiping right.</p>
+  <p>The best scene is Kosovo in 1999. NATO was bombing Serbia, Slobodan Milosevic was holding out, and the authors think part of his math was Moscow. Russia was still publicly touting its opposition to NATO in late May, and Milosevic probably read that as a promise. It wasn't one. The Russian envoy, Viktor Chernomyrdin, ended up acting as NATO's de facto envoy, leaning on Milosevic to yield, and on June 3 Russia backed NATO's position. Milosevic then took terms NATO had offered long before. Lieutenant General Michael Jackson, NATO's commander in Kosovo, called Russia's decision "the single event that appeared to me to have the greatest significance" in ending the war. So isolation, usually a slap on the wrist, worked by slamming the one door Milosevic was counting on.</p>
+  <p><b>What someone might say in seminar:</b> "Pape settled this. On page 109 he says sanctions have 'little independent usefulness,' and on page 122 he says the atomic threat moved North Korea and the bombing didn't. Find the one tool that works and drop the rest."</p>
+  <p><b>Why that's not quite right:</b> He is scoring each tool alone, and on page 114 the authors say sanctions critics "wrongly view them as instruments used in isolation." A footnote there notes that Pape said outright he wasn't testing whether economic pressure makes force work better.</p>
+  <p><b>A stronger response, and why:</b> "Look at page 113. I'll grant that sanctions flopped at their announced jobs in Iraq. Saddam kept his weapons programs, kept his job, and tightened his grip, because 'Those with the guns eat first.' But the same pages say sanctions pressure helped force him to accept inspectors at all and kept his army obsolescent. Now turn to page 122." Because the United States kept escalating its conventional bombing of North Korea, the atomic threat looked like something Washington might actually do, and the authors argue that without that escalation the nuclear threat would have had little credibility. Together the two "may have been greater than the sum of the parts." Kosovo ran the same way: because Russia wouldn't stand with Serbia, NATO could keep bombing without picking a fight with a great power, and Milosevic had nowhere left to go. The classmate can't easily answer this, because the scorecard he quotes never tested the combinations that did the work.</p>
+  <p><b>A question for the room:</b> On page 124 the authors admit that continued sanctions on Iraq made it harder to rally support for allied air strikes. If one tool can quietly poison another, who in government owns the whole toolbox, and when did any agency last volunteer to give up its tool so someone else's would work? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-06">
+  <span class="kicker">Rest of the book, 2 of 3 · Byman and Waxman, chapter 6 · Coercion and coalitions</span>
+  <h3><a href="#ch-byman-06">Too Many Keys Spoil the Strike</a></h3>
+  <p>The idea: every partner you sign up makes the stick bigger and the swing slower, and a smart opponent aims at the hinges. Byman and Waxman say Washington almost never coerces alone, and every ally brings bases and its own fears, so a coalition tends to threaten only what its most nervous member will sign. The authors call this the lowest common denominator effect, and they say it "emboldens rather than discourages an adversary." That makes escalation dominance, the ability to raise the pain past anything the other side can match, much harder to hold. Pape sized up the target's weak spots; this chapter finds the coercer's biggest one sitting around the conference table.</p>
+  <p>Take Bosnia. Remember that the British and French had troops on the ground with the UN force there and the Americans did not, so London and Paris feared that bombing the Serbs would get their own soldiers shot. At the January 1994 NATO summit, the allies papered over their differences with vague threats and named only two safe areas, Srebrenica and Tuzla, for explicit protection. The Serbs read the fine print and kept shelling Sarajevo until a marketplace explosion the next month killed 68 people. That shocked the allies into agreement, NATO issued a credible ultimatum, and the Serb artillery pulled back. Air strikes needed approval from both a NATO and a UN chain of command, the dual key, and the UN key turned slowly. In July 1995 Serb forces overran Srebrenica anyway, Dutch peacekeepers and pin-prick air strikes notwithstanding. The no-fly zone "was honored only in the breach."</p>
+  <p><b>What someone might say in seminar:</b> "Page 167 says two strong states are more threatening than one. So coalitions are force multipliers. Build the biggest tent you can."</p>
+  <p><b>Why that's not quite right:</b> The classmate stopped mid-paragraph. Page 167 says "in the abstract," then says holding the coalition together "can actually erode much of that potential leverage," and page 173 says the benefit of more partners "may level off and even turn negative."</p>
+  <p><b>A stronger response, and why:</b> "I'll give you the Gulf War; page 155 credits broad support for the 1990 buildup. But the same page says that in February 1998 the host nations sidelined some 200 aircraft in Turkey, Bahrain, and Saudi Arabia, and we had fewer than 40 land-based aircraft for strikes on Iraq." In Bosnia, because Britain and France had soldiers within reach of Serb guns, the coalition settled on the dual key and on rules requiring that hostile forces still be shooting when NATO jets arrived (pages 160, 163, and 167). So the Serbs harassed peacekeepers and pulled back before the aircraft showed up (page 167). In 1999 Milosevic went straight for the seams, courting Russia and welcoming a German peace delegation to Belgrade, and allied squabbling probably fed his belief that NATO would crack (page 172). The classmate can't easily answer this, because firepower the allies won't agree to use never enters the adversary's math.</p>
+  <p><b>A question for the room:</b> On page 169, Arab governments in late 1997 said they could not back limited, punitive strikes on Iraq but would welcome robust ones that incapacitated Saddam's regime. If partners can push the ceiling up as well as down, is the lowest common denominator a law or a habit, and who raises it before the most nervous ally grabs the pen? <span class="by">(S)</span></p>
+</article>
+<article id="ch-byman-07">
+  <span class="kicker">Rest of the book, 3 of 3 · Byman and Waxman, chapter 7 · Humanitarian coercion and nonstate actors</span>
+  <h3><a href="#ch-byman-07">Feed the Hungry, Bomb the... Whom?</a></h3>
+  <p>The idea: when the other side cares more than you do, your bigger army buys less than you think, and when the other side has no capital and no real chain of command, there may be nothing to hit and nobody to deliver the deal. Byman and Waxman admit humanitarian coercion "sounds like an oxymoron," but warlords who starve people treat food deliveries as a threat, so someone has to lean on them. Washington arrives with low stakes, nervous voters, a coalition to humor, and a need to look impartial. The nonstate actors across from them, warlords and militias that don't run a government, are fighting for power and often survival.</p>
+  <p>By September 4, 1995, NATO's Deliberate Force bombing in Bosnia had worked on the people it was aimed at: the Bosnian Serb political leadership issued a written commitment to pull its heavy weapons back from Sarajevo. Then General Ratko Mladic, their commander, refused to budge for weeks, and NATO had to escalate. Remember that coercion theory assumes the army follows when the leader blinks. Karadzic dodged Milosevic, Mladic defied Karadzic, and Mladic often seemed unable to control his own units. Richard Holbrooke thought the Serbs had become "expert at pretending that they could not control their field commanders." Either way, NATO squeezed the boss and the guns kept firing. In Somalia, Aideed had several thousand militiamen, a few hundred "technicals," or gun trucks, and almost no targets he valued. On Rwanda, President Clinton put it plainly: "Who was there to bomb?"</p>
+  <p><b>What someone might say in seminar:</b> "Page 200 says we'll have far more capabilities than the locals in almost any intervention. So these missions fail on nerve. Loosen the rules of engagement, hit harder, and the warlords fold."</p>
+  <p><b>Why that's not quite right:</b> The same sentence on page 200 says Washington will "often lack the will and credibility to use force effectively," and pages 190 to 193 show that looser rules can't conjure up a power plant in Mogadishu or a chain of command in Pale.</p>
+  <p><b>A stronger response, and why:</b> "Tight rules did get exploited; page 189 says Somali militias fired from crowds. But look at page 196 for what happened when we hit harder." In September 1993, Somali militiamen ambushed UN forces using women and children as shields, and U.S. Cobras fired into the crowd. Because the Americans fired, Italy and other coalition members protested vehemently, and the UN spokesman replied, "In an ambush there are no sidelines for spectators." Civilian deaths let Aideed paint the UN mission as one more foreign bid to dominate Somalis, and his support grew (page 195). In Bosnia, after NATO air strikes, the Serbs handcuffed more than 350 seized UN peacekeepers to trees and telephone poles for the cameras (page 197). The authors call this "denial plus unrest" (page 194): Pape's denial pointed back at us, plus eroding our support at home. The classmate can't easily answer this, since every extra notch of force hands the warlord the pictures he wants, and the man being squeezed may not be able to call off his own gunmen anyway.</p>
+  <p><b>A question for the room:</b> Page 200 says direct terrorist threats to Americans "will alleviate many political pressures," yet page 199 says terrorist groups share the warlord's traits, from loose hierarchy to fighters who look like civilians. Do higher U.S. stakes fix the problem, or only the half that lived in Washington? <span class="by">(S)</span></p>
+</article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · Byman and Waxman</span>
+        <h3><a href="#bed">Tug and Snug</a></h3>
+        <p>The harbor was dark and sweet. The lighthouse hummed a soft tune as the tide slipped out.</p>
+        <p>Big Chug the tugboat blew a gentle puff of steam. It was time to tie up for the night.</p>
+        <p>But little Scoot did not want the dock. He was a stubborn rowboat. He wiggled his oars and splashed.</p>
+        <p><i>Rock, rock, little boat, the harbor is going to sleep.</i></p>
+        <p>Big Chug tried to help. He nudged Scoot with his big rubber bow. Honk!</p>
+        <p>But you cannot push a stubborn rowboat. Scoot spun away to find a hiding place.</p>
+        <p>He peeked into the nearest cove. The pelicans had tucked their heads. There was nowhere left to hide.</p>
+        <p><i>Rock, rock, little boat, the harbor is going to sleep.</i></p>
+        <p>Big Chug stopped pushing. He chugged slowly back to the warm, glowing dock.</p>
+        <p>Scoot bobbed on the outgoing tide. He felt a little chilly, and very, very tired.</p>
+        <p>He looked toward the shore. Big Chug was waiting under a warm lantern, keeping a little slip open.</p>
+        <p>Scoot did not need a push. He paddled himself right into his cozy spot.</p>
+        <p>Big Chug gave a happy toot. Scoot bumped the wood softly. Boop.</p>
+        <p><i>Rock, rock, little boat, the harbor is going to sleep.</i></p>
+        <p><b>For the grown-up:</b> Big Chug is the biggest boat in the harbor, and pushing still doesn't work, which is Byman and Waxman's whole puzzle: success "seldom turns on superior firepower." Scoot comes home once every hiding cove has closed for the night and the warm slip is waiting, and that is escalation dominance with a blanket on it: every way out is already closed. The lantern is the carrot, since the authors add that carrots and sticks together are often more effective than sticks alone. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's edition.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Byman and Waxman pages are the printed pages of <i>The Dynamics of Coercion: American Foreign Policy and the Limits of Military Might</i> (Cambridge University Press and RAND, 2002), from the course text with printed-page markers (chapter files in the project's books folder). Front matter pages are roman numerals; the jacket copy and the praise page are unnumbered. Part Three, "The future of U.S. coercion," pages 227 to 240, is called chapter 9 in the lessons below.</p>
+        <h3>Tonight's reading: The Biggest Kid on the Playground Keeps Losing the Argument</h3>
+        <ul>
+          <li>No rival after the Soviet Union; Somali militants, Serb nationalists, an Iraqi dictator: Byman and Waxman, 1.</li>
+          <li>Success "seldom turns on superior firepower"; greatest problems political: 229.</li>
+          <li>Definition of coercion: 1 and 30. "Coercion is not destruction"; gives in while it still has the power to resist: 3.</li>
+          <li>Escalation dominance defined: 30; "relevant to every form of possible escalation": 39. Counter-coercion: 19; chapter 5 from 142.</li>
+          <li>Cost-benefit model as "a starting point": 11. Denial praised: 78. Pape's appraisal "often wrongly used": 31. Binary success and the marginal change in probability: 33 to 37.</li>
+          <li>Five mechanisms: 50. "There is no best mechanism": 85.</li>
+          <li>"only the level of pain it inflicts, not the adversary's willingness to accept that pain": 237.</li>
+          <li>Syllabus framing ("Rational Choice and Escalation," escalation theory as a rationalist answer): 633 syllabus, December 8 page.</li>
+        </ul>
+        <h3>The World Around the Book: The Policy Shop Writes Back</h3>
+        <ul>
+          <li>Byman at RAND's Center for Middle East Public Policy, earlier a government political analyst; Waxman a Yale Law graduate who clerked for Justice Souter and Judge Flaum; joint studies for the Defense Department and the Air Force, including <i>Air Power as a Coercive Instrument</i> (1999): book jacket copy.</li>
+          <li>Purpose to revive the limited-war discussion; limits now from low stakes; research began with a RAND study on making air power a more effective coercive instrument: preface, xiii. "Kosovo and the Great Air Power Debate," <i>International Security</i>, Spring 2000, used in chapters 2 and 4: xiv.</li>
+          <li>Foreword dated September 30, 2001; written before the attacks: xi to xii.</li>
+          <li>Praise from Uri Bar-Joseph and Daryl Press: unnumbered praise page. Press among the manuscript readers: acknowledgments, xv.</li>
+          <li>Byman: 9/11 Commission and Joint 9/11 Inquiry staff, 2002 to 2004; director of Georgetown's Security Studies Program: <a href="https://sfs.georgetown.edu/profiles/daniel-byman/">Georgetown School of Foreign Service profile</a>.</li>
+          <li>Waxman: National Security Council aide involved in the White House response to September 11; Defense and State Department posts; Columbia Law School from 2008: <a href="https://www.law.columbia.edu/faculty/matthew-c-waxman">Columbia Law School profile</a>.</li>
+          <li>Ian Hall, "The Return to Limited War," <i>Government and Opposition</i> 39, no. 4 (2004), 638 to 646; Brodie "curiously is not mentioned anywhere in the book" (note 11; full text paywalled, only the notes were read): <a href="https://www.cambridge.org/core/journals/government-and-opposition/article/return-to-limited-war/D88AE7784DBE7C3D82600B95DC69C1CA">Cambridge Core</a>. No mention of Brodie confirmed by searching the course text.</li>
+          <li>Pape's critique "often wrongly used"; "an underestimation of air power's value": 31. Why policy makers prefer air strikes and sanctions; analysts' criticisms likely to have "little impact on future policy": 234 to 235. Building support before the crisis: 239 to 240.</li>
+          <li>"Our read" is our interpretation of the front matter, page 31, Part Three, and the authors' later careers.</li>
+        </ul>
+        <h3>Your Time Plan, Read For, and Tuesday's Questions</h3>
+        <ul>
+          <li>Chapter ranges: 1, pages 1 to 23; Part One opener, 25 to 29; 2, 30 to 47; 3, 48 to 86; 4, 87 to 124; Part Two opener and 5, 125 to 151; 6, 152 to 174; 7, 175 to 200; 8, 201 to 226; Part Three, 227 to 240.</li>
+          <li>Framework of instrument, mechanism and outcome: 27 to 28. Kahn's version of escalation dominance: 40, note 20. Audience costs and overcoercing: 36 to 37.</li>
+          <li>North Korea: four U.S. goals, 34; Eisenhower's atomic threat, 39; denial not viable in 1993 and 1994, 80; chemical arsenal to threaten South Korea, 206.</li>
+          <li>Restrictions may make the use of force politically feasible: 236.</li>
+          <li>Seminar questions: 633 syllabus, December 8 page.</li>
+        </ul>
+        <h3>People and Terms: Who's Who at the Bargaining Table</h3>
+        <ul>
+          <li>Coercion: 1, 3, 9. Brute force, Barbarossa, Osiraq: 4. Escalation dominance: 30, 38 to 39. Pressure points: 30. Counter-coercion: 19, 142. Audience costs: 36. Lowest common denominator effect: 162. Baldwin's "paradox of unrealized power" and the bridge hand: 18 to 19.</li>
+        </ul>
+        <h3>Bridge from Today: Pape Graded the Bombs. These Two Graded the Bombers.</h3>
+        <ul>
+          <li>History "offers strong support" for denial; Pape's convincing case on fielded forces: Byman and Waxman, 78. Pape's formula quoted: 10. Air power misjudged in isolation: 31 to 32. Coercion as moves and countermoves: 37 to 38. Al Firdos and Washington's reaction: 147.</li>
+        </ul>
+        <h3>Political Strategy × Byman and Waxman: Escalation Dominance Expires in January</h3>
+        <ul>
+          <li>Vought ends the 350-billion-dollar defense reconciliation package at the Reagan National Defense Forum; "Republican-only strategy" a year earlier; commitment to 1.5 trillion dollars in fiscal 2027 and "different vehicles"; Cramer, "the price is going to go up"; Gallego, "just not realistic"; Democrats take over in January: Punchbowl News AM, December 7, 2026 (email edition; <a href="https://punchbowl.news/">punchbowl.news</a>).</li>
+          <li>Schumer won't run in 2028; official explanation called nonsense; 76 is middle-aged by Senate standards; EV's guess about an Ocasio-Cortez primary: <a href="https://www.electoral-vote.com/">electoral-vote.com</a>, December 7, 2026.</li>
+          <li>Coercion most successful when threats need not be carried out: Byman and Waxman, 3. The verdicts are ours.</li>
+        </ul>
+        <h3>The Bedtime Version: Tug and Snug</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: "seldom turns on superior firepower": Byman and Waxman, 229. Escalation dominance: 30. Carrots and sticks together often more effective than sticks alone: 10.</li>
+        </ul>
+<h3>Byman and Waxman, chapter 1: A Bridge Hand at the Poker Table</h3>
+<ul>
+  <li>Definition of coercion; no U.S. rival since the Soviet collapse; Somali militants, Serb nationalists, an Iraqi dictator; "78 days of intensive NATO bombing"; NATO failed to stop the campaign of ethnic terror: Byman and Waxman, 1.</li>
+  <li>"Coercion is not destruction"; succeeds when the adversary "gives in while it still has the power to resist": Byman and Waxman, 3.</li>
+  <li>Haiti 1994: threat of imminent invasion, no force applied before the junta conceded: Byman and Waxman, 4.</li>
+  <li>Pape's cost-benefit formula quoted: Byman and Waxman, 10.</li>
+  <li>"We too use a cost-benefit model as a starting point"; perceived costs and benefits; Saddam's domestic risk in giving in, possible underestimate of coalition resolve: Byman and Waxman, 11.</li>
+  <li>Levy: leaders "take more risks to preserve their position than to enhance it": Byman and Waxman, 12.</li>
+  <li>Cost-benefit model used as a "heuristic device"; rest of the book on its limits: Byman and Waxman, 14.</li>
+  <li>"the paradox of unrealized power"; adversaries avoid exposing themselves to the coercer's strengths: Byman and Waxman, 18.</li>
+  <li>"had a great bridge hand but happened to be playing poker"; weapons of the weak, guerrilla warfare, exploiting humanitarian conscience to fracture public opinion: Byman and Waxman, 19.</li>
+  <li>Conventional superiority raised incentives to acquire WMD; resolve and credibility "may reach their apex against such adversaries": Byman and Waxman, 21.</li>
+  <li>"The whole bill was one credible threat," "the other player usually picks the game," and the insurance-or-target framing are ours.</li>
+</ul>
+<h3>Byman and Waxman, chapter 2: Won Every Raid, Lost the War</h3>
+<ul>
+  <li>Pape's appraisal wrongly used as evidence against air power; "an underestimation of air power's value"; instruments in context, not in isolation: Byman and Waxman, 31.</li>
+  <li>Kosovo: ground-war threat with immense potential costs but "the likelihood of a ground war was small"; air attacks made a ground campaign cheaper for NATO and costlier for Serbia; Milosevic's counter of heavy casualties offset by air supremacy: Byman and Waxman, 32.</li>
+  <li>Desert Storm: Stein calls the air campaign a coercive failure once the ground war began: Byman and Waxman, 34.</li>
+  <li>Dependent variable is "a marginal change in the probability" of behavior: Byman and Waxman, 37.</li>
+  <li>Coercion as a dynamic two-player contest; escalation dominance defined: Byman and Waxman, 38.</li>
+  <li>Preponderance "relevant to every form of possible escalation"; coercer always able to overwhelm the adversary where it pushes: Byman and Waxman, 39.</li>
+  <li>Serb leaders understood U.S. strikes could increase in number and scope; Serbs' inability to respond: Byman and Waxman, 40.</li>
+  <li>Linebacker II: North Vietnamese "perceived them as sustainable"; paucity of air defense assets: Byman and Waxman, 41.</li>
+  <li>War of Attrition (1969-1970) Israeli deep-bombing strikes: Byman and Waxman, 42.</li>
+  <li>Deep strikes devastated Egyptian air defense and artillery and caused consternation among Egyptian leaders; Soviet air defenses, crews, and personnel flying counterair; ceasefire hindering Israel's command of the air over the canal zone; "despite the appearance of a draw, Israel had lost her first war": Byman and Waxman, 43.</li>
+  <li>"Israel had the better air force the whole time. Egypt had the better next move." and the grading framing of the room question are ours.</li>
+</ul>
+<h3>Byman and Waxman, chapter 3: Hurting the Wrong People, Very Efficiently</h3>
+<ul>
+<li>Backing down carries immediate, "often lethal," costs for leaders: Byman and Waxman, 74.</li>
+<li>Mechanisms defined as the process linking threatened costs to concessions; Freedonia example; "does not automatically translate into coercive leverage": Byman and Waxman, 48.</li>
+<li>The five mechanisms (power base erosion, unrest, decapitation, weakening, denial): Byman and Waxman, 50.</li>
+<li>Douhet's prophecy and interwar British planning on morale bombing: Byman and Waxman, 69.</li>
+<li>Over 900,000 Japanese civilians killed by air attacks: Byman and Waxman, 69-70.</li>
+<li>Germany: 40 percent of major urban areas destroyed, over 300,000 civilians killed, 780,000 injured, 1.8 million homeless; regimes not toppled; unbombed towns almost as willing to accept surrender: Byman and Waxman, 70.</li>
+<li>Harris, morale bombing "proved to be wholly unsound"; Nazis and Japanese militarists crushed opposition and ignored popular sentiment: Byman and Waxman, 71.</li>
+<li>"many are punished to change the minds of a few": Byman and Waxman, 65.</li>
+<li>Leader in trouble at home "can quite credibly vow to hold out": Byman and Waxman, 63.</li>
+<li>"History offers strong support" for denial; Pape "makes a convincing case" on fielded forces: Byman and Waxman, 78.</li>
+<li>North Korea 1993-94, denial not viable: Byman and Waxman, 80.</li>
+<li>Sadat 1973: surprise, short-term gains, credibility at home, Sinai regained through diplomacy; Israel "did not, and indeed could not, produce the desired concessions": Byman and Waxman, 80-81.</li>
+<li>Saddam blocks UNSCOM inspections 1997-1998 to show defiance to his power base; inspections collapse December 1998: Byman and Waxman, 81-82.</li>
+<li>"There is no best mechanism for successful coercion": Byman and Waxman, 85.</li>
+</ul>
+<h3>Byman and Waxman, chapter 4: Nothing in This Toolbox Works Alone, Including the Scorecard</h3>
+<ul><li>"There is no best coercive instrument": Byman and Waxman, 123.</li>
+<li>The toolbox surveyed: air strikes, invasions, nuclear threats, sanctions and isolation, insurgencies: Byman and Waxman, 88.</li>
+<li>Instruments are additive, synergistic, or undermining: Byman and Waxman, 120, 123-124.</li>
+<li>Air strikes as instrument of first resort; "gratification without commitment" (Cohen): Byman and Waxman, 88-89.</li>
+<li>Russia's opposition, Chernomyrdin as NATO's de facto envoy, June 3, Jackson quote: Byman and Waxman, 116.</li>
+<li>Isolation as "a mere slap on the wrist"; blocking counter-moves: Byman and Waxman, 115-117.</li>
+<li>Pape on sanctions' "little independent usefulness": Byman and Waxman, 109.</li>
+<li>Pape on the atomic threat in Korea; conventional escalation bolstering nuclear credibility; "greater than the sum of the parts": Byman and Waxman, 122.</li>
+<li>Critics "wrongly view them as instruments used in isolation"; Pape not examining whether economic pressure can enhance force (n. 75): Byman and Waxman, 114.</li>
+<li>Sanctions strengthened Saddam; "Those with the guns eat first"; sanctions helped compel inspections; Iraq's obsolescent military: Byman and Waxman, 112-114.</li>
+<li>NATO continuing the war would have meant alienating a great power: Byman and Waxman, 116.</li>
+<li>Sanctions on Iraq made allied air strikes harder to support: Byman and Waxman, 124.</li></ul>
+<h3>Byman and Waxman, chapter 5: The Public Held Its Nerve. Washington Flinched Anyway.</h3>
+<ul><li>Three sets of constraints: justifying force, casualty sensitivity, sensitivity to adversary civilian suffering; adversaries exploit them: Byman and Waxman, 132.</li>
+<li>Adversaries discount U.S. threats and adopt counterstrategies exploiting U.S. public attitudes: Byman and Waxman, 130.</li>
+<li>Feedback cycle of exploited collateral damage, self-restriction, and further exploitation: Byman and Waxman, 146-148, 151.</li>
+<li>Al Firdos bunker, February 13, 1991; "The U.S. political leadership took no further chances"; Baghdad attacks suspended; clearance with the Chairman of the Joint Chiefs; public "unmoved by the incident": Byman and Waxman, 147.</li>
+<li>USA Today poll, February 15, 1991: 14 percent changed, 38 percent no change, 41 percent more supportive (n. 45): Byman and Waxman, 147.</li>
+<li>Erdmann, "greatly exaggerated": Byman and Waxman, 142.</li>
+<li>Debate moot; adversaries act on perceptions "accurate or not": Byman and Waxman, 143.</li>
+<li>About three-quarters approved of Desert Fox, December 1998: Byman and Waxman, 131.</li>
+<li>Saddam to April Glaspie, "cannot accept 10,000 dead in one battle": Byman and Waxman, 143.</li>
+<li>Aideed to Robert Oakley, "We have studied Vietnam and Lebanon"; Milosevic resisting for several months: Byman and Waxman, 144.</li>
+<li>Red River dikes declared off limits; anti-aircraft and other military assets placed at the sites: Byman and Waxman, 147, 149-150.</li>
+<li>Support "sufficiently high and robust": Byman and Waxman, 151.</li></ul>
+<h3>Byman and Waxman, chapter 6: Too Many Keys Spoil the Strike</h3>
+<ul><li>The United States seldom coerces alone; allies bring bases, legitimacy, domestic support: Byman and Waxman, 152, 155-157.</li>
+<li>"emboldens rather than discourages an adversary" (lowest common denominator effect): Byman and Waxman, 162.</li>
+<li>British and French troops in UNPROFOR feared Serb retaliation against air strikes: Byman and Waxman, 160.</li>
+<li>January 1994 NATO summit, vague threats, only Srebrenica and Tuzla protected, marketplace explosion killed 68: Byman and Waxman, 162.</li>
+<li>February 1994 marketplace massacre renewed coalition support; credible threat, Serb artillery withdrawn: Byman and Waxman, 169-170.</li>
+<li>Dual-key NATO and UN chains of command; UN chain burdensome: Byman and Waxman, 163-164.</li>
+<li>Srebrenica overrun July 1995 despite Dutch contingent and pin-prick strikes; Zepa fell: Byman and Waxman, 170.</li>
+<li>"was honored only in the breach": Byman and Waxman, 160.</li>
+<li>Two strong states more threatening "in the abstract"; unity problems "can actually erode much of that potential leverage": Byman and Waxman, 167.</li>
+<li>"may level off and even turn negative": Byman and Waxman, 173.</li>
+<li>1990-1991 buildup; February 1998, fewer than 40 land-based aircraft, 200 or so unavailable in Turkey, Bahrain, Saudi Arabia: Byman and Waxman, 155.</li>
+<li>Close air support rules required hostile forces still engaged; Serbs harassed and pulled back: Byman and Waxman, 167.</li>
+<li>Milosevic courted Russia, welcomed German peace delegation; rifts fostered belief NATO unity would collapse: Byman and Waxman, 172.</li>
+<li>Arab governments would welcome robust strikes but not limited, punitive ones (November 1997): Byman and Waxman, 169.</li></ul>
+<h3>Byman and Waxman, chapter 7: Feed the Hungry, Bomb the... Whom?</h3>
+<ul><li>"sounds like an oxymoron"; warlords see aid goals as threatening: Byman and Waxman, 176-177.</li>
+<li>Low stakes, casualty sensitivity, coalitions, impartiality constrain humanitarian coercion: Byman and Waxman, 184-188.</li>
+<li>Nonstate adversaries highly motivated; power and survival at stake: Byman and Waxman, 190.</li>
+<li>September 4, 1995 written commitment by Bosnian Serb political leadership; Mladic refused for several weeks; NATO escalated: Byman and Waxman, 193.</li>
+<li>Karadzic circumvented Milosevic; Mladic defied political leadership and lacked control over units: Byman and Waxman, 192-193.</li>
+<li>Holbrooke: "expert at pretending that they could not control their field commanders": Byman and Waxman, 193 (footnote 27).</li>
+<li>Aideed's several thousand militiamen and few hundred technicals; Somalia lacked significant targets: Byman and Waxman, 191.</li>
+<li>Clinton on Rwanda, "Who was there to bomb?": Byman and Waxman, 192.</li>
+<li>Far more capabilities but "often lack the will and credibility to use force effectively": Byman and Waxman, 200.</li>
+<li>Somali militias fired from crowds as human shields: Byman and Waxman, 189.</li>
+<li>September 1993 ambush, Cobras fired into crowd, Italy protested, "In an ambush there are no sidelines for spectators": Byman and Waxman, 196.</li>
+<li>Aideed depicted UNOSOM II as foreign domination and exploited civilian casualties: Byman and Waxman, 195.</li>
+<li>Serbs seized more than 350 UN peacekeepers and handcuffed them to trees and poles: Byman and Waxman, 197.</li>
+<li>"denial plus unrest": Byman and Waxman, 194.</li>
+<li>Terrorist threats "will alleviate many political pressures": Byman and Waxman, 200.</li>
+<li>Terrorist organizations share traits with militias: no hierarchy, civilians indistinguishable from combatants, no territorial control: Byman and Waxman, 199.</li></ul>
+<h3>Byman and Waxman, chapter 8: Careful What You Brandish</h3>
+<ul><li>"changes the entire face of the crisis": Byman and Waxman, 203.</li>
+<li>Gulf War as the one case; underestimated biological weapons: Byman and Waxman, 203.</li>
+<li>Nearly 700 tons of chemical agents destroyed 1991-1994; up to 10 billion doses of biological arms: Byman and Waxman, 210.</li>
+<li>Saddam's missile attacks on Israel as counter-coercion: Byman and Waxman, 215.</li>
+<li>Implicit nuclear warning worked; Bush and his National Security Advisor said they would have responded conventionally: Byman and Waxman, 217.</li>
+<li>Some 1,500 sorties against Scud launchers, possibly none destroyed: Byman and Waxman, 220.</li>
+<li>Escalation dominance almost impossible against a WMD-armed foe; smallpox attack on a U.S. city: Byman and Waxman, 212.</li>
+<li>"inject additional, vital stakes": Byman and Waxman, 213.</li>
+<li>Foes may not want to wield WMD: Byman and Waxman, 225.</li>
+<li>"Pearl Harbor effect": Byman and Waxman, 217.</li>
+<li>"the gloves might be off": Byman and Waxman, 218.</li>
+<li>Desert Fox avoided suspected chemical facilities; adversaries may misjudge U.S. willingness to punish: Byman and Waxman, 223-224.</li>
+<li>Hiding, dispersal, local control, and accidental use as responses to counterforce: Byman and Waxman, 220.</li>
+<li>"A cornered rat with a nuclear weapon is a pretty dangerous animal": Byman and Waxman, 224.</li></ul>
+<h3>Byman and Waxman, Part Three: The Cheap Tool Gets the Hardest Jobs</h3>
+<ul><li>The opening riddle; "seldom turns on superior firepower": Byman and Waxman, 229.</li>
+<li>Greatest problems are political: perceived casualty sensitivity, coalition cohesion, reluctance to commit force: Byman and Waxman, 229.</li>
+<li>"Only the desperate and the foolish pick a fight they know they will lose": Byman and Waxman, 230.</li>
+<li>Aideed's militia forced a U.S. retreat despite a roughly 50-to-1 casualty ratio at Mogadishu: Byman and Waxman, 229.</li>
+<li>Cruise missiles against Afghan camps in 1998 to avoid risk to U.S. personnel: Byman and Waxman, 232.</li>
+<li>Reliance on technology gives adversaries reason to doubt U.S. credibility; Aideed and Saddam concluded the U.S. would back down: Byman and Waxman, 232.</li>
+<li>Saddam's probable lessons from Vietnam and Lebanon (1984); his miscalculation; misperceptions may lead to foolish gambles: Byman and Waxman, 238.</li>
+<li>Policy makers keep using air power and sanctions; analysts define effectiveness narrowly: Byman and Waxman, 234.</li>
+<li>"often are, and should be, thinking several moves ahead": Byman and Waxman, 236.</li>
+<li>Pressure to "do something"; adversaries drawing on humanitarian missions may conclude the U.S. will not escalate beyond air strikes: Byman and Waxman, 238.</li>
+<li>"the very situation that makes coercion harder"; burdensome rules of engagement: Byman and Waxman, 239.</li>
+<li>Build public and international backing before emergencies arise: Byman and Waxman, 239-240.</li>
+<li>"only the level of pain it inflicts"; Ho Chi Minh's ten-times statement: Byman and Waxman, 237.</li>
+<li>"strong powers must act with restraint": Byman and Waxman, 240.</li></ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>What separates coercion from brute force, and which 1994 case do Byman and Waxman give as near-pure coercion?</summary><p>Coercion succeeds when the adversary gives in while it still has the power to resist; brute force simply takes away its options. In Haiti in 1994 the junta stepped down under the threat of an imminent U.S. invasion before any force was applied. <span class="pg">3-5</span></p></details></li>
+<li><details><summary>How did Egypt beat Israel's highly effective deep-bombing raids in the 1969-1970 War of Attrition?</summary><p>Instead of conceding, Egypt turned to the Soviet Union, which sent more air defenses plus Soviet crews and personnel to fly counterair operations; facing a superpower, Israel accepted a ceasefire that limited its command of the air over the canal zone. <span class="pg">42-43</span></p></details></li>
+<li><details><summary>What are Byman and Waxman's five common coercive mechanisms?</summary><p>Power base erosion, unrest, decapitation, weakening, and denial. <span class="pg">50</span></p></details></li>
+<li><details><summary>What event did NATO's commander in Kosovo say did the most to end the 1999 war?</summary><p>Russia's decision on June 3 to back NATO's position, after its envoy Chernomyrdin had been pressing Milosevic to yield. <span class="pg">116</span></p></details></li>
+<li><details><summary>What did the Bush administration do after the Al Firdos bunker strike, and how did the public react?</summary><p>It suspended attacks on Baghdad for several days and required Baghdad targets to be cleared with the Chairman of the Joint Chiefs, though polls showed public opinion of the air war was unmoved. <span class="pg">147</span></p></details></li>
+<li><details><summary>In the February 1998 Iraq inspection crisis, how did reluctant host nations change U.S. air power in the region?</summary><p>Some 200 aircraft in Turkey, Bahrain, and Saudi Arabia were unavailable, leaving fewer than 40 land-based aircraft for strikes; carriers made up part of the gap, and the U.S. struck fewer targets and took more risks. <span class="pg">155-156</span></p></details></li>
+<li><details><summary>What happened after the Bosnian Serb political leadership promised on September 4, 1995 to pull heavy weapons back from Sarajevo?</summary><p>General Mladic refused to withdraw his forces for several weeks, the siege continued, and NATO escalated its air campaign; the leadership had changed its mind, but its commander did not comply until later. <span class="pg">193</span></p></details></li>
+<li><details><summary>Why do Byman and Waxman think a WMD threat can backfire on the regime that makes it?</summary><p>Because it raises U.S. stakes in the crisis, can rally the public, and may free U.S. and allied policy makers from their usual restraints, so foes may not want to wield it. <span class="pg">213, 225</span></p></details></li>
+<li><details><summary>Why do Byman and Waxman think the cheapest coercive tools can erode U.S. credibility?</summary><p>Because air strikes and sanctions look low-risk, policy makers use them when public or allied commitment is weak, the very situation that makes coercion harder, and failures there teach adversaries that the U.S. will not escalate. <span class="pg">238-239</span></p></details></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
