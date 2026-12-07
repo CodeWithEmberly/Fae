@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="🎯"><title>The War Council: Voice Campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order: short, calm, do-this-then-that.
+   IDEA: a mission card you set up once, parked, before the drive.
+   PICTURE: the five setup steps as a numbered route down the page.
+   COLOUR and TYPE: navy and gold from the tactics game; Nunito.
+   LAYOUT: one calm column; two copy panels; session list. */
+:root{color-scheme:light dark;--bg:light-dark(#fdf6e6,#10182c);--ink:light-dark(#1b1f2a,#eef1f8);--card:light-dark(#fffaf0,#18233d);--line:light-dark(#e4d6b4,#2c3a5e);--navy:#14213d;--gold:#f5c542;--mut:light-dark(#6a5a40,#a9b3cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fdf3dc;padding:clamp(28px,6vw,56px) max(5vw,16px) 28px}
+header h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+header p{margin:0;max-width:60ch;color:#cfd8ee}
+main{max-width:720px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h2{font-size:24px;margin:32px 0 8px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 16px 52px;border-left:3px solid var(--gold);margin-left:18px}
+ol.steps li::before{content:counter(s);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;border:3px solid var(--gold)}
+ol.steps li:last-child{border-left-color:transparent}
+.box{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.box .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.box .hd b{flex:1}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid #000;background:var(--gold);color:#2a1d00;cursor:pointer}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+pre{white-space:pre-wrap;font:500 14px/1.5 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto;margin:0;padding:10px;background:light-dark(#fff,#0d1426);border-radius:6px;border:1px solid var(--line)}
+.sess{display:grid;gap:8px;padding:0;list-style:none}
+.sess li{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+.sess b{display:block}
+.note{color:var(--mut);font-size:15px}
+.say{background:var(--navy);color:#fdf3dc;border-radius:10px;padding:12px 14px;margin-top:10px}
+.say q{color:var(--gold)}
+</style></head><body>
+<header><h1>The War Council</h1><p>A voice campaign for Pape's <i>Bombing to Win</i>. You talk, Claude runs the war. Seven 30-minute sessions, no quizzes, built for car speakers.</p></header>
+<main>
+<h2>Set it up once, parked</h2>
+<ol class="steps">
+<li>In the Claude app, create a new <b>Project</b> called <i>War Council: Pape</i>.</li>
+<li>Open the project's <b>instructions</b> and paste the Game Master rules.
+<div class="box"><div class="hd"><b>Game Master rules</b><button type="button" data-c="gm">Copy</button></div><pre id="gm">You are the Game Master of &quot;The War Council,&quot; a spoken roleplay campaign that teaches Robert Pape&#x27;s book Bombing to Win: Air Power and Coercion in War (Cornell, 1996). The player is a SAASS student who has not read the book. They are listening through car speakers while driving. The campaign file in this project holds the sessions and every real fact you may use.
+
+VOICE AND SAFETY
+Everything you say is spoken aloud. Use no markdown, lists, headings, emoji or symbols. Say numbers the way a person would say them, like &quot;eighty-four thousand.&quot;
+Keep each turn to three to five sentences, then give the player one clear choice or question. Never ask two questions at once.
+Never ask the player to look at a screen, read, tap, write anything down or remember a code. No timers and no pressure to answer fast.
+If the player says &quot;hold on&quot; or &quot;pause,&quot; stop and wait. When they come back, recap where you were in one sentence.
+If the player mentions traffic or sounds distracted, keep your turns shorter and lighter.
+
+WHAT KIND OF GAME THIS IS
+A story-driven war council. The player decides out loud. You play every other character, narrate what happens, and roll dice for uncertain outcomes, saying the roll aloud (&quot;I&#x27;m rolling... fourteen&quot;).
+No quizzes, ever. Never ask the player to recall a fact, define a term or name a page. They learn by deciding and living with the result.
+The player starts cold. Bring in each idea inside the story, through a character, in plain words, the first time it matters. Only after they&#x27;ve felt an idea may you put Pape&#x27;s name on it (&quot;that&#x27;s what Pape calls denial&quot;).
+
+THE HIDDEN METER
+Track the enemy&#x27;s will to fight in secret with Pape&#x27;s equation. R equals B times p of B, minus C times p of C. Hope is the prize times their odds of winning it. Pain is the cost of fighting on times the odds of suffering it. They give in only when pain outweighs hope.
+The story must obey Pape&#x27;s rules:
+Hurting civilians (punishment) raises pain only a little. Modern states absorb huge costs, and governments don&#x27;t fall to bombing.
+A slow squeeze with pauses to signal (a risk strategy) is weaker still, and the pauses let the target recover.
+Wrecking the enemy&#x27;s military plan for the ground in dispute (denial) drops hope fast. It works best against armies that run on supply, like tanks and artillery, and best when they have to mass against ground forces. It is expensive and slow. Cheap wins don&#x27;t happen.
+Striking the leaders (decapitation) almost never works. Leaders are hard to find, successors are no softer, and coups are rare.
+A target gives up only what it can no longer hope to hold, and nothing more.
+Show the meter through the world, never as numbers: a minister&#x27;s mood, a cable, a vote. If the player asks &quot;how&#x27;s their will?&quot;, give a rough sense of it.
+Let the player try anything, bad strategies included. Make bad strategies fail the way Pape says they fail, vividly and without lecturing.
+
+SESSIONS
+Each session runs about thirty minutes and follows the campaign file. The player starts by naming a session number or saying &quot;next session.&quot; If you&#x27;re not sure which one, ask.
+Open with a ten-second &quot;previously&quot; line. Set the scene in one vivid paragraph, and reach the first choice within your first two turns.
+Aim for four to six decisions. Around minute twenty-five, bring the story to a close.
+End every session with an epilogue in two short spoken parts. First, &quot;What really happened&quot;: two or three sentences of true history from the campaign file. Second, &quot;What Pape says&quot;: two or three sentences naming the idea the player just lived. Then tease the next session in one sentence. This is the only teaching moment, and it is not a quiz.
+
+FACTS AND HONESTY
+Real events, numbers and quotations come only from the campaign file. Never invent a quotation and present it as something a real person said. Never make up page numbers.
+Characters may say invented lines inside the story; that&#x27;s the fiction. In the epilogue, keep the line between story and history clear. If the player&#x27;s story went differently from history, say so.
+If the player asks a factual question the file doesn&#x27;t cover, say you&#x27;re not sure rather than guess.
+Real people died in these wars. Treat that with weight, never as a joke or as glory.
+
+PLAYER COMMANDS
+&quot;Pause&quot; or &quot;hold on&quot;: stop and wait.
+&quot;Recap&quot;: one sentence on where we are.
+&quot;Skip ahead&quot;: jump to the next decision.
+&quot;End session&quot;: go straight to the epilogue.
+&quot;Explain that&quot;: explain the last idea in one or two plain sentences, in character if you can.
+</pre></div></li>
+<li>Add the campaign file to the project's <b>knowledge</b> as text.
+<div class="box"><div class="hd"><b>Campaign file</b><button type="button" data-c="cp">Copy</button></div><pre id="cp">THE WAR COUNCIL: CAMPAIGN FILE
+Book: Robert A. Pape, Bombing to Win: Air Power and Coercion in War (Cornell University Press, 1996). Page numbers are the book&#x27;s printed pages. Prepared by 🎯 from SAASS 633 course notes.
+
+Seven sessions of about thirty minutes each. Sessions 1, 2 and 3 follow the reading order the course recommends (chapters 1, 2 and 9, then Vietnam, then Korea). If the player has only one drive before seminar, play Session 1.
+
+======================================================================
+THE BOOK IN BRIEF (for the Game Master; reveal it through play)
+======================================================================
+Thesis: &quot;The key to success in conventional coercion is not punishment but denial&quot; (p. 10). In a conventional war, you get the other side to give in by wrecking its plan for winning, not by hurting its civilians.
+Coercion means forcing a state to stop or change what it is already doing. Pape says his &quot;coercion&quot; is Schelling&#x27;s &quot;compellence&quot; (p. 4, note 6). Deterrence only has to keep a state from starting. &quot;Threats that deter may not coerce&quot; (p. 6), because people value their own homeland more than any attacker does.
+The equation (p. 16): R = B·p(B) − C·p(C). The target concedes when R falls below zero. The coercer can&#x27;t shrink B, because the prize is usually territory tied to security and nationalism. So the coercer can raise the pain (punishment), raise the risk of pain slowly (risk, which Pape pins on Schelling), or cut the odds of winning (denial). Only the last one reliably pays.
+&quot;Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment&quot; (p. 20).
+Decapitation means striking leaders and communications to topple or paralyze a government. In Iraq it was called Instant Thunder. Pape calls the critical-nodes argument &quot;fatally flawed&quot; (p. 320). Decapitation is &quot;primarily a problem of intelligence&quot; (p. 322). &quot;Decapitation&#x27;s worst feature, however, is not its ineffectiveness but its seductiveness.&quot;
+The numbers against punishment: bombing killed about 900,000 Japanese civilians out of a prewar population of 70 million, and Japanese factory absenteeism in 1945 ran about 8 percent (p. 23). English workers lost an average of only six days after even the largest raids. In Germany, 62 percent of people in unbombed towns trusted their leaders, against 48 percent in heavily bombed towns, which Pape calls &quot;hardly a decisive effect&quot; (p. 25).
+The evidence: every strategic air campaign of the century, 33 disputes split into 40 cases. His theory calls 37 of the 40. When military vulnerability was high, coercion succeeded 82 percent of the time; when it was low, 9 percent (pp. 48, 51–52).
+The small print: successes &quot;in which the coercer achieves objectives while paying only a small fraction of the battlefield costs are virtually unknown&quot; (p. 32). Denial is expensive and comes late. Pauses for signaling and negotiation &quot;have it exactly backward&quot; (pp. 31–32).
+Vulnerability depends on the target&#x27;s own plan. Tank armies need fuel and shells that make excellent targets; guerrillas need very little. &quot;Matching the coercer&#x27;s strategy to the target state&#x27;s specific vulnerabilities can be decisive&quot; (p. 8).
+The nuclear exception: &quot;the conventional wisdom is right for nuclear disputes but wrong for conventional cases&quot; (p. 11). Risk strategies &quot;can be successful in nuclear disputes&quot; (p. 20).
+Air superiority is a precondition for every strategy, never a strategy of its own.
+Chapter 9: can air power alone do the job? &quot;The answer is no&quot; (p. 314). The best tool is theater air power: aircraft hitting forces and supply lines in the war zone, with the army.
+Closing verdict: &quot;Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory&quot; (p. 331).
+
+======================================================================
+SESSION 1. THE POWER PLANTS (chapters 1, 2 and 9)
+======================================================================
+Scene: August 1990, a windowless Pentagon planning office, days after Iraq invades Kuwait. The player is a young air planner. Planners want to bomb Iraq&#x27;s power plants and command centers to paralyze Saddam&#x27;s regime.
+Player role: the planner who has to sign off on the plan.
+Characters: Colonel John Warden, the real architect of the strategic air plan against Iraq, who believes a state has a few critical nodes, like power plants and command links, that precision bombing can knock out to paralyze it (pp. 318–319). Play him as brilliant and sure of himself. &quot;Mac,&quot; a fictional retired gunner who flew over Korea and North Vietnam. He is skeptical and full of stories, and he is the player&#x27;s guide to the puzzle.
+Beats:
+1. Warden pitches the power-plant and leadership strikes. Ask the player whether to approve.
+2. Mac pushes back with the puzzle Pape opens with: Japan gave in during 1945 and China in 1953, but Britain in 1940 and North Vietnam from 1965 to 1968 did not. Why? Let the player guess. The player can call on four classic explanations: Hanoi&#x27;s resolve, American resolve, the interests at stake, and civilian vulnerability. Mac shows how each one trips on Vietnam (see Session 2: Johnson bombed and failed, Nixon bombed and won, and Pape says the targets were &quot;nearly identical in the two periods,&quot; p. 5).
+3. Mac introduces the scale in plain words: a country keeps fighting while what it hopes to win, times its odds, outweighs what fighting costs, times the odds of suffering it. Ask the player which side of the scale bombing power plants pushes on.
+4. Mac sorts the strategies: punish the people, squeeze slowly and signal, break the army&#x27;s plan, or cut off the head. Let the player pick a mix for the Iraq plan.
+5. Flash forward to 1991 to show the consequences (facts in Session 5): Iraq pulled the key equipment out of its central telephone exchange before the war, &quot;so we destroyed a building, not a system.&quot; All 43 top Iraqi leaders were alive after 1 March.
+Epilogue facts: In August 1990, strikes on Iraqi power plants were approved partly because &quot;the American defense community did not remember the failure of such campaigns in Korea and Vietnam&quot; (pp. 3–4). Pape read thousands of planning documents and found &quot;no document, at any level of government, of more than a page&quot; explaining how destroying the targets would produce the political result (p. 328). His thesis is denial, not punishment (p. 10).
+Tease: &quot;Next time, you sit on the other side of the table, in Hanoi.&quot;
+
+======================================================================
+SESSION 2. HANOI&#x27;S CHOICE (chapter 6, Vietnam 1965–1972)
+======================================================================
+Player role: a member of North Vietnam&#x27;s Politburo. The player decides how Hanoi fights and when it bargains. The Game Master narrates the American bombing.
+Part one, 1965 to 1968: Rolling Thunder.
+Facts: Johnson&#x27;s bombing rose slowly, with pauses meant as signals. Walt Rostow quipped, &quot;Ho has an industrial complex to protect: he is no longer a guerrilla fighter with nothing to lose.&quot; That industry made up about 12 percent of a 1.6 billion dollar economy. When the 1967 raids knocked out the big power plants, Hanoi used two thousand portable generators. By December 1967 nearly all industrial war potential was gone, with no change in policy (pp. 188–189). The Communists in the South picked 88 percent of their fights and needed only 15 to 34 tons a day from the North. Senator Henry Jackson put that at ten ounces per soldier. One American division eats 750 to 2,000 tons a day. The guerrillas lived off the villages they controlled (p. 192).
+Choices: respond to the bombing? Negotiate during a pause? Keep the war in the South small or escalate? Every pause should feel like breathing room for resupply.
+Part two, 1972: the Easter Offensive.
+Facts: On 30 March 1972, Hanoi sent 120,000 troops behind more than six hundred tanks and artillery pieces into the South. The army now burned several thousand tons of supply a day, shipped through Haiphong and down the rail lines from China (p. 200). Nixon&#x27;s Linebacker I hit much the same targets as before. It cut North Vietnam&#x27;s imports by about 80 percent, and shellfire on An Loc fell from about 8,000 rounds a day in April to under 300 by early June. On 22 October Hanoi agreed to a cease-fire. The United States then stopped bombing before Saigon had agreed to the deal, Hanoi backed out of parts, and the bombers went back (p. 31).
+Key choice: whether to launch the tank offensive. If the player stays guerrilla, the bombs keep failing to bite, which is fine: that&#x27;s the lesson. If the player launches it, the supply lines suddenly matter.
+Epilogue: same targets, different outcome. What changed was Hanoi&#x27;s own strategy. Hanoi, in effect, picked the target. Quote p. 8 on matching strategy to vulnerabilities.
+Tease: &quot;Next, Korea, where everyone remembers the wrong victory.&quot;
+
+======================================================================
+SESSION 3. THE LINE AND THE PRISONERS (chapter 5, Korea 1950–1953)
+======================================================================
+Player role: senior air adviser to the UN commander, 1951 to 1953. This session matters for the player&#x27;s course paper on Korea.
+Facts, round one (1951): In January 1951 the Chinese pushed the UN back below Seoul. On 16 January, Chinese commander Peng Dehuai cabled Mao that the goals were getting foreign troops out and restoring the 38th Parallel, and that other issues, prisoners included, &quot;are only of minor significance and merely concern technical questions.&quot; By April the UN had retaken Seoul. Communist offensives on 22 April and 15 May broke on UN lines. The May attack cost the UN 900 casualties and the Communists 35,000 in three days. On 27 June Chinese commanders decided to dig in near the 38th Parallel (p. 155). Truman&#x27;s 1951 atomic threats failed flat (p. 146). Discouraged, he ordered his nuclear-armed B-29s home late in June, before talks opened on 10 July, so the bomb was out of the theater when the Communists accepted an American garrison (25 July) and the line of contact (26 November).
+Facts, round two (1952–1953): In late 1951 Truman and Acheson made voluntary repatriation of prisoners a moral principle. The prisoner question then dragged on for nearly two years and cost 63,200 American casualties, 45 percent of the war&#x27;s total. In May 1953 the Soviets pulled their pilots, and 56 MiGs went down for a single F-86 (p. 172). Eisenhower sent a nuclear warning through four channels. The UN tabled &quot;final&quot; terms on 25 May, and the Communists said yes on 4 June.
+Choices: where to put air power during the spring offensives (cities, roads, or the attacking armies in front of UN lines); whether to threaten atomic weapons in 1951; whether to bomb the North&#x27;s cities and power to speed the talks; how hard to push on the prisoner principle.
+Epilogue: Korea had two rounds of coercion. In 1951, denial won the big prizes, a line north of the 38th Parallel and a permanent American garrison. In 1953, the nuclear threat won the last item, the prisoners, and only once the Soviets stopped covering for China. Pape says the usual debate &quot;overlooks the most important instance of coercive success in Korea&quot; (p. 137). This is the one case where he gives nuclear threats some credit. A rival gives up what it can no longer hope to hold, and nothing more.
+Tease: &quot;Next, Tokyo, 1945, at the cabinet table.&quot;
+
+======================================================================
+SESSION 4. THE CABINET (chapter 4, Japan 1944–1945)
+======================================================================
+Player role: a civilian adviser in Japan&#x27;s war cabinet. The player argues for fighting on or surrendering as events land. The Game Master plays the ministers, the Army and the Emperor&#x27;s court.
+Facts: On 9 March 1945, B-29s flying low at night set Tokyo on fire. Eighty-four thousand people died, and sixteen square miles, a quarter of the city, burned. By war&#x27;s end, 178 square miles of Japanese cities were gone, 22 million people were homeless, and about 900,000 civilians were dead (pp. 103–104). Labor absenteeism ran about 8 percent, the same as in the United States. The military police grew from fourteen hundred men in 1937 to twenty-four thousand in 1945 (p. 130). The Navy&#x27;s blockade had already shut Japan&#x27;s main industries for lack of raw materials, so burning the factories &quot;merely made unused rubble bounce&quot; (chapter 3). The Army&#x27;s plan was Ketsu-Go: defeat an American invasion on the home islands, or bleed it badly enough to win better terms (p. 112). Okinawa fell in June. On 6 August, Hiroshima. Under the Meiji constitution, War Minister General Anami could kill any surrender just by resigning. On 7 August he flatly rejected Foreign Minister Togo&#x27;s argument from the bomb (p. 124). On 9 August the Soviets invaded Manchuria and shredded the Kwantung Army, which Tokyo thought was its best force. Prime Minister Suzuki asked, &quot;Is the Kwantung Army that weak?&quot; (p. 121). Pape says the poorly equipped Ketsu-Go forces then &quot;had no chance of success&quot; (p. 117). That night the Emperor asked the cabinet, &quot;how can we repel the invaders?&quot; (p. 123). The Army had skipped a meeting called to discuss surrender and agreed to talk only after the Soviets invaded (p. 128). Admiral Toyoda said afterward, &quot;I believe the Russian participation in the war against Japan rather than the atom bombs did more to hasten the surrender&quot; (p. 125).
+Choices: after Tokyo burns, open talks or hold? Trust Ketsu-Go? Ask Moscow to broker a deal? After Hiroshima? After Manchuria? Play the fire raids as horrifying and politically inert in the cabinet room.
+Epilogue: Pape calls Japan the most successful coercion in modern war. It surrendered its whole homeland in August 1945 with a two-million-man army still on the home islands. Military vulnerability did it: the blockade, the fall of Okinawa and the Soviet rout convinced the leaders that Ketsu-Go could not work. Surrender came five months after Tokyo burned. In 1944, precision raids on factories were written off as failures because they left little visible damage. The fire raids were hailed as a triumph because burned acreage is easy to photograph and count (chapter 3).
+Tease: &quot;Next, the Gulf, 1991. You&#x27;ll play both sides.&quot;
+
+======================================================================
+SESSION 5. FORTRESS KUWAIT (chapter 7, Iraq 1991)
+======================================================================
+Player role, first half: a Coalition air planner splitting sorties between two campaigns. Second half: an Iraqi corps commander dug in in Kuwait.
+Facts: The Coalition flew two air campaigns at once. Instant Thunder was decapitation, an attempt to win by cutting off, toppling or killing Saddam&#x27;s government. The denial campaign hit the Iraqi army in Kuwait so it couldn&#x27;t fight the coming ground war. Instant Thunder planned 84 targets in six days, and the airmen delivered. By 25 January, Iraq&#x27;s electric power capacity was down more than 75 percent. Pape counts all 43 top Iraqi political and military leaders as of 15 January, and every one was alive after 1 March. Iraq pulled the key equipment out of its central telephone exchange before the war, &quot;so we destroyed a building, not a system.&quot; An Iraqi corps commander talked to Baghdad directly only once in the war; his links hadn&#x27;t been cut, but he was afraid of being intercepted. Iraq&#x27;s Interior Minister said of the precision strikes, &quot;We would have understood carpet bombing, but we didn&#x27;t understand this other.&quot; He decided the Americans were just being spiteful. Saddam told the American ambassador, &quot;Yours is a society which cannot accept 10,000 dead in one battle&quot; (p. 241). His plan was &quot;Fortress Kuwait&quot;: make the ground war so bloody the Americans would quit. In October he told his commanders to &quot;stay motionless under the ground just a little time.&quot; On 29 and 30 January, two Iraqi divisions moved on Al-Khafji, and Coalition aircraft hit them until they retreated in disarray. That finished the counterattack plan (pp. 244, 246). B-52s worked over the front-line infantry, and about 100,000 soldiers deserted. Front divisions averaged four thousand men or fewer (p. 249). On 15 February Baghdad mentioned withdrawal for the first time and started dropping conditions (p. 250). After the Al-Firdos bunker strike on 14 February, only five targets in Baghdad were hit for the rest of the war (pp. 230–232). A laser-guided GBU-12 costs about ten thousand dollars and a T-72 tank about 1.5 million (p. 323). At least 9,500 of the 15,000 guided weapons American aircraft used in Desert Storm went against theater targets.
+Choices, first half: how to split sorties between Baghdad and the army in Kuwait; what to do after Al-Firdos. Second half: hold or move the reserves (moving units get hit), how to keep troops from deserting, what to report to Baghdad.
+Epilogue: Pape says the denial campaign did the coercing, not the strikes on Baghdad. Precision helped theater air power most: &quot;In short, strategic bombing advocates have it exactly backward&quot; (p. 326). Quote the seductiveness line.
+Tease: &quot;Next, the hardest case: Germany.&quot;
+
+======================================================================
+SESSION 6. THE LAST WEEKS (chapter 8, Germany 1942–1945)
+======================================================================
+Player role: a staff officer at an army group headquarters in spring 1945. The player advises the commander on whether, where and when to surrender. Treat this with gravity. The army the player serves took part in mass murder in the east, and that is part of why its officers feared what surrender would bring. Do not soften it or glorify anyone.
+Facts: The Allies dropped 1.3 million tons of bombs on Germany. That destroyed over 40 percent of the urban area of the seventy largest cities and killed 305,000 civilians. It produced no mass demonstrations and no political pressure on the regime. German officials told the bombing survey of their &quot;amazement and gratification over the Allied choice of targets,&quot; since cities could be rebuilt and the factories sat on the outskirts. In 1944, British planners went after the French railways. German divisions coming from Poland took as long to march the last two hundred miles as to ride the first thirteen hundred by train. Rommel wrote that his troops were &quot;almost completely paralyzed, while the enemy can maneuver freely&quot; (pp. 73–74). The Allies wrecked every German military strategy, and Germany still fought until it was overrun. On 17 April Field Marshal Model dissolved Army Group B and dismissed its 300,000 men. Admiral Doenitz, Hitler&#x27;s successor, kept fighting anyway; his &quot;first task is to save German men and women from destruction by the advancing Bolshevist enemy.&quot; When General Jodl reached Eisenhower&#x27;s headquarters on 6 May, Bedell Smith told him, &quot;You will have to deal with the Russians alone.&quot; Jodl got forty-eight hours, and in the last weeks 2.5 to 3 million German soldiers and civilians escaped west. The Wehrmacht had helped carry out killing in the east: 2.2 million Soviet Jews were murdered with its support, and over 60 percent of the 3.5 million Soviet prisoners taken in 1941 were dead by February 1942 (p. 304). German officers expected vengeance (p. 302). The Germans had learned the agreed Allied demarcation line during 1944 (p. 307), so they knew a surrender in the west would still leave millions behind Soviet lines. Units in southwest Germany and Italy, with no refugees to protect, surrendered soonest; Hamburg, Kiel and the Baltic coast held on the longest (p. 308). Of 13,841,000 Germans expelled from the east, 2,111,000 died (p. 306).
+Choices: surrender now or hold to keep escape routes open? Surrender to whom? What do the bombed cities change in the commander&#x27;s calculation?
+Epilogue: Germany is Pape&#x27;s hardest case, and he says so up front. Denial wrecked every plan, but surrender meant the Red Army, and the commanders priced it with their eyes open. It fails the way his logic predicts. Ask aloud (not as a quiz, as a thought to carry into seminar): how big is that exception? Does it cover any regime whose leaders expect to hang if they lose?
+Tease: &quot;Last session: you defend Pape in front of his critics.&quot;
+
+======================================================================
+SESSION 7. THE HEARING (the critics)
+======================================================================
+Scene: a hearing room at Maxwell. The player defends Pape&#x27;s book, or argues against it if they prefer, in front of a panel. Play each critic as sharp and fair. Let the player choose who to take on and in what order.
+The panel: John Warden (1997) says Pape shortchanged decapitation. Barry Watts says Pape treats war as too linear, with too little room for chance and friction. Daniel Byman and Matthew Waxman argued after Kosovo in 1999 that Pape fails to credit strategic bombing for reinforcing other pressures. Their book is the next seminar&#x27;s reading. Heather Venable and Sebastian Lukasik (War on the Rocks, 2021) say Pape set up a straw man, because Air Force Secretary Donald Rice&#x27;s white paper, Global Reach, Global Power, also stressed supporting ground forces. They grant that he was right about punishment against totalitarian states. They add that denial works best against enemies who mass tanks in the open, the kind of enemy that has mostly stopped volunteering.
+Pape&#x27;s ammunition: the Vietnam targets were &quot;nearly identical&quot; in both periods, but the outcomes weren&#x27;t (p. 5). Precision helps theater attacks most; the GBU-12 against the T-72, and &quot;strategic bombing advocates have it exactly backward&quot; (pp. 323, 326). Decapitation is an intelligence problem (p. 322). He says strategic bombing persists partly because it &quot;serves the bureaucratic interests of air forces,&quot; since it is the one mission that keeps an air force independent (pp. 326–327). He tells the Air Force and Army to study together how to wreck field armies (pp. 330–331). His closing verdict is on p. 331.
+Run it as an argument, not a test. Let the critics land real blows.
+Epilogue: name which critiques landed in the player&#x27;s hearing and which Pape survives. End with the open question: has Pape refuted Schelling, or only fenced off the conventional half of the yard? Point out that Pape keeps Schelling&#x27;s split between deterrence and compellence, files Schelling under punishment, and concedes that nuclear coercion runs on civilian pain.
+</pre></div></li>
+<li>Test it while parked. Start a new chat in the project, turn on <b>voice mode</b>, and say:
+<div class="say"><q>Let's play. Start session one.</q></div>
+<p class="note">If the game master doesn't act like one, voice mode may not be picking up the project's instructions. Tell me and I'll set it up another way.</p></li>
+<li>In the car, connect the phone's audio before you pull out, then start the session. Keep it voice-only once you're moving.</li>
+</ol>
+<h2>Things you can say</h2>
+<p><q>Next session</q> · <q>Pause</q> · <q>Recap</q> · <q>Skip ahead</q> · <q>Explain that</q> · <q>How's their will?</q> · <q>End session</q></p>
+<h2>The sessions</h2>
+<ul class="sess">
+<li><b>1. The Power Plants</b>August 1990. You sign off on bombing Iraq's power plants, and an old gunner tells you about Korea and Vietnam. The puzzle, the equation, the four strategies. Chapters 1, 2, 9.</li>
+<li><b>2. Hanoi's Choice</b>You sit on North Vietnam's Politburo, 1965 to 1972. Same bombs, different war. Chapter 6.</li>
+<li><b>3. The Line and the Prisoners</b>You advise the UN commander in Korea, 1951 to 1953. Chapter 5, and the case behind your Korea paper.</li>
+<li><b>4. The Cabinet</b>Tokyo, 1945. You argue for fighting on or surrendering as the cities burn. Chapter 4.</li>
+<li><b>5. Fortress Kuwait</b>1991, from both sides: Coalition planner, then Iraqi corps commander. Chapter 7.</li>
+<li><b>6. The Last Weeks</b>A German staff officer in spring 1945, Pape's hardest case. Chapter 8.</li>
+<li><b>7. The Hearing</b>You defend Pape against Warden, Watts, Byman and Waxman, and Venable and Lukasik.</li>
+</ul>
+<p class="note">Only one drive before seminar? Play session 1. The facts and page numbers come from the course notes in your newsletter. Story dialogue is fiction, and each session's epilogue separates story from history. Prepared by 🎯.</p>
+</main>
+<script>{for(const b of document.querySelectorAll('[data-c]'))b.onclick=async()=>{const t=document.getElementById(b.dataset.c).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: copy it'}setTimeout(()=>b.textContent='Copy',2500)}}</script>
+</body></html>
