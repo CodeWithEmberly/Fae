@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-09 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Wednesday, December 9, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Woods and Jervis, for Thursday</h2>
+        <ol>
+          <li><a href="#t1">The Man Who Couldn't Hear the Warning</a></li>
+          <li><a href="#context">The Lessons-Learned Shop Reads the Enemy's Diary</a></li>
+          <li><a href="#t3">Thirty Minutes, an Hour, or the Whole Archive</a></li>
+          <li><a href="#t4">Six Places Where Saddam Hears Something Else</a></li>
+          <li><a href="#t5">Five Questions and Where the Answers Live</a></li>
+          <li><a href="#t6">Who Was in the Room with Saddam</a></li>
+          <li><a href="#t7">The Pain Arrived. The Message Got Lost in the Mail.</a></li>
+          <li><a href="#t8">Tehran Gets a Copy of the Congressional Record</a></li>
+          <li class="toc-sub">Chapter by Chapter: Woods, in reading-path order</li>
+          <li><a href="#ch-woods-11">Bush Fell, Iraq Lasted, Scoreboard Rigged</a> (30-minute plan, stop 1 of 2, chapter XI and epilogue)</li>
+          <li><a href="#ch-woods-05">Forecast for Kuwait: Summer Cloud, Heavy Chance of Conspiracy</a> (30-minute plan, stop 2 of 2, chapter V)</li>
+          <li><a href="#ch-woods-03">The Mosquito Filed a Victory Report</a> (60-minute plan, stop 1 of 2, chapter III)</li>
+          <li><a href="#ch-woods-09">Saddam Gets the Memo and Files It Under "Trick"</a> (60-minute plan, stop 2 of 2, chapter IX)</li>
+          <li><a href="#ch-woods-04">Kuwait Was Penciled In Long Before the Bill Came Due</a> (120-minute plan, stop 1 of 3, chapter IV)</li>
+          <li><a href="#ch-woods-07">Running Out the Clock for the Other Team</a> (120-minute plan, stop 2 of 3, chapter VII)</li>
+          <li><a href="#ch-woods-08">Puff Up, Dig In, and Hope Washington Blinks</a> (120-minute plan, stop 3 of 3, chapter VIII)</li>
+          <li><a href="#ch-woods-01">The Winners Wrote Half the History</a> (Rest of the book, 1 of 3, chapters I and II)</li>
+          <li><a href="#ch-woods-06">Tight Lips Crash Helicopters</a> (Rest of the book, 2 of 3, chapter VI)</li>
+          <li><a href="#ch-woods-10">Lessons Learned, Pending Approval</a> (Rest of the book, 3 of 3, chapter X)</li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#bed">The Bedtime Version: Knead to Sleep</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight's Reading · Woods, with Jervis review notes, for Thursday, December 10 · Psychology and Cognition</span>
+        <h3><a href="#t1">The Man Who Couldn't Hear the Warning</a></h3>
+        <p>Kevin Woods's thesis fits in one sentence: Saddam Hussein ran every warning from 1990 and 1991 through a worldview built years earlier, in which America was weak and the whole crisis was a conspiracy against Iraq, so no Coalition threat ever meant to him what Washington thought it meant, and he walked away from a crushing defeat convinced he had won. Remember that Woods is a historian who got to read the other side's mail, and he leaves most of the theory to us. After American troops took Baghdad in 2003, they captured the regime's documents, audio tapes and video tapes, and Woods's team at the Institute for Defense Analyses worked through thousands of pages of them in translation. So for once we get to listen in while the target of coercion talks to his own generals.</p>
+        <p>What he argues against is the Coalition's own victory story, which he says is "only half right at best." The half that's right is the scoreboard: the air war went better than planners feared, and Iraq's army got routed. The half that's missing is what Saddam thought was happening. Woods ends the book with a list of insights, and the first is the one to carry into seminar: "Do not assume a common understanding of events with your adversary." The second is nearly as good: "Victory is in the eye of the beholder." Saddam defined losing as being removed from power, and by that test, Woods says, he didn't lose in 1991.</p>
+        <p>Why it matters for 633: everything we've read so far mostly assumes the target hears the threat the way it was sent. Even Byman and Waxman, who warn that adversaries act on their perceptions of American resolve, treat a misreading as a credibility problem for Washington to fix. Brodie, Schelling, Pape and Byman and Waxman all argue about how much pain, delivered how, makes a rational target give in. Tomorrow the syllabus asks what happens when the target's head filters the message first. That filter is Robert Jervis's argument, which you met in 601, and tonight's "review notes" means dusting off his chapter on how people "assimilate" new information to what they already believe. In other words, they see what they expect to see. Woods is the case study, and it's a doozy: a dictator who read the Coalition's main attack as a trick and filed the cease-fire as proof that his tanks had scared George H. W. Bush. Underneath, as <a href="#context">our read of the subtext</a> argues below, the book is the Pentagon's own lessons-learned shop warning the American military that the 1991 victory taught it the wrong lessons. The line for tomorrow is on page 397, and we'll repeat it before the night is out: don't assume your adversary understands events the way you do. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="context">
+        <span class="kicker">The World Around the Book · Woods · our interpretation, labeled</span>
+        <h3><a href="#context">The Lessons-Learned Shop Reads the Enemy's Diary</a></h3>
+        <p>Kevin Woods wrote this as a government contractor, and the front matter says so plainly. The cover marks it IDA Paper P-4217, revised May 2008, done for the Joint Center for Operational Analysis at U.S. Joint Forces Command, which the preface describes as the command's operations research and lessons-learned directorate. The program that published it, the Joint Advanced Warfighting Program at the Institute for Defense Analyses, was co-sponsored by two under secretaries of defense, the Vice Chairman of the Joint Chiefs, and the commander of Joint Forces Command. Woods himself, according to a Hoover Institution announcement from 2024, is a retired Army officer and historian who led the decade-long Iraqi Perspectives Project, studied at Auburn, the Naval War College and the University of Leeds, and is now a deputy division director at IDA. The preface also thanks the historian Williamson Murray, who reviewed tens of thousands of pages of translated documents and helped draft the chapter on the American view of the war.</p>
+        <p>The moment matters more than usual. Woods wrote this after the 2003 invasion, when Iraq was going badly, and he says so on page 4: ousting Saddam turned out to be "a necessary but insufficient precondition" for stability. The foreword frames the whole project as turning lessons collected into lessons learned. The orthodoxy he wrote against was the American memory of 1991 as a clean, lopsided win, the story that had shaped Iraq policy for twelve years.</p>
+        <p>The reception is thin, and we'll say so. We found no scholarly journal review we could open. A. A. Nofi, reviewing the Naval Institute Press edition for StrategyPage, called it a very readable look at the war from the Iraqi side and especially valuable where the Iraqi view can be set beside what the Coalition thought Saddam intended. Joel Wing's Musings on Iraq blog, in 2024, judged it possibly the best of the three Iraqi Perspectives books. Neither names a weakness. Woods names his own: the archive is incomplete, key meetings went unrecorded, translations from Arabic lose nuance, and the regime was full of "carefully documented falsehoods." Our view: it holds up well, and the syllabus clearly agrees, since it pairs Woods with Jervis as the one case where we can check a psychological theory against the target's own words.</p>
+        <p><b>Our read:</b> underneath the history, <i>The Mother of All Battles</i> is the Pentagon's lessons-learned shop telling the American military that its proudest recent victory bred the complacency that set up the surprises of 2003, and that the fix is studying the enemy's mind as hard as his order of battle. We think three things show it. First, the sponsor: Joint Forces Command's lessons-learned directorate paid for it, and the foreword talks about lessons learned, not history. Second, the pitch: Woods lists red teaming, which means playing the adversary honestly to challenge your own side's thinking, as a core purpose, and quotes the Defense Science Board that red teams "can temper the complacency that often follows success." Third, the mirror: in the epilogue he says some of the book's insights come from "Americans looking into a mirror" at their own assumptions. A study of Saddam's delusions that keeps pointing back at Washington's is a study written for Washington. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">Your Time Plan · Woods and Jervis</span>
+        <h3><a href="#t3">Thirty Minutes, an Hour, or the Whole Archive</a></h3>
+        <p>Read Woods as a path, and the chapter lessons below follow the same path, so if you stop listening early you've still covered what you'd have read first. With thirty minutes, take two stops. Start at the end, with chapter XI and the epilogue, pages 385 to 398, where Saddam explains to his officers why he won and Woods lists his insights. Then go back to chapter V, pages 69 to 84, Saddam's strategic calculations, where the decision to take Kuwait rests with one man and his advisers tell him what he wants to hear.</p>
+        <p>With an hour, keep that path and add two stops. Read chapter III, pages 25 to 48, on the battle of al-Khafji, the small January raid the Coalition called a disaster and Baghdad called a victory. Then read chapter IX, pages 277 to 301, the slice of the ground war where Saddam reads the Coalition's main attack as a trick.</p>
+        <p>With two hours, add three chapters that explain how the worldview got built and how it shaped the defense. Chapter IV, pages 49 to 68, on Saddam's long view from 1979. Chapter VII, pages 155 to 162, where his inner circle bets that time, Congress and Christmas are on Iraq's side. Chapter VIII, pages 169 to 182 and 219 to 225, the plan to dig in and wait out the bombing. For Jervis, reread chapter 4, pages 117 and 143 to 154, and the advice in his conclusion on pages 409 and 410. Chapters I and II, VI and X come last below, for the drive home. (The Iraqi Navy's part in the invasion is a fine story, best enjoyed in traffic.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">Read For · Woods and Jervis</span>
+        <h3><a href="#t4">Six Places Where Saddam Hears Something Else</a></h3>
+        <ol class="qs">
+          <li>The casualty bet. A footnote on page 12 has Saddam telling the American ambassador in July 1990 that America cannot accept 10,000 dead in one battle, and Woods says our own debate about the risks of war fed that belief.</li>
+          <li>The victory nobody else saw. Al-Khafji, pages 26 and 43 to 45: the Coalition's metrics "were irrelevant" to Baghdad, which tallied a four-to-one victory ratio.</li>
+          <li>One man decides. Pages 80 and 81: the Kuwait decision rested with Saddam alone, which limited dissent. Ask what Jervis would say about a system with one set of eyes.</li>
+          <li>The trick that wasn't. Pages 277 and 295: Iraqi intelligence described the left hook, the Coalition's wide armored swing west through the desert and around Saddam's defenses, fairly accurately on 18 February, and Saddam still read the western attack as a ruse.</li>
+          <li>Deterrence that worked. Page 214: Woods thinks Saddam was most plausibly deterred from using chemical and biological weapons by Coalition threats of retribution. Keep this one handy when someone says coercion failed across the board.</li>
+          <li>Jervis on why minds don't change. Page 143: "We ignore information that does not fit." Then page 410: changing an adversary's image takes "prolonged and/or dramatic behavior." <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Thursday's Seminar Questions · mapped, not answered</span>
+        <h3><a href="#t5">Five Questions and Where the Answers Live</a></h3>
+        <ol class="qs">
+          <li>Why was it so difficult to convince Saddam Hussein to withdraw from Kuwait? Woods, chapter V, pages 69 to 81; chapter VII, pages 155 to 162; chapter IX, pages 287 to 295.</li>
+          <li>What barriers would Jervis identify to changing Hussein's mind? Jervis, pages 117 and 143 to 154; Woods, pages 67 and 295.</li>
+          <li>Can "normal" psychology explain Hussein's behavior, or do we see evidence that he was especially irrational? Woods, pages 387 and 395 to 396; Jervis, page 117.</li>
+          <li>Could future strategy overcome cognitive barriers to coercive success? Jervis, pages 409 and 410; Woods, pages 396 and 397.</li>
+          <li>If Jervis's argument about psychology were true, what would it mean for the practice of military coercion? Jervis, pages 58 and 410; Woods, pages 214 and 397. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t6">
+        <span class="kicker">People and Terms · Woods and Jervis</span>
+        <h3><a href="#t6">Who Was in the Room with Saddam</a></h3>
+        <ol class="qs">
+          <li><b>Tariq Aziz:</b> foreign minister, who in 1996 still called the crisis "a deliberate conspiracy against Iraq" (page 70).</li>
+          <li><b>Izzat al-Duri:</b> Saddam's deputy, who warned the Kuwaitis that they were "driving me to kill you" in July 1990 (page 77).</li>
+          <li><b>Taha Ramadan:</b> senior aide who predicted that "time will be on our side" (page 159).</li>
+          <li><b>Ra'ad Hamdani:</b> Republican Guard officer whose accurate forecast of a month of bombing and a sweep through the desert drew no positive response (page 197).</li>
+          <li><b>Red teaming:</b> playing the adversary, serving as devil's advocate and challenging your own side's thinking (Woods, page 7).</li>
+          <li><b>Assimilation:</b> Jervis's word for fitting new information into the beliefs you already hold, so you see what you expect (Jervis, pages 117 and 143).</li>
+          <li><b>The deterrence model:</b> Jervis's summary of the view that an aggressor who thinks the defender is weak will test it, starting small (Jervis, page 58).</li>
+          <li><b>Um al-Ma'arik:</b> "the Mother of All Battles," Saddam's own name for the 1991 war (Woods, note on sources). <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Bridge from Tuesday · Byman and Waxman to Woods</span>
+        <h3><a href="#t7">The Pain Arrived. The Message Got Lost in the Mail.</a></h3>
+        <p>On Tuesday, Byman and Waxman told us the United States can set "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Woods hands us the other end of that sentence, recorded on tape. Remember that their book is full of counter-coercion, the target's moves to raise the coercer's costs, and their favorite example was Saddam working on American fear of casualties. Woods shows the belief behind the tactic: Saddam told the American ambassador that the United States couldn't stomach 10,000 dead in one battle, and after al-Khafji he decided Coalition troops were "timid and casualty adverse." (That's Woods's spelling, and Saddam's misjudgment.)</p>
+        <p>So the two books fit together like a lock and a key that doesn't turn. Byman and Waxman assume a rational target who updates as the costs rise; escalation dominance, the ability to keep raising the pain while the target can't answer, works because the target eventually notices. Woods shows a target who noticed the pain and drew the wrong conclusion from it. The bombing was real, and Saddam wrote it into a story about American weakness anyway.</p>
+        <p>The question to keep in mind tomorrow: if the target's beliefs decide what the pain means, is escalation dominance something the coercer has, or something the target has to agree to? We think it's the second. Byman and Waxman half concede this when they say escalation dominance works through each side's perceptions, but Woods shows how far that concession really goes, and that fits <a href="#context">our read</a> that Woods wrote this book to make American planners study the other man's head before they plan to hurt him. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Political Strategy × Woods · via Punchbowl News AM and electoral-vote.com, December 9</span>
+        <h3><a href="#t8">Tehran Gets a Copy of the Congressional Record</a></h3>
+        <p>Congress is having its December fight over the war with Iran, and Woods would want everyone to remember who else is reading the transcript. Punchbowl reports that the House and Senate hold dueling votes today on government funding, with a shutdown deadline at midnight Friday. Senate Majority Leader John Thune is pushing a megabill that bundles funding with the farm bill, the annual defense policy bill and more, and senators may vote before they see a defense supplemental that would provide more munitions money "in exchange for restrictions on offensive operations against Iran." House Republicans, meanwhile, released their own 1.15-trillion-dollar defense policy bill without the Iran restrictions House Democrats wanted, and Democrats are expected to oppose it en masse. Thune, sounding like every project manager in history, said a vote would "put a deadline out there, which we need."</p>
+        <p>Remember the footnote on Woods's page 12: in July 1990, Saddam told the American ambassador that America couldn't accept 10,000 dead in one battle, and Woods says the American debate about the risks of war added to his conviction that he could get away with taking Kuwait. In chapter VII his inner circle went further, watching a Democratic Congress in an election season, counting the days to Christmas, and betting that time was on their side. Arguing over war powers is the system working, and we take no side on the restrictions. The catch is that the audience includes a government in Tehran that will fit whatever happens into what it already believes, which is Jervis in one sentence.</p>
+        <p>Electoral-vote.com offers a gentler case of the same habit. Representative Alexandria Ocasio-Cortez announced she will run for the Senate seat Chuck Schumer is giving up, and EV notes that many pundits treated her skipping a presidential run as a "mystery." EV says it had expected the Senate choice all along, partly because she had laid out the reasons in an interview with the <i>New York Times</i> months ago. The pundits, in other words, had a theory that she was running for president, and the evidence had to work hard to get past it.</p>
+        <p>Our take: whatever passes this week, Iran's leaders will read restrictions as American fatigue and a defeated amendment as American bluster, because that's the story they already tell themselves, and no amount of floor debate will be read in Tehran the way it's meant in Washington. Saddam had the same subscription in 1990. The subscription did not end well for him, and he renewed it anyway. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Chapter by Chapter: Woods, <i>The Mother of All Battles</i></p>
+
+<article id="ch-woods-11">
+  <span class="kicker">30-minute plan, stop 1 of 2 · Woods, chapter XI and epilogue · Saddam's strategic lessons of the war</span>
+  <h3><a href="#ch-woods-11">Bush Fell, Iraq Lasted, Scoreboard Rigged</a></h3>
+  <p>If you define winning as still being in the room, nearly every outcome says you won, and you stop learning. Woods's eleventh chapter and short epilogue show the one strategic lesson Saddam took from 1991: little Iraq stood up to the only superpower and survived, so the superpower was weaker than it looked. Saddam defined losing as being removed from power, and by that yardstick he did not lose. Jervis would call it misperception, a leader fitting new evidence into beliefs he already holds, and Saddam fit everything.</p>
+  <p>Remember that George H.W. Bush lost the 1992 election to Bill Clinton. In early December 1992, Saddam and his senior advisors sat down to figure out what that meant. Tariq Aziz, who Woods suggests understood Washington best, opened with two cautions: Iraq should take no formal stand on the election, and campaign politics are one thing "but the politics [as] practiced are something else." The rest of the room, in Woods's phrase, was "decidedly more provincial." Vice President Taha Ramadan said Bush failed because he never removed Saddam: "Now he [Bush] is removed and Saddam Hussein [still] exists." A Dr. Elyas allowed that Clinton won inside America, but Saddam won "on the level of the world." An advisor named Badar called Bush's fall "a victory to us from two angles." And Saddam asked, "wasn't the Mother of All Battles a basic reason for overthrowing Bush?" In other words, the swing voters were in Baghdad. Woods dryly notes that declaring victory after failing was something Saddam knew a bit about.</p>
+  <p><b>What someone might say in seminar:</b> "Woods says on page 392 that American politics wasn't Saddam's strong point. So it's an intelligence gap. Give him a decent Washington desk and he reads 1992 correctly." <b>Why that's not quite right:</b> Saddam had a decent Washington desk, and it was sitting at the table. On page 392 Tariq Aziz gave the sober reading and the room went provincial anyway, and page 396 says Saddam often ignored his advisors.</p>
+  <p><b>A stronger response, and why:</b> "Concede the ignorance. But look at the scorecard on page 397, where losing means only losing power." Because Saddam scored survival as victory, on 3 March 1991, just after the withdrawal from Kuwait, he told his generals that "America was over when the first bomb was launched on Baghdad," page 387. Because Bush lost and Saddam stayed, the 1992 election went into the win column, page 393. In October 1994 Saddam massed more than 80,000 troops within 12 miles of Kuwait and had begun pulling them back by 16 October after the United States rushed in forces, page 389. Because the same scorecard was running, he remembered the episode as Kuwaitis running for the border and the Saudi royal family "shaking in fear," page 390. A retreat got filed as a triumph. Page 387 says those 1991 lessons shaped his thinking before the 2003 war. Byman and Waxman say Saddam decided the United States could not stomach casualties; our guess is that the Bush election talk is that belief with a fresh data point. The classmate can't easily answer this, because the better-informed advisor was in the room and the room still voted for the flattering story.</p>
+  <p><b>A question for the room:</b> Page 396 says that, short of annihilation, the adversary decides when the war has ended. If Saddam counted losing only as removal from power, what threat short of regime change could have made him feel beaten, and what would Schelling say about compelling a man with exactly one way to lose, the one he finally met in 2003? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-05">
+  <span class="kicker">30-minute plan, stop 2 of 2 · Woods, chapter V · Saddam's strategic calculations</span>
+  <h3><a href="#ch-woods-05">Forecast for Kuwait: Summer Cloud, Heavy Chance of Conspiracy</a></h3>
+  <p>A warning only deters someone who hears it the way you meant it, and if he already believes you are attacking him, your warning sounds like a confession. Deterrence means talking someone out of a move by making him expect it to cost more than it gains. Woods's fifth chapter shows Saddam in 1989 and 1990 reading Kuwait's debt demands as an American plot, sizing up the United States as a tired superpower, and then, days after the invasion, hearing his ministers tell him it was the best idea anyone ever had.</p>
+  <p>In November 1989 the Emir of Kuwait's talks in Baghdad went nowhere, and Kuwait began pressing Iraq to repay its war loans. Saddam concluded that the United States and Israel were egging Kuwait on. Tariq Aziz later recalled that by the end of June 1990 Baghdad saw "a deliberate conspiracy against Iraq," and Ambassador April Glaspie said the conspiracy talk "was genuinely believed by Saddam Hussein." In mid-July Saddam sent his final demands: $2.4 billion for the disputed Ramalia oil field, $12 billion for depressed oil prices, forgiveness of a $10 billion war debt, and a long lease on Bubiyan Island. At a 31 July meeting, Izzat Ibrahim al-Duri reportedly told Kuwait's Crown Prince, "you are driving me to kill you." The Emir called the whole thing a "summer cloud." Two days later the cloud crossed the border.</p>
+  <p><b>What someone might say in seminar:</b> "On page 76 Saddam says the U.S. left Lebanon the minute some Marines were killed. That's Byman and Waxman exactly: he figured we couldn't stomach casualties, so he called the bluff." <b>Why that's not quite right:</b> Two months later, on the April 1990 Arafat tape on that same page 76, Saddam hopes America will "bring its army" so Iraq can kill them, and Aziz says on page 70 that Baghdad was already planning how to meet the "future aggressors." He expected a fight with America. He misjudged what kind of fight it would be.</p>
+  <p><b>A stronger response, and why:</b> "Half right: page 76 has America showing 'signs of fatigue.' Keep reading." Because Saddam read Kuwait's debt pressure as an American scheme, which is on page 70, any American warning landed as more of the scheme. Because he told Arafat in April 1990 that he did not count the nation's strength by "how many planes" and cared more that an Arab could "touch the future" with a dying hand, the air balance counted for little in his arithmetic, and Pape says it was exactly that kind of military denial, wrecking the enemy's plan for holding what he took, that finally pried Iraq out of Kuwait. Because his ministers, days after the invasion, called it "the opportunity of a lifetime" and urged him to "keep going without boundaries," on pages 80 and 81, nobody was going to argue; everyone knew the decision rested solely with Saddam. Our guess: a sharper American warning in July would have been filed as one more exhibit. The classmate can't easily answer this, because Saddam is on tape inviting the very army he supposedly thought would never come.</p>
+  <p><b>A question for the room:</b> On page 82 the Minister for Higher Education proposes studying Alsace-Lorraine to sort out the "legal issues" of annexation, after Iraq had already invaded. If a cabinet does its homework after the invasion, what exactly could any foreign signal have done to a government whose senior staff's main job is applause? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-03">
+  <span class="kicker">60-minute plan, stop 1 of 2 · Woods, chapter III · The "victory" at al-Khafji</span>
+  <h3><a href="#ch-woods-03">The Mosquito Filed a Victory Report</a></h3>
+  <p>Every side grades a battle by its own yardstick, and your scorecard can't predict an enemy who uses a different one. Schwarzkopf said he and his staff were "perplexed" by the Iraqi attack on al-Khafji, because "it defied military logic." Woods thinks Schwarzkopf was probably right in operational terms, meaning the business of moving and fighting units, but for Saddam the raid was a demonstration of what Arab warriors could do against a timid West, and his regime counted it a victory from the first hours.</p>
+  <p>Ten days into the air war, on 27 January, commanders drove 150km in blackout to a nondescript house in al-Basra, where Saddam, as Woods quotes him, told them this enemy lacked the determination of the Iranians and "would collapse" if challenged, and that a small war "won't be small in its political results." At 2000 on 29 January, the 6th Brigade of the 3rd Armored Division crossed into Saudi Arabia as a feint to draw Coalition aircraft, and it drew them all too well. One Iraqi account says the "only thing that they had [left] was their name." The 5th Mechanized Division's lead units reached the bridge at the south end of al-Khafji at 2315 and held the empty town into 31 January, when the division commander's soldiers begged him, "protect me from the air and I will fight." He could not, and the division pulled out that evening. The official Iraqi version turned the beating into a boast: the division endured 360 air raids in a day, while Egypt lost the 1967 war to 150 planes. By that math, the more you get bombed, the better you did.</p>
+  <p><b>What someone might say in seminar:</b> "Schwarzkopf says on page 45 that al-Khafji was about as significant as a mosquito on an elephant. Iraq got mauled and ran home. The only lesson is that air power works."</p>
+  <p><b>Why that's not quite right:</b> The classmate is scoring Saddam's battle with Schwarzkopf's yardstick. On page 43 Woods grants the Coalition's damage counts and says those metrics "were irrelevant" to Iraq's leaders, and on page 45 he calls the fight a draw that both sides claimed and acted on.</p>
+  <p><b>A stronger response, and why:</b> "Concede the tactics. The 6th Brigade was nearly wiped out, and the Saudi commander counted 463 Iraqi prisoners. But look at page 44. Saddam once told his staff that four Iraqi casualties for every American would be a great victory, and Woods says the al-Khafji reports gave him reason to believe his troops could hit that ratio." Because the Iraqi report credited his troops with four Chinooks and 88 Coalition armored vehicles, Saddam had numbers to back the feeling. Because the Iraqis convinced themselves (footnote, page 40) that they had faced down Americans when they had met Saudi and Qatari tanks, and commanders reported soaring morale, by the first week of February Saddam was planning the next trip to al-Khafji. That is Byman and Waxman's casualty story in Saddam's own planning, and a fine Jervis case: the division commander on page 42 felt Pape's denial firsthand, and the report that reached Baghdad still said victory. The classmate can't easily answer this, because his evidence scores the war Schwarzkopf was fighting, and Saddam was fighting a different one.</p>
+  <p><b>A question for the room:</b> On page 45, Saddam's first lessons from al-Khafji are that next time he needs different forces, infantry fighting at the city's entrances. Was he learning the wrong lesson, or the right lesson for a war he meant to win in the headlines? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-09">
+  <span class="kicker">60-minute plan, stop 2 of 2 · Woods, chapter IX · Um al-Ma'arik, the war itself</span>
+  <h3><a href="#ch-woods-09">Saddam Gets the Memo and Files It Under "Trick"</a></h3>
+  <p>When a boss already knows what the other side can't bring itself to do, every report that they are doing it gets filed as a trick, so the weak link is usually the person reading the intelligence. Woods's chapter on the war itself, built from captured Iraqi tapes and logs, shows Saddam's plan resting on one belief: the Americans would not pay for a real ground fight. His own intelligence chief eventually worked out what was coming, and Saddam waved it off.</p>
+  <p>Picture Baghdad on 24 February 1991. Saddam thinks the war is nearly over. Two days earlier Tariq Aziz had told Moscow that Iraq would leave Kuwait over three weeks if sanctions were lifted, and in Saddam's mind all that remained were "technical details." At 0630 he is writing Gorbachev a thank-you letter. Then word comes that the Americans and French are attacking in the west, and Saddam, as Woods quotes him, asks: "Attacking? or sitting in front of their division and crying?" An officer asks to move an armored division to Karbala. Saddam says no, "I do not want to play with our reserves," and if the Americans reach Karbala, "it will become their cemetery." The room agrees, because of course it does. When an advisor relays a media report that a whole Iraqi corps was overrun, Saddam answers, "This is lying." A comrade says Iraq need only inflict 5,000 American casualties to win, and Saddam corrects him: about 500 would do. That is the casualty theory with a price tag on it.</p>
+  <p><b>What someone might say in seminar:</b> "Iraqi intelligence just never figured out the left hook. Woods says on page 277 the command system 'could not settle on an enemy course of action.' Garbage in, garbage out." <b>Why that's not quite right:</b> Keep reading page 277. On 18 February the intelligence directorate sent Saddam's office a top-secret report that Woods calls "a clear and generally accurate articulation" of the left hook, six days early.</p>
+  <p><b>A stronger response, and why:</b> "Concede the collectors floundered for weeks; a January tip about American 'tanks made of wood and iron' got lost on page 268. But look at pages 277 and 278. Because the intelligence chief warned of a main move from Ar'ar toward Karbala and urged reserves there, an officer on the 24th asked for exactly that, on page 296. Because Saddam had read al-Khafji as proof Coalition troops were 'timid and casualty adverse,' page 280, he took the western attack for a lure, page 295, and said no. Months later, on page 300, he still asked of the Americans, 'Are they ever ready to suffer such losses?'" Remember that Byman and Waxman tied Saddam's casualty bet to Vietnam; Woods has him citing Lebanon himself, and the bet on tape. The classmate can't blame the data when the right answer sat on Saddam's desk and his own voice turns it down. He even read Bush's cease-fire, on page 325, as fear of Iraqi armor, which is quite a takeaway from a ground war he lost in 100 hours.</p>
+  <p><b>A question for the room:</b> On page 278 Woods guesses the warning was ignored because moving forces under Coalition air dominance cost too much. If he's right, is this Pape's denial doing the work instead of Jervis's misperception, and does the label matter when the reserve stays put either way? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-04">
+  <span class="kicker">120-minute plan, stop 1 of 3 · Woods, chapter IV · The beginning: Saddam's narrative</span>
+  <h3><a href="#ch-woods-04">Kuwait Was Penciled In Long Before the Bill Came Due</a></h3>
+  <p>When a leader has told the same story for ten years, read his next move as a chapter of that story before you read it as a reaction to this quarter's numbers. Woods goes back to the late 1970s and finds a strikingly steady vision on Saddam's tapes from 1978 to 1990: unite the Arabs, destroy Israel, push the "colonial" powers out, with Iraq as the only country big enough to carry the load. Saddam liked to say he was "writing the pages of history," and he planned to write them with a war.</p>
+  <p>In 1979, soon after the Baghdad summit, Saddam told his Revolutionary Command Council what kind of war he wanted against Israel, and it was no three-day affair. He called for a "patient war" of twelve continuous months, with planning for fifty thousand martyrs and injured. He even gamed out the ending: Americans threatening an atomic bomb, and Iraq announcing it had "stopped, but not given up." That November, talking with a senior aide, Saddam said flatly, "we have to get rid of the rule of Kuwait." Remember that this was a decade before anyone quarreled about oil prices or war debts. In 1980 he invaded Iran, a war Woods says Saddam treated as a means toward the long vision. By 1988 the bill had arrived: Iraq went from more than $35 billion in reserves in 1980 to more than $80 billion in debt, with reconstruction needs above $230 billion and a GDP of just over $38 billion.</p>
+  <p><b>What someone might say in seminar:</b> "Woods says on page 64 that Iraq came out of the Iran war more than $80 billion in debt and couldn't even afford to send the army home. So Kuwait was a smash-and-grab for cash. Follow the money." <b>Why that's not quite right:</b> The money explains the timing. The target was picked ten years earlier, on tape, on page 61, and Woods points out that the line came long before the oil and debt dispute.</p>
+  <p><b>A stronger response, and why:</b> "Grant the debt. Saddam couldn't even demobilize his army for fear of jobless soldiers. Now look at page 51." Because Sadat signed Camp David in 1978, Saddam saw an empty chair at the head of the Arab table, and he used the November 1978 Baghdad summit to sit in it. In 1979 he named Saudi Arabia and Kuwait as backsliders and said any ruler who ignored the summit was "as much a traitor as Sadat," which is on page 52. In 1989 his half-brother Barzan wrote him that "the real danger is the United States" and that America was waging economic war through oil prices and debt, on pages 65 and 66. Woods's verdict on page 67 is that new events "only revealed new dimensions of the already accepted truth." In other words, the debt crisis showed up already explained. That is the Jervis problem in one sentence: a belief so settled that every new fact gets filed as more proof. The classmate can't easily answer this, because the Kuwait line sits on a 1979 tape and the debt didn't exist until the late 1980s.</p>
+  <p><b>A question for the room:</b> On page 56 Saddam imagines American nuclear threats at the Sea of Galilee, and his answer is to pause and wait for "any changes in circumstances." If that was his mental model of American coercion as early as 1979, what did Washington's warnings in 1990 actually sound like to him? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-07">
+  <span class="kicker">120-minute plan, stop 2 of 3 · Woods, chapter VII · Occupation and consolidation</span>
+  <h3><a href="#ch-woods-07">Running Out the Clock for the Other Team</a></h3>
+  <p>If you are sure time is on your side, every quiet week looks like proof, and you stop asking what the other side is doing with the same weeks. Woods's seventh chapter covers the four months after the invasion, as Iraq loots its new "nineteenth province" and Saddam's inner circle tries to read the world from Baghdad. Saddam told his Revolutionary Command Council in September, as Woods quotes him, that "the more time passes, the more it becomes our advantage," knowing the other side was making the same bet on its embargo. Only one of them could be right.</p>
+  <p>On 2 November 1990 the council sat down to guess when America would strike. Tariq Aziz, the one man in the room who knew the West, explained that Bush was a Republican facing a Democratic Congress and "may consider war to gain a Republican majority." He added that no president would bring corpses home at Christmas, because he "will be skinned alive in the U.S." Taha Ramadan picked a window between the 5th and 15th of November and reasoned that if no strike came by then, there would be none that year, and "time will be on our side." Meanwhile Saddam held more than 800 Western hostages as human shields and doled out releases to visiting delegations, as he put it, "to gain some time."</p>
+  <p><b>What someone might say in seminar:</b> "Saddam wasn't fooled about timing. On page 159 he tells his advisors they shouldn't ignore Christmas, because a holiday strike could bring surprise. He was the realist in that room."</p>
+  <p><b>Why that's not quite right:</b> Saddam's caution on page 159 is about which day the blow might land. On the bigger question, whether waiting helped Iraq, he never wavered, and on pages 155 and 156, as the UN drafted Resolution 678, he said "time is working on our side."</p>
+  <p><b>A stronger response, and why:</b> "Give him page 159. But look at what he did with the months." Because Saddam believed delay helped Iraq, he used the hostages as a stalling device, and on page 146 he explains that any country wanting its citizens back must "convince 250 people" in his rubber-stamp National Assembly. Because his advisors read America through elections and Christmas, they kept forecasting windows; Aziz's corpses line is Byman and Waxman's point about Saddam doubting America's stomach for casualties, said out loud. Because each window passed quietly, the belief grew, so when Resolution 678 arrived Ramadan said on page 156, "I hope that this resolution [UNSC 678] will be the last one." Woods notes on page 155 that every month without a settlement only added sanctions. Even Izzat al-Duri, who warned on page 161 that betting on a quiet New Year risked catching Iraq "unawares or dreaming," ended on page 162 with a new deadline: America's "chance is this month." The classmate can't easily answer this, because a man who worries about the right holiday and still treats every extra month as a gift has the date half-right and the clock all wrong.</p>
+  <p><b>A question for the room:</b> On page 160 Ramadan floats a secret channel to Washington and Riyadh and asks, "How do you calm a big commotion and also save face?" Woods says Saddam was not ready to answer. Was the belief that time favored Iraq a misperception about America, or a comfortable way to avoid Ramadan's question? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-08">
+  <span class="kicker">120-minute plan, stop 3 of 3 · Woods, chapter VIII · The Iraqi plan for the defense of Kuwait</span>
+  <h3><a href="#ch-woods-08">Puff Up, Dig In, and Hope Washington Blinks</a></h3>
+  <p>If your plan rests on the other side running out of patience, ask what you will do when they find a way to make the fight short. Woods rebuilds how Saddam got ready to hold Kuwait in fall 1990. His intelligence officers and airmen saw the Coalition's air power fairly clearly, and Saddam's inner circle bet anyway that a huge, dug-in army promising a long, bloody war would make Washington flinch. Woods calls this a "pufferfish" defense, after the fish that inflates itself so predators think twice.</p>
+  <p>And inflate he did. Saddam ordered 35 new divisions, a way of telling the Americans "Do not involve yourself." On 2 December the defense minister and top brass watched a copy of a Kuwait position get bombed on a test range, with animals inside. They rated the damage "very low," and spread the good news. The new al-Faw shelter could take a direct hit from a 250-pound bomb, and Woods notes that of the 148,000-plus general-purpose bombs the U.S. Air Force dropped, none were that small. A shelter built for a bomb the Air Force never dropped. On 23 November, at a Republican Guard sand table, Brigadier General Hamdani griped that the plan read "as if we were going to fight the Iranian Army." He predicted a month of bombing and a sweep up the Wadi al-Batin, and the room shrugged him off.</p>
+  <p><b>What someone might say in seminar:</b> "On page 225 Saddam wants the Security Council to authorize Iraq to kick the Americans out. The man simply had no idea what was coming."</p>
+  <p><b>Why that's not quite right:</b> Iraq's own staff saw plenty. On 29 August military intelligence warned the Americans "will not wait for long before they attack" (page 174), and the Air Force rated the enemy's edge at more than 12 to 1 (page 199). The blind spot sat at the top, about American will.</p>
+  <p><b>A stronger response, and why:</b> "Fair enough, the counter-resolution on page 225 is fantasy. But look at pages 219 and 224." In November, Izzat al-Duri said Iraq could fight until America would "tear apart like what happened in Vietnam," and Tariq Aziz told Saddam that if the Americans saw the battle "is going to be long, they would not attack." Saddam promised "we will show them in reality it is going to be [a] long [war]." That is Byman and Waxman's casualty-aversion point, straight off the tape. Because Saddam wanted to look like he could last, he ordered wide dispersion (page 178), and the Guard buried its armor, so counterattacks meant to move "in a speedy manner" were going nowhere fast (page 195). Because the army sat still, Coalition aircraft could pound it for weeks, the denial story Pape tells, and Saddam admitted he never expected the bombing to last "for a month and a half" (page 178). The classmate can't easily wave this off, because the warnings come from Saddam's own officers, so the trouble was a leader filtering out bad news, which is Jervis in a nutshell.</p>
+  <p><b>A question for the room:</b> On page 214, Woods says Saddam most plausibly held back his chemical weapons because Coalition threats of retribution deterred him; he would not martyr his regime for Kuwait. Yet nobody could scare him out of Kuwait. Why did one threat land and the other bounce off? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-01">
+  <span class="kicker">Rest of the book, 1 of 3 · Woods, chapters I and II · Introduction and the U.S. view of the war</span>
+  <h3><a href="#ch-woods-01">The Winners Wrote Half the History</a></h3>
+  <p>If you only read your own side's scorecard, you will keep getting surprised by what the other side does next. Kevin Woods opens the book by telling the 1991 Gulf War the way Americans remember it, so he can spend the rest of the book on what it left out. His claim is that the Coalition story is "only half right at best," and that Washington spent twelve years building Iraq policy on that half.</p>
+  <p>The American version is impressive, and Woods tells it straight. On 17 January 1991, some planners expected to lose 20 to 25 aircraft on the first night, and they lost a single F-18. Captain H.R. McMaster's Eagle Troop fought through an entire Iraqi brigade at Seventy-Three Easting in about a quarter of an hour without losing a soldier. An American historian wrote that it was hard to envision a defeat "more nearly total." Then the fine print starts to itch. The Coalition stopped at the Euphrates, and the Republican Guard units that got across found a sanctuary to refit in. In 1992, as Woods quotes him, Saddam told his commanders the Americans "did not achieve [their] ends." Same war, two box scores.</p>
+  <p><b>What someone might say in seminar:</b> "Woods spends chapter two proving Iraq got flattened, down to a brigade wrecked in fifteen minutes on page 21. The 'Iraqi perspective' is a beaten dictator's spin. Why care what he told himself?"</p>
+  <p><b>Why that's not quite right:</b> Woods accepts every one of those battlefield facts. His complaint, on page 22, is that policymakers "used this baseline to build new policies," and a dictator's spin matters when he stays in power twelve more years.</p>
+  <p><b>A stronger response, and why:</b> "You're right about the scoreboard, and so is Woods. But look at the footnote on page 12: in July 1990 Saddam told the American ambassador that ours is a society that cannot accept 10,000 dead in one battle, and Woods says our own debate about the risks of war fed that conviction. Then pages 15 and 16: after the al-Firdos bunker strike killed many civilians on 13 February, the regime trumpeted the losses, and downtown Baghdad went largely off limits for the rest of the war." Because Saddam bet on American casualty fears, he expected to get away with Kuwait. Because the al-Firdos publicity changed the target list, he watched that bet pay off at least once. Because the Coalition halted at the Euphrates, his Guard refit and stood ready for the uprising (page 21), and by 1992 he could tell himself the Americans had failed. That is the Byman and Waxman story about Saddam and casualties, with receipts. Pape can still say Iraq was coerced out of Kuwait by denial, and the man being coerced still came away thinking he had won. The classmate can't easily answer this, because every fact he cites comes from the Coalition baseline that Woods says was skewed.</p>
+  <p><b>A question for the room:</b> On pages 22 and 23, Woods asks whether it matters that decision makers on both sides acted as if they had won. For a seminar on misperception, which side's belief in its own victory did more damage over the next twelve years, and how would we know? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-06">
+  <span class="kicker">Rest of the book, 2 of 3 · Woods, chapter VI · Restoring the branch to the tree, the invasion</span>
+  <h3><a href="#ch-woods-06">Tight Lips Crash Helicopters</a></h3>
+  <p>A secret that keeps the enemy guessing also keeps your own people guessing, and they are the ones who have to make the plan work. Woods's sixth chapter is the invasion of Kuwait on 2 August 1990. The ground war was a rout. But Saddam kept the planning so tight that the Army's own chief of staff, General Nizar al-Khazraji, said, as Woods quotes him, that it was staged "without my knowledge," and the jobs that needed two Iraqi services to cooperate mostly came apart.</p>
+  <p>Brigadier General Ra'ad Hamdani commanded the Republican Guard's 17th Armored Brigade, the spearhead. On 20 July he swore an oath to keep Project 17 secret, and Hamdani, who expected at most a border grab, asked in astonishment, "We are going to occupy Kuwait...our neighboring country?" His brigade got ten days to plan. Others got less. The Navy commander learned of the plan with less than 36 hours to go. Helicopter pilots were "informed at twelve midnight" that they would fly Iraq's largest air assault at 0350, and more than 40 helicopters were lost, many to collisions and sandy landing zones. One Guard officer's answer to the sand excuse: "all of Kuwait is sandy."</p>
+  <p><b>What someone might say in seminar:</b> "Page 123 calls the invasion an overwhelming triumph, and most divisions lost fewer than a hundred killed. Whatever the secrecy cost, it bought a clean win, so Saddam made the right call."</p>
+  <p><b>Why that's not quite right:</b> The win came against a Kuwaiti army that, as page 100 puts it, was "never an issue" for Iraqi ground commanders. Even the Navy's capture of the Kuwaiti base, page 108 says, rested on luck and an inept Kuwaiti defense.</p>
+  <p><b>A stronger response, and why:</b> "Concede the ground war; speed did what Hamdani wanted. But look at pages 100 and 101 and what secrecy cost at the one target that mattered politically." Because Saddam kept the plan to a tiny circle, his air force chief could promise him "we can bomb the runways," and the commando raids on Kuwaiti air bases were dropped (page 101). Because nobody had planned around the weather, take-offs from Iraqi fields ran more than an hour late, and the little Kuwaiti Air Force got airborne and hit two Guard divisions (pages 111 and 113). The air chief later claimed "I stopped 90 percent of their attacks," the kind of math you do when the other 10 percent is landing on your colleagues (page 112). And Ali Hassan al-Majid, known as Chemical Ali, admitted on page 114 that arresting the Sabah ruling family had counted on the air force closing the airports, and "we relied, wrongly" on it. The Emir got away (page 117). Our guess is that an escaped royal family was worth more to Kuwait's cause than any brigade Iraq destroyed. The classmate can't easily answer this, because his casualty count measures the one job that needed no coordination, and Woods shows the jobs that did need it going wrong one after another.</p>
+  <p><b>A question for the room:</b> On page 102 Woods wonders whether telling the Navy chief with 36 hours to spare showed confidence, which he calls "unlikely," or a lack of trust. If Saddam would not trust his own admiral with the plan, who in his circle was in a position to check his reading of Washington? <span class="by">(S)</span></p>
+</article>
+<article id="ch-woods-10">
+  <span class="kicker">Rest of the book, 3 of 3 · Woods, chapter X · Iraqi lessons learned</span>
+  <h3><a href="#ch-woods-10">Lessons Learned, Pending Approval</a></h3>
+  <p>When the boss has to sign off on the lessons, the organization learns only the lessons the boss already believes. Woods's tenth chapter shows Saddam's Iraq running after-action reviews from late August 1990 almost to the war of 2003. Iraqi officers often saw the truth, and some wrote it down. But in Woods's words the lessons that mattered were "those accepted by Saddam himself," so the tactics got better and the strategy never budged.</p>
+  <p>Picture a staff seminar on 27 November 1995. Saddam sits through airpower statistics lifted from the American report on the war, dislikes them, and does the math out loud. The Americans said 274 Apaches flew about 18,700 hours. Knock off 2,700, call the other 16,000 all combat, and that is 8,000 missions. Give each one 16 Hellfires and you get 128,000 missiles. Apply the 72 percent success rate the Americans claimed, and the Apaches "would have hit 100,000 targets." Did Iraq take 100,000 hits at the front? No, so the Americans must be lying. His math, of course, assumed every Apache emptied its racks on every flight. He then told the staff that showing a 90 percent accuracy rate would "harm your fighter psychologically," and gave the order: "Correct the study." (It is hard to win an argument with an auditor who also signs your promotion.)</p>
+  <p><b>What someone might say in seminar:</b> "Woods says on page 342 that self-critical analysis in Saddam's Iraq was continuous, and Baram on page 341 calls his learning curve impressive. So Iraq was a learning organization, and we underrated it."</p>
+  <p><b>Why that's not quite right:</b> The same sentence on page 342 says the analysis was continuous "even if not always honest," and Baram goes on to say Saddam seems unable to learn the more profound lessons. On page 350, putting "negative points" on paper required "permission."</p>
+  <p><b>A stronger response, and why:</b> "Grant the tactics: pages 374 to 375, where Iraqi ambush teams hit V Corps Apaches in 2003. Now watch the honest reports." Because the May 1991 air defense study was written early, it admitted on page 358 that Iraqi pilots "were afraid to carry out their missions," and Woods says almost nothing that candid appears after mid-1991. A Republican Guard staff wrote a frank 250-page review for a December 1995 conference, and one senior attendee called that conference the point where Saddam's political truth swamped whatever honesty was left, page 367. Because Saddam ordered "Correct the study" that same year, page 364, his staff learned the lesson that counted, which is that bad news goes in the drawer. By 2001, military intelligence sorted its al-Khafji lessons into two bins, "The Enemy's Weak Points" and "Our Troops Points of Strength," page 350, with no bin for Iraqi mistakes. The classmate can't easily answer this, because the regime's best tactical adaptation showed up in what page 342 calls the regime's last war.</p>
+  <p><b>A question for the room:</b> On page 348 Saddam demands to know why his officers never take the initiative, and Woods says he could not have accepted any answer that reflected on his regime. If you were the colonel handed that tasking, what would you have written, and does Jervis give us any reason to think Saddam could have heard it? <span class="by">(S)</span></p>
+</article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · Woods and Jervis</span>
+        <h3><a href="#bed">Knead to Sleep</a></h3>
+        <p>Crumb the mouse peeked out from behind a heavy mixing bowl.</p>
+        <p>"It is still daytime," said Crumb. "It is not time to sleep."</p>
+        <p>The bakery lights clicked off, and the room grew soft and dim.</p>
+        <p>"That is just a daytime cloud passing by," said Crumb.</p>
+        <p><i>The ovens were cooling, and the dough was tucked in.</i></p>
+        <p>Strudel did not argue. She pointed to the fine flour dust drifting down from the counters like snow.</p>
+        <p>"Daytime snow," declared Crumb, giving a very big yawn. "And that was just a daytime stretch."</p>
+        <p><i>The ovens were cooling, and the dough was tucked in.</i></p>
+        <p>Strudel climbed to the high window and patted the sill. Crumb waddled over to look.</p>
+        <p>Outside, the sky was dark and covered in tiny silver sparkles.</p>
+        <p>"Someone spilled powdered sugar in the yard," said Crumb.</p>
+        <p>Strudel nodded gently. She pulled a warm scrap of cloth over Crumb's shoulders.</p>
+        <p><i>The ovens were cooling, and the dough was tucked in.</i></p>
+        <p>Crumb looked at the big, round, glowing moon in the sky.</p>
+        <p>"A giant daytime cookie," he whispered, his eyes drooping shut. "I will just rest my eyes until it is baked."</p>
+        <p>Strudel smiled and curled up perfectly still beside him.</p>
+        <p>The daytime cookie shone bright, the daytime snow settled on the floor, and Crumb was finally fast asleep.</p>
+        <p><i>The ovens were cooling, and the dough was tucked in.</i></p>
+        <p><b>For the grown-up:</b> Crumb never changes his mind. Every clue that it's night gets fitted into what he already believes, so the stars become spilled sugar and the moon becomes a cookie, which is exactly what Jervis means when he says we ignore information that does not fit or twist it until it confirms. Strudel doesn't argue; she works with his story instead of against it, the approach Jervis recommends, and he ends up asleep anyway. Saddam's moon was the Coalition's left hook, and he called it a trick. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's edition.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Woods pages are the printed pages of Kevin M. Woods, <i>Iraqi Perspectives Project Phase II, Um Al-Ma'arik (The Mother of All Battles): Operational and Strategic Insights from an Iraqi Perspective</i>, Volume 1, IDA Paper P-4217 (Institute for Defense Analyses, revised May 2008), published by the Naval Institute Press in 2008 as <i>The Mother of All Battles</i>; printed page equals file page minus 20, from chapter files with printed-page markers. Roman numerals are front matter. Jervis pages are the printed pages of Robert Jervis, <i>Perception and Misperception in International Politics</i> (course text; printed page equals file page minus 92).</p>
+        <h3>Tonight's reading: The Man Who Couldn't Hear the Warning</h3>
+        <ul>
+          <li>Records captured by U.S. forces in 2003: Woods, xv. Thousands of pages of Arabic material in translation: xiii to xiv.</li>
+          <li>Coalition perspective "only half right at best": 22. Air war losses far below planners' fears: 14.</li>
+          <li>"Do not assume a common understanding of events with your adversary"; "Victory is in the eye of the beholder"; losing defined as removal from power, so by his framework he did not lose: 397.</li>
+          <li>Western attack read as a trick: 295. Bush hurried the cease-fire because Iraqi armor was resisting (Saddam, 1 May 1991): 325.</li>
+          <li>Assimilation of information to pre-existing beliefs: Jervis, 143. Seeing what they expect to see: 117. Adversaries act on their perceptions of U.S. resolve: Byman and Waxman, 143.</li>
+          <li>"Psychology and Cognition" framing, Jervis read in 601, and the review-notes assignment: 633 syllabus, December 10 page.</li>
+        </ul>
+        <h3>The World Around the Book: The Lessons-Learned Shop Reads the Enemy's Diary</h3>
+        <ul>
+          <li>IDA Paper P-4217, revised May 2008: title page. Work done for the Joint Center for Operational Analyses and Lessons Learned, U.S. Joint Forces Command: copyright page.</li>
+          <li>JCOA as JFCOM's operations research and lessons-learned directorate; JAWP co-sponsors; Williamson Murray's review of tens of thousands of pages and help drafting chapter II: preface, xiii to xiv.</li>
+          <li>Woods a retired Army officer, historian and deputy director of IDA's Joint Advanced Warfighting Division; led the decade-long Iraqi Perspectives Project; educated at Auburn, the Naval War College and Leeds: <a href="https://www.hoover.org/node/363469">Hoover Institution, "Hoover Acquires the Kevin M. Woods Iraqi Monographs Collection," October 8, 2024</a>.</li>
+          <li>"a necessary but insufficient precondition": Woods, 4. Lessons collected becoming lessons learned: foreword, iii.</li>
+          <li>A. A. Nofi's review of the Naval Institute Press edition (paraphrased): <a href="https://www.strategypage.com/bookreviews/424">StrategyPage</a>. Joel Wing's review, August 8, 2024 (paraphrased): <a href="https://musingsoniraq.blogspot.com/2024/08/review-mother-of-all-battles-saddam.html">Musings on Iraq</a>. No scholarly journal review was found and opened.</li>
+          <li>Archive incomplete, meetings unrecorded, "carefully documented falsehoods," translation limits: note on sources, xvi to xvii.</li>
+          <li>Red teaming as a purpose; the Defense Science Board on complacency after success: 6 to 7. "Americans looking into a mirror": 396.</li>
+          <li>"Our read" is our interpretation of the front matter, the introduction and the epilogue.</li>
+        </ul>
+        <h3>Your Time Plan, Read For, and Thursday's Questions</h3>
+        <ul>
+          <li>Chapter ranges: I and II, 3 to 24; III, 25 to 48; IV, 49 to 68; V, 69 to 84; VI, 85 to 124; VII, 125 to 166; VIII, 167 to 225; IX, 226 to 340; X, 341 to 384; XI, 385 to 394; epilogue, 395 to 398: Woods, contents and chapter files.</li>
+          <li>Ten thousand dead remark and the U.S. debate feeding Saddam's conviction: 12. Coalition metrics "were irrelevant": 43; four-to-one ratio: 44. Decision with Saddam alone: 80 to 81. 18 February intelligence report on the left hook: 277; read as a trick: 295. Deterrence of WMD use: 214.</li>
+          <li>"We ignore information that does not fit": Jervis, 143. "prolonged and/or dramatic behavior": 410; making assumptions explicit: 409 to 410. Deterrence model: 58. Left hook described: Woods, 277.</li>
+          <li>Seminar questions: 633 syllabus, December 10 page.</li>
+        </ul>
+        <h3>People and Terms: Who Was in the Room with Saddam</h3>
+        <ul>
+          <li>Aziz, "a deliberate conspiracy against Iraq": Woods, 70. Al-Duri, "driving me to kill you": 77. Ramadan, "time will be on our side": 159. Hamdani's forecast: 197; his 17th Armored Brigade: 88. Red teaming: 7. Assimilation: Jervis, 117, 143. Deterrence model: Jervis, 58. Um al-Ma'arik as Saddam's name for the war: Woods, xv.</li>
+        </ul>
+        <h3>Bridge from Tuesday: The Pain Arrived. The Message Got Lost in the Mail.</h3>
+        <ul>
+          <li>"only the level of pain it inflicts, not the adversary's willingness to accept that pain": Byman and Waxman, 237. Counter-coercion: 19, 142; Al Firdos: 147. Saddam's casualty bet and adversaries acting on their perceptions of U.S. resolve: 143. Escalation dominance achieved through the parties' perceptions: 38.</li>
+          <li>Ten thousand dead remark: Woods, 12. "timid and casualty adverse" (Woods's spelling): 280.</li>
+          <li>The verdict is ours.</li>
+        </ul>
+        <h3>Political Strategy × Woods: Tehran Gets a Copy of the Congressional Record</h3>
+        <ul>
+          <li>Dueling funding votes, shutdown deadline midnight Friday; Thune's megabill; defense supplemental with munitions money "in exchange for restrictions on offensive operations against Iran"; House 1.15-trillion-dollar NDAA without the Iran restrictions, Democrats expected to oppose it en masse; Thune, "put a deadline out there, which we need": Punchbowl News AM, December 9, 2026 (email edition; <a href="https://punchbowl.news/">punchbowl.news</a>).</li>
+          <li>Ocasio-Cortez's Senate run; pundits' "mystery"; EV expected the Senate choice; New York Times interview: <a href="https://www.electoral-vote.com/">electoral-vote.com</a>, December 9, 2026.</li>
+          <li>U.S. debate fed Saddam's conviction: Woods, 12. Democratic Congress, Christmas and time on Iraq's side: 157 to 159. Jervis on assimilation: 143. The verdicts are ours.</li>
+        </ul>
+        <h3>The Bedtime Version: Knead to Sleep</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: ignoring or twisting information that does not fit: Jervis, 143. Working with the other's expectations: Jervis, 410. Western attack read as a trick: Woods, 295.</li>
+        </ul>
+<h3>Woods, chapter XI and epilogue: Bush Fell, Iraq Lasted, Scoreboard Rigged</h3>
+<ul>
+<li>Epigraph, 1993: "Bush fell and Iraq lasted!": Woods, 385.</li>
+<li>3 March 1991 meeting: "America was over when the first bomb was launched on Baghdad"; 1991 lessons influenced Saddam's assessments in the months before 2003; rational analysis and self-deception hard to tell apart: Woods, 387.</li>
+<li>October 1994: Hammurabi and al-Nida divisions moved south, more than 80,000 troops within 12 miles of the Kuwaiti border, U.S. OPERATION VIGILANT WARRIOR, Iraqi withdrawal begun by 16 October: Woods, 389 (footnote 978).</li>
+<li>Saddam's account of 1994: Kuwaitis ran for the borders, Saudi family "shaking in fear": Woods, 390.</li>
+<li>American politics not Saddam's strong point; RCC no better informed than most of the U.S. government was about Iraq; conversation recorded in early December 1992; Aziz's two cautions; others "decidedly more provincial"; Ramadan on Bush failing to remove Saddam: Woods, 392.</li>
+<li>Dr. Elyas: Saddam won "on the level of the world"; Badar: "a victory to us from two angles"; Saddam: "wasn't the Mother of All Battles a basic reason for overthrowing Bush?": Woods, 393.</li>
+<li>Declaring victory after failing was familiar to Saddam: Woods, 394.</li>
+<li>Adversary normally decides when the war has ended; Saddam often ignored his advisors' advice: Woods, 396 (2003 overthrow also 396).</li>
+<li>Saddam defined losing as being removed from power; by that framework he did not lose 1991: Woods, 397.</li>
+<li>Footnote 984 dates the election tape to January 1993; the text says early December 1992. We follow the text. The link to Byman and Waxman is our guess; the scorecard framing and closing line are ours.</li>
+</ul>
+<h3>Woods, chapter V: Forecast for Kuwait: Summer Cloud, Heavy Chance of Conspiracy</h3>
+<ul>
+<li>Saudi pact and debt relief pressured Kuwait; November 1989 Emir visit failed; Kuwait pushed for debt repayment; Saddam saw U.S. and Israeli hand: Woods, 69, 70.</li>
+<li>Aziz, 1996: "a deliberate conspiracy against Iraq" by end of June 1990; "future aggressors": Woods, 70.</li>
+<li>Glaspie: Iraqis convinced the U.S. was targeting Iraq; "genuinely believed by Saddam Hussein": Woods, 71, 72.</li>
+<li>Saddam to Arafat, 19 April 1990: ready to fight America; suicide-bomber threat toward Washington: Woods, 73, 74, 75.</li>
+<li>"How many planes"; "touch the future"; "bring its army" so Iraq can kill them: Woods, 76.</li>
+<li>February 1990 speech: U.S. left Lebanon when Marines were killed; "signs of fatigue": Woods, 76.</li>
+<li>Mid-July demands of $2.4 billion, $12 billion, $10 billion debt forgiveness, Bubiyan lease; al-Duri's "driving me to kill you": Woods, 77.</li>
+<li>Emir's "summer cloud": Woods, 78.</li>
+<li>Decision rested solely with Saddam, limiting dissent; "opportunity of a lifetime"; "keep going without boundaries": Woods, 80, 81.</li>
+<li>Invasion on the second of August: Woods, 81.</li>
+<li>Minister for Higher Education on "legal issues" and Alsace-Lorraine: Woods, 82.</li>
+<li>The Byman and Waxman, Pape, and Jervis links, the guess about a July warning, and the closing question are our reading.</li>
+</ul>
+<h3>Woods, chapter III: The Mosquito Filed a Victory Report</h3>
+<ul>
+<li>Schwarzkopf "perplexed," "it defied military logic"; Woods: probably correct operationally, but consistent with Saddam's strategic perspective; demonstration against a timid West; regime saw a strategic, operational and moral victory: Woods, 26.</li>
+<li>Final plans complete 27 January, ten days into the air campaign; commanders' 150km blackout trip to al-Basra: Woods, 29.</li>
+<li>Nondescript house in a civilian suburb; face to face with Saddam: Woods, 30.</li>
+<li>Saddam's directives: enemy lacks Iranian determination and "would collapse"; "won't be small in its political results": Woods, 30-31.</li>
+<li>Armored divisions' feint to draw Coalition airpower: Woods, 31.</li>
+<li>6th Brigade crossed at 2000 on 29 January as a deception: Woods, 36. Losses almost total, "only thing that they had [left] was their name": Woods, 37.</li>
+<li>Lead units of the 15th Brigade reached the southern bridge at 2315: Woods, 38.</li>
+<li>"Protect me from the air and I will fight"; enemy's technical ability too great: Woods, 42.</li>
+<li>Withdrawal ordered at 1800 on the 31st; 360 air raids versus Egypt's 150 planes in 1967; Coalition metrics "were irrelevant"; Khaled bin Sultan's count of 463 prisoners (footnote): Woods, 43.</li>
+<li>Iraqi report of four Chinooks and 88 Coalition armored vehicles; Saddam's four-to-one "victory ratio"; morale and Republican Guard jealousy: Woods, 44.</li>
+<li>Iraqis convinced themselves they faced down American forces; the troops were Saudi and Qatari tank companies (footnote): Woods, 40.</li>
+<li>Mosquito on an elephant; a draw in which both sides claimed victory; Saddam's February lessons on returning to al-Khafji with infantry: Woods, 45.</li>
+<li>Byman and Waxman, Pape and Jervis callbacks are by name and idea only; the cause-and-effect reading is ours.</li>
+</ul>
+<h3>Woods, chapter IX: Saddam Gets the Memo and Files It Under "Trick"</h3>
+<ul>
+<li>Aziz's Moscow announcement: withdraw over three weeks if sanctions lifted; "technical details": Woods, 287.</li>
+<li>Saddam's letter to Gorbachev written at 0630 on 24 February: Woods, 291.</li>
+<li>"Attacking? or sitting in front of their division and crying?": Woods, 294.</li>
+<li>Saddam read the western attack as a trick to draw his forces out of Kuwait: Woods, 295.</li>
+<li>Officer asks to move an armored division to Karbala; "I do not want to play with our reserves"; "it will become their cemetery": Woods, 296.</li>
+<li>"This is lying" (reply to a media report of a corps overrun); 5,000 versus 500 American casualties: Woods, 301.</li>
+<li>"could not settle on an enemy course of action"; 18 February report "a clear and generally accurate articulation" of the left hook; main move from Ar'ar toward Karbala: Woods, 277.</li>
+<li>Recommended reserves at Karbala-Samawah; Woods's guess that the warning was probably ignored given the cost of moving under air dominance: Woods, 278.</li>
+<li>"tanks made of wood and iron" report lost: Woods, 268.</li>
+<li>Saddam's reading of al-Khafji: Coalition troops "timid and casualty adverse": Woods, 280.</li>
+<li>"Are they ever ready to suffer such losses?" (November 1991): Woods, 300.</li>
+<li>Saddam on 1 May 1991: Bush hurried the cease-fire because Iraqi armor was resisting: Woods, 325.</li>
+<li>Saddam cites the Marines leaving Lebanon (public speech, February 1990): Woods, 76. Byman and Waxman tie Saddam's casualty bet to Vietnam: Byman and Waxman, 143. Ground war of 100 hours: Woods, 21.</li>
+</ul>
+<h3>Woods, chapter IV: Kuwait Was Penciled In Long Before the Bill Came Due</h3>
+<ul>
+<li>Saddam "writing the pages of history"; vision traced to the late 1970s: Woods, 49.</li>
+<li>Consistent strategic vision 1978 to 1990: Arab unity, destruction of Israel, expelling "colonial" powers: Woods, 50.</li>
+<li>Iraq as the only Arab state able to carry the burden: Woods, 53, 57.</li>
+<li>"Patient war" of twelve months, fifty thousand martyrs and injured; Sea of Galilee and the atomic bomb; "stopped, but not given up": Woods, 56.</li>
+<li>Saddam told ministers in 1979 the long war would not come soon; rejected a three-day war: Woods, 58.</li>
+<li>"We have to get rid of the rule of Kuwait," November 1979, long before the oil and debt dispute: Woods, 61.</li>
+<li>Iran war as a means toward the long-term vision; invasion of Iran, fall 1980: Woods, 62.</li>
+<li>$35 billion reserves in 1980; more than $80 billion debt, $230 billion reconstruction, GDP just over $38 billion in 1988; could not demobilize: Woods, 64.</li>
+<li>Camp David as a vacuum; November 1978 Baghdad summit as Saddam's claim to leadership: Woods, 50, 51.</li>
+<li>Saudi Arabia and Kuwait pushed back; "as much a traitor as Sadat": Woods, 51, 52.</li>
+<li>Barzan's 4 September 1989 letter: "the real danger is the United States"; economic war through oil prices and debt: Woods, 65, 66.</li>
+<li>Conspiratorial explanations never shaken; "only revealed new dimensions of the already accepted truth": Woods, 67.</li>
+<li>The Jervis link and the closing question are our reading.</li>
+</ul>
+<h3>Woods, chapter VII: Running Out the Clock for the Other Team</h3>
+<ul><li>"the more time passes, the more it becomes our advantage"; their planning based on the embargo (RCC, 20 September 1990): Woods, 125.</li>
+<li>Kuwait as Iraq's "nineteenth province": Woods, 127, 129.</li>
+<li>Aziz on Democratic Congress; "may consider war to gain a Republican majority": Woods, 158.</li>
+<li>Corpses home at Christmas; "will be skinned alive in the U.S.": Woods, 157.</li>
+<li>Ramadan's 5th-15th November window; "time will be on our side"; Saddam: "shouldn't ignore Christmas and the holidays": Woods, 159.</li>
+<li>Every month without a settlement added UN sanctions; Saddam: "time is working on our side": Woods, 155.</li>
+<li>More than 800 Western hostages as human shields: Woods, 144.</li>
+<li>"to gain some time": Woods, 145.</li>
+<li>Hostage releases negotiated with visiting delegations; "convince 250 people" in the 250-member National Assembly: Woods, 146.</li>
+<li>Ramadan: "I hope that this resolution [UNSC 678] will be the last one": Woods, 156.</li>
+<li>Al-Duri: "unawares or dreaming": Woods, 161.</li>
+<li>Al-Duri: America's "chance is this month": Woods, 162.</li>
+<li>Ramadan's secret channel; "How do you calm a big commotion and also save face?": Woods, 160.</li></ul>
+<h3>Woods, chapter VIII: Puff Up, Dig In, and Hope Washington Blinks</h3>
+<ul><li>"pufferfish" defense; 35 new divisions: Woods, 169.</li>
+<li>"Do not involve yourself": Woods, 170.</li>
+<li>Test range; test bombing 2 December before the defense minister and senior commanders: Woods, 180.</li>
+<li>Animals inside; damage "very low"; al-Faw shelter built for a 250-pound bomb: Woods, 181.</li>
+<li>None of the 148,000-plus USAF general-purpose bombs as small as 250 pounds: Woods, 182 (n. 459).</li>
+<li>23 November Republican Guard sand table; "as if we were going to fight the Iranian Army": Woods, 196.</li>
+<li>Hamdani's prediction of a month of bombing and a Wadi al-Batin sweep; no positive response: Woods, 197.</li>
+<li>29 August intelligence: "will not wait for long before they attack": Woods, 174.</li>
+<li>Air Force rated enemy superiority at more than 1:12: Woods, 199.</li>
+<li>al-Duri, "tear apart like what happened in Vietnam": Woods, 219.</li>
+<li>Aziz, "is going to be long, they would not attack"; Saddam, "we will show them in reality": Woods, 224.</li>
+<li>Counter-resolution: Woods, 225.</li>
+<li>Dispersion principle; bombing not expected "for a month and a half": Woods, 178.</li>
+<li>Buried armor; "in a speedy manner": Woods, 195.</li>
+<li>Saddam most plausibly deterred from WMD use by Coalition threats of retribution: Woods, 214.</li></ul>
+<h3>Woods, chapters I and II: The Winners Wrote Half the History</h3>
+<ul>
+<li>The Coalition perspective is "only half right at best"; half-right perspectives used as a baseline by policymakers and analysts for twelve years: Woods, 22.</li>
+<li>Planners expected 20-25 aircraft losses on 17 January and lost a single F-18: Woods, 14.</li>
+<li>Eagle Troop through an entire brigade in a quarter of an hour without losing a soldier: Woods, 21.</li>
+<li>Coalition stopped at the Euphrates, Republican Guard sanctuary to refit and placed to deal with the southern troubles: Woods, 21.</li>
+<li>Historian on a defeat "more nearly total"; Saddam's 1992 remark that the Americans "did not achieve [their] ends": Woods, 23.</li>
+<li>Saddam to the U.S. ambassador in July 1990 on 10,000 dead (footnote); U.S. debate over risks added to his conviction he could get away with seizing Kuwait: Woods, 12.</li>
+<li>Al-Firdos strike on 13 February with heavy civilian casualties; regime trumpeted losses; effective at influencing U.S. policy; downtown Baghdad largely out of bounds afterward: Woods, 15-16.</li>
+<li>Byman and Waxman and Pape callbacks are by name and idea only; the cause-and-effect reading is ours.</li>
+</ul>
+<h3>Woods, chapter VI: Tight Lips Crash Helicopters</h3>
+<ul><li>Planning limited to a small team around Saddam; al-Khazraji: invasion staged "without my knowledge"; Hamdani commanded the 17th Armored Brigade: Woods, 88.</li>
+<li>20 July briefing, oath to keep Project 17 secret; expected only a border reclamation: Woods, 89.</li>
+<li>"We are going to occupy Kuwait"; 17th Brigade as spearhead; ten days of planning: Woods, 90.</li>
+<li>Navy commander briefed 31 July; invasion less than 36 hours away; confidence "(unlikely), or lack of trust": Woods, 102.</li>
+<li>Pilots "informed at twelve midnight"; air assault at 0350: Woods, 114.</li>
+<li>More than 40 helicopters lost; collisions, power lines, sandy landing areas: Woods, 115.</li>
+<li>"all of Kuwait is sandy": Woods, 116.</li>
+<li>Overwhelming triumph; most divisions fewer than 100 killed; Hammurabi 99 killed: Woods, 123.</li>
+<li>Kuwaiti ground forces "never an issue"; air force chief: "we can bomb the runways": Woods, 100.</li>
+<li>Commando raid option dropped for air-force-only concept: Woods, 101.</li>
+<li>Navy success from luck and an inept Kuwaiti defense: Woods, 108.</li>
+<li>Majid: the air chief did not plan for weather: Woods, 113.</li>
+<li>Weather delayed take-offs more than an hour; Kuwaiti Air Force got airborne; A-4s attacked two Guard divisions: Woods, 111.</li>
+<li>"I stopped 90 percent of their attacks": Woods, 112.</li>
+<li>Majid on arresting the Sabah family: "we relied, wrongly": Woods, 114.</li>
+<li>Emir and most of the royal family began their escape (note 288): Woods, 117.</li>
+</ul>
+<h3>Woods, chapter X: Lessons Learned, Pending Approval</h3>
+<ul>
+<li>Baram: Saddam's tactical learning curve impressive, unable to learn more profound lessons: Woods, 341.</li>
+<li>Republican Guard lessons conference on the invasion in late August 1990; studies continuing almost to 2003, "the regime's last war"; self-critical analysis continuous "even if not always honest": Woods, 342.</li>
+<li>Saddam asks why commanders show no initiative (organization, training, legal requirements); Woods says he would not accept an answer reflecting on his regime: Woods, 348.</li>
+<li>Only lessons that mattered were "those accepted by Saddam himself": Woods, 349.</li>
+<li>Negative points on paper required "permission"; 2001 GMID al-Khafji lessons in two categories, "The Enemy's Weak Points" and "Our Troops Points of Strength": Woods, 350.</li>
+<li>May 1991 air defense report: pilots "were afraid to carry out their missions"; such honesty rare after mid-1991: Woods, 358.</li>
+<li>27 November 1995 seminar using American statistics; Apache 18,700 hours, 274 aircraft, 2,700 hours removed, 16,000 "fight hours": Woods, 362.</li>
+<li>8,000 missions, 16 Hellfires, 128,000 missiles, 72 percent, "would have hit 100,000 targets": Woods, 363.</li>
+<li>"harm your fighter psychologically"; "Correct the study": Woods, 364.</li>
+<li>Candid 250-page Republican Guard monograph for December 1995 conference; senior attendee says Saddam's political truth then overwhelmed remaining honesty: Woods, 367.</li>
+<li>Iraqi anti-helicopter ambush teams and "swarming style" attack on V Corps AH-64s, March 2003: Woods, 374-375.</li>
+<li>The observation that Saddam's math assumed 16,000 hours of combat and every Apache firing its full load is our reading of his calculation on 362-363. The auditor joke and the Jervis framing are ours.</li>
+</ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>How did Saddam's inner circle explain George H.W. Bush's 1992 election loss?</summary><p>Ramadan said Bush failed because he had not removed Saddam; Dr. Elyas said Saddam won the election "on the level of the world"; Badar called Bush's fall a victory for Iraq from two angles; Saddam asked whether the Mother of All Battles was a basic reason Bush was overthrown. Only Tariq Aziz urged caution. <span class="pg">Woods 392-393</span></p></details></li>
+<li><details><summary>What four demands did Iraq send Kuwait in mid-July 1990?</summary><p>$2.4 billion for the Ramalia oil field, $12 billion for depressed oil prices, forgiveness of a $10 billion war debt, and a long-term lease on Bubiyan Island. <span class="pg">77</span></p></details></li>
+<li><details><summary>What casualty ratio did Saddam say would make a great victory, and how did al-Khafji bear on it?</summary><p>Four Iraqi casualties for every American; Woods says the al-Khafji reports gave Saddam reason to believe his troops could achieve that ratio. <span class="pg">44</span></p></details></li>
+<li><details><summary>On 24 February 1991, what did Saddam say when an officer asked to move an armored division to Karbala?</summary><p>He refused, saying he did not want to play with his reserves, and that if the Americans reached Karbala it would become their cemetery. <span class="pg">296</span></p></details></li>
+<li><details><summary>In 1979, what length of war and what level of losses did Saddam say a united Arab effort against Israel would need?</summary><p>A "patient war" of twelve continuous months, planning to lose fifty thousand martyrs and injured. <span class="pg">56</span></p></details></li>
+<li><details><summary>In the 2 November 1990 meeting, why did Tariq Aziz expect the United States to avoid a war around Christmas?</summary><p>He said a president who brought corpses home at Christmas would be skinned alive, and that a war would not end within a month; Ramadan added that if no strike came by 15 November, time would be on Iraq's side. <span class="pg">157, 159</span></p></details></li>
+<li><details><summary>What weapon was Iraq's al-Faw shelter designed to survive, and why does Woods's footnote make that awkward?</summary><p>A direct hit from a 250-pound bomb; of the more than 148,000 general-purpose bombs the U.S. Air Force dropped, none were as small as 250 pounds. <span class="pg">181-182</span></p></details></li>
+<li><details><summary>What does Woods say about the Coalition's commonly held account of Desert Storm?</summary><p>That it is only half right at best, and that policymakers and analysts used that half-right baseline to build policy for the next twelve years. <span class="pg">22</span></p></details></li>
+<li><details><summary>According to Chemical Ali, why did the Sabah ruling family get away during the invasion of Kuwait?</summary><p>The plan assumed the air force would bomb the airports so the family had nowhere to go; Majid admitted they relied on the air force wrongly, and the commando raids on the air bases had been dropped on the air chief's promise. <span class="pg">100-101, 114</span></p></details></li>
+<li><details><summary>How did Saddam "disprove" American claims about the Apache at the November 1995 seminar, and what did he order?</summary><p>He treated 16,000 of the 18,700 Apache hours as combat, divided by 274 aircraft to get 8,000 missions, multiplied by 16 Hellfires for 128,000 missiles, applied the claimed 72 percent success rate to reach 100,000 targets, and asked whether Iraq took 100,000 hits. Then he told the staff that high accuracy figures would harm the fighters' morale and ordered, "Correct the study." <span class="pg">Woods 362-364</span></p></details></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
