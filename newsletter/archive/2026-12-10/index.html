@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.copy-notes{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notes #notes-body h4{margin:14px 0 4px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2026-12-10 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>633 books: <b>6</b> of 10 read</span>
+    <span>Seminar today: <b>Woods &amp; Jervis</b> · Price Friday</span>
+    <span>TTX and paper due <b>Fri 18 Dec</b> · 8 days</span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Denton with Jervis and Woods · about 5 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-10.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-10.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Thursday, December 10, 2026 · Seminar today: Woods and Jervis, Psychology and Cognition · Friday: Price</p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Tonight's reading prep (Price, for Friday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">The 90-Second Version</a></li>
+          <li class="toc-sub">Today's seminar: Woods and Jervis</li>
+          <li><a href="#a1">Five Questions About a Man Who Already Knew the Answers</a></li>
+          <li><a href="#a2">Göring Had an Order for That, Too</a></li>
+          <li><a href="#a3">Counterpoint: Pape Found the Lever, Jervis Explains Why It Took Six Months to Pull</a></li>
+          <li><a href="#a4">Three Questions for People Who Think They Read the Same Book</a></li>
+          <li class="toc-sub">The Coercion Lab and the paper</li>
+          <li><a href="#a5">Explicitly Ambiguous, Implicitly Read</a></li>
+          <li><a href="#a6">The 633 Paper: Two Allies, One Signal, Three Readings</a></li>
+          <li class="toc-sub">The rest of the day</li>
+          <li><a href="#a7">Six Books In, Everybody Is Fighting the Last War</a></li>
+          <li><a href="#a8">Your Thesis Can't Live Between the Lines</a></li>
+          <li><a href="#a9">The Lessons Were in Kyiv. The Lessons-Learned Teams Were Not.</a></li>
+        </ol>
+        <p class="toc-after"><a href="#notes">Seminar notes</a> · <a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">The 90-Second Version · Thursday</span>
+        <h3><a href="#a0">The 90-Second Version</a></h3>
+        <p>Today's seminar pairs Kevin Woods's <i>The Mother of All Battles</i> with your Jervis review notes, and the answer to the day's big question is that Saddam Hussein was so hard to coerce out of Kuwait for a perfectly ordinary reason, made much worse by his regime: like everybody, he fit new information into what he already believed, as Jervis says we all do, and he ran a regime in which nobody could safely tell him he was wrong. The sentence to say at noon is the first of Woods's closing lessons, on page 397: "Do not assume a common understanding of events with your adversary." In the news, experts told a House subcommittee last week that the Army "absolutely failed" to learn Ukraine's counter-drone lessons, which is Jervis's point about how hard it is to change a mind, applied this time to our own institutions. Friday brings Price and the chemical weapons taboo, and the TTX, the course's closing wargame, arrives with the paper in eight days. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Today's Seminar · Woods, <i>The Mother of All Battles</i>, and Jervis, <i>Perception and Misperception</i></p>
+
+      <article id="a1">
+        <span class="kicker">Today's seminar questions, answered · Woods and Jervis</span>
+        <h3><a href="#a1">Five Questions About a Man Who Already Knew the Answers</a></h3>
+        <p>The syllabus asks five questions, and each answer below commits, with chapters named here and pages in Sources.</p>
+        <ol class="qs">
+          <li><b>Why was it so difficult to convince Saddam Hussein to withdraw from Kuwait?</b> Because by the time Washington started warning him, he had already decided what the warnings meant. Tariq Aziz told interviewers that by the end of June 1990 Baghdad had concluded the Kuwait crisis was "a deliberate conspiracy against Iraq," devised by the United States, so every American threat arrived as one more piece of evidence for the plot. Add Saddam's belief, from a February 1990 speech Woods quotes in chapter V, that America had shown "signs of fatigue" ever since it left Lebanon, and his habit of scoring survival as victory, and you have a target who heard the threats and drew the opposite lesson. Pape adds the fair point that Saddam did start bargaining once his army faced being crushed, and we take that up in the Counterpoint. Our answer: Saddam's beliefs were the obstacle, and more pain alone wouldn't have moved them.</li>
+          <li><b>What barriers would Jervis identify to changing Hussein's mind?</b> Three, all from his chapter on cognitive consistency, the tendency to keep our beliefs in line with each other. First, assimilation: people "fit incoming information into pre-existing beliefs," ignore what doesn't fit, and quickly note what does. Second, premature cognitive closure, his name for settling on an explanation too early and then defending it. Third, filtering by the people around the leader, since subordinates decide what to pass upward and tend to hold back the bad news. Woods supplies the Iraqi exhibits: the conspiracy theory, Saddam reading the Coalition's main attack in the west on February 24, 1991, as a trick to pull his forces out of Kuwait, and a regime in which everyone knew the decision rested solely with Saddam, which, Woods says, limited dissent. (Göring would have felt right at home; more on him below.)</li>
+          <li><b>Can "normal" psychology explain Hussein's behavior, or was he especially irrational?</b> Normal psychology explains most of it, and the regime explains the rest. Jervis insists that fitting evidence to your beliefs is how everyone makes sense of a confusing world, not a sickness. Woods, after hundreds of hours of tapes, says the line between Saddam's rational analysis and his self-deception is hard to find, and he borrows a British diplomat's description of Stalin's worldview, "a curious mixture of shrewdness and nonsense." The shrewd half is real: Woods thinks the most plausible reason Saddam never used his chemical weapons is that Coalition threats of retribution deterred him. Our answer: Saddam had an ordinary mind running a regime in which, as Woods says of the Kuwait decision, everyone knew the decision rested solely with Saddam, which kept the arguing to a minimum.</li>
+          <li><b>Could future strategy overcome cognitive barriers to coercive success?</b> Partly, by aiming at the lens instead of pretending it isn't there. Jervis's closing chapter says the actor must try to see the world the way the other sees it, should design his behavior to work with the other's expectations rather than against them, and should expect that changing an adversary's beliefs takes "prolonged and/or dramatic behavior" that may be misread for a long time. Woods's epilogue makes the same case for mapping the adversary's worldview, which is why he pitches the archive for red teaming. The chemical weapons case shows it can work: the threat landed because it aimed at the one thing Saddam valued in his own terms, his regime, and Woods sees no sign he was willing to martyr himself or his regime for Kuwait.</li>
+          <li><b>If Jervis's argument were true, what would it mean for the practice of military coercion?</b> It would mean grading a threat by what the target believes, not by what we sent. Jervis puts it in one sentence in chapter 4: what matters in sending a message is "not how you would understand it, but how others will understand it." For planners that means three habits: aim threats at what the adversary values (Saddam's power, not his army's casualties), expect long delays and odd readings, and remember Woods's line in the epilogue that, short of annihilation, the adversary normally decides when the war has ended. Our answer: coercion becomes an intelligence problem before it is a firepower problem, which is bad news for anyone hoping to solve it with a bigger bomb.</li>
+        </ol>
+        <p>Chapter lessons for Woods are on last night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09-tonight/">The Long Game: Tonight, December 9</a>. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">The Reading · Woods and Jervis · Psychology and Cognition</span>
+        <h3><a href="#a2">Göring Had an Order for That, Too</a></h3>
+        <p>Robert Jervis tells a story in his chapter on cognitive consistency that could have come straight out of Woods's tapes. When Hermann Göring heard that an Allied fighter had been shot down over Aachen, which would prove the Allies had a fighter that could escort bombers deep into Germany, he told the German pilot who had led the fighters in that fight that he knew what was possible, and then gave him "an official order that they weren't there." Fifty years later, when a 1995 Iraqi staff seminar briefed Saddam Hussein on how accurately American weapons had hit their targets in 1991, he told the officers to correct the study. Same move, different dictator. In today's pairing, Jervis supplies the theory of why people hold on to their beliefs, and Woods supplies the one target of American coercion whose private meetings we can actually listen to.</p>
+        <p>Remember that Jervis is not saying leaders are crazy. His point, which you met in 601, is that fitting new facts into what you already believe is normal and usually sensible, and it goes wrong in the unfamiliar, high-stakes world of international politics, where the evidence is murky and the other side is unlike you. Saddam had a story that ran through the whole decade before 1990, in which the United States was backing efforts to destroy Iraq, and Woods shows him filing everything into it, from the oil-price fight to the Coalition's main attack. Woods also talks back to the earlier books. Schelling taught us that a threat works only if it is communicated; Woods shows a threat delivered loud and clear and received as something else. Byman and Waxman said adversaries act on their perception of American resolve, accurate or not; Woods has the perception on tape.</p>
+        <p>Last night's World Around the Book gave our read of the subtext: the book is the Pentagon's own lessons-learned shop warning the American military that the clean win of 1991 bred complacency, and that the fix is studying the enemy's mind as hard as his order of battle (<a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09-tonight/#context">our read, from last night's page</a>). Woods says some of his insights come from Americans looking into a mirror at their own assumptions, and Jervis would nod, since his book says the same about everyone, us included. The line for noon, again, is page 397: "Do not assume a common understanding of events with your adversary." <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Counterpoint · Jervis against Pape · why Saddam stayed in Kuwait</span>
+        <h3><a href="#a3">Counterpoint: Pape Found the Lever, Jervis Explains Why It Took Six Months to Pull</a></h3>
+        <p>Jervis is right and Pape is wrong about today's question, which asks why it was so hard to convince Saddam to leave Kuwait. Pape answers a different question, namely what finally moved him, and even his own timeline shows that the hard part was in Saddam's head.</p>
+        <p>Start with Pape's case at full strength, because it is a good one. In his chapter on Iraq in 1991, Pape says flatly that air power did coerce Iraq into withdrawing from Kuwait, and that it did so by wrecking Iraq's ability to defend against the Coalition's coming ground attack. That is his denial theory, remember: targets quit when they see their military plan for holding the ground is going to fail. He has the diplomatic record to back it. From the invasion in August 1990 until the war began, Iraq's conditions didn't budge and Baghdad took no initiatives of its own to negotiate. Then, in mid-February 1991, a month into the bombing, things moved. On February 12 the Soviet envoy Yevgeny Primakov sat down alone with Saddam and told him the Americans were about to launch a ground offensive that would crush his forces in Kuwait, and Saddam, for the first time, started asking practical questions, including whether his soldiers leaving Kuwait would be "shot in the back." Three days later the Revolutionary Command Council mentioned withdrawal publicly for the first time. By February 21 Moscow announced that Saddam had accepted a plan for full and unconditional withdrawal. In other words, when the pain landed on the army, the dictator started to deal. A reader in the rational-choice camp, which treats leaders as cool calculators of cost and benefit, could fairly say that psychology is a story we tell about the months before the bombs, and coercion is what the bombs did.</p>
+        <p>Pape still loses the round, and his own chapter shows why. Look at what Saddam was bargaining for. Pape himself says Iraq accepted a public commitment to leave but rejected the Coalition's short timetable, because a quick exit meant abandoning the army, which he calls Saddam's only incentive for withdrawing before the ground war. So even under maximum denial pressure, Saddam was trying to get out with his army and his story intact, and Woods shows what that story was. On February 24, as the Coalition's armored left hook swung through the western desert, Saddam rehearsed a speech saying the enemy's attack had "failed completely," and he treated the reports from the west as a Coalition trick to draw his forces out of Kuwait. A week later he was telling his commanders that "America was over when the first bomb was launched on Baghdad." Pape's theory predicts that a target who sees his plan failing will update. Jervis predicts that a target will fit even a failing plan into his existing picture, slowly and late, and Saddam did exactly that.</p>
+        <p>The timing matters for coercion. Coercion means getting the other side to do what you want while it still has the choice; once your tanks throw him out, you have used what Schelling called brute force. Saddam's change of tune came after six months of threats had bounced off, a month of bombing, and a Soviet envoy's private warning, and it came too late and on terms the Coalition wouldn't accept. That is a failure of persuasion with a successful war stapled to the end of it. Jervis explains the gap in his chapter 12: because people underestimate how strongly their beliefs color what they see, they are slower to change their minds than they think, and changing an adversary's beliefs takes "prolonged and/or dramatic behavior" that may be misread for a long time.</p>
+        <p>What we concede: Pape is right about the lever. Pain aimed at the army, the thing Saddam needed to stay in power, finally got him to the table, which fits Woods's view that he defined losing as being removed from power. But knowing where the lever is doesn't tell you why the machine is so stiff. The line for noon is Woods, page 397: "Do not assume a common understanding of events with your adversary." Pape found where to push. Jervis explains why Saddam took six months to notice he was being pushed. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">Questions to ask in seminar · Woods and Jervis</span>
+        <h3><a href="#a4">Three Questions for People Who Think They Read the Same Book</a></h3>
+        <ol class="qs">
+          <li><b>Was the air campaign the "dramatic behavior" Jervis prescribes, and if so, why didn't it change Saddam's mind?</b> Jervis says changing an adversary's beliefs takes "prolonged and/or dramatic behavior that for a long time may be misperceived" (Jervis, chapter 12, page 410).
+            <ul>
+              <li><b>One answer (BLUF):</b> It did change his mind, just slowly. <b>Why:</b> after a month of bombing, Saddam asked Primakov whether retreating troops would be "shot in the back" and then accepted unconditional withdrawal (Pape, chapter 7, page 216).</li>
+              <li><b>The other answer (BLUF):</b> It changed his tactics, never his picture of America. <b>Why:</b> right after the war he told his generals "America was over when the first bomb was launched on Baghdad" (Woods, chapter XI, page 387).</li>
+            </ul>
+            <p>Our take: the second answer wins. The bombing changed what Saddam would trade, and it left his story about America untouched, which is why Woods says those lessons shaped his thinking right up to 2003.</p>
+          </li>
+          <li><b>If Saddam could be deterred from using chemical weapons, was Kuwait really a psychology problem?</b> Woods says "the most plausible explanation remains that Saddam was deterred" by threats of retribution (Woods, chapter VIII, page 214).
+            <ul>
+              <li><b>One answer (BLUF):</b> No, it was a bargaining problem; he responded to threats when the stakes were clear. <b>Why:</b> Woods sees no sign Saddam would martyr himself or his regime for his Kuwait policy, which is cost-benefit thinking (page 214).</li>
+              <li><b>The other answer (BLUF):</b> Yes, and the chemical case proves it, because the threat that worked was the one that fit his beliefs. <b>Why:</b> he defined losing as being removed from power, so a threat to the regime spoke his language and a threat to his army's position in Kuwait didn't (Woods, epilogue, page 397).</li>
+            </ul>
+            <p>Our take: the second answer wins. Jervis says a message succeeds in proportion to how well it fits what the other side already believes (page 410), and the chemical deterrent is that rule working.</p>
+          </li>
+          <li><b>Woods warns against using Saddam as a template for other regimes. Should we listen to him, with Korea in mind?</b> He says using Saddam's regime "as a template to understand other totalitarian regimes would be of limited value" (Woods, epilogue, page 396).
+            <ul>
+              <li><b>One answer (BLUF):</b> Yes; the specifics are Saddam's alone. <b>Why:</b> Woods calls them "unique to Saddam" and says the template could even cloud understanding of a different regime (page 396).</li>
+              <li><b>The other answer (BLUF):</b> No; the lessons travel even if the man doesn't. <b>Why:</b> a few lines later, in the same paragraph, Woods says some insights do apply to confronting contemporary totalitarian states, and lists four, starting with common understanding (pages 396 and 397).</li>
+            </ul>
+            <p>Our take: the second answer wins, as long as you carry the questions to Pyongyang and leave Saddam's answers in Baghdad. That is the subtext of the whole book: study the other side's mind, and check your own in the mirror.</p>
+          </li>
+        </ol>
+        <p><span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Coercion Lab and the Paper</p>
+
+      <article id="a5">
+        <span class="kicker">The Coercion Lab · Jervis and Woods · Russia and NATO · our analysis</span>
+        <h3><a href="#a5">Explicitly Ambiguous, Implicitly Read</a></h3>
+        <p>We think NATO's deliberate vagueness about what would trigger its mutual defense clause is working against it, and Jervis tells us why. The setup: Katie Livingstone reports in <i>Defense News</i> that retired Rear Adm. Mark Montgomery told a House subcommittee on December 2 that Russian drones are hitting NATO countries two to four times a month, testing the alliance's limits. Volodymyr Zelenskyy listed the countries Russian drones have entered, from Romania and Poland to Norway and Belgium, and said "There are no red lines anymore." Meanwhile NATO's Secretary General, Mark Rutte, has said the alliance is "explicitly ambiguous" about what would trigger Article 5, the clause that treats an armed attack on one member as an attack on all, "because we don't want to make the Russians more knowledgeable" about its limits.</p>
+        <p>Run the course's checklist of capability, credibility, and communication. The deterrer is NATO, the target is Russia, and the demand is don't attack. Capability is real, and as we said on December 3, a wargame reported in <i>Defense News</i> had Estonia holding off a Russian attack at heavy cost. Communication is the problem. Rutte's ambiguity is a classic Schelling move, the threat that leaves something to chance, meaning a threat whose very vagueness is supposed to make the other side nervous, and it works when the target fills the blank with fear. Jervis says the target fills it with whatever it already believes. Ambiguous evidence gets fit into the existing picture, and the success of an effort to plant an image in the other side's mind depends on how well that image matches what the other side already thinks. If the Kremlin's picture is of an alliance too slow and divided to answer drones, and Montgomery told Congress he doesn't think NATO is agile enough to deal with Russia's new-generation warfare, then every unanswered incursion confirms the picture, and the ambiguity reads as hesitation. Woods would add his first lesson: don't assume Moscow understands these events the way Brussels does.</p>
+        <p>Jervis's prescription is to design behavior that works with the adversary's expectations, or, when you need to change them, to accept that it takes prolonged or dramatic action. NATO has done neither: the incursions keep coming and the answer stays deliberately blurry.</p>
+        <p>Our prediction: Russian drone incursions into NATO airspace continue through spring 2027, no member invokes Article 5 over them, and no Russian ground force enters Estonia, which keeps our December 3 call. What would prove us wrong: the incursions taper off while NATO stays vague, which would mean Moscow reads the ambiguity as Rutte intends, as danger rather than dithering. (Montgomery says Washington hasn't even let lessons-learned teams into Ukraine. Montgomery says Russia is learning from the war faster than we are.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a6">
+        <span class="kicker">The 633 Paper · brainstorming only · Jervis and Woods</span>
+        <h3><a href="#a6">The 633 Paper: Two Allies, One Signal, Three Readings</a></h3>
+        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given that the 2026 National Defense Strategy makes South Korea the primary deterrer, and then what the United States should do about it. Yesterday we asked whether Pyongyang keeps its own box score. Jervis widens the question: everyone in the crisis keeps one, including us. All of this is brainstorming, not an outline.</p>
+        <ol class="qs">
+          <li><b>Three readers, one signal.</b> Jervis says actors rarely realize that what matters is how the other side understands a message. The NDS says South Korea can take primary responsibility "with critical but more limited U.S. support," as part of "updating U.S. force posture on the Korean Peninsula." Ask how Seoul, Washington, and Pyongyang might each read the same posture change (three capitals, one memo, and anyone who has staffed a memo knows how that goes), and whether a pathway built on a gap between the two allies' readings beats one built on Kim's misreading alone.</li>
+          <li><b>Fighting the last war.</b> Jervis writes that "as generals are prepared to fight the last war, diplomats are prepared to avoid it." Ask whether allied plans are tuned for a 1950-style invasion while the most likely challenge looks different, and what evidence on current North Korean behavior you'd need to show it. Montgomery told Congress that South Korean intelligence sees North Korean forces adapting their strike tactics from what they saw in Ukraine, which is one lead to chase.</li>
+          <li><b>The prescription side.</b> Jervis's advice is to design behavior that works with the adversary's expectations. Ask what American steps would look like if they were judged by how Pyongyang reads them rather than how Washington means them. That is a harder test than it sounds, since Washington usually grades its own homework.</li>
+        </ol>
+        <p>The strongest objection: misperception pathways are hard to prove before the fact, and Jervis himself admits that the reading that best fits the evidence may be wrong. A grader may ask how you'd know this pathway is the most likely one rather than just the most interesting one. (Graders, like dictators, read through their own lens; give yours the evidence up front.)</p>
+        <p>Questions for you to settle: Is the deterrers' misreading of each other a pathway of its own, or a step inside Kim's? Which earlier author gives you the mechanism by which a small misreading grows into major regional war, Schelling's risk that leaves something to chance or Byman and Waxman's escalation ladder? And what Korea-specific evidence can you cite for how Kim actually reads American moves? <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Rest of the Day</p>
+
+      <article id="a7">
+        <span class="kicker">The Readings So Far · 633, day six</span>
+        <h3><a href="#a7">Six Books In, Everybody Is Fighting the Last War</a></h3>
+        <p>Jervis has a line in his chapter on how decision makers learn from history that ties the whole shelf together: what was believed to have caused the last war will be considered likely to cause the next one, and "as generals are prepared to fight the last war, diplomats are prepared to avoid it." Saddam learned from Lebanon that America tires, and from 1991 that he could outlast it. The Americans learned too. Remember Henriksen's book on Kosovo from 628: key leaders expected two to four days of bombing to move Milosevic in 1999, because they believed the bombing called Deliberate Force had moved him in Bosnia in 1995. Both sides walked into the next war carrying the last one.</p>
+        <p>Jervis's line also gives the 633 books a running order. Brodie asked what deters, Schelling how to make a threat believable, Pape what makes the other side quit, Byman and Waxman what the other side does back, and Jervis and Woods whether the other side even sees what we think we're showing it. Friday, Price asks a stranger question, why some weapons stay on the shelf even when using them would pay, and Woods's chemical weapons page will be waiting for him. (Saddam had 13,000 artillery shells filled with mustard agent, Woods says, and not one of them was fired. Somebody's lens was working.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a8">
+        <span class="kicker">Technical Writing · Week 7, Day 4 · the thesis and the argument</span>
+        <h3><a href="#a8">Your Thesis Can't Live Between the Lines</a></h3>
+        <p>Your main point has to appear on the page in words, because the reader can't see the version in your head. Irina Ruppo, who has run the Academic Writing Centre at the University of Galway for over a decade, makes the case in <i>A Guide to Academic Writing</i> with one of her own old master's papers. The student, Ruppo herself, meant to argue that Maria Edgeworth doesn't define Irish national identity clearly because she thinks it doesn't matter. That sentence never made it into the paper. Her lecturer, reading what was actually there, took the main point for a vague supporting point and a supporting point for the main one, and graded accordingly. Ruppo's verdict is that we cannot expect our readers to read between the lines, and that if something is important, it should be emphasized. She tells a second story, of a student who wrote a draft, sprinkled in the course's key terms without understanding them, let a grammar program rewrite the rest, and then couldn't say what the paper argued when a tutor asked for the thesis.</p>
+        <p>Ruppo's lecturer was doing exactly what Jervis describes. Your grader reads your paper through their own expectations, and anything you leave implied gets filled in with theirs. Before: "Cognitive factors played a significant role in the failure of coercion against Iraq in 1990 and 1991." True, safe, and unarguable, which is the problem. After: "The Coalition failed to coerce Saddam out of Kuwait because he had decided by June 1990 that the crisis was an American conspiracy, so every threat confirmed the plot; the bombing moved him only when it threatened the army that kept him in power, and even then too late." That one can be wrong, which is how you know it's a thesis.</p>
+        <p>The pro tip is Ruppo's three questions, which she puts to her own old paper, plus an old editor's trick. Ask what the most important point is, why it is important, and what the supporting points are, and write each answer down in a sentence. If the first answer isn't in your introduction word for word, put it there. Then read only the first sentence of every paragraph aloud; if those sentences don't add up to your argument, a grader skimming at midnight won't find it either. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a9">
+        <span class="kicker">Defense × Jervis · via <i>Defense News</i>, December 9</span>
+        <h3><a href="#a9">The Lessons Were in Kyiv. The Lessons-Learned Teams Were Not.</a></h3>
+        <p>The Army has failed to learn the counter-drone lessons of the war in Ukraine, a panel of experts told a House Foreign Affairs subcommittee on December 2, and they meant it bluntly. Katie Livingstone reports in <i>Defense News</i> that Mark Montgomery, a retired rear admiral now at the Foundation for Defense of Democracies, said "I have no idea how the U.S. Army could miss this obvious example," pointing out that American forces had no way to shoot down Iranian-designed Shahed drones when they hit American facilities in Bahrain, Qatar, Kuwait, and eastern Saudi Arabia. "We absolutely failed as a military," he said. He described a Ukrainian pilot who shot down nine drones that cost a couple hundred thousand dollars apiece, at a cost Montgomery put at about 1,200 euros each, using only 20-millimeter guns. And he said Russia, China, and North Korea are extracting the war's lessons faster than the United States is.</p>
+        <p>Jervis would not be surprised, and that is the uncomfortable part. His chapter on cognitive consistency says people "ignore information that does not fit" and quickly accept what does, and his chapter on history says generals prepare to fight the last war. An army built around expensive interceptors for expensive threats had a picture of air defense, and cheap drones didn't fit it. Montgomery's detail that neither the Biden nor the Trump administration let American lessons-learned teams into Ukraine, as Livingstone reports in a companion piece, is the institutional version of Jervis's point: you can't fit discrepant information into anything if you never collect it.</p>
+        <p>Remember that Woods's book exists because a lessons-learned shop wanted the military to study the enemy's mind, and to check its own in the mirror. Woods also reminds us that adaptation happens even in bad systems; Iraq's air defenses boiled their 1991 lessons down to "survival not employment," and adapted around it. The witnesses say Russia and North Korea are doing the learning now.</p>
+        <p>Our take: the Army has had plenty of evidence. Ukraine has been running the experiment for nearly five years, and the evidence has been arriving in Gulf bases by air. The fix Jervis would prescribe is the boring one, people on the ground whose job is to find what doesn't fit and carry it home. (Göring, you'll recall, solved a similar problem by order. We'd recommend the other method.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="block notes" id="notes" aria-label="Seminar notes">
+        <h3>Seminar notes: Woods, <i>The Mother of All Battles</i>, and Jervis · Thursday, December 10</h3>
+        <button type="button" class="copy-notes" data-target="notes-body">Copy notes for OneNote</button>
+        <div id="notes-body">
+          <h4>Woods and Jervis · seminar Dec 10 · Psychology and Cognition</h4>
+          <h4>Need to know</h4>
+          <ul>
+            <li>Thesis (Woods): Saddam read every warning through a prior worldview (U.S. conspiracy, U.S. "fatigue"), so coercion failed; he left 1991 thinking he won (70, 76, 397).</li>
+            <li>Assimilation (Jervis): we fit new info into existing beliefs; normal, not crazy (117, 143).</li>
+            <li>Premature cognitive closure: settling too early, then defending it (187).</li>
+            <li>Victory in the eye of the beholder: losing = removal from power (397).</li>
+          </ul>
+          <h4>Need to say</h4>
+          <ul>
+            <li>"Do not assume a common understanding of events with your adversary." (Woods 397)</li>
+            <li>Backup: what matters is "not how you would understand it, but how others will understand it." (Jervis 187)</li>
+          </ul>
+          <h4>Rebuttals</h4>
+          <ul>
+            <li>If someone says "Pape shows the bombing worked" → it moved his terms late, to save the army; persuasion failed for six months (Pape 215–218; Woods 295).</li>
+            <li>If someone says "Saddam was just irrational" → Woods: rational analysis vs self-deception hard to tell apart (387); he was deterred on CW (214).</li>
+            <li>If someone says "Saddam is a template for Kim" → Woods: limited value as a template; carry the questions, not the answers (396–397).</li>
+          </ul>
+          <h4>For seminar</h4>
+          <ul>
+            <li>Ask: Was the air campaign Jervis's "prolonged and/or dramatic behavior"? (Jervis 410; Woods 387)</li>
+            <li>Ask: Does CW deterrence prove Kuwait was bargaining, not psychology? (Woods 214, 397)</li>
+            <li>Subtext: lessons-learned shop warning the U.S. military about its own complacency; Americans "looking into a mirror" (396). <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09-tonight/#context">World Around the Book</a></li>
+            <li>Link: Henriksen, 1999: two to four days to move Milosevic, because of Bosnia 1995; Jervis: generals fight the last war (267).</li>
+          </ul>
+          <h4>Paper (Korea): brainstorm</h4>
+          <ul>
+            <li>How might Seoul, Washington, and Pyongyang each read "updating U.S. force posture"? (NDS 20; Jervis 187)</li>
+          </ul>
+          <h4>My notes</h4>
+          <ul>
+            <li>&nbsp;</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. Woods: Kevin M. Woods, <i>The Mother of All Battles</i> (our text: Institute for Defense Analyses, Iraqi Perspectives Project, <i>Um Al-Ma'arik</i>, revised May 2008), printed pages. Jervis: Robert Jervis, <i>Perception and Misperception in International Politics</i> (Princeton University Press), printed pages. Pape: Robert A. Pape, <i>Bombing to Win</i> (Cornell University Press, 1996), printed pages. Henriksen: Dag Henriksen, <i>NATO's Gamble</i>, ebook pages. Ruppo: Irina Ruppo, <i>A Guide to Academic Writing</i>, printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>"America was over when the first bomb was launched on Baghdad," March 3, 1991 meeting: Woods, 387. Disclosure: ours.</li>
+          <li>Assimilation, "perceive what they expect to be there," not irrational distortion; "We ignore information that does not fit, twist it so that it confirms, or at least does not contradict, our beliefs, and deny its validity": Jervis, 143. Göring, "I herewith give you an official order that they weren't there": 144.</li>
+          <li>"Correct the study": Woods, 364. "A deliberate conspiracy against Iraq" (Aziz): 70. Lebanon, "displayed some signs of fatigue": 76.</li>
+          <li>Slower to change minds; "prolonged and/or dramatic behavior"; success in proportion to fit with existing beliefs: Jervis, 410. See the world the way the other sees it: 409.</li>
+          <li>Victory in the eye of the beholder; losing as removal from power; "Do not assume a common understanding of events with your adversary": Woods, 397. Western attack treated as a trick: 295. Chemical weapons deterrence: 214.</li>
+          <li>Primakov and "shot in the back": Pape, 216 (Denton's objection).</li>
+          <li>Red teaming; Defense Science Board, red teams "can temper the complacency that often follows success": Woods, 7. "Americans looking into a mirror": 396. Our read: this newsletter, December 9 evening edition.</li>
+        </ul>
+
+        <h3>The 90-Second Version</h3>
+        <ul>
+          <li>Woods's closing lesson: Woods, 397. Jervis on fitting information to beliefs: Jervis, 143. Decision rested solely with Saddam: Woods, 80. Army "absolutely failed": <i>Defense News</i>, December 9 (see the news item). Price on December 11, TTX and paper on December 18: syllabus, 5.</li>
+        </ul>
+
+        <h3>Five Questions About a Man Who Already Knew the Answers</h3>
+        <ul>
+          <li>Syllabus questions: syllabus, 10.</li>
+          <li>Q1: Aziz, "a deliberate conspiracy against Iraq," end of June 1990: Woods, 70. "Signs of fatigue," Lebanon, February 1990 speech: 76. Losing as removal from power: 397. Iraq bargained once the army faced the ground war: Pape, 215–218.</li>
+          <li>Q2: Assimilation, "fit incoming information into pre-existing beliefs"; ignoring what doesn't fit; confirming evidence quickly noted: Jervis, 143. Subordinates withholding discrepant information: 143 n. 69. Premature cognitive closure: 187. Western attack read as a trick, February 24, 1991: Woods, 295. Decision rested solely with Saddam, limiting dissent: 80.</li>
+          <li>Q3: Assimilation necessary, not irrational distortion: Jervis, 117, 143. Rational analysis and self-deception hard to discern after hundreds of hours: Woods, 387. "A curious mixture of shrewdness and nonsense": 395. Chemical weapons deterrence: 214. Decision rested solely with Saddam: 80.</li>
+          <li>Q4: See the world the way the other sees it: Jervis, 409. Work with the other's expectations; "prolonged and/or dramatic behavior": 410. Mapping an alternative worldview: Woods, 396. Red teaming: Woods, 6–7. No indication he would martyr himself or his regime: 214.</li>
+          <li>Q5: "Not how you would understand it, but how others will understand it": Jervis, 187. Adversary normally decides when the war has ended: Woods, 396.</li>
+        </ul>
+
+        <h3>Göring Had an Order for That, Too</h3>
+        <ul>
+          <li>Göring and the fighter over Aachen, "an official order that they weren't there": Jervis, 144. "Correct the study," 1995: Woods, 364.</li>
+          <li>Normal cognitive shortcuts that go wrong in unfamiliar, high-stakes international politics: syllabus, 10; Jervis, 143. Convinced the United States was backing efforts to destroy Iraq in the decade before 1990: Woods, 397. Oil conspiracy: 79. Western attack read as a trick: 295. Perceptions of U.S. resolve, accurate or not: Byman and Waxman, <i>The Dynamics of Coercion</i>, 143. Schelling on communication: by name and idea.</li>
+          <li>Our read: this newsletter, evening edition, December 9 (World Around the Book). "Americans looking into a mirror": Woods, 396. "Do not assume a common understanding…": 397.</li>
+        </ul>
+
+        <h3>Counterpoint: Pape Found the Lever, Jervis Explains Why It Took Six Months to Pull</h3>
+        <ul>
+          <li>Air power coerced withdrawal by undermining Iraq's defense against the ground threat: Pape, 211. No initiatives until the war; RCC first mentions withdrawal, February 15, 1991: 215. Primakov, February 12; "shot in the back"; February 21 acceptance of full and unconditional withdrawal: 216. Rejected the short timetable; army as Saddam's only incentive: 218.</li>
+          <li>Speech rehearsal, attack "failed completely"; western attack treated as a trick: Woods, 294–295. "America was over when the first bomb was launched on Baghdad" (March 3, 1991 meeting): 387.</li>
+          <li>Slower to change minds than they think; "prolonged and/or dramatic behavior": Jervis, 410. Brute force versus coercion: Schelling, by name and idea. Losing as removal from power; "Do not assume a common understanding…": Woods, 397. Verdict and concession are ours.</li>
+        </ul>
+
+        <h3>Three Questions for People Who Think They Read the Same Book</h3>
+        <ul>
+          <li>Q1: "Prolonged and/or dramatic behavior that for a long time may be misperceived": Jervis, 410. "Shot in the back": Pape, 216. "America was over…": Woods, 387; lessons shaped his assessments before 2003: 387.</li>
+          <li>Q2: "The most plausible explanation remains that Saddam was deterred"; no indication he would martyr himself or his regime: Woods, 214. Losing as removal from power: 397. Success in proportion to compatibility with existing beliefs: Jervis, 410.</li>
+          <li>Q3: "As a template to understand other totalitarian regimes would be of limited value"; "unique to Saddam"; could cloud understanding: Woods, 396. Insights applicable to contemporary totalitarian states; four insights: 396–397.</li>
+        </ul>
+
+        <h3>Explicitly Ambiguous, Implicitly Read</h3>
+        <ul>
+          <li>Katie Livingstone, "Russia escalates global tensions by deepening ties with American adversaries, Zelenskyy says," <a href="https://www.defensenews.com/global/europe/2026/12/09/russia-escalates-global-tensions-by-deepening-ties-with-american-adversaries-zelenskyy-says/"><i>Defense News</i>, December 9, 2026</a>: Montgomery testimony, December 2; drones hitting NATO countries two to four times a month; "There are no red lines anymore" and the list of countries (Zelenskyy); Rutte, "explicitly ambiguous," "because we don't want to make the Russians more knowledgeable"; Article 5 definition; Montgomery doubts NATO is agile enough for new-generation warfare; no U.S. lessons-learned teams allowed into Ukraine.</li>
+          <li>Estonia wargame: this newsletter, December 3 (<i>Defense News</i>, December 3, 2026). Threat that leaves something to chance: Schelling, by name and idea. Fitting ambiguous information to existing images; success in proportion to compatibility; work with the other's expectations; prolonged or dramatic behavior: Jervis, 143, 410. Common understanding: Woods, 397. Prediction ours; case logged in the running-cases file.</li>
+        </ul>
+
+        <h3>The 633 Paper: Two Allies, One Signal, Three Readings</h3>
+        <ul>
+          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). "Critical but more limited U.S. support"; "updating U.S. force posture on the Korean Peninsula": NDS, 20.</li>
+          <li>How others will understand a message: Jervis, 187. "As generals are prepared to fight the last war…": 267. Work with the other's expectations: 410. Best-fitting interpretation may be wrong: 409. South Korean intelligence on North Korean strike tactics adapted from Ukraine (Montgomery): <i>Defense News</i>, December 9 (Lab sources).</li>
+        </ul>
+
+        <h3>Six Books In, Everybody Is Fighting the Last War</h3>
+        <ul>
+          <li>Last war believed to cause the next; "as generals are prepared to fight the last war, diplomats are prepared to avoid it": Jervis, 267. Lebanon and fatigue: Woods, 76. Lessons of 1991: 387.</li>
+          <li>Two to four days to move Milosevic, because of Deliberate Force in Bosnia, 1995: Henriksen, ebook 13 (as carried on The Shelf).</li>
+          <li>13,000 artillery shells filled with mustard agent; never used: Woods, 214.</li>
+        </ul>
+
+        <h3>Your Thesis Can't Live Between the Lines</h3>
+        <ul>
+          <li>Ruppo manages the Academic Writing Centre at the University of Galway: Ruppo, 1. Edgeworth paper; main point never stated; lecturer swaps main and supporting points: 66–68. Readers can't "read between the lines"; "If something is important, it should be emphasised": 69. Keywords and grammar software; no thesis to explain: 64–65. The three questions: 67.</li>
+          <li>Saddam's conspiracy belief, June 1990: Woods, 70. Army as the incentive: Pape, 218. First sentences read aloud: an old editor's trick.</li>
+        </ul>
+
+        <h3>The Lessons Were in Kyiv. The Lessons-Learned Teams Were Not.</h3>
+        <ul>
+          <li>Katie Livingstone, "US Army 'absolutely failed' to learn Ukraine's counter-drone lessons, experts tell Congress," <a href="https://www.defensenews.com/global/europe/2026/12/09/us-army-absolutely-failed-to-learn-ukraines-counter-drone-lessons-experts-tell-congress/"><i>Defense News</i>, December 9, 2026</a>: December 2 hearing; Montgomery's quotes; Shahed drones and the Gulf bases; nine Geran drones worth a couple hundred thousand dollars each, downed "for about €1,200 each" with 20-millimeter guns; adversaries learning faster.</li>
+          <li>No U.S. lessons-learned teams in Ukraine under either administration: <i>Defense News</i>, December 9 (companion piece, Lab sources).</li>
+          <li>"We ignore information that does not fit": Jervis, 143. Generals and the last war: 267. Lessons-learned sponsor and mirror: this newsletter, December 9 evening; Woods, 396. "Survival not employment": Woods, 366.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · from Ruppo, <i>A Guide to Academic Writing</i></h3>
+        <p class="fine">The rule: state your main point in words; readers can't "read between the lines" (p. 69).</p>
+        <p class="protip">Turn this into a thesis someone could disagree with: "Psychological factors were important in the Gulf War."</p>
+        <div class="mine">
+          <label for="mine-practice">Your version:</label>
+          <textarea id="mine-practice" placeholder="Saddam stayed in Kuwait because…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>One possible answer</summary><p>"Coalition threats failed to move Saddam before the war because he read them as proof of an American conspiracy he had accepted by June 1990 (Woods, 70); only the threat to his army, the base of his power, got him bargaining, and too late (Pape, 216–218)."</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>Experts say the Army "absolutely failed" to learn Ukraine's counter-drone lessons. Link it to Jervis and to Woods.</summary><p>Jervis: "We ignore information that does not fit" (143); generals prepare to fight the last war (267). Woods: the book exists to study the enemy's mind and check our own in the mirror (396); Iraq's air defenders adapted anyway, "survival not employment" (366).</p></details></li>
+          <li><details><summary>NATO stays "explicitly ambiguous" about Article 5 while Russian drones probe. Link it to Jervis and to Schelling.</summary><p>Jervis: an image takes hold in proportion to how well it fits what the other side already believes (410). Schelling: ambiguity is the threat that leaves something to chance, which works only if the target fills the blank with fear (by name and idea).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Seminar recall: Woods and Jervis</h3>
+        <ul class="recall">
+          <li><details><summary>What did Saddam ask Primakov on February 12, 1991, and why does it matter?</summary><p>Whether soldiers leaving Kuwait would be "shot in the back": his first substantive move toward withdrawal, under the threat to his army. <span class="pg">Pape 216</span></p></details></li>
+          <li><details><summary>How did Saddam read the Coalition's western attack on February 24, 1991?</summary><p>As a trick to draw his forces out of Kuwait. <span class="pg">295</span></p></details></li>
+          <li><details><summary>Why does Woods think Saddam never used chemical weapons?</summary><p>Most plausibly, Coalition threats of "significant" retribution deterred him; no sign he would martyr himself or his regime. <span class="pg">214</span></p></details></li>
+          <li><details><summary>Jervis: what does it take to change an adversary's image of you?</summary><p>"Prolonged and/or dramatic behavior that for a long time may be misperceived." <span class="pg">410</span></p></details></li>
+          <li><details><summary>Jervis: in sending a message, what matters?</summary><p>"Not how you would understand it, but how others will understand it." <span class="pg">187</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf</h3>
+        <ul class="recall">
+          <li><details><summary>Woods: what is the first of his closing insights, and how did Saddam define losing?</summary><p>"Do not assume a common understanding of events with your adversary"; losing meant being removed from power, so by his framework he did not lose 1991 (397).</p></details></li>
+          <li><details><summary>Jervis: what do people do with information that doesn't fit their beliefs?</summary><p>"We ignore information that does not fit, twist it so that it confirms, or at least does not contradict, our beliefs" (143).</p></details></li>
+          <li><details><summary>Byman and Waxman: what can the United States determine in a coercive contest, and what can't it?</summary><p>"Only the level of pain it inflicts, not the adversary's willingness to accept that pain" (237).</p></details></li>
+          <li><details><summary>Pape: what is his closing verdict on coercion's price?</summary><p>"No easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory" (331).</p></details></li>
+          <li><details><summary>Schelling: what is "face," in his definition?</summary><p>"Merely the interdependence of a country's commitments," its reputation for action (124).</p></details></li>
+          <li><details><summary>Brodie: what does he say about deterrence and superiority?</summary><p>"Deterrence per se does not depend on superiority" (274).</p></details></li>
+          <li><details><summary>Gaddis: what did Eisenhower admit about massive retaliation in 1955?</summary><p>It "offers, of itself, no defense" against the enemy's "political and military nibbling" (176).</p></details></li>
+          <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
+          <li><details><summary>Zhang: where did Chinese Communist airpower concepts come from?</summary><p>Mao's plan for the invasion of Taiwan in 1949 (6).</p></details></li>
+          <li><details><summary>McDougall: what killed the missile gap?</summary><p>Reconnaissance satellites in 1961, which cut the CIA's count of Soviet missiles to at most fourteen (327–330).</p></details></li>
+          <li><details><summary>Schlight: what share of Air Force sorties in South Vietnam hit enemy troops engaged with allied forces, through October 1966?</summary><p>About 3 percent (216).</p></details></li>
+          <li><details><summary>Clodfelter: why did Rolling Thunder's industrial targets matter so little?</summary><p>A glut of imports and the Communists' limited needs made most of the North's industry superfluous (ebook 157).</p></details></li>
+          <li><details><summary>Randolph: how does he score the Easter Offensive for Hanoi?</summary><p>"A strategic success, despite its ambiguous, or even failed, military outcome" (339).</p></details></li>
+          <li><details><summary>Nguyen: what did Zhou Enlai advise Le Duc Tho in January 1973?</summary><p>"The most important [thing] is to let the Americans leave"; the situation would change in six months or a year (ebook 412).</p></details></li>
+          <li><details><summary>Haun: where was air power decisive in 1972, and why did Quang Tri fall?</summary><p>An Loc and Kontum; Quang Tri fell to bad weather and a lack of air superiority (167).</p></details></li>
+          <li><details><summary>Kitfield: why did the Air Force build Red Flag?</summary><p>Vietnam data showed a pilot needed about ten combat missions to have a reasonable chance of survival; from 1975 Red Flag gave them those missions in training (166).</p></details></li>
+          <li><details><summary>Olsen: what share of the air effort went against Warden's inner ring?</summary><p>2 percent; 740 of 43,123 strikes hit the "central nervous system" (167, 295).</p></details></li>
+          <li><details><summary>Fravel: who started eight of China's nine strategies since 1949?</summary><p>Senior military officers, subject only to the chairman's approval (ebook 429).</p></details></li>
+          <li><details><summary>Lambeth: what does he think most likely moved Milosevic in June 1999?</summary><p>The prospect of a NATO ground intervention; a "rational calculation that he had nothing to gain by holding out any longer" (192–193).</p></details></li>
+          <li><details><summary>Henriksen: what did key leaders expect from the bombing, and why?</summary><p>Two to four days would move Milosevic, because they believed Deliberate Force had done so in Bosnia in 1995 (ebook 13).</p></details></li>
+          <li><details><summary>Fuller: what does he call the drone's overlooked defining characteristic?</summary><p>Its endurance, which kept al-Qaeda's core in constant concealment (ebook 303, 308).</p></details></li>
+          <li><details><summary>Wasser: what was the defeat-ISIS strategy built to avoid?</summary><p>Turning the conflict into "a potentially endless commitment" for the United States, through a limited-liability, limited-risk, partner-led approach (298).</p></details></li>
+          <li><details><summary>Sekirin: what does he say drones are, and soldiers should not be?</summary><p>"Drones are discardable, soldiers should not be" (193).</p></details></li>
+          <li><details><summary>Wuthnow and Saunders: what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by persuading third parties to close bases and airspace (e296).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>Ruppo's three questions for any draft: what are they?</summary><p>What is the most important point? Why is it important? What are the supporting points? (67)</p></details></li>
+          <li><details><summary>Find the hidden pointer: "But it can be explained by the difference between denial and punishment."</summary><p>"It" points to nothing named. Say what "it" is: "Saddam's late shift to bargaining can be explained by…" (Ruppo, 69–70).</p></details></li>
+          <li><details><summary>Review (yesterday, handholds): give "premature cognitive closure" a handhold in one clause.</summary><p>"…premature cognitive closure, Jervis's name for settling on an explanation too early and then defending it (187)."</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Why was it so hard to convince Saddam to leave Kuwait?", with one page from each side (Jervis, 143 or 410; Pape, 216 or 218).</label>
+          <textarea id="mine-crane" placeholder="Saddam stayed because…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 633</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>3 Dec</td><td>Brodie, <i>Strategy in the Missile Age</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>4 Dec</td><td>Schelling, <i>Arms and Influence</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>7 Dec</td><td>Pape, <i>Bombing to Win</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>8 Dec</td><td>Byman &amp; Waxman, <i>The Dynamics of Coercion</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>10 Dec</td><td>Woods, <i>The Mother of All Battles</i> (and Jervis)</td><td><span class="pill now">SEMINAR</span></td></tr>
+            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td><span class="pill now">NEXT</span></td></tr>
+            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td></td></tr>
+            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td></td></tr>
+            <tr><td>17 Dec</td><td>Cunningham, <i>Under the Nuclear Shadow</i></td><td></td></tr>
+            <tr><td>18 Dec</td><td>TTX, 0830–1430</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">SAASS 628 is complete: all eighteen seminars, Gaddis through Wuthnow and Saunders, <span class="pill done">READ</span>. Dates from the 633 syllabus course calendar.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>Next seminar: Price (Dec 11)</span><b>1</b></div>
+        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>8</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+</script>
+
+</body>
+</html>
