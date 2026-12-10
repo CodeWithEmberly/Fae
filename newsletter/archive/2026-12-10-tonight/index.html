@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-10 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Thursday, December 10, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Price, for Friday</h2>
+        <ol>
+          <li><a href="#t1">The Weapon Everyone Kept in the Garage</a></li>
+          <li><a href="#context">A Peace Studies Fellow Walks Into a Realist Bar</a></li>
+          <li><a href="#t3">Thirty Minutes, an Hour, or the Whole Arsenal</a></li>
+          <li><a href="#t4">Six Places Where the Taboo Earns Its Keep</a></li>
+          <li><a href="#t5">Five Questions and Where the Answers Live</a></li>
+          <li><a href="#t6">Who Drew the Line, and What They Called It</a></li>
+          <li><a href="#t7">Same Red Line, Different Pen</a></li>
+          <li><a href="#t8">Seniority: The Taboo Nobody Could Remember Signing</a></li>
+          <li class="toc-sub">Chapter by Chapter: Price, in reading-path order</li>
+          <li><a href="#ch-price-01">The Dog That Didn't Gas</a> (30-minute plan, stop 1 of 2, chapter 1)</li>
+          <li><a href="#ch-price-07">The Weapon Nobody Needed, Once Nobody Could Have It</a> (30-minute plan, stop 2 of 2, chapter 7)</li>
+          <li><a href="#ch-price-06">The Poor Man's Bomb Comes With a Price</a> (60-minute plan, stop 1 of 2, chapter 6)</li>
+          <li><a href="#ch-price-05">Half a Million Gas Bombs, and Somehow Not Enough</a> (60-minute plan, stop 2 of 2, chapter 5)</li>
+          <li><a href="#ch-price-03">Gassed, but Not Buried</a> (120-minute plan, stop 1 of 1, chapter 3)</li>
+          <li><a href="#ch-price-02">An Ancient Ban, Fresh From the Fifteenth Century</a> (Rest of the book, 1 of 2, chapter 2)</li>
+          <li><a href="#ch-price-04">A Ban Built on Hot Air</a> (Rest of the book, 2 of 2, chapter 4)</li>
+          <li class="toc-sub">Earlier books, one minute each</li>
+          <li><a href="#t9">Five Authors Who Never Asked Who Drew the Line</a></li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#bed">The Bedtime Version: Dew Not Disturb</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight's Reading · Price, for Friday, December 11 · Cultures, Identities, and Norms</span>
+        <h3><a href="#t1">The Weapon Everyone Kept in the Garage</a></h3>
+        <p>Richard Price's thesis fits in one sentence: chemical weapons stayed off the big battlefields of the twentieth century even when generals thought gas would help, because a rule written at a peace conference in 1899, before anyone had even built a gas shell, and kept alive afterward partly by luck, grew into a shared belief that "civilized" countries don't go first with gas, and every army's fear of retaliation ran along the line that belief had drawn. Remember that a norm, in the political scientist's vocabulary, is just a shared sense of what respectable people do and don't do. Price's whole book asks how one weapon got that kind of rule wrapped around it when the tank, the submarine and the bomber all got waved through.</p>
+        <p>He argues against two easy answers and one hard one. The easy answers say gas got banned because it's useless, or because it's uniquely cruel. Price knocks the first one down with General Alden Waitt of the Army's Chemical Warfare Service, the branch in charge of gas, calling gas the most promising weapon against Japanese troops dug into caves, and the second with a military historian's dry point that tearing a man apart with high explosive isn't obviously kinder than choking him. The hard answer is deterrence: both sides in World War II held back because each feared the other would gas back. Price grants that deterrence did a lot of the work. His complaint is that deterrence can't explain why the line sat at gas and not at firebombing cities, or why nobody gassed enemies in Korea or Algeria who couldn't have answered in kind. In his words, "Something else has evidently worked." Or more directly: before you can be deterred from crossing a line, somebody has to draw the line, and the taboo drew it.</p>
+        <p>Why it matters for 633: this is the course's first book from the cultural norms school, the second of the four approaches the syllabus asks us to weigh. Brodie, Schelling, Pape and Byman and Waxman treated coercion as arithmetic between rational players, and today Woods and Jervis showed the target's head can scramble the numbers. Price goes one step further back and says culture decides which numbers count at all. The norm, he writes, defines the situation "within which the assigning of costs and benefits gains meaning in the first place." Underneath, as <a href="#context">our read of the subtext</a> argues below, the book is a peace-studies scholar telling the deterrence crowd that their favorite mechanism runs on rules people made up. The line for tomorrow is on page 100, and we'll say it again before the night is out: without the taboo, World War II "in all likelihood would have been a chemical war." <span class="by">(S)</span></p>
+      </article>
+
+      <article id="context">
+        <span class="kicker">The World Around the Book · Price · our interpretation, labeled</span>
+        <h3><a href="#context">A Peace Studies Fellow Walks Into a Realist Bar</a></h3>
+        <p>Richard Price wrote this book as a young scholar coming out of Cornell, and his preface tells you which side of the room he sat on. He tried out versions of it at Cornell's Peace Studies Program from 1989 to 1993, among other forums, and the money came from Cornell's government department, its graduate school and that same Peace Studies Program, plus a Canadian doctoral fellowship and a Killam postdoctoral fellowship at the University of British Columbia. His adviser was Peter Katzenstein, who, Price says, supervised the project "even though it was born from an intellectual tradition different" from his own, and pushed him to argue with other schools instead of carrying on a conversation with himself. He signed the preface from Minneapolis. According to his faculty page at UBC, he finished his Cornell doctorate in 1993, and he is now a professor of political science at UBC, where he ran the department from 2019 to 2022 and won the university's Killam Teaching Prize. He even dedicates the book "to those who have suffered the violence of warfare," which is not how RAND opens a report.</p>
+        <p>Remember that most of our 633 books came out of the defense world. Brodie wrote for RAND and the Air Force, Pape's research had Air Force money behind it, Byman and Waxman are RAND, and Woods wrote for a lessons-learned shop at Joint Forces Command. Price is the first author on the syllabus writing out of a peace studies program, and it shows. The moment was the mid-1990s. The Chemical Weapons Convention, the treaty that bans making and stockpiling gas as well as using it, had been signed in 1993, and by January 1997 a hundred and sixty countries had signed it. A cult had just released nerve gas in Japan's subways in 1995, an event Price mentions twice. And political science was in the middle of a fight between "rationalists," who say states just weigh costs and benefits, and "constructivists," who say ideas and identities decide what counts as a cost in the first place. Price says up front that the book "testifies to the value of constructivist approaches." The orthodoxy he wrote against is the realist shrug that only useless weapons ever get banned.</p>
+        <p>The reception is hard to document, and we'll say so. The <i>American Political Science Review</i> ran a review by Marie Isabelle Chevrier of Harvard in June 1998, but its text sits behind a paywall we couldn't get through, and a second review on Project MUSE sits behind a bot check we won't try to beat. So we can't tell you what the reviewers said, and we won't guess. What we can say is that Cornell brought the book out in paperback in 2007, a decade after the hardback, and we'd guess a press doesn't reissue a book nobody assigns. Our view: the archive chapters, Churchill's memo and the Hague debates, hold up beautifully. The weakest parts are the theory chapters, where words like "discourse" and "disciplinary" do a lot of heavy lifting, and the claim that rationalist explanations are "simply indeterminate," which overreaches. Even the syllabus notes that Price ultimately agrees deterrence did the restraining. He just insists that the deterrence ran through a shared culture.</p>
+        <p><b>Our read:</b> underneath the history, <i>The Chemical Weapons Taboo</i> is a peace-studies scholar telling the deterrence crowd that their favorite mechanism runs on rules people made up, and telling arms controllers that they can make up more of them. We think three things show it. First, the seat: a peace studies program helped pay for the project, and Price dedicated it to the victims of war, not to the people who plan it. Second, the pitch: Price asks in his opening chapter what "lessons to be learned for other efforts at arms control" the gas story holds, and in his last chapter he says the gas story shows the value of stressing the threat to civilians "for future efforts to attain bans on other weapons such as land mines." Third, the closer: he ends by quoting Tocqueville that fixing some abuses makes the others "appear more galling," then asks why anyone should accept as inevitable suffering that people, not nature, cause. A book that ends by asking which ban comes next was written to start one. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">Your Time Plan · Price</span>
+        <h3><a href="#t3">Thirty Minutes, an Hour, or the Whole Arsenal</a></h3>
+        <p>Read Price as a path, and the chapter lessons below follow the same path, so if you stop listening early you've still covered what you'd have read first. With thirty minutes, take two stops. Start with chapter 1, pages 1 to 5 for the puzzle and his case against the deterrence and usefulness explanations, then pages 10 to 13, where he lays out the whole argument chapter by chapter. Then jump to the end, chapter 7, pages 164 to 176, where he says what the gas story means for technology, morality and the realist claim that only useless weapons get banned.</p>
+        <p>With an hour, keep that path and add two stops. Read chapter 6, pages 144 to 153, on the poor man's bomb and the 1991 Gulf War, where Saddam calls his gas the match for a nuclear bomb and Washington draws its red line, plus pages 162 and 163 for Price's verdict that the taboo has hardened. Then go back to chapter 5, pages 100 and 110 to 125, the World War II heart of the book, with the no-first-use pledges and Churchill's July 1944 memo asking for gas.</p>
+        <p>With two hours, finish chapter 5, pages 126 to 133, on the Pacific and why German gas sat in the depots at Normandy, then read the start of chapter 6, pages 134 to 143, on Iraq's gas war with Iran, and chapter 3 on World War I, especially pages 44 to 53 and 60 to 65. Chapters 2 and 4 come last below, for the drive home: the 1899 Hague debate and the 1920s treaties. (Chapter 2 also explains why kings hated poison, which is a fine story for anyone stuck behind a slow truck.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">Read For · Price</span>
+        <h3><a href="#t4">Six Places Where the Taboo Earns Its Keep</a></h3>
+        <ol class="qs">
+          <li>The machine-gun question. On pages 4 and 5 Price asks why World War I armies never "deterred" each other from machine guns, which slaughtered men by the thousand, and why nobody gassed enemies who couldn't gas back. Those two questions are Price's main shot at the deterrence crowd, and you'll want them handy when someone says fear of retaliation explains everything.</li>
+          <li>Where he concedes. On page 100 Price calls the taboo "a necessary if not sufficient condition," and he says outright that it wasn't the one master cause that kept gas off the battlefield by itself. Know this before a classmate accuses him of claiming the norm did everything. (He didn't, and he says so in writing.)</li>
+          <li>The pledges. Remember that the 1925 Geneva Protocol is the treaty banning gas in war. On page 111, in September 1939, Britain and France promised to honor it, and Germany promised the same unless the enemy broke it first. Watch a promise on paper turn into the tripwire that each side's threat to retaliate hung on.</li>
+          <li>Churchill asks and gets told no. Pages 122 to 124: in July 1944 he wants "a cold-blooded calculation" of whether gas would pay, and his planners talk him out of it.</li>
+          <li>Iraq breaks the rule and still bows to it. Pages 141 and 142: Baghdad used gas for years but never defended it as normal. Price's verdict is "Even in use its special status was reaffirmed."</li>
+          <li>The 1991 red line. Pages 147 to 150: Saddam boasts that he doesn't need a nuclear bomb because he has "the binary chemical," and Washington answers with a deliberately vague threat. Compare it with what Woods said this morning. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Friday's Seminar Questions · mapped, not answered</span>
+        <h3><a href="#t5">Five Questions and Where the Answers Live</a></h3>
+        <ol class="qs">
+          <li>Why were chemical weapons used in some cases, but not others? Price, chapter 1, pages 4, 5 and 10 to 13; chapter 5, pages 100 and 110 to 131; chapter 6, pages 134 to 153.</li>
+          <li>Where does the "taboo" against their use come from? Chapter 2, pages 24, 25 and 31 to 34; chapter 4, pages 72, 73 and 83; chapter 7, pages 165 to 168.</li>
+          <li>How does culture shape behavior? Chapter 1, page 10, where he lists the ways norms work; chapter 5, pages 111 and 121; chapter 6, pages 141 and 142.</li>
+          <li>Can normative culture restrain escalation in future conflict? Chapter 6, pages 153 and 163; chapter 7, pages 171 to 176.</li>
+          <li>If Price's argument about escalation and norms were true, what would it mean for the practice of military coercion? Chapter 1, page 4; chapter 6, pages 147 to 150; chapter 7, page 174. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t6">
+        <span class="kicker">People and Terms · Price</span>
+        <h3><a href="#t6">Who Drew the Line, and What They Called It</a></h3>
+        <ol class="qs">
+          <li><b>Captain Mahan:</b> the American naval officer at the 1899 Hague conference who cast the lone vote against banning gas shells, arguing they might be more humane than shells that tear bodies apart (pages 32 and 33).</li>
+          <li><b>Charles Evans Hughes:</b> secretary of state who pushed a total gas ban through the 1922 Washington naval conference over his own experts' objections (page 82).</li>
+          <li><b>General Alden Waitt:</b> Chemical Warfare Service officer who called gas the most promising weapon against Japanese cave defenses (page 5).</li>
+          <li><b>Tariq Aziz:</b> Iraq's foreign minister, who in 1988 waved off European criticism with "You are living on a civilized continent" (pages 142 and 143).</li>
+          <li><b>Genealogy:</b> Price's method, borrowed from Nietzsche and Foucault, of tracing how a moral rule got built piece by piece, partly by accident, until people forgot anyone built it (pages 7 and 8).</li>
+          <li><b>Norm:</b> a shared rule about what a respectable actor does; Price says norms can restrain a decision, make new practices possible, or shape who a country thinks it is (page 10).</li>
+          <li><b>No-first-use:</b> the pledge to use gas only in answer to an enemy's gas, which turned the 1925 Geneva Protocol into a tripwire for retaliation (pages 95 and 111).</li>
+          <li><b>The poor man's bomb:</b> the label for gas as a cheap stand-in for nuclear weapons, whose threat value depends on the world assuming nobody should use it (pages 13 and 153). <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Bridge from Thursday · Woods and Jervis to Price</span>
+        <h3><a href="#t7">Same Red Line, Different Pen</a></h3>
+        <p>Today Woods gave us the one piece of 1991 coercion that clearly worked. He thinks the most plausible reason Saddam never fired his chemical and biological weapons is that the Coalition threatened "significant" retribution. Tomorrow Price tells the same story from the other end. In April 1990 Saddam bragged that Iraq didn't need a nuclear bomb because "We possess the binary chemical." That August, Tariq Aziz said Iraq wouldn't use gas unless the United States went nuclear first. Washington answered by calling gas a "red line beyond which all previous bets are off," and kept the threat vague on purpose, so Saddam might fear a nuclear answer that, Price says, nobody in Washington was actually planning. One Iraqi general later claimed he had told Saddam plainly that gas meant nukes. Aziz's summary was that it wasn't wise to use "such kind of weapons in such kind of a war, with such an enemy."</p>
+        <p>So the two books agree on the outcome and argue about the cause. Remember Jervis from this morning: people fit new information into what they already believe. Price would say both sides already believed gas sat in a special box next to nuclear weapons. Meanwhile the Coalition's huge bombing campaign with ordinary explosives counted as normal war, and when Iraq's envoy at the United Nations argued that it was mass destruction too, nobody bought it. Deterrence worked in 1991, no doubt, and Woods is right about that. Price's question is why the line ran around gas and nowhere else.</p>
+        <p>The question to keep in mind tomorrow: who drew the red line, George H. W. Bush or a century of treaties? We think the honest answer is that Bush picked up a pen the Hague delegates had sharpened in 1899, which fits <a href="#context">our read</a> that Price wrote this book to show deterrence leaning on rules people made. And if Saddam's own boast put gas next to the bomb, then even a dictator who believed almost nothing the Coalition said believed in the taboo. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Political Strategy × Price · via Punchbowl News AM and electoral-vote.com, December 10</span>
+        <h3><a href="#t8">Seniority: The Taboo Nobody Could Remember Signing</a></h3>
+        <p>Congress spent Wednesday breaking one of its most comfortable unwritten rules, and Price would have taken notes. Punchbowl reports that House Democrats voted 204 to 29 to put term limits on their committee leaders, and Senate Democrats voted 42 to 12 to term-limit their committee chairs, with the Senate limits starting in 2033, which, Punchbowl notes, avoids quickly deposing several longtime chairs. Punchbowl's own summary is the line to remember: when today's senior Democrats came to Congress, "seniority reigned supreme," and now a giant freshman class that cares far less about tradition is on its way. The 79-year-old top Democrat on the Education panel, Bobby Scott, finished a distant third in the Steering Committee vote and dropped out. Maxine Waters, 88, won her Steering endorsement 47 to 17, though Punchbowl thinks the full caucus may be less friendly.</p>
+        <p>Electoral-vote.com adds the part both parties should enjoy. The Democrats' plan caps a chair or ranking member at eight years, with waivers if 60 percent of the caucus agrees, and EV points out that the Republicans "beat the Democrats to the punch" with a tighter six-year rule. In other words, both parties now agree that gavels should come with an expiration date, and they're haggling over the length and the start date. (Elsewhere, Punchbowl says the House rolled the Senate on the shutdown fight for once, passing a stopgap 344 to 74, which suggests that in this Congress nobody's seniority is safe, not even a chamber's.)</p>
+        <p>Remember Price's chapter on poison: a rule starts to feel ancient once people forget what it was built to protect. Punchbowl's own wording tells you how seniority worked: it simply "reigned supreme," and Punchbowl says this week's votes would have been nearly unthinkable even a year ago. A rule that reigns supreme is one nobody bothers to defend, right up until somebody questions it. Price also argues that a norm is winning when the argument moves: by the 1990s nobody argued gas was humane anymore, and the fight shifted to who gets to keep weapons of mass destruction. Congress has made the same move. Judging by both reports, the live question is eight years or six, and chairs for life aren't on the menu.</p>
+        <p>Our take: seniority is dying the way Price says norms die and are born, with a few contingent events doing most of the work, here a big election that delivered a huge freshman class with no stake in the old rule. Once both parties have a limit on the books, the burden of proof flips, and anyone who wants a chair for life will have to argue that permanence is a positive good. Good luck with that pitch to a caucus that just voted 204 to 29. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Chapter by Chapter: Price, <i>The Chemical Weapons Taboo</i></p>
+
+<article id="ch-price-01">
+  <span class="kicker">30-minute plan, stop 1 of 2 · Price, chapter 1 · Weapons, Morality, and War</span>
+  <h3><a href="#ch-price-01">The Dog That Didn't Gas</a></h3>
+  <p>When someone tells you deterrence kept a weapon on the shelf, ask who decided where the shelf was. Price opens with a puzzle: the tank, the submarine, and strategic bombing all became normal tools of war, and gas never did. The usual answers are that gas is useless or uniquely cruel, and Price thinks both leave out history and politics. His method is a genealogy, a word he borrows from Nietzsche and Foucault, and it means tracing how a moral rule got built, piece by piece and partly by accident, until people forgot anyone built it.</p>
+  <p>Picture World War II in the Pacific, with Japanese troops dug into caves and tunnels on island after island. General Alden Waitt of the Chemical Warfare Service called gas "the most promising of all weapons for overcoming cave defenses," and Price thinks it might have been the cheapest way forward. In a war where most other rules got broken, the major belligerents still kept gas off the major battlefields. So much for the theory that only useless weapons get banned. Deterrence has a hole too: Price lists wars where the enemy could not answer in kind, from Spain and Korea to Algeria and Vietnam, and lethal chemicals still were not used. His verdict is dry: "Something else has evidently worked to restrain the use of chemical weapons."</p>
+  <p><b>What someone might say in seminar:</b> "Page 4 basically concedes it. Both sides in World War II threatened to retaliate in kind. Woods showed us yesterday that Coalition threats kept Saddam's gas in the bunker. Deterrence did the work, and the taboo is a bumper sticker."</p>
+  <p><b>Why that's not quite right:</b> Price grants on page 4 that deterrence was part of the mix. But deterrence can't say why the line sat at gas while "indiscriminate fire bombing with incendiary weapons" went ahead, and it can't explain the wars on pages 4 and 5 where nobody could retaliate.</p>
+  <p><b>A stronger response, and why:</b> "I'll concede Saddam; Woods may well be right about 1991, and Price notes that gas went unused there 'despite expectations.' But look at page 4, where Price asks why World War I armies never 'deterred' each other from machine guns. Deterrence needs a line both sides can see, and Price wants to know who drew it." Because the Hague delegates banned gas shells in 1899, before anyone had built one, gas entered World War I already wearing a label. Because that ban existed, Price argues on page 12, the postwar push to outlaw gas had something to stand on; without it, the protest would likely have faded like every other protest against a new weapon. By World War II, gas was "a threshold weapon that it was hoped would not be used," and each side's threat to retaliate had a ready-made tripwire to point at. The classmate can keep his deterrence, as long as he admits deterrence borrowed its tripwire from the taboo.</p>
+  <p><b>A question for the room:</b> On page 13 Price says "No longer is it acceptable to openly question" whether gas is abominable, and some states now hold out of the 1993 Chemical Weapons Convention until other weapons of mass destruction get the same treatment. Their bargaining only works if gas is horrifying. Is that the norm winning, or the norm becoming one more chip on the table? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-07">
+  <span class="kicker">30-minute plan, stop 2 of 2 · Price, chapter 7 · On Technology and Morality</span>
+  <h3><a href="#ch-price-07">The Weapon Nobody Needed, Once Nobody Could Have It</a></h3>
+  <p>When a ban has held long enough, people explain it with reasons that showed up afterward, and those late reasons hide what did the work. Price's closing chapter goes after the realist saying that "only useless weapons are banned," realists being the school that, as Price describes it, treats war as inevitable and efforts to limit it as doomed. He argues the arrow runs the other way for gas: the ban came first, and the search for reasons gas wasn't needed came later. He also calls rationalist theory, which says states simply follow self-interest, "simply indeterminate" (page 170), since self-interest alone can't say why gas is the horror to avoid.</p>
+  <p>At Senate hearings on Iraq's gas attacks in the 1980s, someone argued that gas must be especially wicked, since even Hitler never used it on Allied armies or cities. Nobody present knew why Germany had held back, but the point stood: "We do know it did not happen" (page 175). Decades of not using gas had become a reason to keep not using it. In the 1990s, the Defense Department backed the Chemical Weapons Convention by saying "we do not need to retain chemical weapons" because it had other ways to retaliate (page 174). Remember that in 1945 American tests found gas effective against Japanese cave positions (page 126). So gas was useful right up until it was officially useless, a neat trick for a weapon nobody had changed.</p>
+  <p><b>What someone might say in seminar:</b> "Price admits on page 169 that defenses are most likely to be effective against chemical weapons. Masks work. Of course states gave up gas; it's a bad weapon."</p>
+  <p><b>Why that's not quite right:</b> Price turns that fact around: if gas is the weapon you can best defend against, it ought to be the least frightening, so its stigma can't come from what it does (page 169). And the debate over its usefulness "has never been decisively settled" (page 174).</p>
+  <p><b>A stronger response, and why:</b> "Fair enough, gas has real drawbacks. But look at page 174: without the taboo, 'no one would have ever have bothered to search for alternatives.'" Because the Hague delegates at the turn of the century banned gas shells before any army had made them a standard weapon (page 167), no military had a gas arsenal to protect. Because the Geneva Protocol then cast gas as a weapon you'd only use second, armies were slow to take it up (page 168), and by World War II gas had to be decisive while other weapons only had to be useful (page 131). Because European cities were never gassed, gas stayed strange, and "Strangeness breeds fear" (page 168). So when the Pentagon said it had better options, we think it was telling the truth, and roughly seventy years of the taboo is why it had bought those options. The classmate can't easily answer this, because his proof that gas is useless was produced by the ban itself; as Price puts it, "It is impossible to tell a 'non-norms' story about the desuetude of chemical warfare," desuetude being a fancy word for falling out of use.</p>
+  <p><b>A question for the room:</b> Price says on page 171 that the taboo has shifted from a pledge of self-restraint by the strong to "a coercive means of other-denial" aimed at the weak. If rich states now use the ban partly to keep a cheap equalizer from poor ones, is the norm less moral, more durable, or both? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-06">
+  <span class="kicker">60-minute plan, stop 1 of 2 · Price, chapter 6 · A Weapon of the Weak</span>
+  <h3><a href="#ch-price-06">The Poor Man's Bomb Comes With a Price</a></h3>
+  <p>A stigma can make a thing more valuable to own, because everyone assumes you would only use it in extremity, and that gives the threat its bite. Price argues that the gas taboo survived Iraq's attacks in the 1980s because even Baghdad treated gas as special: something to deny, threaten with, and excuse as a last resort, never something to defend as normal. By the end of the decade gas had become "the poor man's bomb," a cheap stand-in for nuclear weapons, and its value came from a threat that only works because the world assumes nobody should use it (page 153).</p>
+  <p>Iraq eased into gas the way Italy had in Ethiopia. In August 1982, as Iranian human-wave attacks started to hurt, Baghdad radio announced there was "a certain insecticide for every kind of insect." Tear gas had already appeared that summer; a mustard field trial followed, then mustard in earnest that December. The world mostly shrugged, since few governments wanted Iran to win. By 1987 Iraq was gassing Kurdish civilians, and a Senate report concluded Iraq had done all this "without paying any price in political or economic relations" (page 140). When Tariq Aziz finally admitted the gas in July 1988, he brushed off the outrage with "You are living on a civilized continent." Or more directly, as we read him: rules are a luxury for people in safe neighborhoods.</p>
+  <p><b>What someone might say in seminar:</b> "Woods told us yesterday that Coalition threats of 'significant' retribution are the most plausible reason Saddam kept his gas in 1991, and Price says on page 150 the threat was kept vague so Saddam would fear a nuclear answer. That's deterrence; the norm adds nothing."</p>
+  <p><b>Why that's not quite right:</b> The classmate misses where the threat pointed: the coalition was already bombing Iraq hard, and only gas was the "red line beyond which all previous bets are off" (page 149). Iraq's UN envoy tried to argue that massive high-altitude bombing counted as mass destruction too (page 151), and nobody bought it.</p>
+  <p><b>A stronger response, and why:</b> "Deterrence did the stopping, I'll grant. But look at page 147. In April 1990 Saddam said, 'We do not need a nuclear bomb. We possess the binary chemical.' Then on page 148, Aziz said that August that Iraq wouldn't use gas unless the United States used nuclear weapons first." Because Saddam pitched his chemicals as a match for nuclear bombs, he drew the line himself. Because Bush's January 9 letter, handed to Aziz by James Baker, said gas would make ending the regime a war aim (page 148), Washington aimed its threat at that same line. And because the United States had sworn off gas and never put nuclear use on the table (page 149), both sides held back their biggest weapons at the place the taboo had marked. The classmate can't easily answer this, because deterrence explains why Saddam stayed behind the line, and it can't explain why the line ran around gas and not around the bombing his envoy complained about.</p>
+  <p><b>A question for the room:</b> After the war, Iran's Rafsanjani said "international laws are only drops of ink on paper" and told the Revolutionary Guards to arm up chemically (pages 152 and 153), yet Price calls this the consolidation of the taboo, since hardly anyone argues gas is humane anymore (page 163). Is a norm getting stronger when violators stop defending the act but keep shopping for the weapon? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-05">
+  <span class="kicker">60-minute plan, stop 2 of 2 · Price, chapter 5 · Colonizing Chemical Warfare</span>
+  <h3><a href="#ch-price-05">Half a Million Gas Bombs, and Somehow Not Enough</a></h3>
+  <p>A rule that people take seriously can still be broken, but it makes every exception hard to justify, so each one needs a crisis big enough to carry it. That is Price's argument for why gas stayed off the main battlefields of World War II. He grants that fear of retaliation and poor preparation did much of the work, but says both leaned on the taboo, which had already made gas a weapon you only use second. In other words, the norm, the shared rule about what decent states do, set the terms of the math before anybody ran the numbers.</p>
+  <p>The best scene is Winston Churchill on July 6, 1944. German flying bombs have been hitting London for three weeks, and Britain now owns the skies, so for once it could out-gas Germany. Churchill asks his service chiefs for "a cold-blooded calculation made as to how it would pay us" to use gas and grumbles about "psalm-singing uniformed defeatists." His planners said no, mostly because they doubted British morale would hold up. So the most powerful man in Britain asked for gas in writing and did not get it. The Germans, meanwhile, skipped gas at Normandy even though they had a six-month supply and the Luftwaffe had half a million gas bombs and spray tanks, a stock judged "not deemed sufficient to wage CW." Nobody ever held the machine gun to that standard. By the gas yardstick, we suspect, no army in history has had enough of anything.</p>
+  <p><b>What someone might say in seminar:</b> "Churchill himself says on page 123 that the Germans held back 'not certainly out of moral scruples or affection for us.' They feared retaliation. That's plain deterrence, and the taboo is a story Price tells afterward."</p>
+  <p><b>Why that's not quite right:</b> Churchill was guessing about German motives. And Price says on page 110 that treating fear of retaliation as the whole answer "begs the question," because it never asks why gas, and not fire-bombing or submarine attacks on ships, got defined as a weapon you only use in reply.</p>
+  <p><b>A stronger response, and why:</b> "Fear of retaliation was real; page 120 says Britain planned to drench German cities if Germany went first. But look at page 121. In June 1940, with invasion coming, General Dill proposed using gas first, and colleagues talked him out of it. Major-General Henderson warned that if Britain broke its word, 'Some of us would begin to wonder whether it really mattered which side won.'" Because Britain, France, and Germany had swapped no-first-use pledges in September 1939 (page 111), every general staff asked the same question about gas: who goes first? Because nobody wanted to, armies starved gas of money, and the British Treasury decided gas was where "some risk may legitimately be taken" (page 129). By 1944, German planners judged even a six-month supply of gas not enough to start a chemical war (page 130). The classmate can't easily answer this, because fear of retaliation explains why nobody went first, and only the taboo explains why going first with gas was the question everyone was asking.</p>
+  <p><b>A question for the room:</b> Page 125 says American headlines were proclaiming "We should gas Japan" in the war's last year, and Price credits Roosevelt's legacy and plain timing for keeping gas out of the Pacific. If the taboo needed luck to survive 1945, how much credit does it deserve for 1944? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-03">
+  <span class="kicker">120-minute plan, stop 1 of 1 · Price, chapter 3 · World War I</span>
+  <h3><a href="#ch-price-03">Gassed, but Not Buried</a></h3>
+  <p>Before you call a rule dead, check what people still refused to do while breaking it. Most scholars treat World War I as the funeral of the 1899 Hague ban on gas shells. Price says the rule bent a long way and kept shaping choices: the British held back until the Germans went first, and nobody on any side deliberately gassed a city. A norm, in his jargon, is a shared sense of what a respectable country does and doesn't do, and this one kept working with the shells flying.</p>
+  <p>Remember that the Hague text banned projectiles meant to spread asphyxiating gas. On April 22, 1915, at Ypres, the Germans opened chlorine cylinders and let the wind do the delivering, and German radio argued that a cylinder is not a projectile. The British half agreed: Asquith wrote to the King that it was "not perhaps an infraction of the literal terms of the Hague Convention." When the British field commander asked to hit back in kind, Kitchener said he had to ask the government "Before we fall to the level of the degraded Germans." Fall they did; by the end, gas was up to a third of the belligerents' artillery munitions. But the British fired lethal gas shells only after the Germans did it at Verdun in April 1916, and the Cabinet still sat on its approval for weeks.</p>
+  <p><b>What someone might say in seminar:</b> "Come on, a third of the artillery was gas by the end. Price himself quotes a study on page 44 saying the rule did nothing to restrain gas. The norm died at Ypres." <b>Why that's not quite right:</b> The classmate is reading the scoreboard for the front line and skipping the rest of the map. On pages 60 through 63, Price shows the one place gas never went on purpose, which is the cities.</p>
+  <p><b>A stronger response, and why:</b> "Fair enough on the trenches. But look at page 61: in March 1918 Churchill wanted gas bombs dropped behind the German lines, and the objection was that the air service couldn't land a bomb within 200 meters of its target, so it might kill civilians. And page 62: Ludendorff vetoed gassing London from zeppelins because he expected reprisal raids on German towns in the Saar and the Palatinate." Because Ludendorff feared payback, London never got gassed, though it kept getting bombed with explosives, and a British peer told the House of Lords in June 1917 that "The Germans had a perfect right to raid London." Price admits on page 63 that moral distaste and fear of reprisal are hard to pull apart; what ties them is the belief that nobody could defend against gas, civilians least of all. Ludendorff sounds like Saddam in 1991 as Woods tells it, held back by promised retribution, except that the same promise never stopped anyone from bombing cities with explosives. The classmate can't easily answer that, because a dead norm can't explain why the threat of reprisal worked for one weapon and failed for the bombs falling on the very same city.</p>
+  <p><b>A question for the room:</b> On page 65, the Allied press plays up the horrors of gas only after the public learns that masks work. If gas became an atrocity once it stopped being undefendable, what is the taboo protecting? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-02">
+  <span class="kicker">Rest of the book, 1 of 2 · Price, chapter 2 · The Origins of the Chemical Weapons Taboo</span>
+  <h3><a href="#ch-price-02">An Ancient Ban, Fresh From the Fifteenth Century</a></h3>
+  <p>When someone defends a rule because it is ancient, ask what the rule was first built to protect, because the answer may have changed. The easy story says gas is poison, humanity always hated poison, so gas got banned. Price finds the European poison ban younger than it looks, built to protect kings, and he finds the 1899 gas-shell ban grew from a different worry: shells landing on towns.</p>
+  <p>The scene is the Hague, July 1899. After two meetings that fail to limit explosives at all, the Russian delegate, Captain Scheine, proposes banning shells meant to spread choking gas, a weapon nobody has built yet. Captain Mahan of the United States objects that such shells might be "more humane than those which kill or cripple" by tearing bodies with metal. Scheine calls them "equivalent to the poisoning of a river." The chairman, Jonkheer van Karnebeck, isn't buying the poison link: "asphyxiating projectiles no more have this character than ordinary ones." One delegate warns that gas fired at a besieged city would hit more harmless civilians, and nobody answers him. Ten governments say yes, and Mahan says nay, saying the charge of barbarism "has always been made against new weapons." Chapter 1 quoted that line as scholarly consensus; the endnote shows it was Mahan all along, keeping America's options open.</p>
+  <p><b>What someone might say in seminar:</b> "Gas is poison with a fuse. Page 21 has the Romans saying poisoned spears 'disgrace iron with poison.' That's two thousand years of taboo, and the Hague just applied it to a new delivery system."</p>
+  <p><b>Why that's not quite right:</b> The delegates never tied gas to the Hague's own poison article, and the chairman said gas was no more treacherous than ordinary shells (pages 31 and 32). And on pages 21 and 22 Price shows the firm European poison ban only took hold between the fifteenth and early eighteenth centuries.</p>
+  <p><b>A stronger response, and why:</b> "Grant that the poison link matters today; Price calls it a vitally important relationship on page 34. But look at pages 24 and 25 for why the poison ban started." Because princes kept dying of poison, nine of Charlemagne's successors and five popes by one count, kings had every reason to call poison dishonorable. Grotius guessed in 1625 that the rule began with kings, guarded by armies yet "less safe from poison." A cheap weapon with no defense let a nobody kill a somebody, so the somebodies branded it cowardly. Centuries later, the Hague delegates banned gas shells after the warning about towns, and the head of the American delegation, A. D. White, wrote that the civilian argument answered Mahan "with force." So the gas ban was "an invitation to self-restraint among the strong." The classmate's Roman quote helps Price more than him, since Price says on page 28 that a rule feels ancient once "the particular social purposes of the ban have been forgotten."</p>
+  <p><b>A question for the room:</b> Secretary of State Hay told the 1899 American delegates that "the periods of peace have been longer protracted" as war grew costlier, which sounds like Brodie half a century early (page 39). James Brown Scott answered that "the mere fear of danger does not deter" (page 42). The United States opposed the gas ban in 1899 and championed one after World War I. Was Hay wrong, or did American interests change once the horror stopped being hypothetical? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-price-04">
+  <span class="kicker">Rest of the book, 2 of 2 · Price, chapter 4 · The Interwar Period</span>
+  <h3><a href="#ch-price-04">A Ban Built on Hot Air</a></h3>
+  <p>Sometimes a rule passes because everyone thinks it doesn't matter, and then it outlives the shrug. Price's 1920s chapter shows the gas ban surviving on accidents. The chemical industry and the Army's Chemical Warfare Service scared the public about gas to protect their budgets, and the scare backfired into calls for a ban. At the 1922 Washington naval conference, Secretary of State Charles Evans Hughes pushed a total ban past his own experts, and the 1925 Geneva Protocol borrowed his wording. Most major powers ratified Geneva; the United States, which had led the charge, did not, which is a very American way to start a movement.</p>
+  <p>Remember that the Washington conference was mostly about battleships. In January 1922, a five-power subcommittee of experts reported, more or less unanimously, that a total gas ban was impracticable, and that the workable limit was to forbid gassing cities, the deal submarines had just gotten. Hughes skipped discussion and read a report from the American advisory committee, which the historian Frederic Brown calls "as emotional as the technical Subcommittee report had been rational," then reports from Pershing and the Navy's general board. Elihu Root offered a resolution backed by, he said, "the most extraordinary consensus of opinion that one could well find." Price calls that claim manifestly false. The delegates signed anyway, figuring the ban was nothing new. And the advisory committee waved its own poll: 366,795 Americans for abolition, 19 against.</p>
+  <p><b>What someone might say in seminar:</b> "This is the realist story. Countries ban weapons that don't work. Gas didn't win World War I, the Senate never ratified Geneva, and Price admits on page 95 that the reservations turned it into a no-first-use pledge." <b>Why that's not quite right:</b> The last part is true. The first part runs into page 93, where Price shows senators fighting the Protocol precisely because they thought gas worked very well.</p>
+  <p><b>A stronger response, and why:</b> "I'll grant you the reservations and the Senate. But look at page 81: Britain's Holland Committee said that gas was a legitimate weapon, 'the Committee have no shadow of doubt.' And page 98: the Navy's general board warned that the United States 'would undoubtedly give up a material advantage if gas warfare were abolished.'" Because the delegates thought the ban was harmless, nobody fought it, and the Senate approved the treaty 72 to 0 after Henry Cabot Lodge said the gas clause was "not expected to prevent the use of poison gases at the present." Because the treaty existed, the War Department stopped making gas, and by 1927 the Army couldn't wage gas war (page 94). Because Article 5 existed, the Geneva delegates had a text to build on, even after France sank the Washington treaty (page 88). A ban on a useless weapon wouldn't need a chemical lobby to fight it, and Senator Wadsworth wouldn't have spent 1926 insisting gas was "the least cruel of the lot." The classmate can't easily answer that, because the people who wrote and fought the ban all thought gas worth having, and most of the world banned it anyway.</p>
+  <p><b>A question for the room:</b> On page 80 Price says the taboo grew from fear of the unknown, and on page 81 General Fries grumbles that gas had "the power of ghost stories over the imagination." If a norm rests partly on not knowing, does it weaken as people learn more? <span class="by">(S)</span></p>
+</article>
+
+      <p class="section-label">Earlier books, one minute each</p>
+
+      <article id="t9">
+        <span class="kicker">Earlier Books, One Minute Each · Price against the 633 shelf</span>
+        <h3><a href="#t9">Five Authors Who Never Asked Who Drew the Line</a></h3>
+        <ol class="qs">
+          <li><b>Brodie, <i>Strategy in the Missile Age</i>.</b> Deterrence depends on protecting your force so you can always hit back, which is why he pushed shelters and hardening. Brodie takes for granted that everyone agrees which strikes count as the big one, and Price wants to know how gas got sorted into that category while firebombing didn't.</li>
+          <li><b>Schelling, <i>Arms and Influence</i>.</b> "The power to hurt is bargaining power." Price's chapter 6 is Schelling with a twist, since the poor man's bomb gets its bargaining power from a threat that only matters because everyone assumes it should never be carried out.</li>
+          <li><b>Pape, <i>Bombing to Win</i>.</b> Coercion works by denial, by making the enemy's military plan fail, more than by punishment. Gas promised exactly that kind of denial against Japanese cave defenses, and the United States still didn't use it, which is a problem for any theory that says states simply pick the tool that works.</li>
+          <li><b>Byman and Waxman, <i>The Dynamics of Coercion</i>.</b> The coercer controls "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Price adds that the coercer doesn't fully control which kinds of pain are allowed either, and in 1991 Washington ruled out gas for itself while threatening Saddam over his.</li>
+          <li><b>Woods, <i>The Mother of All Battles</i>.</b> Saddam saw the 1991 war through a story nobody in Washington shared, yet Coalition threats of retribution most plausibly kept his chemical weapons holstered. Tonight's Bridge, above, has Price telling the same story from the other end, and the punch line is that even a man who believed almost nothing the Coalition said believed gas was special. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · Price</span>
+        <h3><a href="#bed">Dew Not Disturb</a></h3>
+        <p>Down in the kitchen garden, the moon is up and the cabbages cast cozy shadows.</p>
+        <p>Thistle the sleepy hedgehog curls into a soft little ball. Two snails tuck safely into their shells.</p>
+        <p>Tall white moonflowers open in the dark, covered in heavy, silver dew.</p>
+        <p>Spark, a brand-new firefly, zips over. He wants to bump a moonflower to see the shiny drops fall.</p>
+        <p>"Oh, stop!" whispers Thistle.</p>
+        <p><i>We leave the dew, we keep the promise, and sleep the whole night through.</i></p>
+        <p>"Why?" asks Spark, hovering mid-air.</p>
+        <p>Thistle scratches his nose. He looks at the snails. The snails look at the cabbages.</p>
+        <p>Nobody remembers exactly why. It is a very old garden secret.</p>
+        <p>"We just never do it," yawns a snail. "We promised together."</p>
+        <p><i>We leave the dew, we keep the promise, and sleep the whole night through.</i></p>
+        <p>Spark looks at the big, heavy drops of water. They do look very peaceful, sitting perfectly still on the soft white petals.</p>
+        <p>It feels warm to share a secret with your friends, even a forgotten one.</p>
+        <p>Spark folds his wings and settles on a cabbage leaf, careful not to bump a single stem.</p>
+        <p><i>We leave the dew, we keep the promise, and sleep the whole night through.</i></p>
+        <p>The garden is quiet. The moonflowers glow. And all the little ones fall fast asleep.</p>
+        <p><b>For the grown-up:</b> Price says a rule starts to feel ancient once people forget what it was first built to protect, and that decades of simply not using gas became a reason of their own to keep not using it. A Senate hearing in the 1980s couldn't say why Hitler never gassed Allied armies, only that "We do know it did not happen." The snails can't remember why they leave the dew alone either, and the promise holds anyway. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's articles.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Price pages are the printed pages of Richard M. Price, <i>The Chemical Weapons Taboo</i> (Ithaca, NY: Cornell University Press, 1997; Cornell Paperbacks, 2007), from chapter files with printed-page markers (printed page equals file page minus 13). Roman numerals are front matter. Woods pages are printed pages of <i>The Mother of All Battles</i> (file page minus 20).</p>
+        <h3>Tonight's reading: The Weapon Everyone Kept in the Garage</h3>
+        <ul>
+          <li>Tank, submarine, strategic bombing accepted; gas stigmatized: Price, 1. Hague Peace Conference of 1899; Hague ban preemptive, before the weapon existed: 10, 12; the postwar revival owed much to fortuitous events: 12. Norm of "civilized" international society: 12.</li>
+          <li>Neither uselessness nor the weapons' physical traits suffice: 3, 11. Waitt, gas "the most promising of all weapons for overcoming cave defenses": 5. Van Creveld on high explosive versus burning or asphyxiating: 6.</li>
+          <li>Deterrence as part of the World War II troika; why gas and not "indiscriminate fire bombing": 4. Non-use against foes with no retaliatory capability, including Korea and Algeria: 4 to 5. "Something else has evidently worked to restrain the use of chemical weapons": 5.</li>
+          <li>Norms "help define more broadly the context of understanding of a situation, within which the assigning of costs and benefits gains meaning in the first place": 111.</li>
+          <li>"World War II in all likelihood would have been a chemical war": 100.</li>
+          <li>Rational choice, cultural norms, affective psychology and social relationships as the approaches to evaluate: 633 syllabus, course aims, 3. Price "ultimately agrees" deterrence did the restraining, through a shared culture: 633 syllabus, 11.</li>
+        </ul>
+        <h3>The World Around the Book: A Peace Studies Fellow Walks Into a Realist Bar</h3>
+        <ul>
+          <li>Versions presented at Cornell's Peace Studies Program, 1989 to 1993, among other forums; Katzenstein supervised the project "even though it was born from an intellectual tradition different from his own" and challenged him to engage other schools; funding from Cornell's Government Department, Graduate School and Peace Studies Program, a Canadian SSHRC doctoral fellowship and a Killam postdoctoral fellowship at UBC; signed Minneapolis: Price, ix to x. Dedication: front matter. Born 1964; paperback 2007: copyright page.</li>
+          <li>Cornell Ph.D. 1993; professor of political science; Head of Political Science 2019 to 2022; Killam Teaching Prize: <a href="https://politics.ubc.ca/profile/richard-price/">UBC Department of Political Science, faculty profile</a>.</li>
+          <li>Earlier authors' sponsors (RAND and the Air Force for Brodie, Air Force history funding for Pape, RAND for Byman and Waxman, Joint Forces Command for Woods): our earlier World Around the Book articles, drawn from each book's front matter.</li>
+          <li>Chemical Weapons Convention opened for signature January 1993; 160 signatories by January 1997: Price, 153. Covers possession and production: 168. Sarin attack by a cult in Japan, 1995: 3, 172.</li>
+          <li>"Testifies to the value of constructivist approaches"; rationalist versus constructivist debate: Price, 3. Realist "only useless weapons are banned": 11, 171.</li>
+          <li>Review by Marie Isabelle Chevrier, <i>American Political Science Review</i> 92, no. 2 (June 1998): 507 to 508, <a href="https://www.cambridge.org/core/journals/american-political-science-review/article/abs/chemical-weapons-taboo-by-richard-m-price-ithaca-and-london-cornell-university-press-1997-233p-3250/81E62DAD3656F1954F1AC2C40E7CEA5F">Cambridge Core listing</a>; text not accessible to us. A review on <a href="https://muse.jhu.edu/article/33307">Project MUSE</a> was behind a verification check and was not read.</li>
+          <li>"Rationalist explanations are simply indeterminate": Price, 170.</li>
+          <li>Our read: "lessons to be learned for other efforts at arms control": Price, 2. Stressing the civilian threat "for future efforts to attain bans on other weapons such as land mines": 169. Tocqueville, "appear more galling," and the closing question: 176. The interpretation is ours.</li>
+        </ul>
+        <h3>Your Time Plan, Read For, and Friday's Questions</h3>
+        <ul>
+          <li>Chapter page ranges: Price, contents (vii). Machine guns and non-retaliation cases: 4 to 5. "A necessary if not sufficient condition"; not the "master-variable": 100. September 1939 Anglo-French declaration and German reply: 111.</li>
+          <li>Churchill, "a cold-blooded calculation": 122 to 123; planners' answer: 123 to 124. "Even in use its special status was reaffirmed": 142. "We possess the binary chemical": 147; red line and vague threat: 148 to 150.</li>
+          <li>Ways norms work (instrumental, enabling, constitutive): 10. Taboo consolidated: 163. Syllabus questions: 633 syllabus, 11.</li>
+        </ul>
+        <h3>People and Terms: Who Drew the Line, and What They Called It</h3>
+        <ul>
+          <li>Mahan, "more humane" argument and lone negative vote: Price, 32 to 33. Hughes at Washington: 82. Waitt: 5. Aziz, "You are living on a civilized continent": 142 to 143.</li>
+          <li>Genealogy from Nietzsche and Foucault: 7 to 8. Norms' effects: 10. No-first-use reservations and pledges: 95, 111. "Poor man's bomb": 13; threat value from accumulated non-use: 153.</li>
+        </ul>
+        <h3>Bridge from Thursday: Same Red Line, Different Pen</h3>
+        <ul>
+          <li>Coalition threats of "significant" retribution as the most plausible reason Saddam held back his chemical and biological weapons: Woods, 214.</li>
+          <li>Saddam, April 1990, "We possess the binary chemical": Price, 147. Aziz, August 1990, no gas unless the U.S. went nuclear first: 148. "Red line beyond which all previous bets are off": 149. Threat left vague; nuclear use never discussed; General al Sammarai's claim; Aziz, "such kind of weapons in such kind of a war, with such an enemy": 150. Iraq's UN envoy on high-altitude bombing: 151.</li>
+          <li>Jervis on fitting new information to existing beliefs: Jervis, 143. The verdicts are ours.</li>
+        </ul>
+        <h3>Political Strategy × Price: Seniority: The Taboo Nobody Could Remember Signing</h3>
+        <ul>
+          <li>House Democrats 204 to 29 for committee term limits; Senate Democrats 42 to 12, limits start in 2033; "seniority reigned supreme"; nearly unthinkable a year ago; huge freshman class; Scott third and out; Waters 47 to 17 over Casten, full caucus may be less hospitable; House stopgap passed 344 to 74, "the House rolled the Senate": Punchbowl News AM, December 10, 2026 (email edition; <a href="https://punchbowl.news/">punchbowl.news</a>).</li>
+          <li>Eight-year cap, 60 percent waiver; Republicans "beat the Democrats to the punch" with a six-year rule: <a href="https://www.electoral-vote.com/">electoral-vote.com</a>, December 10, 2026.</li>
+          <li>Rule feels ancient once its purposes are forgotten: Price, 28. Site of contestation shifts; gas no longer argued to be humane: 13, 163. Burden of proof shifts once a prohibition is law: 175. The verdicts are ours.</li>
+        </ul>
+        <h3>Earlier Books, One Minute Each: Five Authors Who Never Asked Who Drew the Line</h3>
+        <ul>
+          <li>Hardening and shelters for the retaliatory force: Brodie, 219 to 220. "The power to hurt is bargaining power": Schelling, 2. Punishment, risk and denial defined: Pape, 18 to 19; denial explains Iraq's 1991 offers: 213. "Only the level of pain it inflicts, not the adversary's willingness to accept that pain": Byman and Waxman, 237. Coalition threats of retribution: Woods, 214.</li>
+          <li>Gas effective against Japanese caves in 1945 tests: Price, 126; kept out of the Pacific by timing and Roosevelt's legacy: 125. U.S. renouncing its own chemical weapons in 1991: 149. Poor man's bomb's threat value: 153. The links are ours.</li>
+        </ul>
+        <h3>The Bedtime Version: Dew Not Disturb</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: rule feels ancient once its purposes are forgotten: Price, 28. Senate hearing, "We do know it did not happen," and non-use as part of the norm: 175.</li>
+        </ul>
+<h3>Price, chapter 1: The Dog That Didn't Gas</h3>
+<ul><li>Tank, submarine, bombing accepted; gas stigmatized: Price, 1.</li>
+<li>Usefulness and cruelty explanations fall short: Price, 3, 11.</li>
+<li>Genealogy from Nietzsche and Foucault; rules built piecemeal: Price, 7-8.</li>
+<li>WWII non-use; most other restraints violated; the deterrence, unpreparedness, morality troika: Price, 4.</li>
+<li>Deterrence can't explain why gas and not fire bombing or submarine attacks on civilian ships: Price, 4.</li>
+<li>Machine guns never "deterred": Price, 4.</li>
+<li>Non-use against foes with no retaliatory capability (Spanish civil war, Korea, Indochina, Algeria, Vietnam, Afghanistan): Price, 4-5; in Vietnam the United States used riot-control agents and defoliants, not lethal chemical weapons: Price, 178 (n. 12).</li>
+<li>"Something else has evidently worked...": Price, 5.</li>
+<li>Gas as least costly way against Pacific caves; Waitt quote: Price, 5.</li>
+<li>1991 Gulf War, "despite expectations," gas not used: Price, 10-11.</li>
+<li>Hague ban preemptive; without it the postwar ban likely fails: Price, 12.</li>
+<li>"A threshold weapon that it was hoped would not be used": Price, 12.</li>
+<li>"No longer is it acceptable to openly question"; CWC holdouts and WMD: Price, 13.</li>
+<li>Woods callback: Saddam deterred by threats of "significant" retribution: Woods, 214.</li></ul>
+<h3>Price, chapter 7: The Weapon Nobody Needed, Once Nobody Could Have It</h3>
+<ul><li>Hague ban anticipated a weapon not yet developed; Haber on the Geneva Protocol "without teeth": Price, 167.</li>
+<li>Years of retaliation-only thinking retarded military acceptance of gas; "Strangeness breeds fear": Price, 168.</li>
+<li>Defenses most likely to be effective against chemical weapons; rationalist approaches assume states act on self-interest: Price, 169.</li>
+<li>"Rationalist explanations are simply indeterminate": Price, 170.</li>
+<li>Gas shifted from weapon of the strong to weapon of the weak; "a coercive means of other-denial"; "only useless weapons are banned": Price, 171.</li>
+<li>Defense Department: "we do not need to retain chemical weapons"; utility debate "has never been decisively settled"; no one would have searched for alternatives; "impossible to tell a 'non-norms' story": Price, 174.</li>
+<li>Senate hearing on Iraq: "We do know it did not happen": Price, 175.</li>
+<li>1945 tests found gas effective against Japanese cave positions; Chemical Warfare Service called it most promising for caves: Price, 126.</li>
+<li>Gas required to be decisive, not merely useful: Price, 131.</li></ul>
+<h3>Price, chapter 6: The Poor Man's Bomb Comes With a Price</h3>
+<ul><li>"Insecticide" broadcast, August 1982; tear gas first: Price, 137.</li>
+<li>Mustard field trial, then extensive use in December 1982: Price, 138.</li>
+<li>Few states wanted Iraq to fall to Iran; gas against Kurds 1987: Price, 139.</li>
+<li>Senate report: no price paid "in political or economic relations": Price, 140.</li>
+<li>Iraq never defended gas as humane; "Even in use its special status was reaffirmed": Price, 141-142.</li>
+<li>Aziz, July 1988, "You are living on a civilized continent": Price, 142-143.</li>
+<li>Saddam, April 1990, "We possess the binary chemical": Price, 147.</li>
+<li>Aziz, August 1990, no gas unless the U.S. used nuclear weapons first; Bush's letter via Baker, January 9: Price, 148.</li>
+<li>"Red line beyond which all previous bets are off"; U.S. policy of getting rid of its chemical weapons; nuclear use "never been on the table": Price, 149.</li>
+<li>Threat left deliberately vague so Saddam might fear a nuclear response: Price, 150.</li>
+<li>Iraq's UN envoy on high-altitude bombing as mass destruction: Price, 151.</li>
+<li>Rafsanjani, "drops of ink on paper": Price, 152 to 153.</li>
+<li>Gas's value now comes from the threat, which depends on accumulated non-use: Price, 153.</li>
+<li>No longer legitimate to argue gas use is acceptable, much less humane: Price, 163.</li>
+<li>Coalition threats of "significant" retribution as the most plausible reason Saddam held back in 1991: Woods, 214.</li></ul>
+<h3>Price, chapter 5: Half a Million Gas Bombs, and Somehow Not Enough</h3>
+<ul><li>The taboo as a necessary, not sufficient, condition; World War II would likely have been a chemical war without it: Price, 100.</li>
+<li>Retaliation-only policies flowed from the Geneva Protocol; Anglo-French declaration and German reply, September 1939: Price, 111.</li>
+<li>Fear of retaliation treated as unproblematic "begs the question"; why gas and not incendiaries or submarines: Price, 110.</li>
+<li>Britain planned to drench German cities with gas in response to German first use; Germans skipped gas at Normandy partly from fear of retaliation: Price, 120.</li>
+<li>Dill's June 1940 proposal and Henderson's warning about "which side won": Price, 121.</li>
+<li>V-rockets from June 13, 1944; Churchill's July 6, 1944 memo ("cold-blooded calculation," "psalm-singing uniformed defeatists," "Not certainly out of moral scruples"): Price, 122-123.</li>
+<li>Joint planners' worry about British morale: Price, 123-124.</li>
+<li>"We should gas Japan" headlines; timing and Roosevelt's legacy kept gas out of the Pacific: Price, 125.</li>
+<li>German rearmament gave gas inferior priority; British Treasury: "some risk may legitimately be taken": Price, 129.</li>
+<li>Germany's six-month supply and half a million gas bombs at Normandy, "not deemed sufficient to wage CW": Price, 130.</li>
+<li>Gas had to be decisive, not merely useful; machine guns in World War I never faced that test: Price, 131.</li></ul>
+<h3>Price, chapter 3: Gassed, but Not Buried</h3>
+<ul><li>Study concludes a gas rule "did nothing to restrain the use of gas": Price, 44.</li>
+<li>Ypres chlorine cylinder attack, April 22, 1915; gas up to one-third of artillery munitions: Price, 46-47.</li>
+<li>German radio argues cylinders are not projectiles under the Hague: Price, 51.</li>
+<li>Kitchener, "Before we fall to the level of the degraded Germans": Price, 52.</li>
+<li>Asquith to George V, "not perhaps an infraction of the literal terms of the Hague Convention": Price, 53.</li>
+<li>British lethal shells only after German use at Verdun, April 10, 1916; Cabinet sanction withheld several weeks: Price, 53.</li>
+<li>Churchill's 1918 gas-bomb idea dropped over accuracy and risk to noncombatants: Price, 61.</li>
+<li>Ludendorff vetoes zeppelin gas raids on London, fearing reprisals on the Saar and Palatinate: Price, 62.</li>
+<li>German bombing of London; Lord Montague, "The Germans had a perfect right to raid London"; no-defense thread linking stigma and retaliation: Price, 63.</li>
+<li>Press plays up gas horrors only after protection is known: Price, 64-65.</li></ul>
+<h3>Price, chapter 2: An Ancient Ban, Fresh From the Fifteenth Century</h3>
+<ul><li>Gas assumed to be banned as poison: Price, 15, 18.</li>
+<li>Two failed meetings on explosives; Scheine's proposal: Price, 30-31.</li>
+<li>Gas weapons not yet developed in 1899: Price, 15-16, 31.</li>
+<li>Mahan, "more humane than those which kill or cripple"; Scheine, "equivalent to the poisoning of a river"; van Karnebeck, "asphyxiating projectiles no more have this character than ordinary ones"; besieged city: Price, 32.</li>
+<li>Civilian argument met no counterarguments: Price, 33.</li>
+<li>Ten governments yes, Mahan nay; "has always been made against new weapons": Price, 32; U.S. sole negative vote in committee: Price, 33.</li>
+<li>Same line quoted in chapter 1 as consensus: Price, 2; attributed to Mahan: Price, 177 (n. 4).</li>
+<li>No explicit link to poison article 23(a) at the Hague: Price, 31.</li>
+<li>"Disgrace iron with poison": Price, 21.</li>
+<li>Poison rule in Europe between the fifteenth and early eighteenth centuries; Gentili's dissenters: Price, 21-22.</li>
+<li>Grotius on kings "less safe from poison": Price, 24.</li>
+<li>Nine of Charlemagne's successors and five popes: Price, 25.</li>
+<li>Poison as an equalizer that threatened princes and the class structure of war: Price, 25.</li>
+<li>A. D. White memoir, towns and noncombatants, "with force": Price, 33-34.</li>
+<li>Poison link "vitally important" but not enabling; "an invitation to self-restraint among the strong": Price, 34.</li>
+<li>"The particular social purposes of the ban have been forgotten": Price, 28.</li>
+<li>Hay's instructions, "the periods of peace have been longer protracted": Price, 39.</li>
+<li>Scott, "the mere fear of danger does not deter": Price, 42.</li>
+<li>U.S. opposed in 1899, chief proponent after World War I: Price, 38.</li></ul>
+<h3>Price, chapter 4: A Ban Built on Hot Air</h3>
+<ul><li>Chemical lobby and CWS propaganda backfires into calls for a ban: Price, 72-73.</li>
+<li>Gas a "decidedly tertiary consideration" at Washington: Price, 74.</li>
+<li>Subcommittee "more or less unanimously" finds total prohibition impracticable; proposes limit on use against cities: Price, 76-77.</li>
+<li>Hughes bypasses discussion; Brown, "as emotional as the technical Subcommittee report had been rational"; Pershing and Navy reports: Price, 82.</li>
+<li>Root, "the most extraordinary consensus of opinion that one could well find," called manifestly false; delegates accept because the ban seemed nothing new: Price, 83.</li>
+<li>Poll of 366,795 for abolition, 19 for retention: Price, 85.</li>
+<li>Lodge, "not expected to prevent the use of poison gases at the present": Price, 87.</li>
+<li>Senate vote 72 to 0; France does not ratify over submarines; Article 5 basis for Geneva: Price, 88.</li>
+<li>Veterans' organizations oppose Geneva ban: Price, 79.</li>
+<li>Taboo issues from fear of the unknown: Price, 80.</li>
+<li>Holland Committee, "the Committee have no shadow of doubt"; Fries, "the power of ghost stories over the imagination": Price, 81.</li>
+<li>Wadsworth, gas "is the least cruel of the lot," 1926: Price, 92.</li>
+<li>Opponents regarded gas as militarily valuable: Price, 93.</li>
+<li>War Department halts gas manufacture; Army lacks gas capability by 1927: Price, 94.</li>
+<li>US and Japan do not ratify; reservations make Protocol a no-first-use pledge: Price, 95.</li>
+<li>Navy board, "would undoubtedly give up a material advantage if gas warfare were abolished": Price, 98.</li></ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>Name two kinds of evidence Price uses against the "deterrence did it" explanation for chemical non-use.</summary><p>Deterrence can't say why the line fell at gas and not fire bombing or attacks on civilian ships, and gas went unused in wars where the victim could not retaliate in kind (Spanish civil war, Korea, Indochina, Algeria, Vietnam, Afghanistan). <span class="pg">4-5</span></p></details></li>
+<li><details><summary>Who called gas "the most promising of all weapons for overcoming cave defenses," and why does Price quote him?</summary><p>General Alden Waitt of the Chemical Warfare Service; the quote undercuts the claim that gas was banned because it was useless. <span class="pg">5</span></p></details></li>
+<li><details><summary>What realist saying does Price's last chapter attack, and how?</summary><p>"Only useless weapons are banned"; he argues the gas ban came first and the arguments that gas wasn't needed came afterward. <span class="pg">171, 174</span></p></details></li>
+<li><details><summary>What did a Senate hearing on Iraq conclude about Germany's restraint in World War II?</summary><p>No one knew why Germany held back, but "We do know it did not happen," and that record itself made gas seem especially immoral. <span class="pg">175</span></p></details></li>
+<li><details><summary>Why does Price think rationalist theory can't explain the gas taboo?</summary><p>Nothing makes avoiding gas inherently more rational than avoiding other violent practices, so rationalist explanations are indeterminate. <span class="pg">169-170</span></p></details></li>
+<li><details><summary>How did Iraq ease into chemical warfare in 1982?</summary><p>Veiled radio and diplomatic threats, nonlethal tear gas, then a mustard field trial, then wider mustard use that December. <span class="pg">137-138</span></p></details></li>
+<li><details><summary>What line did the coalition draw for Iraq in early 1991, and what did it threaten?</summary><p>Gas use would make ending Saddam's regime a war aim; a "red line beyond which all previous bets are off." <span class="pg">148-149</span></p></details></li>
+<li><details><summary>Why does Price say the "poor man's bomb" is valuable as a threat?</summary><p>Because decades of non-use have made everyone assume gas should never be used, so threatening it carries political weight. <span class="pg">153</span></p></details></li>
+<li><details><summary>What did Churchill ask his service chiefs for in July 1944, and what came back?</summary><p>A "cold-blooded calculation" of how gas would pay; the planners recommended against it, worried about British morale under German gas in return. <span class="pg">123-124</span></p></details></li>
+<li><details><summary>What did Germany have on hand for gas at Normandy, and how did its planners rate it?</summary><p>A six-month supply, including half a million Luftwaffe gas bombs and spray tanks; judged not sufficient to wage chemical war. <span class="pg">130</span></p></details></li>
+<li><details><summary>What did Major-General Henderson say Britain would lose by using gas first in 1940?</summary><p>Its moral strength; some would wonder whether it really mattered which side won. <span class="pg">121</span></p></details></li>
+<li><details><summary>Why did Ludendorff veto gas bombing of London in 1917?</summary><p>He expected immediate reprisal raids on German towns in the Saar and the Palatinate. <span class="pg">62</span></p></details></li>
+<li><details><summary>At the 1899 Hague debate, what argument for banning gas shells went unanswered?</summary><p>That gas shells fired at a besieged city would hit more harmless inhabitants than ordinary shells; A. D. White wrote that it answered Mahan "with force." <span class="pg">32-34</span></p></details></li>
+<li><details><summary>According to Price, whom did the poison taboo originally protect?</summary><p>Princes and the ruling order: poison was cheap and undefendable, so it threatened kings and the class structure of war. <span class="pg">24-25</span></p></details></li>
+<li><details><summary>Why did the Washington delegates accept Hughes's gas ban despite their own experts' report?</summary><p>They believed it was nothing new, merely restating Versailles Article 171 and the Hague, and that it would not stop preparations, so it did not seem terribly important. <span class="pg">83</span></p></details></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
