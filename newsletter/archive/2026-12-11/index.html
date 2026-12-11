@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.copy-notes{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notes #notes-body h4{margin:14px 0 4px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2026-12-11 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>633 books: <b>7</b> of 10 read</span>
+    <span>Seminar today: <b>Price</b> · Markwica Monday</span>
+    <span>TTX and paper due <b>Fri 18 Dec</b> · 7 days</span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Denton with Price · about 6 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-11.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-11.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, December 11, 2026 · Seminar today: Price, Cultures, Identities, and Norms · Monday: Markwica</p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Tonight's reading prep (Markwica, for Monday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">The 90-Second Version</a></li>
+          <li class="toc-sub">Today's seminar: Price</li>
+          <li><a href="#a1">Five Questions, and Not One of Them Answered by "Gas Is Gross"</a></li>
+          <li><a href="#a2">Half a Million Gas Bombs Is Never Enough</a></li>
+          <li><a href="#a3">Counterpoint: Schelling Found the Fence, Price Explains Who Built It</a></li>
+          <li><a href="#a4">Three Questions for a Room Full of Rationalists</a></li>
+          <li class="toc-sub">The Coercion Lab and the paper</li>
+          <li><a href="#a5">Life or Death Is Where Taboos Go to Retire</a></li>
+          <li><a href="#a6">The 633 Paper: Draw the Line Before Anyone Crosses It</a></li>
+          <li class="toc-sub">The rest of the day</li>
+          <li><a href="#a7">Seven Books In, Somebody Finally Asked Who Wrote the Rules</a></li>
+          <li><a href="#a8">Cite the Book You Read, Not the One You Heard About</a></li>
+          <li><a href="#a9">Friendly Fire Gets a New Name. The Fire Stays the Same.</a></li>
+          <li><a href="#a10">Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</a></li>
+        </ol>
+        <p class="toc-after"><a href="#notes">Seminar notes</a> · <a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">The 90-Second Version · Friday</span>
+        <h3><a href="#a0">The 90-Second Version</a></h3>
+        <p>Today's seminar is Richard Price's <i>The Chemical Weapons Taboo</i>, and his answer to the day's big question is that gas stayed off the main battlefields of World War II because a rule written at the Hague in 1899, before anyone had built a gas shell, grew into a shared belief that "civilized" countries don't go first with gas, and everyone's fear of retaliation ran along the line that belief had drawn. The sentence to say at noon is on page 100: without the taboo, World War II "in all likelihood would have been a chemical war." In the news, the Pentagon has retired the phrase "friendly fire" for "incorrect targeting," which is Price's point that the names we give weapons and acts are politics, made this week in Washington. Monday brings Markwica on emotions, and the TTX, the course's closing wargame, arrives with the paper in seven days, which leaves exactly one weekend to decide whether your paper's red lines are drawn in ink or in pencil. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Today's Seminar · Price, <i>The Chemical Weapons Taboo</i></p>
+
+      <article id="a1">
+        <span class="kicker">Today's seminar questions, answered · Price</span>
+        <h3><a href="#a1">Five Questions, and Not One of Them Answered by "Gas Is Gross"</a></h3>
+        <p>The syllabus asks five questions, and each answer below commits. Remember that a norm, in this crowd's vocabulary, is just a shared sense of what respectable countries do and don't do, and Price's whole book is about the one wrapped around gas. Pages are in Sources.</p>
+        <ol class="qs">
+          <li><b>Why were chemical weapons used in some cases, but not others?</b> Gas got used when a state either thought it was fighting outside the club of "civilized" nations or decided it was fighting for its life, and it stayed in the depots when both sides were inside the club and nobody was desperate enough. Italy gassed Ethiopia in 1935 and 1936, and Iraq gassed Iran in the 1980s, which Price says Baghdad treated as a desperate last resort. Meanwhile Germany sat on half a million Luftwaffe gas bombs at Normandy and called the supply too small. Price's sharpest point, right up front in the book, is that fear of retaliation can't be the whole story, since nobody gassed enemies who couldn't gas back in Korea, Indochina, Algeria, or Afghanistan. Our answer: the taboo set the bar, and only desperation or an enemy ruled "uncivilized" got anyone over it.</li>
+          <li><b>Where does the "taboo" against their use come from?</b> From a peace conference, some luck, and a lobbying campaign that backfired. The 1899 Hague Declaration banned asphyxiating shells before they existed, which Price calls "anticipatory and mutual self-denial," so nobody was banning an enemy's new advantage. World War I then gassed soldiers but not cities, so civilians never "got used to" gas, and after the war the American chemical lobby's scare campaign about gassed cities worked so well that it fed a new ban. Over the decades people forgot the origins, and the rule started justifying itself, the way nobody now asks why poisoning wells is off limits. Our answer: people made the taboo, which Price thinks is the good news, since people can make another.</li>
+          <li><b>How does culture shape behavior?</b> By deciding what counts as a cost before anyone does the math. Price lists the ways norms work: as an excuse for things done for other reasons, as a weight in a cost-benefit decision, as something that makes new practices possible, and as part of who we are, since "to be a certain kind of people means we just do not do certain things." Later, on World War II, he says the norm defines the situation "within which the assigning of costs and benefits gains meaning in the first place." The proof is in the bookkeeping: gas had to be decisive, not just useful, to earn a place in a war plan, a test nobody ever applied to the machine gun, which spent World War I killing men by the thousand without deciding much of anything.</li>
+          <li><b>Can normative culture restrain escalation in future conflict?</b> Yes, up to the point where a leader thinks the alternative is losing everything. Price argues that the taboo has hardened since 1991, so nobody now argues in public that gas is humane, and lumping chemical weapons in with nuclear ones as "weapons of mass destruction" has made using them even less thinkable. But his own World War II evidence shows the exit: Britain's deputy chief of air staff said, if Germany invaded, "it is better to break our word than to lose the British Empire," and Churchill said he'd consider gas only if it was "life or death" or would shorten the war by a year. Our answer: a norm restrains escalation as long as the war stays short of existential, which makes war aims the real control knob.</li>
+          <li><b>If Price's argument were true, what would it mean for the practice of military coercion?</b> It would mean threats ride on lines that culture has already drawn, and a smart coercer borrows them. In 1991 Washington didn't invent a red line; it hung a deliberately vague threat on the existing chemical threshold, and Woods told us Thursday that the most plausible reason Saddam never fired his gas is that the threat worked. It also means the coercer's own menu is limited: CIA Director William Webster warned that Western use of chemical weapons would "invite a new dimension" with heavy costs. Our answer: coercion is a cost-benefit game played on a board that norms built, so check the board before you count the pieces.</li>
+        </ol>
+        <p>Chapter lessons for Price are on last night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/">The Long Game: Tonight, December 10</a>. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">The Reading · Price · Cultures, Identities, and Norms</span>
+        <h3><a href="#a2">Half a Million Gas Bombs Is Never Enough</a></h3>
+        <p>On June 6, 1944, as Allied troops came ashore in Normandy, Germany had a six-month supply of gas, including the Luftwaffe's half a million gas bombs and spray tanks, and the German command decided that wasn't enough to start a chemical war. Price thinks that tells you everything. By any normal standard, half a million bombs is a lot of bombs. But gas had been fenced off for so long that it had to win the war by itself to justify crossing the fence, so "enough" kept receding. Remember that a norm, in the political scientist's sense, is just a shared idea of what respectable people do and don't do, and Price's book asks how gas got one wrapped around it when the tank, the submarine, and the bomber all got waved through.</p>
+        <p>His answer is a family history of a rule, which he calls a genealogy. The rule was born at the Hague in 1899, before the weapon existed; it survived a world war in which soldiers were gassed but cities weren't; and it got reborn in the 1920s partly by accident. Along the way it fused with the idea of being "civilized," so gassing a peer meant admitting you weren't one.</p>
+        <p>Last night's World Around the Book gave our read of the subtext: underneath the history, this is a peace-studies scholar telling the deterrence crowd that their favorite mechanism runs on rules people made up, and telling arms controllers they can make up more (<a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/#context">our read, from last night's page</a>). His closing chapter all but says so, recommending that future bans stress the threat to civilians, "such as land mines." The line for noon, again, is page 100: without the taboo, World War II "in all likelihood would have been a chemical war." (How many bombs would have felt like enough? The book doesn't say, and we suspect the Luftwaffe never wanted to find out.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Counterpoint · Price against Schelling · why "no gas"</span>
+        <h3><a href="#a3">Counterpoint: Schelling Found the Fence, Price Explains Who Built It</a></h3>
+        <p>Price is right and Schelling is incomplete on today's question, which asks why gas was used in some wars and not others. Schelling explains why "no gas" was easy to agree on once gas was a category. Price explains why it was a category at all, and that turns out to be the harder and more important part.</p>
+        <p>Start with Schelling at full strength, because he gets there first and says it beautifully. In <i>Arms and Influence</i>, in his chapter on the idiom of military action, he notes that gas was not used in the Second World War, and he insists that the Geneva Protocol of 1925 "does not itself explain the non-use of gas." It only gave both sides an agreement they could keep if they chose to, under pain of reciprocity, meaning the fear that whatever you do to them, they'll do back. Then comes the elegant part. "Some gas" raises messy questions of how much, where, and against whom; "no gas" is simple and unambiguous. Schelling says there is a simplicity to "no gas" that makes it "almost uniquely a focus for agreement" when two enemies can't talk and each has to guess what limit the other will honor. Remember his focal point idea: in a tacit bargain, people coordinate on the line that stands out. Churchill backs him up in his own July 1944 memo, where he says the only reason the Germans haven't used gas on Britain is "that they fear the retaliation." A rational-choice reader, the kind who treats states as cool calculators of cost and benefit, could stop right there and go to lunch.</p>
+        <p>Schelling still loses the round, because his focal point needs something to focus on. Why does "no gas" stand out, and not "no flamethrowers" or "no bombing cities"? Price points out in chapter 1 that ordinary high explosives are chemicals too, and the history of firearms is a tale of alchemists' recipes for gunpowder. The line between "chemical" and "conventional" is, in his words, "not natural" but a product of politics. Somebody had to draw it, and the Hague delegates drew it in 1899, before there was anything to draw it around. Churchill's memo actually proves Price's point twice. He wanted "a cold-blooded calculation" of whether gas would pay, he called the rule one of the "silly conventions of the mind," and his own planners talked him out of it anyway, partly because the British public might resent gas attacks it believed could have been avoided. The convention he mocked was the thing doing the work. And retaliation can't explain the cases Price lists where nobody gassed enemies who couldn't gas back, from Korea to Algeria to Afghanistan. Pure reciprocity predicts gas there. It didn't happen.</p>
+        <p>What we concede: Schelling is right that fear of retaliation enforced the line in Europe, and Price admits it. He calls the taboo "a necessary if not sufficient condition," not the master cause. He also overreaches in his last chapter when he calls rationalist explanations "simply indeterminate," since Schelling's account determines quite a lot once you hand it the category. Fair enough. But handing Schelling the category is the whole game. A strategist who wants to build the next fence needs Price, because Price tells you who built this one and why it runs where it does.</p>
+        <p>The line for noon is page 100: without the norm and the thresholds it set, World War II "in all likelihood would have been a chemical war." Schelling explains the handshake. Price explains why everybody already knew which hand to offer. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">Questions to ask in seminar · Price</span>
+        <h3><a href="#a4">Three Questions for a Room Full of Rationalists</a></h3>
+        <ol class="qs">
+          <li><b>Churchill wanted to drench the Ruhr with gas and got talked out of it. Was that the taboo, or just good staff work?</b> He asked for "a cold-blooded calculation" of whether gas would pay (Price, chapter 5, page 123).
+            <ul>
+              <li><b>One answer:</b> It was staff work; the planners ran the numbers and gas lost. <b>Why:</b> the joint planners worried about British morale under German retaliation, a cost-benefit judgment (page 124).</li>
+              <li><b>The other answer:</b> It was the taboo, wearing a staff officer's uniform. <b>Why:</b> the planners feared the public would resent gas attacks it felt "could have been avoided," a worry that only exists because the norm made gas avoidable in people's minds (page 124).</li>
+            </ul>
+            <p>Our take: the second answer wins. The planners did cost-benefit math, but the costs they counted came from the norm, which is exactly Price's point that culture sets the terms before the arithmetic starts.</p>
+          </li>
+          <li><b>In 1991, did the chemical red line hold because of the taboo or because of the nuclear shadow?</b> A Bush official called chemical use a "red line beyond which all previous bets are off" (Price, chapter 6, page 149).
+            <ul>
+              <li><b>One answer:</b> The nuclear shadow; Saddam feared the bomb. <b>Why:</b> Cheney, Gates, and Powell left the threat deliberately vague so Saddam might believe the answer would be nuclear, and an Iraqi general says he told Saddam exactly that (page 150).</li>
+              <li><b>The other answer:</b> The taboo; it chose where the line ran. <b>Why:</b> Price says both sides treated gas as a threshold that would change the war's character, the same role it played in World War II (page 148).</li>
+            </ul>
+            <p>Our take: both, in order. The taboo drew the line and the vague nuclear threat stood guard on it, and Woods's reading that Saddam was deterred (page 214) fits that division of labor.</p>
+          </li>
+          <li><b>Has turning gas into "the poor man's atomic bomb" strengthened the taboo or put it up for sale?</b> Iran's Rafsanjani said that "international laws are only drops of ink on paper" (Price, chapter 6, page 153).
+            <ul>
+              <li><b>One answer:</b> Strengthened it. <b>Why:</b> Price says the mass-destruction label has removed gas further from the standard arsenal, and nobody argues anymore that using it is humane (pages 162 and 163).</li>
+              <li><b>The other answer:</b> Put it up for sale. <b>Why:</b> Price himself says gas's value now comes as much or more from manipulating the threat that it might be used, which rewards owning it (page 153).</li>
+            </ul>
+            <p>Our take: the first answer wins on use, the second on ownership. The taboo against firing gas is stronger than ever, and the same aura makes it worth having, which is the subtext's lesson for arms controllers: a stigma is a tool, and tools cut both ways.</p>
+          </li>
+        </ol>
+        <p><span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Coercion Lab and the Paper</p>
+
+      <article id="a5">
+        <span class="kicker">The Coercion Lab · Price · Korea · our analysis</span>
+        <h3><a href="#a5">Life or Death Is Where Taboos Go to Retire</a></h3>
+        <p>We think the chemical taboo would restrain North Korea in a war only as long as the allies' war aims stopped short of ending Kim Jong Un's regime, and that Price's own evidence says so. The setup: the 2026 National Defense Strategy says North Korea's missiles can strike South Korea and Japan "with conventional and nuclear weapons as well as other weapons of mass destruction," and it asks Seoul to take primary responsibility for deterring the North. Park Ji-won reports in <i>The Korea Times</i> that Gen. Xavier Brunson, the commander of U.S. Forces Korea, has set up a combined U.S.-South Korean "third-party intervention cell" to work out how to keep China and Russia out of a peninsula war, and that Gen. Kim Gyu-ha, nominated to chair South Korea's Joint Chiefs, says nothing major stands in the way of handing wartime command to Seoul once the two governments agree, and wants exercises changed to "better protect civilians."</p>
+        <p>Run the course's three-part checklist of capability, credibility, and communication. Seoul and Washington are deterring Pyongyang, and the demand is simple: don't use gas or any other mass-destruction weapon. The allies clearly have the capability, and nobody in Pyongyang can claim the message got lost in the mail. Credibility comes from the 1991 template Price describes in chapter 6: hang a vague but terrible threat on the existing chemical threshold, and make the punishment for crossing it the end of the regime. That worked on Saddam, as Woods told us Thursday. But notice what made the 1991 threat work. Bush's letter made eliminating the regime the price of using gas, not the war's goal. Saddam still had something to lose by firing.</p>
+        <p>Price's World War II chapter shows what happens when that cushion disappears. A norm doesn't make violations impossible; it raises the bar for what counts as an acceptable exception, and Britain's deputy chief of air staff cleared that bar in his own mind when he wrote that "it is better to break our word than to lose the British Empire." Churchill set the same test: gas only if it was "life or death." Kim's regime is his empire. A war in which the allies march north to finish it hands Kim Churchill's exception. General Kim didn't mention gas, but we'd guess a nominee talking about protecting civilians has a fair idea of where Kim's gas would land.</p>
+        <p>Our prediction: no North Korean chemical use through 2027, because there is no war, and in a limited clash the taboo plus the 1991-style threat holds. What would prove us wrong: a North Korean chemical attack in a clash where the allies had not threatened the regime, which would mean the taboo is weaker in Pyongyang than in Berlin in 1944. (A low bar, admittedly, but Berlin cleared it.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a6">
+        <span class="kicker">The 633 Paper · brainstorming only · Price</span>
+        <h3><a href="#a6">The 633 Paper: Draw the Line Before Anyone Crosses It</a></h3>
+        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given that the 2026 National Defense Strategy makes South Korea the primary deterrer, and then what the United States should do about it. Price is the first author on the syllabus who says the lines themselves can be built, which makes him useful for the second half of the prompt. All of this is brainstorming, not an outline.</p>
+        <ol class="qs">
+          <li><b>Where are Korea's thresholds, and who drew them?</b> Price shows that a threshold works when both sides already know where it runs, and gas worked as one because the Hague delegates drew it decades before anyone needed it. Ask which lines on the peninsula are settled (nuclear use, the Demilitarized Zone) and which are blank, in new domains or new kinds of provocation, and whether the most likely failure happens where nobody drew a line at all.</li>
+          <li><b>Anticipatory self-denial.</b> Price's key finding is that the Hague ban stuck partly because it banned a weapon before anyone had it, so no one was giving up an advantage they already held. Ask whether an American step could work the same way: a rule agreed before a weapon or tactic becomes routine on the peninsula, rather than after the first use, which Price calls "after-the-fact recrimination" and which tends to arrive with a press conference attached.</li>
+          <li><b>Life or death.</b> As the Lab argues, a norm holds right up until a leader decides it's life or death, which is when Churchill started asking for cold-blooded calculations. Ask whether the escalation in your pathway runs through a moment where Kim, or Seoul, believes the regime or the nation is at stake, and whether American steps could keep that moment from arriving.</li>
+        </ol>
+        <p>The strongest objection: Price's evidence is about a weapon most states already agree is shameful, and a new line on the peninsula starts with no such reputation. A grader may ask whether a voluntary pledge or a new line on the peninsula would carry any of that weight, or whether it is, in Rafsanjani's phrase, only drops of ink on paper.</p>
+        <p>Questions for you to settle: Does your pathway cross a line both sides recognize, or one only the allies see? Is Price's anticipatory ban a prevention step or only a footnote? And which earlier author tells you what happens after a line is crossed: Schelling's focal points, or Byman and Waxman on escalation dominance? <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Rest of the Day</p>
+
+      <article id="a7">
+        <span class="kicker">The Readings So Far · 633, seven books in</span>
+        <h3><a href="#a7">Seven Books In, Somebody Finally Asked Who Wrote the Rules</a></h3>
+        <p>Every author before Price took the rules of the game as given and argued about the moves. Price asks who wrote the rulebook, and the answer reaches back across the shelf. Remember Woods on Thursday: Saddam had 13,000 artillery shells filled with mustard agent in 1991, and Woods thinks the most plausible reason none were fired is that Coalition threats of retribution deterred him. Price explains why the threat had a line to stand on. Schelling explained why "no gas" makes a good tacit bargain; Price explains why "gas" was a category to bargain over. Brodie built deterrence on the fear of retaliation; Price says fear follows lines culture has already drawn.</p>
+        <p>Monday, Markwica adds emotions, which will make the arithmetic even less tidy. (By the TTX, the rational actor will need a support group.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a8">
+        <span class="kicker">Technical Writing · Week 7, Day 5 · citations and Chicago style</span>
+        <h3><a href="#a8">Cite the Book You Read, Not the One You Heard About</a></h3>
+        <p>A citation should point to the exact version you read, and you should know whether the author changed it later. Zachary Shore makes the point in <i>Grad School Essentials</i>, in a chapter where he takes apart an argument by John Mueller that major war is going the way of dueling and slavery, practices that faded once they came to seem "repulsive, immoral, and uncivilized." In a footnote, Shore advises that whenever you are assigned an article, you check whether the author later published it as a book chapter, then compare the two, because Mueller's later version differs subtly from the original. Point out the changes, Shore says, and you'll impress your professors. (Mueller's "uncivilized," you'll notice, is Price's word too. The shelf talks to itself.)</p>
+        <p>For your paper, this matters because most of our books exist in more than one form, and the page numbers move. Take Price. The book first came out in 1997, but the copyright page of our copy says "First printing, Cornell Paperbacks, 2007," so we're holding the paperback. Before: "Price argues the taboo was a necessary condition (Price, 100)." After, as a first Chicago footnote for a reprint: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), 100. After that, the short form: Price, <i>Chemical Weapons Taboo</i>, 100. The full note tells the grader exactly which printing you held; the short note gets out of the way.</p>
+        <p>The pro tip is an old editor's trick: copy the publication line from the copyright page of the book in your hand, not from a library catalog or a classmate's bibliography, and check one quoted page against your copy before you submit. If your page 100 and the grader's page 100 say different things, you want to find out tonight, while the only person embarrassed is you. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a9">
+        <span class="kicker">Leadership × Price · via <i>Defense News</i>, December 9</span>
+        <h3><a href="#a9">Friendly Fire Gets a New Name. The Fire Stays the Same.</a></h3>
+        <p>The Pentagon is retiring the term "friendly fire." On December 4, a U.S. Air Force F-16 was shot down by American forces near the Strait of Hormuz, and the pilot ejected. Two days later, J.D. Simkins writes in a <i>Defense News</i> commentary, chief Pentagon spokesman Sean Parnell announced on X that "There is nothing 'friendly' about so-called friendly fire," and that, in consultation with the President, the department would use "incorrect targeting" instead. Central Command's own post said the pilot ejected "due to incorrect targeting by another U.S. aircraft."</p>
+        <p>Simkins, the editor of <i>Military Times</i> and <i>Defense News</i> and a Marine veteran of Iraq, is not a fan. He recalls a 155-millimeter artillery round falling short near Fallujah in 2006, when his battery was firing rocket-assisted rounds; nobody was hurt, and he has considered it friendly fire for twenty years. And he quotes retired Army Lt. Gen. Mark Hertling, who wrote that "incorrect targeting" could describe any number of battlefield mistakes, and that he was surprised the Pentagon chose to focus more on policing language than preventing more of these mishaps. Hertling says he'll keep saying "friendly fire" and "fratricide."</p>
+        <p>Price would find this whole episode familiar. His book is built on the claim that names are politics. In his first chapter he points out that ordinary explosives are chemicals too, and that labels such as "chemical," "conventional," and "weapons of mass destruction" are, in his words, not natural but "the products of politics." The word "conventional," he says, works to suspend cruel technologies from critical thought by numbing us into acceptance. A name decides which acts look shocking and which look routine. "Friendly fire" carries a little jolt of horror in its contradiction; "incorrect targeting" sounds like a spreadsheet error.</p>
+        <p>Our take: leaders are right that words matter, and Price proves it, which is exactly why this change runs the wrong way. A name that keeps the shock alive keeps people asking how it happened. A name that files the event under routine error makes the next one easier to shrug off. (Hertling's fix is cheaper: keep the old words and spend the effort on fewer shootdowns.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a10">
+        <span class="kicker">Space × Sci-Fi × Price · via <i>Air &amp; Space Forces Magazine</i> and <i>Breaking Defense</i>, December 9 and 10</span>
+        <h3><a href="#a10">Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</a></h3>
+        <p>The Space Force is aiming to test a space-based interceptor in orbit next year. Air Force Secretary Troy Meink told the Spacepower conference in Orlando on December 9, "We are targeting on-orbit testing next year, as long as it's funded," Greg Hadley reports in <i>Air &amp; Space Forces Magazine</i>. The interceptors, meant to shoot down ballistic missiles in their boost phase for the Golden Dome missile defense, are being developed by twelve companies under contracts worth up to $3.2 billion. China is moving too: Reuters reported December 5 that China tried in October to shoot down a missile with a projectile fired from a satellite, and Adm. Samuel Paparo confirmed a test of a space-based payload for missile defense. Theresa Hitchens reports in <i>Breaking Defense</i> that Meink sees no link between the two programs.</p>
+        <p>Price would tell both programs to watch the calendar. The Hague ban on gas shells stuck, he argues in his last chapter, because it banned a weapon before anyone had developed it, an exercise in "anticipatory and mutual self-denial" rather than complaining after an enemy surprised you. Once a weapon becomes a standard tool, the usual history is that the protests fade. We think space weapons are in that window right now: tested, not yet standard.</p>
+        <p>The sci-fi parallel is Robert Heinlein's <i>The Moon Is a Harsh Mistress</i>, in which the lunar colonies revolt against Earth and win by hurling loads of rock down the gravity well with an electromagnetic catapult built to ship grain. Nobody had banned throwing rocks from the Moon, because nobody had imagined it was a weapon until it was one. Price would say that's the whole problem: by the time a weapon looks dangerous, someone already owns it.</p>
+        <p>Our take: whether or not anyone wants a ban, the moment to decide what counts as a normal use of orbit is now, while both sides are still testing. (Heinlein's Earth, for the record, waited until the rocks landed.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="block notes" id="notes" aria-label="Seminar notes">
+        <h3>Seminar notes: Price, <i>The Chemical Weapons Taboo</i> · Friday, December 11</h3>
+        <button type="button" class="copy-notes" data-target="notes-body">Copy notes for OneNote</button>
+        <div id="notes-body">
+          <h4>Price · seminar Dec 11 · Cultures, Identities, and Norms</h4>
+          <h4>Need to know</h4>
+          <ul>
+            <li>Thesis: gas stayed off WWII battlefields because a norm, born at the Hague in 1899 and tied to being "civilized," set the threshold that deterrence then guarded (12, 100).</li>
+            <li>Norm: shared idea of what respectable states do; works as excuse, cost, enabler, identity (10).</li>
+            <li>Genealogy: the rule's family history; contingent, partly luck (7–9, 12).</li>
+            <li>Threshold: norms raise the bar for exceptions; gas had to be decisive, not just useful (122, 131).</li>
+          </ul>
+          <h4>Need to say</h4>
+          <ul>
+            <li>Without the taboo, WWII "in all likelihood would have been a chemical war." (100)</li>
+            <li>Backup: norms define the situation "within which the assigning of costs and benefits gains meaning in the first place." (111)</li>
+          </ul>
+          <h4>Rebuttals</h4>
+          <ul>
+            <li>If someone says "It was just deterrence" → no gas vs. enemies who couldn't retaliate: Korea, Algeria, Afghanistan (4–5); Schelling's focal point needs a category first (Schelling 131; Price 7).</li>
+            <li>If someone says "Price claims the norm did everything" → he calls it "necessary if not sufficient" (100).</li>
+            <li>If someone says "Gas is banned because it's useless" → Waitt: "most promising of all weapons" vs. caves (5); half a million German gas bombs deemed not enough (130).</li>
+          </ul>
+          <h4>For seminar</h4>
+          <ul>
+            <li>Ask: Was Churchill's July 1944 "no" the taboo or staff work? (123–124)</li>
+            <li>Ask: 1991 red line, taboo or nuclear shadow? (148–150; Woods 214)</li>
+            <li>Subtext: peace-studies scholar telling deterrence theorists the rules are made, and arms controllers to make more (169, 176). <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/#context">World Around the Book</a></li>
+            <li>Link: Schelling, "no gas" as a focal point (131).</li>
+          </ul>
+          <h4>Paper (Korea): brainstorm</h4>
+          <ul>
+            <li>Which Korea thresholds are already drawn, and which are blank? Could a rule agreed before first use work like the Hague ban (167)?</li>
+          </ul>
+          <h4>My notes</h4>
+          <ul>
+            <li>&nbsp;</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. Price: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), printed pages. Schelling: Thomas C. Schelling, <i>Arms and Influence</i> (Yale University Press), printed pages. Woods: Kevin M. Woods, <i>The Mother of All Battles</i>, printed pages. Shore: Zachary Shore, <i>Grad School Essentials</i>, printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>Churchill's July 6, 1944 memo; "a cold-blooded calculation"; "life or death" or shorten the war by a year; "silly conventions of the mind": Price, 123. Planners; public "might, however, be resentful"; "could have been avoided": 124. Disclosure: ours.</li>
+          <li>The troika of explanations: Price, 4. No gas against enemies who couldn't retaliate; "Something else has evidently worked": 4–5.</li>
+          <li>Hague 1899 ban before the weapon existed; World War I civilians not gassed: 12. "Anticipatory and mutual self-denial": 167. Chemical lobby campaign backfired: 167.</li>
+          <li>Six-month supply and half a million Luftwaffe gas bombs judged insufficient; decisive, not merely useful: 130–131.</li>
+          <li>Iraq never called gas humane; claimed to respect the Geneva Protocol; "Even in use its special status was reaffirmed": 141–142.</li>
+          <li>Schelling's "no gas" focal point (Denton's objection): Schelling, 131. Categories "not natural but are the products of politics": Price, 7. "A necessary if not sufficient condition": 100.</li>
+          <li>"Lessons to be learned for other efforts at arms control": 2. "For future efforts to attain bans on other weapons such as land mines": 169. Our read: this newsletter, December 10 evening edition.</li>
+          <li>"In all likelihood would have been a chemical war": 100.</li>
+        </ul>
+
+        <h3>The 90-Second Version</h3>
+        <ul>
+          <li>Hague 1899 before gas shells existed; "civilized" standards: Price, 12. "In all likelihood would have been a chemical war": 100. "Incorrect targeting": <i>Defense News</i>, December 9 (see the news item). Names as politics: Price, 7. Markwica on December 14; TTX and paper December 18: syllabus, 3, 5.</li>
+        </ul>
+
+        <h3>Five Questions, and Not One of Them Answered by "Gas Is Gross"</h3>
+        <ul>
+          <li>Syllabus questions: syllabus, 11.</li>
+          <li>Q1: Italy against Ethiopia, 1935–1936: Price, 10. Iraq's use as "a desperate and exceptional initiation of a terror weapon of last resort": 142. Half a million Luftwaffe gas bombs, six-month supply, not deemed sufficient: 130. No gas against enemies without retaliatory capability (Spanish civil war, Korea, Indochina, Algeria, Vietnam, Afghanistan): 4–5.</li>
+          <li>Q2: Hague Declaration banned a weapon before it was developed; "anticipatory and mutual self-denial": 167. Civilians not gassed in World War I; "got used to": 12, 169. Chemical lobby campaign backfired: 167. Taboo as its own rationale; forgetting origins: 174–176.</li>
+          <li>Q3: How norms work; "to be a certain kind of people means we just do not do certain things": 10. "Within which the assigning of costs and benefits gains meaning in the first place": 111. Gas had to be decisive, not just useful; machine guns: 131.</li>
+          <li>Q4: No longer legitimate to argue use is acceptable, "much less humane": 163. Mass-destruction category further removes gas from the arsenal: 162. "It is better to break our word than to lose the British Empire": 122. Churchill, "life or death" or shorten the war by a year: 123.</li>
+          <li>Q5: Deliberately vague threat; threshold: 148–150. Saddam most plausibly deterred: Woods, 214. Webster, "invite a new dimension": Price, 150.</li>
+        </ul>
+
+        <h3>Half a Million Gas Bombs Is Never Enough</h3>
+        <ul>
+          <li>Six-month supply and half a million gas bombs at Normandy, not deemed sufficient: Price, 130–131. Tank, submarine, strategic bombing accepted: 1.</li>
+          <li>Genealogy: 7–9. Hague, World War I civilians, interwar rebirth: 12. "Civilized" discourse: 12, 164–165. Cultural norms as one of four approaches: syllabus, 3, 11.</li>
+          <li>Our read: this newsletter, evening edition, December 10 (World Around the Book). Land mines: Price, 169. "In all likelihood would have been a chemical war": 100.</li>
+        </ul>
+
+        <h3>Counterpoint: Schelling Found the Fence, Price Explains Who Built It</h3>
+        <ul>
+          <li>Gas not used in World War II; Geneva Protocol "does not itself explain the non-use of gas"; reciprocity; "some gas" versus "no gas"; "almost uniquely a focus for agreement": Schelling, 131. Reciprocal avoidance of gas: 129 n. 3.</li>
+          <li>Churchill, "the only reason they have not used it against us is that they fear the retaliation"; "a cold-blooded calculation"; "silly conventions of the mind": Price, 123. Planners against it; public resentment: 124.</li>
+          <li>Explosives are chemicals; gunpowder recipes; categories "not natural but are the products of politics": Price, 7. No gas where no retaliation was possible: 4–5. "A necessary if not sufficient condition": 100. "Simply indeterminate": 170.</li>
+        </ul>
+
+        <h3>Three Questions for a Room Full of Rationalists</h3>
+        <ul>
+          <li>Q1: "A cold-blooded calculation": Price, 123. Planners on morale; public "might, however, be resentful … if it felt that this could have been avoided": 124.</li>
+          <li>Q2: "Red line beyond which all previous bets are off": Price, 149. Threat left deliberately vague; Iraqi general's warning to Saddam: 149–150. Threshold that would change the character of the war: 148. Saddam deterred: Woods, 214.</li>
+          <li>Q3: Rafsanjani, "the poor man's atomic bombs"; "international laws are only drops of ink on paper"; value from manipulating the threat of use: Price, 153. Mass-destruction category; consolidation: 162–163.</li>
+        </ul>
+
+        <h3>Life or Death Is Where Taboos Go to Retire</h3>
+        <ul>
+          <li>"With conventional and nuclear weapons as well as other weapons of mass destruction": NDS, 12. South Korea taking primary responsibility: NDS, 19–21.</li>
+          <li>Park Ji-won, "South Korea, US closely monitor North Korea-China-Russia security cooperation," <a href="https://www.koreatimes.co.kr/southkorea/defense/20261204/south-korea-us-closely-monitor-north-korea-china-russia-security-cooperation"><i>The Korea Times</i>, December 4, 2026</a>: Brunson's combined third-party intervention cell; Kim Gyu-ha on OPCON agreement and exercises that "better protect civilians."</li>
+          <li>1991 vague threat on the chemical threshold; Bush letter making the regime's elimination a war aim if Iraq used gas: Price, 148–150. Saddam deterred: Woods, 214. Norms raise the threshold for exceptions; "better to break our word…": Price, 122. "Life or death": 123. Prediction ours; logged in the running-cases file.</li>
+        </ul>
+
+        <h3>The 633 Paper: Draw the Line Before Anyone Crosses It</h3>
+        <ul>
+          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). South Korea as primary deterrer: NDS, 19–21.</li>
+          <li>Hague ban before the weapon existed; anticipatory self-denial: Price, 12, 167. Threshold and exceptions: 122–123. "Drops of ink on paper": 153.</li>
+        </ul>
+
+        <h3>Seven Books In, Somebody Finally Asked Who Wrote the Rules</h3>
+        <ul>
+          <li>13,000 mustard shells; "the most plausible explanation remains that Saddam was deterred": Woods, 214. "No gas" as a focal point: Schelling, 131. Brodie on retaliation: by name and idea.</li>
+        </ul>
+
+        <h3>Cite the Book You Read, Not the One You Heard About</h3>
+        <ul>
+          <li>Mueller critique; "repulsive, immoral, and uncivilized": Shore, 49–52. Check whether an assigned article later appeared as a book chapter and compare; Mueller's later version differs subtly: 50 n. 1.</li>
+          <li>Price first published 1997; "First printing, Cornell Paperbacks, 2007": copyright page of our copy (Price, front matter). Copyright-page trick: an old editor's trick.</li>
+        </ul>
+
+        <h3>Friendly Fire Gets a New Name. The Fire Stays the Same.</h3>
+        <ul>
+          <li>J.D. Simkins, "Pentagon adopts 'incorrect targeting,' retires 'friendly fire' after F-16 shot down," <a href="https://www.defensenews.com/commentary/2026/12/09/pentagon-adopts-incorrect-targeting-retires-friendly-fire-after-f-16-shot-down/"><i>Defense News</i>, December 9, 2026</a> (commentary): December 4 shootdown near the Strait of Hormuz, pilot ejected; Parnell's posts; CENTCOM's "incorrect targeting by another U.S. aircraft"; Simkins's 2006 Fallujah account; Hertling's comments.</li>
+          <li>Explosives as chemicals; categories as "the products of politics"; "conventional" numbing acceptance: Price, 7.</li>
+        </ul>
+
+        <h3>Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</h3>
+        <ul>
+          <li>Greg Hadley, "Meink: USSF Targeting Space-Based Interceptors Test in 2027," <a href="https://www.airandspaceforces.com/meink-ussf-space-based-interceptors-test-2027/"><i>Air &amp; Space Forces Magazine</i>, December 9, 2026</a>: Meink quote; twelve companies; contracts worth up to $3.2 billion; Golden Dome; Reuters report on China's October test; Paparo confirmation.</li>
+          <li>Theresa Hitchens, "Space Force will test space-based interceptors on orbit next year: Meink," <a href="https://breakingdefense.com/2026/12/space-force-will-test-space-based-interceptors-on-orbit-next-year-meink/"><i>Breaking Defense</i>, December 10, 2026</a>: boost-phase mission; Meink sees no link to China's test.</li>
+          <li>"Anticipatory and mutual self-denial": Price, 167. Protests usually fade as weapons become standard: 2. Heinlein, <i>The Moon Is a Harsh Mistress</i> (1966): plot points as summarized.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · from Shore, <i>Grad School Essentials</i></h3>
+        <p class="fine">The rule: cite the version you read, and check whether the author revised it (p. 50 n. 1).</p>
+        <p class="protip">Write a first Chicago footnote for Schelling, <i>Arms and Influence</i>, page 131, from the copyright page of your own copy.</p>
+        <div class="mine">
+          <label for="mine-practice">Your version:</label>
+          <textarea id="mine-practice" placeholder="Thomas C. Schelling, Arms and Influence (…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>One possible answer</summary><p>Thomas C. Schelling, <i>Arms and Influence</i> (New Haven, CT: Yale University Press, [year on your copyright page]), 131. Then: Schelling, <i>Arms and Influence</i>, 131.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>The Pentagon swaps "friendly fire" for "incorrect targeting." Link it to Price and to Jervis.</summary><p>Price: categories such as "conventional" are "the products of politics," and a routine-sounding name numbs us to cruelty (7). Jervis: people fit new information into existing beliefs (143), so a label decides which box the event lands in.</p></details></li>
+          <li><details><summary>The U.S. and China both test weapons in orbit. Link it to Price and to Schelling.</summary><p>Price: the Hague ban stuck because it came before the weapon, "anticipatory and mutual self-denial" (167). Schelling: simple limits like "no gas" make the best tacit bargains (131); "no weapons in orbit" is simple only while it's still true.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Seminar recall: Price</h3>
+        <ul class="recall">
+          <li><details><summary>What does Price say World War II would have been without the taboo?</summary><p>"In all likelihood … a chemical war"; the taboo was "a necessary if not sufficient condition." <span class="pg">100</span></p></details></li>
+          <li><details><summary>What gas supply did Germany judge insufficient at Normandy?</summary><p>A six-month supply, including the Luftwaffe's half a million gas bombs and spray tanks. <span class="pg">130</span></p></details></li>
+          <li><details><summary>What two conditions did Churchill set in July 1944 for using gas?</summary><p>That it was "life or death" for Britain, or that it would shorten the war by a year. <span class="pg">123</span></p></details></li>
+          <li><details><summary>What made the 1899 Hague ban unusual?</summary><p>It banned a whole category of weapons before they were developed: "anticipatory and mutual self-denial." <span class="pg">12, 167</span></p></details></li>
+          <li><details><summary>How did Iraq treat its gas use in the 1980s, in Price's reading?</summary><p>As a desperate, exceptional last resort; it never argued gas was legitimate or humane. "Even in use its special status was reaffirmed." <span class="pg">141–142</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf</h3>
+        <ul class="recall">
+          <li><details><summary>Price: where do categories like "chemical" and "conventional" come from?</summary><p>They "are not natural but are the products of politics" (7).</p></details></li>
+          <li><details><summary>Woods: what is the first of his closing insights, and how did Saddam define losing?</summary><p>"Do not assume a common understanding of events with your adversary"; losing meant being removed from power (397).</p></details></li>
+          <li><details><summary>Jervis: what do people do with information that doesn't fit their beliefs?</summary><p>"We ignore information that does not fit, twist it so that it confirms, or at least does not contradict, our beliefs" (143).</p></details></li>
+          <li><details><summary>Byman and Waxman: what can the United States determine in a coercive contest, and what can't it?</summary><p>"Only the level of pain it inflicts, not the adversary's willingness to accept that pain" (237).</p></details></li>
+          <li><details><summary>Pape: what is his closing verdict on coercion's price?</summary><p>"No easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory" (331).</p></details></li>
+          <li><details><summary>Schelling: why was "no gas" a good tacit limit?</summary><p>Its simplicity makes it "almost uniquely a focus for agreement" (131).</p></details></li>
+          <li><details><summary>Brodie: what does he say about deterrence and superiority?</summary><p>"Deterrence per se does not depend on superiority" (274).</p></details></li>
+          <li><details><summary>Gaddis: what did Eisenhower admit about massive retaliation in 1955?</summary><p>It "offers, of itself, no defense" against the enemy's "political and military nibbling" (176).</p></details></li>
+          <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
+          <li><details><summary>Zhang: where did Chinese Communist airpower concepts come from?</summary><p>Mao's plan for the invasion of Taiwan in 1949 (6).</p></details></li>
+          <li><details><summary>McDougall: what killed the missile gap?</summary><p>Reconnaissance satellites in 1961, which cut the CIA's count of Soviet missiles to at most fourteen (327–330).</p></details></li>
+          <li><details><summary>Schlight: what share of Air Force sorties in South Vietnam hit enemy troops engaged with allied forces, through October 1966?</summary><p>About 3 percent (216).</p></details></li>
+          <li><details><summary>Clodfelter: why did Rolling Thunder's industrial targets matter so little?</summary><p>A glut of imports and the Communists' limited needs made most of the North's industry superfluous (ebook 157).</p></details></li>
+          <li><details><summary>Randolph: how does he score the Easter Offensive for Hanoi?</summary><p>"A strategic success, despite its ambiguous, or even failed, military outcome" (339).</p></details></li>
+          <li><details><summary>Nguyen: what did Zhou Enlai advise Le Duc Tho in January 1973?</summary><p>"The most important [thing] is to let the Americans leave"; the situation would change in six months or a year (ebook 412).</p></details></li>
+          <li><details><summary>Haun: where was air power decisive in 1972, and why did Quang Tri fall?</summary><p>An Loc and Kontum; Quang Tri fell to bad weather and a lack of air superiority (167).</p></details></li>
+          <li><details><summary>Kitfield: why did the Air Force build Red Flag?</summary><p>Vietnam data showed a pilot needed about ten combat missions to have a reasonable chance of survival; from 1975 Red Flag gave them those missions in training (166).</p></details></li>
+          <li><details><summary>Olsen: what share of the air effort went against Warden's inner ring?</summary><p>2 percent; 740 of 43,123 strikes hit the "central nervous system" (167, 295).</p></details></li>
+          <li><details><summary>Fravel: who started eight of China's nine strategies since 1949?</summary><p>Senior military officers, subject only to the chairman's approval (ebook 429).</p></details></li>
+          <li><details><summary>Lambeth: what does he think most likely moved Milosevic in June 1999?</summary><p>The prospect of a NATO ground intervention; a "rational calculation that he had nothing to gain by holding out any longer" (192–193).</p></details></li>
+          <li><details><summary>Henriksen: what did key leaders expect from the bombing, and why?</summary><p>Two to four days would move Milosevic, because they believed Deliberate Force had done so in Bosnia in 1995 (ebook 13).</p></details></li>
+          <li><details><summary>Fuller: what does he call the drone's overlooked defining characteristic?</summary><p>Its endurance, which kept al-Qaeda's core in constant concealment (ebook 303, 308).</p></details></li>
+          <li><details><summary>Wasser: what was the defeat-ISIS strategy built to avoid?</summary><p>Turning the conflict into "a potentially endless commitment" for the United States, through a limited-liability, limited-risk, partner-led approach (298).</p></details></li>
+          <li><details><summary>Sekirin: what does he say drones are, and soldiers should not be?</summary><p>"Drones are discardable, soldiers should not be" (193).</p></details></li>
+          <li><details><summary>Wuthnow and Saunders: what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by persuading third parties to close bases and airspace (e296).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>Shore's footnote advice on assigned articles: what is it?</summary><p>Check whether the author later published the article as a book chapter, and compare the versions (50 n. 1).</p></details></li>
+          <li><details><summary>Fix the citation: "Price argues the taboo was a necessary condition (Price, 100)."</summary><p>First note: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), 100. Later: Price, <i>Chemical Weapons Taboo</i>, 100.</p></details></li>
+          <li><details><summary>Review (Thursday, thesis): make this arguable: "Norms played a role in the non-use of gas."</summary><p>"Gas stayed off the main battlefields of World War II because the Hague taboo set a threshold so high that only a life-or-death crisis could justify crossing it, and no belligerent's crisis got there (Price, 100, 122)."</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Why did gas stay off the battlefield?", with one page from each side (Price, 7 or 100; Schelling, 131).</label>
+          <textarea id="mine-crane" placeholder="Gas stayed in the depots because…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 633</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>3 Dec</td><td>Brodie, <i>Strategy in the Missile Age</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>4 Dec</td><td>Schelling, <i>Arms and Influence</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>7 Dec</td><td>Pape, <i>Bombing to Win</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>8 Dec</td><td>Byman &amp; Waxman, <i>The Dynamics of Coercion</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>10 Dec</td><td>Woods, <i>The Mother of All Battles</i> (and Jervis)</td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td><span class="pill now">SEMINAR</span></td></tr>
+            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td><span class="pill now">NEXT</span></td></tr>
+            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td></td></tr>
+            <tr><td>17 Dec</td><td>Cunningham, <i>Under the Nuclear Shadow</i></td><td></td></tr>
+            <tr><td>18 Dec</td><td>TTX, 0830–1430</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">SAASS 628 is complete: all eighteen seminars, Gaddis through Wuthnow and Saunders, <span class="pill done">READ</span>. Dates from the 633 syllabus course calendar.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>Next seminar: Markwica (Dec 14)</span><b>3</b></div>
+        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>7</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+</script>
+
+</body>
+</html>
