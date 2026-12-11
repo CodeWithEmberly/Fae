@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-11 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, December 11, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Markwica, for Monday</h2>
+        <ol>
+          <li><a href="#t1">Fear Is a Feeling Before It's a Cost</a></li>
+          <li><a href="#context">An Oxford Doctorate Reads the Kremlin's Mood Swings</a></li>
+          <li><a href="#t3">Thirty Minutes, an Hour, or the Whole Psyche</a></li>
+          <li><a href="#t4">Six Places Where the Feelings Do the Work</a></li>
+          <li><a href="#t5">Four Questions and Where the Answers Live</a></li>
+          <li><a href="#t6">Who Felt What, and What Markwica Calls It</a></li>
+          <li><a href="#t7">The Norm Told Saddam What He Was Allowed to Feel</a></li>
+          <li><a href="#t8">Thune Was Coerced, and He's Not Happy About It</a></li>
+          <li><a href="#t10">The Week Ahead: Three Books, One Game, One Paper</a></li>
+          <li class="toc-sub">Chapter by Chapter: Markwica, in reading-path order</li>
+          <li><a href="#ch-markwica-01">Bigger Stick, Same Shrug</a> (30-minute plan, stop 1 of 2, chapter 1)</li>
+          <li><a href="#ch-markwica-06">Scare Him, Just Don't Shame Him</a> (30-minute plan, stop 2 of 2, chapter 6)</li>
+          <li><a href="#ch-markwica-04">The Ambassador Sanded Off the Ultimatum</a> (60-minute plan, stop 1 of 1, chapter 4)</li>
+          <li><a href="#ch-markwica-05">One Permille and a Prayer</a> (120-minute plan, stop 1 of 2, chapter 5)</li>
+          <li><a href="#ch-markwica-02">One Fear, Three Exits</a> (120-minute plan, stop 2 of 2, chapter 2)</li>
+          <li><a href="#ch-markwica-03">Fake Fury Has No Follow-Through</a> (Rest of the book, 1 of 1, chapter 3)</li>
+          <li class="toc-sub">Earlier books, one minute each</li>
+          <li><a href="#t9">Six Authors Who Assumed the Target Was Calm</a></li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#bed">The Bedtime Version: A Tough Nut to Sleep</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map: every book, one page</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight's Reading · Markwica, for Monday, December 14 · Psychology, Culture, and Emotion</span>
+        <h3><a href="#t1">Fear Is a Feeling Before It's a Cost</a></h3>
+        <p>Robin Markwica's thesis fits in one sentence: when a strong country threatens a weaker one, the weaker country's leader gives in or digs in mostly because of what he feels, namely fear, anger, hope, pride and humiliation, and his culture and his picture of himself decide which of those feelings he is even allowed to have. So a coercer has to scare the target without making him furious or ashamed, which is very hard, and the skill that makes it possible is empathy. Markwica calls his model the logic of affect, "affect" being the psychologists' umbrella word for emotions, feelings and moods, and he uses it to explain two famous crises: Khrushchev in Cuba in 1962, where coercion worked, and Saddam Hussein in Kuwait in 1990 and 1991, where it failed.</p>
+        <p>He starts with a puzzle that should embarrass every great power. Clausewitz thought that when one side is much stronger, "the weaker side will yield at once." The record says otherwise. Studies of the last two centuries put the success rate of coercive diplomacy, which means threatening force to make someone stop or undo something, at only 17 to 36 percent, and when the target refused, the coercer usually ended up at war. Melos told Athens no, Milošević told Washington no, and Qaddafi told NATO no. All of them paid dearly, and all of them did it anyway.</p>
+        <p>Markwica argues against two schools at once. Remember that the rational choice crowd (Schelling and Pape, whom he cites by name) says a target follows a "logic of consequences" and gives in only when giving in costs less. The constructivists, Price's crowd from this morning, say a target follows a "logic of appropriateness" and does what fits its norms and identity. Markwica's complaint is that both picture leaders thinking calmly, when brain research says only about 2 percent of the brain's activity happens at the level of conscious reflection. As Janice Stein puts it in a line he quotes, "We generally feel before we think." He doesn't want to throw the other two schools out, though. He calls his approach "model pluralism," which means using all three lenses and asking which one did the most work in each decision.</p>
+        <p>Why it matters for 633: Markwica is the affective psychology school, the third of the four approaches the syllabus asks us to weigh, after rational choice and cultural norms. He takes "fear," the word coercion theorists use as shorthand for an expected penalty, and treats it as a real emotion with real side effects instead of shorthand for an expected cost. Underneath, as <a href="#context">our read of the subtext</a> argues below, the book tells great powers that their threats fail because the powerful rarely bother to understand how the weak feel. The line for Monday is on page 272, and we'll say it again before the night is out: the capacity to empathize is "just as important to the success of coercive diplomacy as the perceived credibility of threats." <span class="by">(S)</span></p>
+      </article>
+
+      <article id="context">
+        <span class="kicker">The World Around the Book · Markwica · our interpretation, labeled</span>
+        <h3><a href="#context">An Oxford Doctorate Reads the Kremlin's Mood Swings</a></h3>
+        <p>Robin Markwica built this book out of his Oxford doctorate, and his acknowledgments read like a map of the European and American academy. He thanks his Oxford supervisor, Yuen Foong Khong, and Nuffield College, which he calls his home away from home. A private scholarship fund paid his tuition and living costs, and Gertrud and Michael Klett's foundation funded the last stretch of the doctorate. Money from the Kennedy Library, Nuffield and the Rothermere American Institute got him into the Kennedy and Bush presidential archives and the Conflict Records Research Center, the collection of captured Iraqi regime files. A fellowship at Harvard let him try out the argument in front of people like Joseph Nye and Stephen Walt, and he finished the book at the European University Institute's Robert Schuman Centre. He also thanks the Constructivist Emotion Research Network, which tells you which club he belongs to. According to Wikipedia, he later worked at the Hertie School, and in March 2025 he became founding director of the German branch of The Conversation.</p>
+        <p>Remember Woods from Thursday? He has a cameo. The captured Iraqi tapes that power Markwica's Gulf chapter come from the same collection Woods co-edited into <i>The Saddam Tapes</i>, and Markwica cites that volume when he explains where his material came from. So two of our books are reading the same transcripts, one for strategy and one for feelings. The moment was the late 2010s. Markwica says flatly that the field of international relations had no emotion-based logic of choice, and he quotes Stein complaining of a "lack of progress" in studying emotion outside the lab. Meanwhile the standard advice to coercers came from the rational choice side: make your threats public and costly so the target believes them. Markwica's conclusion goes after exactly that advice.</p>
+        <p>The one review we could read was warm, and we'll be plain about what we couldn't check. The LSE Review of Books ran Ignas Kalpokas's review in July 2018, and its abstract calls the book a "long-overdue and successful attempt" to bring the logic of affect into international relations. Search listings also show an H-Diplo roundtable on the book and a review in Air University's own <i>Strategic Studies Quarterly</i>, but neither text would open for us, so we won't characterize them. Wikipedia lists a stack of prizes, including the American Political Science Association's Robert Jervis International Security Best Book Award, which is a nice touch for a book that cites Jervis as often as this one does. Our view: the case chapters are terrific, full of real people saying startling things in real meetings. The theory chapters are heavy going, and Markwica is honest that his theory explains less than the title suggests: by his own count, emotions were the main driver in only half of his sixteen decisions, and for a quarter of them the record said nothing about feelings at all.</p>
+        <p><b>Our read:</b> underneath the case studies, <i>Emotional Choices</i> is a European scholar telling the world's great powers, and Washington above all, that their threats keep failing because the strong don't bother to learn how the weak feel, and that sending a good envoy is worth as much as sending another carrier. We think three things show it. First, the audience: his policy chapter is addressed to the UN Security Council and how it should "rein in aggressors," and nowhere to the Pentagon. Second, what he dwells on: experiments showing that "high-power individuals tend to be less sensitive to the emotions of others," the Soviet ambassador Anatoly Dobrynin, who translated the Kennedys' messages for Khrushchev, as the hero of the missile crisis, and George H. W. Bush sending no personal envoy to Baghdad. Third, his closing advice: let targets air their grievances, listen, and try to address them. A book that ends by telling superpowers to listen was written for people who don't. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">Your Time Plan · Markwica</span>
+        <h3><a href="#t3">Thirty Minutes, an Hour, or the Whole Psyche</a></h3>
+        <p>Read Markwica as a path, and the chapter lessons below follow the same path, so if you stop listening early you've still covered what you'd have read first. With thirty minutes, take two stops. Start with chapter 1, pages 1 to 7 for the puzzle and the basic argument, then pages 15 to 20, where he lays out his propositions about the five emotions, the coercer's dilemma, and the experiments on powerful people. Then jump to the conclusion, chapter 6, pages 258 to 273, for his scorecard, the comparison of the two crises, and his advice to policy-makers.</p>
+        <p>With an hour, keep that path and add the Cuban missile crisis, chapter 4. Read pages 126 to 128 for the argument and the list of Khrushchev's eight decisions, then pages 154 to 161, the Thursday meeting of the Presidium, the Soviet Union's top decision-making body, where Khrushchev decides Kennedy is scared, then pages 166 to 175 on the final deal and how Dobrynin reported it.</p>
+        <p>With two hours, add the Gulf, chapter 5: pages 179 to 181 for the argument, pages 220 to 231 for Saddam's December meetings, and pages 245 to 256 for the withdrawal and his scorecard. Then the theory in chapter 2, pages 83 to 94, where he ties the five emotions to leaders under threat (the table on page 88 is the whole theory on one page). Chapter 3, on how you infer an emotion from a document, comes last below, for the drive home. It's the chapter where Hitler warms up his temper before a meeting, which is more fun than a methods chapter has any right to be. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">Read For · Markwica</span>
+        <h3><a href="#t4">Six Places Where the Feelings Do the Work</a></h3>
+        <ol class="qs">
+          <li>The squeeze. On pages 18 and 19 Markwica says the coercer must scare the target enough to move him, without making attack look certain, without shocking him into paralysis, and without making him angry or unjustly humiliated. Then he notes that offering sweeteners to calm the anger can feed the target's hope that you aren't serious. Keep this one handy; it's the whole book in a paragraph.</li>
+          <li>The powerful don't listen. Page 20 reports experiments finding that people with power are worse at reading other people's emotions. Markwica hedges that the finding may or may not carry over to heads of state, but he clearly suspects it does.</li>
+          <li>The wooden knife. Pages 158 and 159: on October 25, 1962, Khrushchev tells his colleagues Kennedy is so frightened he is "sleeping with a wooden knife," and in the same meeting proposes trading the missiles for a no-invasion pledge. Watch fear of an out-of-control Kennedy, more than fear of a resolute one, do the persuading.</li>
+          <li>The fear taboo. Page 263: Saddam's image as the Arab knight forbade him to show fear or even feel it, while Khrushchev's rules only forbade showing it. That one difference is most of Markwica's explanation for why one man folded and the other didn't.</li>
+          <li>Where he hands the ball back. Page 258: for about a quarter of the sixteen decisions the sources say nothing about emotion, and he gives those to rational choice or norms. Know this before a classmate says the book claims feelings explain everything.</li>
+          <li>The advice. Pages 266 to 271 take on five standard prescriptions, including Schelling's line that it doesn't always help to look "fully rational, cool-headed, and in control of oneself." Markwica says that trick only works if the target believes the emotion is real. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Monday's Seminar Questions · mapped, not answered</span>
+        <h3><a href="#t5">Four Questions and Where the Answers Live</a></h3>
+        <ol class="qs">
+          <li>What are the roles of psychology and culture in the "logic of affect"? Markwica, chapter 1, pages 15 to 17; chapter 2, the sections on how culture shapes emotions (pages 58 to 66) and how emotions shape decisions (pages 66 to 83); the table on page 88.</li>
+          <li>What differences are there between rational and affective logic? Chapter 1, pages 3 to 6 and 20 to 28, with the side-by-side table on page 28; chapter 6, pages 260 and 261.</li>
+          <li>Which logic provides more explanatory power in Markwica's case studies? Chapter 4, pages 150 and 175 to 178, with the scorecard on page 177; chapter 5, pages 252 to 256, scorecard on page 255; chapter 6, pages 258 to 261.</li>
+          <li>If Markwica's "logic of affect" were true, what would it mean for the practice of military coercion? Chapter 6, pages 264 to 273. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t6">
+        <span class="kicker">People and Terms · Markwica</span>
+        <h3><a href="#t6">Who Felt What, and What Markwica Calls It</a></h3>
+        <ol class="qs">
+          <li><b>Logic of affect, or emotional choice theory:</b> Markwica's model, in which leaders' choices come from the mix of emotions, norms and identities, with emotions as the short-term trigger for change (pages 6, 15).</li>
+          <li><b>Logic of consequences and logic of appropriateness:</b> the two rival models, the first saying a target gives in when it's cheaper, the second saying it does what its norms and identity call for (page 3).</li>
+          <li><b>Appraisal and action tendencies:</b> each emotion bends how you see things and pushes you toward certain actions; angry people, for example, make optimistic estimates of risk and want to confront whoever made them angry (page 7).</li>
+          <li><b>Feeling rules and display rules:</b> the sociologist Arlie Hochschild's terms for a culture's rules about what you should feel and what you may show (pages 15 and 16).</li>
+          <li><b>The coercer dilemma:</b> the signals most likely to make a target afraid enough to back off are the same ones most likely to make him angry, humiliated or frozen (pages 265 and 266).</li>
+          <li><b>The fear taboo:</b> Saddam's rule, part of his self-image as the Arab knight, that he must neither show nor feel fear (page 263).</li>
+          <li><b>Anatoly Dobrynin:</b> the Soviet ambassador in Washington whose carefully worded cables, Markwica argues, carried respect from Kennedy to Khrushchev and helped him back down (pages 272 and 273).</li>
+          <li><b>Model pluralism:</b> Markwica's pitch that his logic supplements the other two instead of replacing them (pages 25 and 261). <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Bridge from Friday · Price to Markwica</span>
+        <h3><a href="#t7">The Norm Told Saddam What He Was Allowed to Feel</a></h3>
+        <p>Today Price told us that a norm can decide which weapons count as unthinkable, and that the gas taboo drew the red line that deterrence then enforced. Markwica agrees that culture matters and then adds a twist: norms also decide which feelings a leader may have. Remember Hochschild's feeling rules. Khrushchev grew up in what Markwica calls a Stalinist culture of insecurity, where you must never show fear because rivals will pounce, but you may feel it in private. Saddam's rules were stricter. His Arab knight identity forbade him to feel fear at all, and Markwica thinks that taboo is a big part of why the most frightening army in the world couldn't frighten him out of Kuwait.</p>
+        <p>But Markwica also thinks Price's school has a blind spot. He argues that the logic of appropriateness is "static," because norms and identities change slowly, so it can't explain a leader who flips three times in a week. Khrushchev's identity didn't change between October 22 and October 28, 1962, and he still went from defiance to threats to proposing a deal to accepting Kennedy's terms. Markwica says only fast-moving emotions can account for that kind of whiplash. Or more directly: norms change over years, and feelings change by the hour.</p>
+        <p>The question to keep in mind Monday: if a norm can forbid a weapon, as Price says, and also forbid a feeling, as Markwica says, what is a coercer supposed to do with a target who has been taught never to be afraid? We think Markwica's answer, which fits <a href="#context">our read</a> of the book, is to stop shouting and start finding out what the man needs to hear so he can climb down. Remember that Saddam told the FBI in 2004 that he was only afraid of God. The coalition had more than 700,000 troops in the region and still couldn't get on the list. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Political Strategy × Markwica · via Punchbowl News AM and electoral-vote.com, December 11</span>
+        <h3><a href="#t8">Thune Was Coerced, and He's Not Happy About It</a></h3>
+        <p>Senate Majority Leader John Thune spent the week on the receiving end of a coercion campaign, and Markwica would recognize every feeling in the room. Punchbowl reports that the Senate holds a procedural vote today on the House-passed stopgap spending bill, which keeps the government open through March 19 and carries full-year funding for the Legislative Branch and for military construction and veterans' programs, plus a one-year farm bill extension. Thune wanted a megabill instead, with the defense authorization, FISA surveillance renewal, the farm bill, tax and health items and a defense supplemental all in one package. Speaker Mike Johnson passed the narrow bill instead. Punchbowl's verdict is that Thune "had little choice but to accept" it, and electoral-vote.com adds that Thune's own shell budget bill went down 50 to 45, with a shutdown deadline of 11:59 tonight.</p>
+        <p>Now listen to the senators. Mike Rounds, a Thune ally, told Punchbowl the House "could have been helpful," and instead chose to make things as difficult as possible, adding, "I don't understand why." Shelley Moore Capito said Thune is frustrated, and then, "We all are." Johnson's side answers that the House passed these bills months ago. So the speaker made a demand, put a clock on it, and the Senate is complying while visibly annoyed. Remember Markwica's squeeze: a target who is angry usually digs in. A humiliated target can go either way, and he backs down when he feels unable to resist. Thune had no floor time left, a majority that ends in January, and a deadline at midnight. That is Markwica's incapacitation branch on page 18, in which a humiliated target backs down because he lacks the strength to fight, in senatorial form.</p>
+        <p>Our take: Johnson won this round, and the method was textbook rational coercion: a take-it-or-leave-it offer plus a deadline, delivered when Thune had no way to hit back. Markwica would warn that the bill for the anger comes later. He says Saddam's anger hardened into a lasting attitude by the end of the Gulf crisis, and Rounds and Capito sound like senators who will remember December. The open question for 2027, when House and Senate Republicans have to work together from the minority, is whether either side bothers to find out why the other did what it did. Rounds, at least, has already admitted he doesn't know. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t10">
+        <span class="kicker">The Week Ahead · December 14 to 18</span>
+        <h3><a href="#t10">The Week Ahead: Three Books, One Game, One Paper</a></h3>
+        <p>Next week is the last week of 633, and it's front-loaded. Monday is Markwica, 278 pages of text, so start tonight's thirty-minute path this weekend and save the case chapters for Sunday. Tuesday is Long's <i>A Small State's Guide to Influence in World Politics</i>, a book about how small countries get leverage of their own, which makes a nice turn after a week of great powers threatening everyone. Wednesday has no seminar, so that's the day for Thursday's book, Cunningham's <i>Under the Nuclear Shadow: China's Information-Age Weapons in International Security</i>, which is a book to start with its introduction and conclusion.</p>
+        <p>Friday is the big day. The tabletop exercise runs 0830 to 1430, with seminar teams playing countries and building coercive courses of action, and the paper is due to your instructor at 1700 the same day, seven days from today. Our priority for the week: finish the paper draft by Wednesday night, so Friday afternoon is only for proofreading. Every author this week also hands you a TTX move, starting with Markwica's: before you threaten anyone, find out what they need to hear. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Chapter by Chapter: Markwica, <i>Emotional Choices</i></p>
+
+<article id="ch-markwica-01">
+  <span class="kicker">30-minute plan, stop 1 of 2 · Markwica, chapter 1 · Introduction</span>
+  <h3><a href="#ch-markwica-01">Bigger Stick, Same Shrug</a></h3>
+  <p>A threat lands on a person, and his feelings decide what it means, so being far stronger buys you less than you'd think. Markwica studies coercive diplomacy, which means threatening force to make someone stop or undo something he is already doing. He offers a lens he calls the logic of affect: the target's fear, anger, hope, pride, and humiliation, shaped by his culture, push him toward giving in or digging in. He wants it used alongside rational choice and norms, as a partner to both.</p>
+  <p>Remember that on paper the strong should win. Clausewitz thought "the weaker side will yield at once." The record disagrees: studies covering two centuries put the success rate between 17 and 36 percent, and when targets refused, coercers generally went to war. Melos defied Athens, Tsar Nicholas I defied the British fleet in 1853, and Milošević, the Taliban, and Qaddafi defied Washington and NATO, and all of them paid dearly. Markwica calls this "the curious failure of military might," which is a polite way of saying the big stick keeps getting a shrug.</p>
+  <p>His explanation is a squeeze on the coercer. Scare the target enough to move him, but not so much that an attack looks certain anyway, or that you end up "shocking the target leaders into paralysis." Avoid making him angry or unjustly humiliated, though targets get angry at almost any demand. Sweeten the deal to calm him, and you may feed his hope that you aren't serious. Worse, experiments find "high-power individuals tend to be less sensitive to the emotions of others," so great powers may be worst at the one skill the job needs.</p>
+  <p><b>What someone might say in seminar:</b> "It's a straw man. On page 14 he admits Art and George already say targets give in when they fear escalation. Fear of getting hit is just a cost, so this is rational choice with a feelings label." <b>Why that's not quite right:</b> On that same page he says those scholars "take their antecedent conditions and influences for granted." They never ask how the leader got afraid or what fear did to him.</p>
+  <p><b>A stronger response, and why:</b> "Grant the outcome: Khrushchev folded out of fear. Now look at page 34. Most accounts credit Kennedy's resolve to attack Cuba. Markwica traces the fear to a growing belief that 'the president might lose control over his emotions' and his hard-liners." Because Khrushchev felt Kennedy refused to treat him as leader of an equal power, he spent the first two days angry and humiliated and defied the demand (page 34). Over the last four days his anger and hope faded, his fear of an escalation nobody controlled grew, and he moved toward giving in (page 34). Then he read a message from Washington as Kennedy finally recognizing him as a co-equal, which let him "preserve his self-esteem in retreat" (page 35). We suspect Schelling would see his own idea of manipulating risk in that fear. The classmate's cost ledger can't explain why a man who defied Kennedy for two days backed down without visible anger or humiliation.</p>
+  <p><b>A question for the room:</b> On page 20 Markwica suggests powerful leaders are worst at reading a weaker rival's feelings. Who in a coercion campaign should own the job of empathy, and would the officer who tells the boss how the enemy feels ever get a hearing? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-markwica-06">
+  <span class="kicker">30-minute plan, stop 2 of 2 · Markwica, chapter 6 · Conclusion</span>
+  <h3><a href="#ch-markwica-06">Scare Him, Just Don't Shame Him</a></h3>
+  <p>Every lever you pull on an adversary pulls two feelings at once, so the threat that scares him can also make him furious. Markwica calls this the coercer dilemma. You want the target afraid enough to fold, with no hope you're bluffing and no pride in his prize, and you want him free of the anger and humiliation that make people dig in. The catch is that "the signals most likely to arouse the flight mode of fear" also set off anger and humiliation, while the soothing moves drain the fear and feed hope and pride. In other words, the stick and the carrot both have side effects, and both point the wrong way. He is candid that emotions drove only about half of his sixteen decisions, so he sells his theory as a partner to rational choice and norms, which he calls "model pluralism."</p>
+  <p>Two crises make the case. In October 1962 Khrushchev read Kennedy's public quarantine proclamation as "arrogant and debasing" and told his crews to hurry the missiles. Then Kennedy went quiet. He made no new threats, ordered no Soviet ships stopped and searched, and Ambassador Dobrynin's cables carried American respect back to Moscow. Khrushchev came to fear Kennedy might "give way" to his "passions" and attack Cuba, and the missiles went home. Bush "came close to solving the coercer dilemma" in early November 1990, when hints of force scared Saddam without enraging him and Saddam signaled he'd leave for more Gulf access. Washington refused and sent no envoy to Baghdad, and by January the fear was buried under anger, humiliation, pride, and hope. Khrushchev could flatten American cities and Saddam couldn't, so Kennedy minded his manners and Bush skipped them.</p>
+  <p><b>What someone might say in seminar:</b> "His advice boils down to don't hurt the dictator's feelings. Schelling and the rationalists say make threats public and costly so they're believable, and page 267 argues against exactly that. It's couples counseling for tyrants."</p>
+  <p><b>Why that's not quite right:</b> Markwica keeps the threat. Page 265 says coercers must induce enough fear, page 267 says open threats "should not be dismissed out of hand," and page 270 warns that validating a target's self-image "may thus be counterproductive" if it rewards aggression.</p>
+  <p><b>A stronger response, and why:</b> "Markwica concedes Schelling a point. Looking less than 'fully rational, cool-headed, and in control of oneself,' page 270, is what worked in Cuba." Because Kennedy threatened in public, Khrushchev got angry and pushed to finish the missiles (pages 267 and 269). Because Kennedy then stopped adding threats and let Dobrynin carry respect, the anger cooled (page 262). Because Khrushchev believed Kennedy's alarm was real, fear made him fold, and Markwica guesses on page 271 that a whiff of bluff might have revived the anger. In the Gulf, Saddam's fear grew as troops arrived, then faded as the count passed 700,000 (page 268). The classmate can't easily answer this, because the same toolkit won one crisis and lost the other, and no troop count tells you which crisis you're in.</p>
+  <p><b>A question for the room:</b> Page 272 says empathy is "just as important to the success of coercive diplomacy" as credible threats. Who on an American crisis team owns that job today, and would anyone let a Dobrynin near the room? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-markwica-04">
+  <span class="kicker">60-minute plan, stop 1 of 1 · Markwica, chapter 4 · The Cuban Missile Crisis, 1962</span>
+  <h3><a href="#ch-markwica-04">The Ambassador Sanded Off the Ultimatum</a></h3>
+  <p>A threat lands on a person, in whatever mood he is in, through whoever carries it, so the man who writes the cable has a hand on the outcome. Markwica tracks eight of Khrushchev's decisions from 22 to 28 October 1962 and argues that he backed down out of fear that Kennedy would lose control, of his own nerves and of his generals, and that the American threat everyone credits reached Moscow sounding like a plea for help. He grades himself decision by decision, and hands two of the eight to rational choice.</p>
+  <p>The best scene is the Presidium meeting on Thursday, 25 October. Soviet missiles in Cuba were becoming operational, and Khrushchev had not yet heard that Kennedy had raised the Strategic Air Command to DEFCON 2, one step short of general war. What he had heard came from his ambassador, Anatoly Dobrynin, who cabled about Dean Rusk's "nervous and agitated mood" and Robert Kennedy's excited condition. So Khrushchev told his colleagues Kennedy was "sleeping with a wooden knife." Mikoyan asked why wooden. A man on his first bear hunt takes one, Khrushchev explained, so "it will be easier to clean his trousers." The minute-taker dutifully wrote it all down. Khrushchev then proposed pulling the missiles for a no-invasion pledge, insisted "This is not cowardice," and a little later let slip, "We began and got cold feet." He recovered by declaring there was "no need to be afraid." The bear hunter, it turns out, had company.</p>
+  <p><b>What someone might say in seminar:</b> "On page 126 Markwica himself lists Schelling among the people who say Kennedy's credible threat did it. RFK told Dobrynin on the 27th to get a commitment by the next day or else. That's an ultimatum, Khrushchev blinked, compellence works."</p>
+  <p><b>Why that's not quite right:</b> Khrushchev got the threat in Dobrynin's words, and on page 169 Dobrynin's cable has RFK calling it "a request, and not an ultimatum." On page 167 Markwica argues Khrushchev read it as a call for "help" against American hardliners.</p>
+  <p><b>A stronger response, and why:</b> "The pressure was real. RFK's own memo on page 173 warns of 'drastic consequences,' Markwica credits the public no-invasion pledge on page 167, and he admits on page 174 we'll never know exactly what was said. But look at page 172." Because Dobrynin's cable had RFK saying Moscow would "respond with the same" and millions would die, Khrushchev took it as an admission that the USSR was a military equal, the recognition he had long craved. Because Kennedy had avoided boarding Soviet ships (page 161), the premier's anger at the blockade had already cooled. And because Dobrynin wrote so his boss could "save face" (page 174), Khrushchev could retreat as Kennedy's partner against the warmongers. He later said, "I trusted him in the sense that he would keep his word." Meanwhile, right after that meeting with Dobrynin, RFK told his colleagues, "I'd like to take Cuba back." The classmate can't easily answer this, because the ultimatum he is quoting is the version Khrushchev never read.</p>
+  <p><b>A question for the room:</b> On pages 160 and 161 Markwica insists it matters that Khrushchev feared Kennedy losing control more than Kennedy's resolve. Isn't a leader who might lose control exactly Schelling's threat that leaves something to chance, delivered by accident? If so, did Markwica refute the rationalists, or hand them their best evidence? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-markwica-05">
+  <span class="kicker">120-minute plan, stop 1 of 2 · Markwica, chapter 5 · The Gulf Conflict, 1990-1</span>
+  <h3><a href="#ch-markwica-05">One Permille and a Prayer</a></h3>
+  <p>A boss only gets the bad news he lets himself hear, and a boss whose brand is fearlessness will tune out exactly the warnings that ought to scare him. That is Markwica's answer to why Saddam Hussein sat in Kuwait facing more than 700,000 coalition troops. Saddam ran on pride in his conquest, hope that he could scare the Americans off, and what Markwica calls a fear taboo: Saddam had cast himself as the Arab knight of his own propaganda, and that role said a leader may not show fear or even feel it. "I'm only afraid of God," he told the FBI in 2004. The coalition apparently didn't make the list.</p>
+  <p>Late December 1990, Saddam's own people did their jobs. On December 26 his military intelligence told him the United States would open with "intensive air and missile strikes" and then drive deep into Iraq. Two days later his advisers kept losing their nerve, since bad news could get you punished. One swerved from dangerous rumors into "We are your comrades and your soldiers." The Popular Army commander admitted that from two million supposed recruits he had hunted for 400 real fighters and found 175. Saddam closed the meeting without a question. The next day his cousin Ali Hassan al-Majid said the civil defense drills meant to scare the Americans were scaring Iraqis: "It frightens the children, it frightens their parents, and it frightens the fighter." Saddam asked whether they were "a bunch of kids" and put the chance of winning without a fight at "one percent, one permille," a permille being a tenth of a percent, so his own estimate shrank tenfold before he finished the sentence. He insisted it might still work.</p>
+  <p><b>What someone might say in seminar:</b> "Page 202 says it all. His inner circle was 'a group of yes-men,' and the footnote lists Woods among the scholars who say so. Nobody told him the truth. That's an information problem, no feelings required."</p>
+  <p><b>Why that's not quite right:</b> The truth was in the room, repeatedly. Page 205 shows four senior men arguing against the annexation in August, and pages 224 to 228 show his intelligence service and his own cousin warning him in December.</p>
+  <p><b>A stronger response, and why:</b> "Grant the sugarcoating on page 224. But on page 226 Saddam never even asks what the rumor was. Markwica says he 'ignored, suppressed, and denied' whatever might make him afraid." Because Saddam had built himself as the knight who fears only God (page 210), admitting fear meant admitting he wasn't the knight. So when intelligence warned him, he clung to deterrence (page 224), and when his aides said the word out loud, he scolded them for it (page 228). Because the November 29 UN resolution covered only Kuwait, he decided the Americans couldn't unseat him, and the fear got easier to bury (page 229). On February 25, once he turned "anxious" and "frightened," he ordered the withdrawal (page 250). The classmate can't easily answer this, because yes-men explain news that never reaches the boss, and this news reached him three times and came back unopened.</p>
+  <p><b>A question for the room:</b> Markwica says on page 216 that if Bush had offered more Gulf access in November, Saddam "might thus have left Kuwait." Smart coercion or a reward for invasion, and what evidence would settle it? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-markwica-02">
+  <span class="kicker">120-minute plan, stop 2 of 2 · Markwica, chapter 2 · The Logic of Affect</span>
+  <h3><a href="#ch-markwica-02">One Fear, Three Exits</a></h3>
+  <p>The same feeling can push a person three different ways, so to predict someone under pressure, ask which exits he thinks he has and which ones his culture lets him use. In his theory chapter Markwica says each emotion comes with appraisal tendencies, which bend what and how a person thinks, and action tendencies, which push what he wants and does. Culture works on both through what the sociologist Arlie Hochschild called feeling rules, which say what you're supposed to feel, and display rules, which say what you may show.</p>
+  <p>Take fear, the emotion every coercer is trying to manufacture. Markwica gives it three settings. Flight shows up when a person thinks escape is possible. Fight shows up when he thinks he can beat the threat, thinks conflict is coming anyway, or lives by norms that frown on running. Freeze is "a state of shock and paralysis," heart rate slowing, when fighting looks hopeless and no exit is in sight. Fear "generally leads mice to flee," he notes, but people stop to decide, so someone who fears war doesn't sprint out of the house; he just starts preferring whatever lowers the danger. Culture gets a vote too. Hochschild's example is a parent teaching a child how much to fear a spider. Leaders are the main "keepers" of such rules, as Hochschild contends, and also bound by them, since a leader who breaks an important norm can lose authority at home. So a ruler who built his image on fearlessness can't easily admit he's scared. In other words, the coercer's favorite lever may already be switched off.</p>
+  <p><b>What someone might say in seminar:</b> "This is unfalsifiable. On page 86, fear can make a leader give in, fight, or freeze, and humiliation can go either way. Whatever the target does, Markwica has an emotion ready." <b>Why that's not quite right:</b> The same page ties each branch to a condition you can check, such as whether the leader's norms "disapprove of escaping in the face of danger." On page 89 he names what would sink him: a leader plainly furious whose thinking and choices don't match anger's tendencies.</p>
+  <p><b>A stronger response, and why:</b> "You're half right, so I'll concede two things. On page 87 he raises your best version himself, that appraisals might do all the work, and answers mostly by citing psychologists who say 'appraisals by themselves are powerless.' And his table on page 88 lists 'No research available' for humiliation's appraisal tendencies, so that branch is thin. But watch the fear rule handle Saddam." Because Saddam's identity as the Arab knight "placed a taboo on the experience" of fear, he worked to push down his fear of an American attack (page 35). With running ruled out by his own self-image, page 86 points to the fight branch, and Saddam chose to resist "in the face of all adversity" (page 35). Khrushchev, whose fear grew as he came to think Kennedy might lose control, took the exit and pulled the missiles (page 34). The classmate can't call that a theory that fits anything, because the rule picks a branch from things you can find in the record, and page 89 says what would count against it.</p>
+  <p><b>A question for the room:</b> On page 61 Markwica says leaders keep the feeling rules and are bound by them. If a leader's image forbids fear, can a coercer ever open the flight exit for him, and does Thursday's Woods reading on Saddam's Iraq suggest anyone tried? <span class="by">(S)</span></p>
+</article>
+
+<article id="ch-markwica-03">
+  <span class="kicker">Rest of the book, 1 of 1 · Markwica, chapter 3 · Inferring Actors’ Emotions</span>
+  <h3><a href="#ch-markwica-03">Fake Fury Has No Follow-Through</a></h3>
+  <p>When you want to know whether the person across the table is really angry or just performing, skip the adjectives and watch whether his judgment and his next moves change. Markwica admits in his methods chapter that nobody can look inside a leader's head; the "black boxes remain firmly locked for the time being." So he hunts for traces in four places: emotion words like "furious"; tells in how people talk, like exclamations and halting speech; signs in how they think, since angry people turn confident and start liking big risks; and what they do next. When all four line up, he calls the emotion felt. When only the words show up, he figures it's a performance and hands the case to the rational-choice crowd.</p>
+  <p>His best illustration is an ugly one. In July 1938 a British emissary arrived to see Hitler, who reportedly told his aides, "Don't let him in yet. I'm still in a good humor." Then he proceeded to "work himself up until his face darkened," breathing heavily, eyes glazed. Apparently the Führer needed a warm-up lap. Markwica files this under strategic expression of felt emotion: the rage was real, and Hitler summoned it on purpose. Someone who merely simulates anger to squeeze out concessions leaves only words behind, and for that case Markwica says flatly, "A classic logic of consequences can best account for it." In other words, his theory claims only feelings that were actually felt, a humbler promise than most theory chapters make.</p>
+  <p><b>What someone might say in seminar:</b> "On page 96 Markwica basically admits you can't measure emotions directly, and on page 95 he quotes Jervis saying the problems are 'simply too great.' So this is educated mind-reading. You can make the evidence say whatever you want."</p>
+  <p><b>Why that's not quite right:</b> He concedes the measurement point and then builds in ways to lose. His relevance scale on page 122 starts with "unknown" and "irrelevant," and on page 104 he spells out when a missing emotion counts as evidence and when it doesn't.</p>
+  <p><b>A stronger response, and why:</b> "Fair enough on the black box, and on page 124 he says the most he can claim is a 'relative working truth.' But look at pages 114 and 115: trust off-the-cuff remarks over speeches, recordings over memoirs, and check whether the sources agree." Because Markwica wrote "unknown" and "irrelevant" into his scale, he has to use them on his own cases. In the Cuba chapter he does: on page 150 he concludes that the logic of affect fails to explain Khrushchev turning sixteen arms ships around on 23 October, and he gives that decision to plain cost-benefit thinking. In his scorecard on page 177, all five emotions for that decision read unknown. A mind-reader who could make the evidence say anything would not volunteer that. The classmate can't easily answer this, because his charge is that the method can never come out wrong, and the book prints a case where it does.</p>
+  <p><b>A question for the room:</b> On page 115 Markwica warns that even a leader's closest circle "has its own web of feeling" and display rules, so a closed-door meeting is no confession booth. Which of his four kinds of signs is hardest to fake, and does that still hold for a dictator whose aides know exactly what he wants to hear? <span class="by">(S)</span></p>
+</article>
+
+      <p class="section-label">Earlier books, one minute each</p>
+
+      <article id="t9">
+        <span class="kicker">Earlier Books, One Minute Each · Markwica against the 633 shelf</span>
+        <h3><a href="#t9">Six Authors Who Assumed the Target Was Calm</a></h3>
+        <ol class="qs">
+          <li><b>Schelling, <i>Arms and Influence</i>.</b> "The power to hurt is bargaining power." Markwica quotes Schelling's advice that it doesn't always help to look cool-headed and in control, and then shows that Khrushchev folded because he believed Kennedy might really lose control. The catch: if Khrushchev had smelled an act, Markwica thinks the anger would have come back.</li>
+          <li><b>Pape, <i>Bombing to Win</i>.</b> Coercion works by denial, by making the enemy's military plan fail. Markwica lists Pape among the rational choice scholars he is arguing with, and his Saddam is a man whose plan was failing in plain sight while he insisted it might still work.</li>
+          <li><b>Byman and Waxman, <i>The Dynamics of Coercion</i>.</b> The coercer controls "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Markwica's whole book is an attempt to explain that willingness, and his answer is mostly anger, pride, hope and a self-image.</li>
+          <li><b>Jervis, <i>Perception and Misperception</i>.</b> People fit new information into what they already believe. Markwica builds on Jervis and goes a step further: Saddam ignored and denied frightening news because his identity told him not to be afraid.</li>
+          <li><b>Woods, <i>The Mother of All Battles</i>.</b> Coalition threats of "significant" retribution most plausibly kept Saddam's chemical weapons holstered. Markwica uses the same captured tapes and adds the feelings underneath: pride in his "19th province," hope that volunteers would help him beat the Americans, and anger at being talked down to.</li>
+          <li><b>Price, <i>The Chemical Weapons Taboo</i>.</b> Norms decide which weapons are thinkable. Markwica agrees that norms matter and says they also decide which feelings are allowed, then argues norms move too slowly to explain a week of crisis. <span class="by">(S)</span></li>
+        </ol>
+      </article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · Markwica</span>
+        <h3><a href="#bed">A Tough Nut to Sleep</a></h3>
+        <p>The sun sank behind the giant hollow tree. It was bedtime in the autumn forest, but Acorn the little squirrel was cross. He flicked his tail and refused to go inside.</p>
+        <p><i>The orange leaves drifted down, and the sleepy owl hooted.</i></p>
+        <p>Oak the big squirrel leaned out. "Come in!" he called loudly. "It is late!" He stamped his foot on the bark with a heavy thump.</p>
+        <p>Acorn only grew crosser. He dug his claws into the dirt and stayed right where he was.</p>
+        <p><i>The orange leaves drifted down, and the sleepy owl hooted.</i></p>
+        <p>Oak let out a loud huff, but Acorn just turned his back. Then, Oak stopped stamping and took a quiet breath.</p>
+        <p>"It is chilly," Oak said gently. "You are a very brave squirrel to stay out in the dark. I will leave the warm door open for you."</p>
+        <p><i>The orange leaves drifted down, and the sleepy owl hooted.</i></p>
+        <p>Oak went inside, and a cozy golden light spilled out onto the roots.</p>
+        <p>Acorn looked at the dark woods. He looked at the glowing door. He puffed up his brave little chest.</p>
+        <p>He marched inside all by himself, feeling proud and tall. Oak smiled and wrapped him in a soft moss blanket.</p>
+        <p><i>The orange leaves drifted down, and the sleepy owl hooted.</i></p>
+        <p>Acorn closed his eyes, and the brave little squirrel fell fast asleep.</p>
+        <p><b>For the grown-up:</b> Markwica says targets usually get angry at any demand to do something against their will, and angry targets dig in. Kennedy's public threats made Khrushchev angry at first; what helped him back down was a message he read as respect, which let him keep his self-esteem as he retreated. Oak's stamping works about as well as the quarantine speech did, and the open door works about as well as Dobrynin. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's articles.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Markwica pages are the printed pages of Robin Markwica, <i>Emotional Choices: How the Logic of Affect Shapes Coercive Diplomacy</i> (Oxford: Oxford University Press, 2018), from chapter files with printed-page markers (printed page equals file page minus 13). Roman numerals are front matter. Earlier books' pages are printed pages verified in earlier editions.</p>
+        <h3>Tonight's reading: Fear Is a Feeling Before It's a Cost</h3>
+        <ul>
+          <li>Coercive diplomacy defined; Clausewitz, "the weaker side will yield at once": Markwica, 1. Success rate 17 to 36 percent; coercers generally resorted to war; Melos, Milošević: 2. Qaddafi; targets "paid dearly": 3.</li>
+          <li>Logic of consequences and logic of appropriateness; Pape and Schelling cited as rationalists: 3 (n. 12). About 2 percent of the brain's activities at the level of conscious reflection: 3. Stein, "We generally feel before we think": 4. "Affect" as umbrella term: 5. Five key emotions; interplay of emotions, norms, identities: 7. Two cases: 6 to 7.</li>
+          <li>"Model pluralism": 25, 261. Fear as coercion theorists' shorthand; affective psychology among the four approaches: 633 syllabus, 3 and 12.</li>
+          <li>Empathy "just as important to the success of coercive diplomacy as the perceived credibility of threats": 272.</li>
+        </ul>
+        <h3>The World Around the Book: An Oxford Doctorate Reads the Kremlin's Mood Swings</h3>
+        <ul>
+          <li>Supervisor Yuen Foong Khong; Nuffield College "home away from home"; scholarship fund and foundation funding; Harvard research fellowship with thanks to Nye and Walt: Markwica, vi to vii. Kennedy Library Kovler fellowship; Nuffield and Rothermere grants for the Bush Library and the Conflict Records Research Center; finished at the EUI's Robert Schuman Centre; Constructivist Emotion Research Network: vii.</li>
+          <li>Hertie School; founding director of The Conversation's German edition from March 2025; APSA Robert Jervis International Security Best Book Award and other prizes: <a href="https://en.wikipedia.org/wiki/Robin_Markwica">Wikipedia, "Robin Markwica"</a> (secondary source, read December 11, 2026).</li>
+          <li>Captured Iraqi records at the CRRC; Woods, Palkki and Stout, <i>The Saddam Tapes</i>, cited: Markwica, 30 (n. 137).</li>
+          <li>No emotion-based logic of choice in the field: 15. Stein on "lack of progress": 15. Rationalist advice to make public, costly threats: 267.</li>
+          <li>Ignas Kalpokas, review in the LSE Review of Books, July 2018; abstract, "long-overdue and successful attempt": <a href="https://researchonline.lse.ac.uk/id/eprint/91175">LSE Research Online record</a>. An H-Diplo/ISSF roundtable and a <i>Strategic Studies Quarterly</i> review exist; neither text could be opened, so neither is characterized.</li>
+          <li>Emotions primary in 50 percent of sixteen decisions; no emotion data for about 25 percent: Markwica, 258 to 259.</li>
+          <li>Our read: UN Security Council framing, "rein in aggressors": 8, 264. "High-power individuals tend to be less sensitive to the emotions of others": 20. Dobrynin as conduit; Bush sent no personal envoys: 272 to 273. Let targets air grievances and listen: 273. The interpretation is ours.</li>
+        </ul>
+        <h3>Your Time Plan, Read For, and Monday's Questions</h3>
+        <ul>
+          <li>Chapter and section page ranges: Markwica, contents (ix to x). Propositions and coercer's dilemma: 17 to 19. Power and empathy experiments: 20. Table 1.1: 28. Table 2.1: 88.</li>
+          <li>"Sleeping with a wooden knife" and the trade proposal: 158 to 159. Fear taboo versus Khrushchev's display rule: 263. About 25 percent of decisions without emotion data: 258. Schelling, "fully rational, cool-headed, and in control of oneself": 270; feigned emotion may backfire: 271.</li>
+          <li>Syllabus questions: 633 syllabus, 12.</li>
+        </ul>
+        <h3>People and Terms: Who Felt What, and What Markwica Calls It</h3>
+        <ul>
+          <li>Logic of affect: Markwica, 6, 15. Consequences and appropriateness: 3. Appraisal and action tendencies; angry people's optimistic risk estimates: 7. Feeling and display rules: 15 to 16. Coercer dilemma: 265 to 266. Fear taboo: 263. Dobrynin: 272 to 273. Model pluralism: 25, 261.</li>
+        </ul>
+        <h3>Bridge from Friday: The Norm Told Saddam What He Was Allowed to Feel</h3>
+        <ul>
+          <li>Khrushchev's Stalinist culture of insecurity, no expressing fear; Saddam's fear taboo forbidding experience and expression: Markwica, 263.</li>
+          <li>Constructivist explanation "static": 6. Identities change slowly; can't explain Khrushchev's reversals: 260.</li>
+          <li>"I'm only afraid of God," FBI interrogation, 2004: 210. Coalition troops passed 700,000 by January 1991: 268. The verdicts are ours.</li>
+        </ul>
+        <h3>Political Strategy × Markwica: Thune Was Coerced, and He's Not Happy About It</h3>
+        <ul>
+          <li>Procedural vote on the House CR; funding through March 19, Legislative Branch, MilCon-VA, one-year farm bill extension; the Senate megabill's contents; Thune "had little choice but to accept"; Rounds, "could have been helpful" and "I don't understand why"; Capito, "We all are"; Johnson says the House passed the bills months ago; Rounds "a top Thune ally"; the "waning days of the Senate GOP majority" and a "Democratic-controlled Senate come January"; incoming House Democratic chairs: Punchbowl News AM, December 11, 2026 (email edition; <a href="https://punchbowl.news/">punchbowl.news</a>).</li>
+          <li>Thune's shell budget bill defeated 50 to 45; shutdown deadline 11:59 p.m.: <a href="https://www.electoral-vote.com/">electoral-vote.com</a>, December 11, 2026.</li>
+          <li>Humiliated targets withdraw if incapacitated; targets typically angry at demands: Markwica, 18. Saddam's anger a longer-term attitude by the deadline: 263. The verdicts are ours.</li>
+        </ul>
+        <h3>The Week Ahead</h3>
+        <ul>
+          <li>Calendar, TTX 0830 to 1430, paper due 1700 on December 18: 633 syllabus, 3 to 5. Markwica's text runs to page 278: contents. Long and Cunningham titles and topics: 633 syllabus, 4 and 13 to 14. The priority is ours.</li>
+        </ul>
+        <h3>Earlier Books, One Minute Each: Six Authors Who Assumed the Target Was Calm</h3>
+        <ul>
+          <li>"The power to hurt is bargaining power": Schelling, 2. Markwica on Schelling's advice and feigned emotion: Markwica, 270 to 271. Pape among the rationalists: Markwica, 3 (n. 12). "Only the level of pain it inflicts, not the adversary's willingness to accept that pain": Byman and Waxman, 237. Jervis on fitting information to beliefs: Jervis, 143. Saddam "ignored, suppressed, and denied": Markwica, 226. Saddam insists the plan might still work: Markwica, 228. Coalition threats of "significant" retribution: Woods, 214. Saddam's pride in the "19th province" and hope in volunteers: Markwica, 264. Price on norms: Price, 10. Constructivism static: Markwica, 6, 260.</li>
+        </ul>
+        <h3>The Bedtime Version: A Tough Nut to Sleep</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: targets typically angry at demands: Markwica, 18. Quarantine proclamation seen as "arrogant and debasing": 267. Perceived recognition let Khrushchev "preserve his self-esteem in retreat": 35. Dobrynin's respect: 272.</li>
+        </ul>
+<h3>Markwica, chapter 1: Bigger Stick, Same Shrug</h3>
+<ul><li>Coercive threats aim to change a target's past or ongoing behavior: Markwica, 1 (n. 1).</li>
+<li>Clausewitz, "the weaker side will yield at once": Markwica, 1.</li>
+<li>Success rates of 17 to 36 percent; coercers generally resorted to war: Markwica, 2.</li>
+<li>Melos, Crimean War, Milošević, Taliban: Markwica, 2-3.</li>
+<li>Qaddafi, Benghazi, NATO air strikes; targets "paid dearly": Markwica, 3.</li>
+<li>"the curious failure of military might": Markwica, 2.</li>
+<li>Logic of affect; five key emotions; interplay of emotions, norms, identities: Markwica, 6-7.</li>
+<li>Complement to the logics of consequences and appropriateness, model pluralism: Markwica, 25.</li>
+<li>Coercer's dilemma, "shocking the target leaders into paralysis," targets angry at demands: Markwica, 18.</li>
+<li>Incentives may prompt pride or hope that coercers are not resolved: Markwica, 19.</li>
+<li>"high-power individuals tend to be less sensitive to the emotions of others": Markwica, 20.</li>
+<li>Art, George, Jakobsen on "fear"; "take their antecedent conditions and influences for granted": Markwica, 14.</li>
+<li>Khrushchev's first two days (humiliation, anger, hope) and last four days (growing fear); "the president might lose control over his emotions": Markwica, 34.</li>
+<li>Message read as recognition as co-equal; "preserve his self-esteem in retreat"; no visible anger or humiliation at withdrawal: Markwica, 34-35.</li>
+</ul>
+<h3>Markwica, chapter 6: Scare Him, Just Don't Shame Him</h3>
+<ul><li>Sixteen decisions; emotions primary in 50 percent (and no emotion data in about 25 percent): Markwica, 258-259.</li>
+<li>Logic of affect as a complement, "model pluralism": Markwica, 261.</li>
+<li>Khrushchev's anger peaked at the quarantine proclamation; JFK issued no more threats and did not order ships stopped and searched; Dobrynin conveyed appreciation and recognition: Markwica, 262.</li>
+<li>Saddam's anger and humiliation climaxed at the end; Bush refused to validate the Arab knight: Markwica, 262-263.</li>
+<li>Leverage: Khrushchev could devastate American cities, Saddam could not significantly harm the US; presidents devised policies accordingly; Bush avoided direct exchanges except the January meeting: Markwica, 264.</li>
+<li>The coercer dilemma; "the signals most likely to arouse the flight mode of fear": Markwica, 265-266.</li>
+<li>Khrushchev feared Kennedy might "give way" to his "passions": Markwica, 259, 266, 269.</li>
+<li>Bush "came close to solving the coercer dilemma"; November signal of withdrawal for Gulf access; January fear overlaid by anger, humiliation, pride, hope: Markwica, 266.</li>
+<li>Public quarantine threats seen as "arrogant and debasing"; open threats "should not be dismissed out of hand": Markwica, 267.</li>
+<li>330,000 American and allied troops sent over the three months after early August 1990 contributed to Saddam's fear; though the number passed 700,000 by January 1991, he down-regulated it: Markwica, 268.</li>
+<li>Khrushchev encouraged troops to finish rocket installations quickly: Markwica, 269.</li>
+<li>Validation "may thus be counterproductive"; Schelling's "fully rational, cool-headed, and in control of oneself": Markwica, 270.</li>
+<li>Khrushchev believed Kennedy might panic; suspicion of feigned emotion might have renewed his anger: Markwica, 271.</li>
+<li>Empathy "just as important to the success of coercive diplomacy" as credible threats: Markwica, 271-272.</li>
+<li>Dobrynin as mediator; Bush sent no personal envoys to Baghdad: Markwica, 272-273.</li></ul>
+<h3>Markwica, chapter 4: The Ambassador Sanded Off the Ultimatum</h3>
+<ul>
+<li>Existing accounts credit Kennedy's credible threat, concessions, or both; footnote lists Schelling among them: Markwica, 126.</li>
+<li>Main argument: fear that Kennedy would lose control over his emotions and hardliners; threat seen as a call for "help"; eight decisions: Markwica, 127-128.</li>
+<li>Table 4.2 gives the 23 October ship turnaround and the 27 October Turkey demand to the logic of consequences: Markwica, 150, 165, 177.</li>
+<li>Khrushchev had not learned of DEFCON 2 on 25 October: Markwica, 155.</li>
+<li>Medium-range missiles becoming operational on 25 October: Markwica, 156.</li>
+<li>Dobrynin on Rusk's "nervous and agitated mood" and RFK's excited condition; "sleeping with a wooden knife"; bear-hunt explanation; minute-taker recorded it: Markwica, 158.</li>
+<li>Trade proposal; "This is not cowardice"; "We began and got cold feet"; "no need to be afraid": Markwica, 158-159.</li>
+<li>Kennedy avoided stopping and searching Soviet ships; anger at blockade did not flare again; fear of Kennedy losing control vs. resolve: Markwica, 160-161.</li>
+<li>Public no-invasion pledge a significant incentive; threat seen as call for "help": Markwica, 167.</li>
+<li>Dobrynin cable: RFK says "a request, and not an ultimatum"; "respond with the same"; millions will die: Markwica, 169.</li>
+<li>Khrushchev took the cable as admission that the USSR was equal; craved respect: Markwica, 172. U-2 flights as a denial of his identity: Markwica, 135.</li>
+<li>RFK's own memo, "drastic consequences"; "I trusted him in the sense that he would keep his word": Markwica, 173.</li>
+<li>RFK "I'd like to take Cuba back"; Dobrynin's memo let Khrushchev "save face"; "we will never know" what was said: Markwica, 174.</li>
+<li>Schelling callback (threat that leaves something to chance) is by name and idea only; the question's framing is ours.</li>
+</ul>
+<h3>Markwica, chapter 5: One Permille and a Prayer</h3>
+<ul><li>More than 700,000 coalition troops; UN deadline of January 15, 1991: Markwica, 179.</li>
+<li>Pride, hope, fear taboo, then humiliation and anger shape Saddam's refusal: Markwica, 180, 232.</li>
+<li>The Arab knight identity and its "chivalrous ethic": Markwica, 190-191.</li>
+<li>"I'm only afraid of God" (FBI interrogation, 2004); fear taboo part of the knight identity: Markwica, 210.</li>
+<li>Advisers' Sassoon quote "a group of yes-men"; footnote listing Woods among those scholars: Markwica, 202.</li>
+<li>Four senior members unpersuaded on annexation, August 7: Markwica, 205.</li>
+<li>Intelligence report of December 26: "intensive air and missile strikes," then a ground advance deep into Iraq: Markwica, 224.</li>
+<li>Advisers' deadly dilemma and padding bad news with good: Markwica, 224.</li>
+<li>"We are your comrades and your soldiers"; two million recruits, 400 sought, 175 suitable; Saddam ends meeting: Markwica, 225.</li>
+<li>Defensive avoidance: "ignored, suppressed, and denied": Markwica, 226.</li>
+<li>Al-Majid: "It frightens the children, it frightens their parents, and it frightens the fighter": Markwica, 227. Civil defense program meant "to instill fear in the enemies": 223.</li>
+<li>"a bunch of kids"; "one percent, one permille": Markwica, 228.</li>
+<li>Odds of deterring put at one percent to one permille: Markwica, 230-231.</li>
+<li>UN resolution of November 29 sanctioned removal from Kuwait, not regime change; belief the US couldn't unseat him eased fear: Markwica, 229.</li>
+<li>Gorbachev: withdrawal for more access to the Gulf; "might thus have left Kuwait": Markwica, 216.</li>
+<li>"anxious" and "frightened"; withdrawal order February 25: Markwica, 250.</li></ul>
+<h3>Markwica, chapter 2: One Fear, Three Exits</h3>
+<ul><li>Appraisal tendencies shape what and how people think; action tendencies what they want and do: Markwica, 67.</li>
+<li>Hochschild's feeling rules and display rules: Markwica, 59-60.</li>
+<li>Fear's flight, fight, and freeze; "a state of shock and paralysis"; slower heart rate: Markwica, 73.</li>
+<li>Fear "generally leads mice to flee"; people fearing war rarely run out of their homes but prefer avoiding the danger: Markwica, 70.</li>
+<li>Parent teaching a child how much to fear a spider: Markwica, 60.</li>
+<li>Leaders as "keepers" of feeling and display rules, bound by them, authority may suffer: Markwica, 61.</li>
+<li>Propositions: flight, fight, freeze; "disapprove of escaping in the face of danger"; humiliation either way: Markwica, 86-87.</li>
+<li>Appraisals might seem to do all the work; "appraisals by themselves are powerless": Markwica, 87.</li>
+<li>Table 2.1, humiliation appraisal tendencies, "No research available": Markwica, 88.</li>
+<li>Propositions falsifiable; furious leader whose tendencies diverge would contradict the theory: Markwica, 89.</li>
+<li>Saddam's Arab-knight identity "placed a taboo on the experience" of fear; resist "in the face of all adversity": Markwica, 35.</li>
+<li>Khrushchev's growing fear that Kennedy might lose control; withdrawal of missiles: Markwica, 34-35.</li>
+</ul>
+<h3>Markwica, chapter 3: Fake Fury Has No Follow-Through</h3>
+<ul>
+<li>Emotions can't be observed directly; "black boxes remain firmly locked for the time being"; inferring them from traces: Markwica, 96.</li>
+<li>Jervis on the methodological challenges being "simply too great": Markwica, 95.</li>
+<li>Four classes of emotion signs (explicit, implicit, cognitive, behavioral); syntactical indicators such as exclamations, rhetorical questions, halting speech: Markwica, 100-102.</li>
+<li>Cognitive signs of anger include invulnerability, confidence, optimistic risk estimates; high-risk bias: Markwica, 102-103.</li>
+<li>Hitler, July 1938, "Don't let him in yet. I'm still in a good humor," "work himself up until his face darkened"; strategic expression of felt emotion: Markwica, 110-111.</li>
+<li>Simulated anger to obtain concessions shows only explicit and syntactical signs; "A classic logic of consequences can best account for it": Markwica, 110.</li>
+<li>Emotional choice theory cannot explain displays of unfelt emotion: Markwica, 114.</li>
+<li>When absence of evidence counts as evidence of absence: Markwica, 104.</li>
+<li>Prefer spontaneous remarks, concurrent records over memoirs; consistency across sources; closest circle "has its own web of feeling" and display rules: Markwica, 114-115.</li>
+<li>Relevance typology: unknown, irrelevant, minor, relevant, important: Markwica, 122.</li>
+<li>"Relative working truth": Markwica, 124.</li>
+<li>Logic of affect fails to account for turning around the sixteen arms ships on 23 October; cost-benefit explanation: Markwica, 150.</li>
+<li>Table 4.2, decision 3 marked unknown for all five emotions: Markwica, 177.</li>
+<li>Jervis callback by name and idea only; the "humbler promise" line is our opinion.</li>
+</ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Chapter recall</h3>
+        <ul class="recall">
+<li><details><summary>What success rate do quantitative studies give coercive diplomacy, by Markwica's count?</summary><p>Only 17 to 36 percent, and when targets refused, coercers generally went to war. <span class="pg">2</span></p></details></li>
+<li><details><summary>What does Markwica say triggered Khrushchev's fear late in the Cuban crisis?</summary><p>A growing belief that Kennedy might lose control over his emotions and over hard-line advisers, setting off an inadvertent nuclear escalation; most accounts credit Kennedy's resolve to attack Cuba. <span class="pg">34</span></p></details></li>
+<li><details><summary>What is Markwica's "coercer dilemma"?</summary><p>The signals that make a target afraid enough to back down also tend to provoke anger, humiliation, or a fight response, while steps to soothe anger and humiliation lower fear and can raise hope and pride. <span class="pg">265-266</span></p></details></li>
+<li><details><summary>On 25 October, why did Khrushchev tell the Presidium Kennedy was "sleeping with a wooden knife," and what did he propose?</summary><p>Dobrynin's cables convinced him Kennedy and his advisers were frightened and might lose control; he proposed removing the missiles in return for a US pledge not to attack Cuba. <span class="pg">158-159</span></p></details></li>
+<li><details><summary>What did Saddam do when his advisers admitted their fear on December 29, 1990, and what does Markwica call the habit behind it?</summary><p>He scolded them, asked whether they were "a bunch of kids," and ordered them not to lower morale; Markwica reads his refusal to hear frightening news as defensive avoidance in service of his fear taboo. <span class="pg">226-228</span></p></details></li>
+<li><details><summary>What are fear's three action tendencies in Markwica's theory, and what triggers the fight branch?</summary><p>Flight, fight, and freeze. Fight comes when leaders think they can overcome the threat, see conflict as inevitable, or hold cultural norms that disapprove of escaping danger. <span class="pg">73, 86</span></p></details></li>
+<li><details><summary>What does Hochschild's distinction between feeling rules and display rules mean?</summary><p>Feeling rules say which emotions people should experience or avoid in a situation; display rules say which emotions they should express or conceal. <span class="pg">59-60</span></p></details></li>
+<li><details><summary>According to Markwica, what pattern of emotion signs would you expect if a leader fakes anger to win concessions, and which logic explains it?</summary><p>Only explicit and syntactical signs, with no cognitive or behavioral ones; a classic logic of consequences explains it. <span class="pg">110</span></p></details></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+
+
+
+
+</body>
+</html>
