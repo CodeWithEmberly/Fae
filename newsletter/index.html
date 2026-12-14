@@ -175,8 +175,10 @@ main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
 .toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
 .endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
-.copy-notes{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes,.copy-map{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
 .copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#mindmap-box{background:#fff;border-radius:8px;overflow-x:auto;margin:6px 0 10px}
+#mindmap-box svg{display:block;width:100%;height:auto;min-width:640px}
 .notes #notes-body h4{margin:14px 0 4px}
 .sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
 .sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
@@ -222,110 +224,115 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
     <h1>The Long Game</h1>
     <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
   </header>
-<!--PAST-EDITIONS--><p class="toc-after" style="margin:10px 0 0;font-size:15px">Past editions: Fri, Dec 11: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11-tonight/">Tonight</a> · Thu, Dec 10: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/">Tonight</a> · Wed, Dec 9: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09-tonight/">Tonight</a> · Tue, Dec 8: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-08/">Morning</a> · Mon, Dec 7: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-07/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-07-tonight/">Tonight</a> · Fri, Dec 4: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-04/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-04-tonight/">Tonight</a> · Thu, Dec 3: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-03/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-03-tonight/">Tonight</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/"><b>All editions</b></a></p><!--/PAST-EDITIONS-->
-
+<!--PAST-EDITIONS--><p class="toc-after" style="margin:10px 0 0;font-size:15px">Past editions: Mon, Dec 14: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-14/">Morning</a> · Fri, Dec 11: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11-tonight/">Tonight</a> · Thu, Dec 10: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/">Tonight</a> · Wed, Dec 9: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-09-tonight/">Tonight</a> · Tue, Dec 8: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-08/">Morning</a> · Mon, Dec 7: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-07/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-07-tonight/">Tonight</a> · Fri, Dec 4: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-04/">Morning</a> / <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-04-tonight/">Tonight</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/"><b>All editions</b></a></p><!--/PAST-EDITIONS-->
 
   <div class="tally" aria-label="Running tallies">
-    <span>633 books: <b>7</b> of 10 read</span>
-    <span>Seminar today: <b>Price</b> · Markwica Monday</span>
-    <span>TTX and paper due <b>Fri 18 Dec</b> · 7 days</span>
+    <span>633 books: <b>8</b> of 10 read</span>
+    <span>Seminar today: <b>Markwica</b> · Long tomorrow</span>
+    <span>TTX and paper due <b>Fri 18 Dec</b> · 4 days</span>
   </div>
 
   <section class="listen" id="listen" aria-label="Today's episode">
-    <p class="listen-h">Today's episode · Denton with Price · about 6 minutes</p>
-    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-11.mp3"></audio>
-    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-11.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+    <p class="listen-h">Today's episode · Denton with Markwica · about 6 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-14.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-14.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
   </section>
 
   <div class="cols">
     <main>
-      <p class="dateline">Friday, December 11, 2026 · Seminar today: Price, Cultures, Identities, and Norms · Monday: Markwica</p>
+      <p class="dateline">Monday, December 14, 2026 · Seminar today: Markwica, Psychology, Culture, and Emotion · Tomorrow: Long</p>
       <nav class="toc" aria-label="Today's articles">
         <h2>Today's Articles</h2>
-        <p class="toc-after">Tonight's reading prep (Markwica, for Monday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <p class="toc-after">Tonight's reading prep (Long, for Tuesday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
         <ol>
           <li><a href="#a0">The 90-Second Version</a></li>
-          <li class="toc-sub">Today's seminar: Price</li>
-          <li><a href="#a1">Five Questions, and Not One of Them Answered by "Gas Is Gross"</a></li>
-          <li><a href="#a2">Half a Million Gas Bombs Is Never Enough</a></li>
-          <li><a href="#a3">Counterpoint: Schelling Found the Fence, Price Explains Who Built It</a></li>
-          <li><a href="#a4">Three Questions for a Room Full of Rationalists</a></li>
+          <li><a href="#wk">The Week Ahead: Two Books, a Wargame, and a Paper Walk Into a Friday</a></li>
+          <li class="toc-sub">Today's seminar: Markwica</li>
+          <li><a href="#a1">Four Questions, Answered Without Losing Our Temper</a></li>
+          <li><a href="#a2">The Bear Hunter Brought a Wooden Knife</a></li>
+          <li><a href="#a3">Counterpoint: Schelling Built the Brink, Markwica Explains Who Jumps</a></li>
+          <li><a href="#a4">Three Questions for a Room That Thinks It's Calm</a></li>
           <li class="toc-sub">The Coercion Lab and the paper</li>
-          <li><a href="#a5">Life or Death Is Where Taboos Go to Retire</a></li>
-          <li><a href="#a6">The 633 Paper: Draw the Line Before Anyone Crosses It</a></li>
+          <li><a href="#a5">"The Height of Shamelessness" Is Not a No-Thank-You Note</a></li>
+          <li><a href="#a6">The 633 Paper: Find the Feeling in the Pathway</a></li>
           <li class="toc-sub">The rest of the day</li>
-          <li><a href="#a7">Seven Books In, Somebody Finally Asked Who Wrote the Rules</a></li>
-          <li><a href="#a8">Cite the Book You Read, Not the One You Heard About</a></li>
-          <li><a href="#a9">Friendly Fire Gets a New Name. The Fire Stays the Same.</a></li>
-          <li><a href="#a10">Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</a></li>
+          <li><a href="#a7">Eight Books In, the Rational Actor Gets a Pulse</a></li>
+          <li><a href="#a8">Somebody Did It. Say Who.</a></li>
+          <li><a href="#a9">China Holds an Air Show, and the Audience Is the Point</a></li>
         </ol>
         <p class="toc-after"><a href="#notes">Seminar notes</a> · <a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
       </nav>
 
       <article id="a0">
-        <span class="kicker">The 90-Second Version · Friday</span>
+        <span class="kicker">The 90-Second Version · Monday</span>
         <h3><a href="#a0">The 90-Second Version</a></h3>
-        <p>Today's seminar is Richard Price's <i>The Chemical Weapons Taboo</i>, and his answer to the day's big question is that gas stayed off the main battlefields of World War II because a rule written at the Hague in 1899, before anyone had built a gas shell, grew into a shared belief that "civilized" countries don't go first with gas, and everyone's fear of retaliation ran along the line that belief had drawn. The sentence to say at noon is on page 100: without the taboo, World War II "in all likelihood would have been a chemical war." In the news, the Pentagon has retired the phrase "friendly fire" for "incorrect targeting," which is Price's point that the names we give weapons and acts are politics, made this week in Washington. Monday brings Markwica on emotions, and the TTX, the course's closing wargame, arrives with the paper in seven days, which leaves exactly one weekend to decide whether your paper's red lines are drawn in ink or in pencil. <span class="by">(S)</span></p>
+        <p>Today's seminar is Robin Markwica's <i>Emotional Choices</i>, and his answer to the day's big question is that a weaker leader caves or digs in mostly because of what he feels, with fear, anger, hope, pride, and humiliation doing the work, and his culture deciding which of those feelings he is even allowed to have. The sentence to say at noon is on page 272: the capacity to empathize is "just as important to the success of coercive diplomacy as the perceived credibility of threats." In the news, China put on a giant air show at Zhuhai that analysts say was meant to impress Taiwan, Japan, and the United States and to buck up confidence at home, which is Markwica's point that a display of force lands on feelings first. Tomorrow is Long on small states, Thursday is Cunningham, and the TTX, the course's closing wargame, arrives with the paper on Friday, four days from now. <span class="by">(S)</span></p>
       </article>
 
-      <p class="section-label">Today's Seminar · Price, <i>The Chemical Weapons Taboo</i></p>
+      <article id="wk">
+        <span class="kicker">The Week Ahead · December 14 to 18</span>
+        <h3><a href="#wk">The Week Ahead: Two Books, a Wargame, and a Paper Walk Into a Friday</a></h3>
+        <p>This is the last week of 633, and it ends with everything due on the same afternoon. Today is Markwica, 278 pages of text, which you have presumably already wrestled with. Tuesday is Tom Long's <i>A Small State's Guide to Influence in World Politics</i>, about 180 pages, which asks how small countries get their way with big ones. After a week of great powers threatening people, that's a welcome change of seat. Wednesday has no seminar, and it's the only open day left, so it belongs to two things: Thursday's book, Fiona Cunningham's <i>Under the Nuclear Shadow</i>, on China's information-age weapons, and your paper. Start Cunningham with her introduction and conclusion. It is a big book, and nobody finishes it on a Wednesday.</p>
+        <p>Friday is the big day. The tabletop exercise runs from 0830 to 1430, with seminar teams playing countries and building coercive courses of action, and the paper is due to your instructor at 1700. That's four days from today. Our one priority for the week: get the paper's word count under 2,500 and its footnotes written by Wednesday night, so that Thursday evening is for reading Cunningham and Friday afternoon is only for proofreading. Every Coercion Lab this week ends with a TTX move, the move this author would make in the game, so by Friday you'll have a pocketful of them. (Markwica's, as you'll see below, is to find out what the other side needs to hear before you threaten it. The other seminar teams may not have read that far.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Today's Seminar · Markwica, <i>Emotional Choices</i></p>
 
       <article id="a1">
-        <span class="kicker">Today's seminar questions, answered · Price</span>
-        <h3><a href="#a1">Five Questions, and Not One of Them Answered by "Gas Is Gross"</a></h3>
-        <p>The syllabus asks five questions, and each answer below commits. Remember that a norm, in this crowd's vocabulary, is just a shared sense of what respectable countries do and don't do, and Price's whole book is about the one wrapped around gas. Pages are in Sources.</p>
+        <span class="kicker">Today's seminar questions, answered · Markwica</span>
+        <h3><a href="#a1">Four Questions, Answered Without Losing Our Temper</a></h3>
+        <p>The syllabus asks four questions, and each answer below commits. Remember that the syllabus framing makes the key point for us: coercion theorists use "fear" as shorthand for the expectation of a penalty, and Markwica wants to treat fear as an actual feeling. Pages are in Sources.</p>
         <ol class="qs">
-          <li><b>Why were chemical weapons used in some cases, but not others?</b> Gas got used when a state either thought it was fighting outside the club of "civilized" nations or decided it was fighting for its life, and it stayed in the depots when both sides were inside the club and nobody was desperate enough. Italy gassed Ethiopia in 1935 and 1936, and Iraq gassed Iran in the 1980s, which Price says Baghdad treated as a desperate last resort. Meanwhile Germany sat on half a million Luftwaffe gas bombs at Normandy and called the supply too small. Price's sharpest point, right up front in the book, is that fear of retaliation can't be the whole story, since nobody gassed enemies who couldn't gas back in Korea, Indochina, Algeria, or Afghanistan. Our answer: the taboo set the bar, and only desperation or an enemy ruled "uncivilized" got anyone over it.</li>
-          <li><b>Where does the "taboo" against their use come from?</b> From a peace conference, some luck, and a lobbying campaign that backfired. The 1899 Hague Declaration banned asphyxiating shells before they existed, which Price calls "anticipatory and mutual self-denial," so nobody was banning an enemy's new advantage. World War I then gassed soldiers but not cities, so civilians never "got used to" gas, and after the war the American chemical lobby's scare campaign about gassed cities worked so well that it fed a new ban. Over the decades people forgot the origins, and the rule started justifying itself, the way nobody now asks why poisoning wells is off limits. Our answer: people made the taboo, which Price thinks is the good news, since people can make another.</li>
-          <li><b>How does culture shape behavior?</b> By deciding what counts as a cost before anyone does the math. Price lists the ways norms work: as an excuse for things done for other reasons, as a weight in a cost-benefit decision, as something that makes new practices possible, and as part of who we are, since "to be a certain kind of people means we just do not do certain things." Later, on World War II, he says the norm defines the situation "within which the assigning of costs and benefits gains meaning in the first place." The proof is in the bookkeeping: gas had to be decisive, not just useful, to earn a place in a war plan, a test nobody ever applied to the machine gun, which spent World War I killing men by the thousand without deciding much of anything.</li>
-          <li><b>Can normative culture restrain escalation in future conflict?</b> Yes, up to the point where a leader thinks the alternative is losing everything. Price argues that the taboo has hardened since 1991, so nobody now argues in public that gas is humane, and lumping chemical weapons in with nuclear ones as "weapons of mass destruction" has made using them even less thinkable. But his own World War II evidence shows the exit: Britain's deputy chief of air staff said, if Germany invaded, "it is better to break our word than to lose the British Empire," and Churchill said he'd consider gas only if it was "life or death" or would shorten the war by a year. Our answer: a norm restrains escalation as long as the war stays short of existential, which makes war aims the real control knob.</li>
-          <li><b>If Price's argument were true, what would it mean for the practice of military coercion?</b> It would mean threats ride on lines that culture has already drawn, and a smart coercer borrows them. In 1991 Washington didn't invent a red line; it hung a deliberately vague threat on the existing chemical threshold, and Woods told us Thursday that the most plausible reason Saddam never fired his gas is that the threat worked. It also means the coercer's own menu is limited: CIA Director William Webster warned that Western use of chemical weapons would "invite a new dimension" with heavy costs. Our answer: coercion is a cost-benefit game played on a board that norms built, so check the board before you count the pieces.</li>
+          <li><b>What are the roles of psychology and culture in the "logic of affect"?</b> Psychology supplies the engine and culture supplies the rules of the road. From psychology Markwica takes appraisal theory, the idea that an emotion starts when you judge that something matters to you, and that each emotion then bends how you see things and pushes you toward certain actions, so fear can send you running, fighting, or frozen in place. From sociology he takes Arlie Hochschild's feeling rules and display rules, a culture's rules about what you should feel and what you may show, plus every leader's hunger to have his self-image recognized. Norms and identities are the slow, long-term conditions, and emotions are the fast "short-term catalysts" that make a leader change course. Our answer: culture decides which feelings are allowed, psychology decides what the allowed ones do, and Saddam, whose self-image as the Arab knight forbade him even to feel fear, shows what happens when the rules switch off the one feeling a coercer needs.</li>
+          <li><b>What differences are there between rational and affective logic?</b> Markwica's own side-by-side table in chapter 1 lays it out. The rational actor, homo oeconomicus, chases utility through cost-benefit sums and is assumed to control himself; Markwica's homo emotionalis is an emotional, social, and physical being whose self-control is "limited." In his conclusion he scores them fairly. Rational choice wins on elegance, explaining a lot with a few assumptions, but people keep violating its premises, and their preferences are "neither given nor stable." His own model buys accuracy and pays for it in complexity, and it needs a lot of information about a leader's feelings that analysts often can't get. Our answer: rational choice tells you what a calm leader would do, and the logic of affect tells you why this particular leader isn't calm.</li>
+          <li><b>Which logic provides more explanatory power in Markwica's case studies?</b> By his own count, the logic of affect, but only for half the decisions. Across sixteen decisions by Khrushchev and Saddam, the sources said nothing about emotions for about 25 percent, and he handed those to the rational choice and norms explanations; one example is Khrushchev turning his arms-carrying ships around early in the crisis, a plain cost-benefit call. Emotions played a minor or supporting role in another 25 percent, and in the remaining 50 percent they were "the primary forces guiding choice behavior," including Khrushchev's surprise proposal to pull the missiles. Our answer: affect wins the turning points and rational choice wins the routine moves, and since crises are decided at the turning points, affect's record at the turning points is better than the raw split suggests.</li>
+          <li><b>If Markwica's "logic of affect" were true, what would it mean for the practice of military coercion?</b> It would mean that the standard playbook, making threats public and costly so they're believed, can produce the very defiance it's meant to prevent. Markwica's coercer dilemma says the signals most likely to make a target afraid enough to back off also tend to make him angry or humiliated, and the soothing moves drain the fear and feed hope and pride. His fixes are practical: learn the target's feeling rules, keep private channels open, use a skilled go-between like the Soviet ambassador Anatoly Dobrynin, pair threats with offers instead of saving the carrot for later, count respect as an incentive, never fake an emotion the target might see through, and let the other side air its grievances. Our answer: coercion becomes an intelligence problem about one person's feelings as much as a firepower problem, which is why his seminar line puts empathy level with credibility.</li>
         </ol>
-        <p>Chapter lessons for Price are on last night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/">The Long Game: Tonight, December 10</a>. <span class="by">(S)</span></p>
+        <p>Chapter lessons for Markwica are on Friday night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11-tonight/">The Long Game: Tonight, December 11</a>. <span class="by">(S)</span></p>
       </article>
 
       <article id="a2">
-        <span class="kicker">The Reading · Price · Cultures, Identities, and Norms</span>
-        <h3><a href="#a2">Half a Million Gas Bombs Is Never Enough</a></h3>
-        <p>On June 6, 1944, as Allied troops came ashore in Normandy, Germany had a six-month supply of gas, including the Luftwaffe's half a million gas bombs and spray tanks, and the German command decided that wasn't enough to start a chemical war. Price thinks that tells you everything. By any normal standard, half a million bombs is a lot of bombs. But gas had been fenced off for so long that it had to win the war by itself to justify crossing the fence, so "enough" kept receding. Remember that a norm, in the political scientist's sense, is just a shared idea of what respectable people do and don't do, and Price's book asks how gas got one wrapped around it when the tank, the submarine, and the bomber all got waved through.</p>
-        <p>His answer is a family history of a rule, which he calls a genealogy. The rule was born at the Hague in 1899, before the weapon existed; it survived a world war in which soldiers were gassed but cities weren't; and it got reborn in the 1920s partly by accident. Along the way it fused with the idea of being "civilized," so gassing a peer meant admitting you weren't one.</p>
-        <p>Last night's World Around the Book gave our read of the subtext: underneath the history, this is a peace-studies scholar telling the deterrence crowd that their favorite mechanism runs on rules people made up, and telling arms controllers they can make up more (<a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/#context">our read, from last night's page</a>). His closing chapter all but says so, recommending that future bans stress the threat to civilians, "such as land mines." The line for noon, again, is page 100: without the taboo, World War II "in all likelihood would have been a chemical war." (How many bombs would have felt like enough? The book doesn't say, and we suspect the Luftwaffe never wanted to find out.) <span class="by">(S)</span></p>
+        <span class="kicker">The Reading · Markwica · Psychology, Culture, and Emotion</span>
+        <h3><a href="#a2">The Bear Hunter Brought a Wooden Knife</a></h3>
+        <p>On Thursday, October 25, 1962, in the middle of the Cuban missile crisis, Nikita Khrushchev told the Soviet Presidium that John Kennedy was "sleeping with a wooden knife." His colleagues were baffled, so Anastas Mikoyan asked why wooden. A man going bear hunting for the first time, Khrushchev explained, takes a wooden knife "so that it will be easier to clean his trousers." And in that same meeting, having decided the American president was scared out of his wits, Khrushchev proposed pulling the missiles out of Cuba in exchange for a promise not to invade. "This is not cowardice," he added, and Markwica notes he went to great lengths to convince his colleagues the reversal was reasonable. A little later he admitted, "We began and got cold feet."</p>
+        <p>That scene is the whole of Markwica's book in miniature. He argues that a weaker leader under threat gives in or digs in mostly because of five feelings, fear, anger, hope, pride, and humiliation, and that his culture decides which of those he may feel and show. Khrushchev was raised in a Stalinist political culture where you never show fear, but you may feel it in private, so fear could do its work. Saddam Hussein's rules forbade him even to feel it, and 700,000 coalition troops couldn't get past that rule. Remember Jervis from last Thursday, whose people fit new information into what they already believe; Markwica adds that people also filter it through what they're allowed to feel. And remember Byman and Waxman, who said a coercer controls "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Markwica's whole book is about that willingness.</p>
+        <p>Our read of the subtext, from Friday night's World Around the Book, is that this is a European scholar telling the great powers, and Washington most of all, that their threats keep failing because the strong don't bother to learn how the weak feel (<a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11-tonight/#context">our read, from Friday night's page</a>). His policy section is addressed to the UN Security Council, and his hero is an ambassador, not a general. The line for noon, again, is page 272: the capacity to empathize is "just as important to the success of coercive diplomacy as the perceived credibility of threats." (A carrier group is easier to deploy than empathy, which may explain which one gets deployed.) <span class="by">(S)</span></p>
       </article>
 
       <article id="a3">
-        <span class="kicker">Counterpoint · Price against Schelling · why "no gas"</span>
-        <h3><a href="#a3">Counterpoint: Schelling Found the Fence, Price Explains Who Built It</a></h3>
-        <p>Price is right and Schelling is incomplete on today's question, which asks why gas was used in some wars and not others. Schelling explains why "no gas" was easy to agree on once gas was a category. Price explains why it was a category at all, and that turns out to be the harder and more important part.</p>
-        <p>Start with Schelling at full strength, because he gets there first and says it beautifully. In <i>Arms and Influence</i>, in his chapter on the idiom of military action, he notes that gas was not used in the Second World War, and he insists that the Geneva Protocol of 1925 "does not itself explain the non-use of gas." It only gave both sides an agreement they could keep if they chose to, under pain of reciprocity, meaning the fear that whatever you do to them, they'll do back. Then comes the elegant part. "Some gas" raises messy questions of how much, where, and against whom; "no gas" is simple and unambiguous. Schelling says there is a simplicity to "no gas" that makes it "almost uniquely a focus for agreement" when two enemies can't talk and each has to guess what limit the other will honor. Remember his focal point idea: in a tacit bargain, people coordinate on the line that stands out. Churchill backs him up in his own July 1944 memo, where he says the only reason the Germans haven't used gas on Britain is "that they fear the retaliation." A rational-choice reader, the kind who treats states as cool calculators of cost and benefit, could stop right there and go to lunch.</p>
-        <p>Schelling still loses the round, because his focal point needs something to focus on. Why does "no gas" stand out, and not "no flamethrowers" or "no bombing cities"? Price points out in chapter 1 that ordinary high explosives are chemicals too, and the history of firearms is a tale of alchemists' recipes for gunpowder. The line between "chemical" and "conventional" is, in his words, "not natural" but a product of politics. Somebody had to draw it, and the Hague delegates drew it in 1899, before there was anything to draw it around. Churchill's memo actually proves Price's point twice. He wanted "a cold-blooded calculation" of whether gas would pay, he called the rule one of the "silly conventions of the mind," and his own planners talked him out of it anyway, partly because the British public might resent gas attacks it believed could have been avoided. The convention he mocked was the thing doing the work. And retaliation can't explain the cases Price lists where nobody gassed enemies who couldn't gas back, from Korea to Algeria to Afghanistan. Pure reciprocity predicts gas there. It didn't happen.</p>
-        <p>What we concede: Schelling is right that fear of retaliation enforced the line in Europe, and Price admits it. He calls the taboo "a necessary if not sufficient condition," not the master cause. He also overreaches in his last chapter when he calls rationalist explanations "simply indeterminate," since Schelling's account determines quite a lot once you hand it the category. Fair enough. But handing Schelling the category is the whole game. A strategist who wants to build the next fence needs Price, because Price tells you who built this one and why it runs where it does.</p>
-        <p>The line for noon is page 100: without the norm and the thresholds it set, World War II "in all likelihood would have been a chemical war." Schelling explains the handshake. Price explains why everybody already knew which hand to offer. <span class="by">(S)</span></p>
+        <span class="kicker">Counterpoint · Markwica against Schelling · why threats fail</span>
+        <h3><a href="#a3">Counterpoint: Schelling Built the Brink, Markwica Explains Who Jumps</a></h3>
+        <p>Markwica is right and Schelling is incomplete on today's real question, which is why a far stronger coercer so often fails. Schelling hands you the tools for making a threat believable. Markwica explains why the same tool can scare one leader into a deal and goad another into war, and a strategist who can't tell those two apart in advance doesn't really have a theory of coercion. He has a theory of threats.</p>
+        <p>Start with Schelling at full strength, because on Cuba he looks like he wins. Remember his chapter on the manipulation of risk: "If 'brinkmanship' means anything, it means manipulating the shared risk of war." Two climbers are roped together at the edge of a cliff, and one wants to scare the other by seeming about to fall, and for that to work, Schelling says, "there has to be some uncertainty or anticipated irrationality." He even warned, in his chapter on commitment, that "it does not always help to be, or to be believed to be, fully rational, cool-headed, and in control of oneself." Now look at what Markwica found in the Soviet records. Khrushchev didn't fold because he thought Kennedy was coolly resolved to invade. He folded because his ambassador's cables convinced him Kennedy was frightened and might "give way" to his "passions" and attack. That's Schelling's climber, wobbling at the edge, and it worked. A Schelling fan could fairly say Markwica spent two hundred pages rediscovering page 99. And Schelling never pretended leaders were calm: later in the book he says we must deter not only a cool-headed decision but also "a nervous, hot-headed, frightened, desperate" one.</p>
+        <p>Schelling still loses the round, for two reasons Markwica supplies and Schelling can't. First, the wobble worked only because Khrushchev believed it was real. Markwica says plainly that if Khrushchev had suspected Kennedy of faking a loss of control, it "might have renewed his anger," and that a strategy of feigned emotion "is bound to backfire if targets question the genuineness" of it. Schelling tells you to look a little unhinged; Markwica tells you the target is checking. Second, Schelling's toolkit has no answer for the Gulf. Bush did everything the rational playbook asks: public threats, a deadline, a UN resolution, and a troop buildup that passed 700,000. Markwica shows the buildup at first frightened Saddam, and then he talked himself out of the fear once he decided in December that the Americans couldn't oust him. In his words, physical threats "may intimidate or provoke, depending on the target leaders' underlying appraisals." That sentence is Markwica's coercer dilemma, the trap in which the signals that scare a target can also enrage him, and Schelling's climbers never meet it, because Schelling's climbers have no feelings except the one they're supposed to have.</p>
+        <p>What we concede: Schelling saw the wobble first, and Markwica's Cuba chapter is, in a real sense, Schelling's threat that leaves something to chance, a threat whose force comes from the risk that events slip out of anyone's control, delivered by accident through a nervous ambassador's cables. Markwica also only claims emotions were the main driver in half his decisions, and he admits his model needs information about a leader's feelings that analysts often can't get. That admission is his strongest point. A theory that tells you when it doesn't know is more useful at a crisis table than one that always has an answer.</p>
+        <p>The line for noon is page 272: the capacity to empathize is "just as important to the success of coercive diplomacy as the perceived credibility of threats." Or more directly: Schelling tells you how to rock the rope, and Markwica tells you whether the man on the other end will grab the rock face or cut the line. <span class="by">(S)</span></p>
       </article>
 
       <article id="a4">
-        <span class="kicker">Questions to ask in seminar · Price</span>
-        <h3><a href="#a4">Three Questions for a Room Full of Rationalists</a></h3>
+        <span class="kicker">Questions to ask in seminar · Markwica</span>
+        <h3><a href="#a4">Three Questions for a Room That Thinks It's Calm</a></h3>
         <ol class="qs">
-          <li><b>Churchill wanted to drench the Ruhr with gas and got talked out of it. Was that the taboo, or just good staff work?</b> He asked for "a cold-blooded calculation" of whether gas would pay (Price, chapter 5, page 123).
+          <li><b>Did Markwica refute Schelling on Cuba, or prove him right by accident?</b> Markwica warns that faked emotion "is bound to backfire if targets question the genuineness" (Markwica, chapter 6, page 271).
             <ul>
-              <li><b>One answer:</b> It was staff work; the planners ran the numbers and gas lost. <b>Why:</b> the joint planners worried about British morale under German retaliation, a cost-benefit judgment (page 124).</li>
-              <li><b>The other answer:</b> It was the taboo, wearing a staff officer's uniform. <b>Why:</b> the planners feared the public would resent gas attacks it felt "could have been avoided," a worry that only exists because the norm made gas avoidable in people's minds (page 124).</li>
+              <li><b>One answer:</b> He proved Schelling right. <b>Why:</b> Khrushchev feared Kennedy would lose control, which is Schelling's "anticipated irrationality" at the brink (Schelling, page 99; Markwica, page 266).</li>
+              <li><b>The other answer:</b> He refuted him. <b>Why:</b> the fear worked only because it looked genuine, and Markwica says a suspected bluff would likely have revived Khrushchev's anger (page 271).</li>
             </ul>
-            <p>Our take: the second answer wins. The planners did cost-benefit math, but the costs they counted came from the norm, which is exactly Price's point that culture sets the terms before the arithmetic starts.</p>
+            <p>Our take: the second answer wins on prescription. Schelling describes the effect, but Markwica shows you can't manufacture it on purpose, which leaves Schelling's advice true in theory and dangerous in practice.</p>
           </li>
-          <li><b>In 1991, did the chemical red line hold because of the taboo or because of the nuclear shadow?</b> A Bush official called chemical use a "red line beyond which all previous bets are off" (Price, chapter 6, page 149).
+          <li><b>Should Bush have offered Saddam more access to the Gulf in November 1990?</b> Markwica says the Bush administration "came close to solving the coercer dilemma" (Markwica, chapter 6, page 266).
             <ul>
-              <li><b>One answer:</b> The nuclear shadow; Saddam feared the bomb. <b>Why:</b> Cheney, Gates, and Powell left the threat deliberately vague so Saddam might believe the answer would be nuclear, and an Iraqi general says he told Saddam exactly that (page 150).</li>
-              <li><b>The other answer:</b> The taboo; it chose where the line ran. <b>Why:</b> Price says both sides treated gas as a threshold that would change the war's character, the same role it played in World War II (page 148).</li>
+              <li><b>One answer:</b> Yes; it was the cheap exit. <b>Why:</b> Saddam's fear was up and his anger and pride were low, and he signaled he'd leave for more Gulf access (pages 266 and 268).</li>
+              <li><b>The other answer:</b> No; it rewards invasion. <b>Why:</b> Markwica himself warns that validating an aggressive leader's self-image "may thus be counterproductive in the long term" (page 270).</li>
             </ul>
-            <p>Our take: both, in order. The taboo drew the line and the vague nuclear threat stood guard on it, and Woods's reading that Saddam was deterred (page 214) fits that division of labor.</p>
+            <p>Our take: the first answer wins narrowly. A deal in November would have avoided a war, and the second answer's worry is real but speculative, which fits the subtext: the strong refused to hear what the weak needed, and paid in a different currency.</p>
           </li>
-          <li><b>Has turning gas into "the poor man's atomic bomb" strengthened the taboo or put it up for sale?</b> Iran's Rafsanjani said that "international laws are only drops of ink on paper" (Price, chapter 6, page 153).
+          <li><b>If emotions drove only half the decisions, is this a new paradigm or a footnote to rational choice?</b> Emotions "were themselves the primary forces guiding choice behavior" in half (Markwica, chapter 6, page 259).
             <ul>
-              <li><b>One answer:</b> Strengthened it. <b>Why:</b> Price says the mass-destruction label has removed gas further from the standard arsenal, and nobody argues anymore that using it is humane (pages 162 and 163).</li>
-              <li><b>The other answer:</b> Put it up for sale. <b>Why:</b> Price himself says gas's value now comes as much or more from manipulating the threat that it might be used, which rewards owning it (page 153).</li>
+              <li><b>One answer:</b> A footnote. <b>Why:</b> a quarter of the decisions had no emotional evidence at all, and rational choice or norms explained them, such as the ships turning around (page 258).</li>
+              <li><b>The other answer:</b> A paradigm, or the start of one. <b>Why:</b> the emotional half includes Khrushchev's proposal to pull the missiles, the turn that ended the Cuban crisis, which the other two logics struggle to explain (pages 259 and 260).</li>
             </ul>
-            <p>Our take: the first answer wins on use, the second on ownership. The taboo against firing gas is stronger than ever, and the same aura makes it worth having, which is the subtext's lesson for arms controllers: a stigma is a tool, and tools cut both ways.</p>
+            <p>Our take: the second answer wins, because the turning points are what a coercer cares about, and Markwica himself only claims to be a partner to the other two logics, which he calls model pluralism, so calling it a footnote attacks a claim he never made.</p>
           </li>
         </ol>
         <p><span class="by">(S)</span></p>
@@ -334,99 +341,90 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
       <p class="section-label">The Coercion Lab and the Paper</p>
 
       <article id="a5">
-        <span class="kicker">The Coercion Lab · Price · Korea · our analysis</span>
-        <h3><a href="#a5">Life or Death Is Where Taboos Go to Retire</a></h3>
-        <p>We think the chemical taboo would restrain North Korea in a war only as long as the allies' war aims stopped short of ending Kim Jong Un's regime, and that Price's own evidence says so. The setup: the 2026 National Defense Strategy says North Korea's missiles can strike South Korea and Japan "with conventional and nuclear weapons as well as other weapons of mass destruction," and it asks Seoul to take primary responsibility for deterring the North. Park Ji-won reports in <i>The Korea Times</i> that Gen. Xavier Brunson, the commander of U.S. Forces Korea, has set up a combined U.S.-South Korean "third-party intervention cell" to work out how to keep China and Russia out of a peninsula war, and that Gen. Kim Gyu-ha, nominated to chair South Korea's Joint Chiefs, says nothing major stands in the way of handing wartime command to Seoul once the two governments agree, and wants exercises changed to "better protect civilians."</p>
-        <p>Run the course's three-part checklist of capability, credibility, and communication. Seoul and Washington are deterring Pyongyang, and the demand is simple: don't use gas or any other mass-destruction weapon. The allies clearly have the capability, and nobody in Pyongyang can claim the message got lost in the mail. Credibility comes from the 1991 template Price describes in chapter 6: hang a vague but terrible threat on the existing chemical threshold, and make the punishment for crossing it the end of the regime. That worked on Saddam, as Woods told us Thursday. But notice what made the 1991 threat work. Bush's letter made eliminating the regime the price of using gas, not the war's goal. Saddam still had something to lose by firing.</p>
-        <p>Price's World War II chapter shows what happens when that cushion disappears. A norm doesn't make violations impossible; it raises the bar for what counts as an acceptable exception, and Britain's deputy chief of air staff cleared that bar in his own mind when he wrote that "it is better to break our word than to lose the British Empire." Churchill set the same test: gas only if it was "life or death." Kim's regime is his empire. A war in which the allies march north to finish it hands Kim Churchill's exception. General Kim didn't mention gas, but we'd guess a nominee talking about protecting civilians has a fair idea of where Kim's gas would land.</p>
-        <p>Our prediction: no North Korean chemical use through 2027, because there is no war, and in a limited clash the taboo plus the 1991-style threat holds. What would prove us wrong: a North Korean chemical attack in a clash where the allies had not threatened the regime, which would mean the taboo is weaker in Pyongyang than in Berlin in 1944. (A low bar, admittedly, but Berlin cleared it.) <span class="by">(S)</span></p>
+        <span class="kicker">The Coercion Lab · Markwica · Korea · our analysis</span>
+        <h3><a href="#a5">"The Height of Shamelessness" Is Not a No-Thank-You Note</a></h3>
+        <p>We think Markwica would read last week's exchange between Washington, Seoul, and Pyongyang as a textbook case of a demand that attacks a leader's identity and gets defiance back, and we think he'd be right. South Korea and the United States held the seventh meeting of their Nuclear Consultative Group, the body the two allies launched in July 2023, on December 7 and 8, and their joint statement called North Korea's denuclearization a "shared, unwavering goal." On Thursday, Kim Yo Jong, Kim Jong Un's sister and a senior party official, answered, as Saadet Gökce reports for Anadolu Agency. She called the "trigger-happy forces" calling for denuclearization "the height of shamelessness" and a malicious denial of "the constitutional position of our state," said North Korea's nuclear status will remain "an inviolable eternal entity," and added that denying reality is a "special ability" common to losers.</p>
+        <p>Run the course checklist of capability, credibility, and communication, and split the case in two, because it is really two coercion attempts at once. The first is deterrence: don't attack. The allies have the capability, the threat is believable, and the message is clear, so that part holds, and Pyongyang's statement doesn't challenge it. The second is compellence, the harder kind of coercion that demands a target undo something it has already done, and here the demand is to give up the bomb. That's where Markwica comes in. Remember his rule that targets "typically get angry at demands to do or undo something against their will," and that a leader whose self-image is rejected feels humiliated, and a humiliated leader with the energy to resist digs in and looks for revenge. Pyongyang calls the bomb part of the "constitutional position" of its state and, in Kim Yo Jong's words, the core of "national existence." So Pyongyang hears a public demand to give it up as a slight against who they are, and her reply reads to us like anger and humiliation in diplomatic dress, though Markwica would warn that a statement can be a performance of feeling. Notice too that the allied demand came in a joint public statement, exactly the costly public signal rationalists recommend and Markwica warns can backfire.</p>
+        <p>Our prediction: the deterrence half holds through 2027, and the compellence half gets nowhere; every public allied call for denuclearization will draw a statement like this one within days. What would prove us wrong: Pyongyang agreeing to talks that put its arsenal on the table after a round of public allied pressure. (We'd settle for a statement that called the allies anything milder than shameless.)</p>
+        <p><b>TTX move:</b> keep the deterrent threat clear and public, and move the demand to give something up into a private channel run by someone who knows what the other side needs to hear, Markwica's Dobrynin. He'd tell a team playing Washington to separate "don't attack" from "change who you are," and to say only the first one out loud. <span class="by">(S)</span></p>
       </article>
 
       <article id="a6">
-        <span class="kicker">The 633 Paper · brainstorming only · Price</span>
-        <h3><a href="#a6">The 633 Paper: Draw the Line Before Anyone Crosses It</a></h3>
-        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given that the 2026 National Defense Strategy makes South Korea the primary deterrer, and then what the United States should do about it. Price is the first author on the syllabus who says the lines themselves can be built, which makes him useful for the second half of the prompt. All of this is brainstorming, not an outline.</p>
+        <span class="kicker">The 633 Paper · brainstorming only · Markwica</span>
+        <h3><a href="#a6">The 633 Paper: Find the Feeling in the Pathway</a></h3>
+        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given that the 2026 National Defense Strategy says South Korea is "capable of taking primary responsibility for deterring North Korea with critical but more limited U.S. support," and then what the United States should do about it. Markwica gives you a second lens on every step of a pathway: what each leader feels, alongside what he calculates. All of this is brainstorming, not an outline.</p>
         <ol class="qs">
-          <li><b>Where are Korea's thresholds, and who drew them?</b> Price shows that a threshold works when both sides already know where it runs, and gas worked as one because the Hague delegates drew it decades before anyone needed it. Ask which lines on the peninsula are settled (nuclear use, the Demilitarized Zone) and which are blank, in new domains or new kinds of provocation, and whether the most likely failure happens where nobody drew a line at all.</li>
-          <li><b>Anticipatory self-denial.</b> Price's key finding is that the Hague ban stuck partly because it banned a weapon before anyone had it, so no one was giving up an advantage they already held. Ask whether an American step could work the same way: a rule agreed before a weapon or tactic becomes routine on the peninsula, rather than after the first use, which Price calls "after-the-fact recrimination" and which tends to arrive with a press conference attached.</li>
-          <li><b>Life or death.</b> As the Lab argues, a norm holds right up until a leader decides it's life or death, which is when Churchill started asking for cold-blooded calculations. Ask whether the escalation in your pathway runs through a moment where Kim, or Seoul, believes the regime or the nation is at stake, and whether American steps could keep that moment from arriving.</li>
+          <li><b>Where is the turning point, and is it a feeling?</b> Markwica's case studies say crises turn when an emotion takes over, and that the rational and norms-based logics struggle to explain sudden reversals. Ask whether the decisive step in your pathway is a calculation or a moment of anger or humiliation, and what event would set it off.</li>
+          <li><b>Whose feelings?</b> The prompt is about deterrence, but the new strategy makes Seoul the primary deterrer, so there are now two coercers with their own pride, anger, and domestic rules about which feelings a leader may show. Experiments by psychologists, which Markwica cites, suggest powerful people are worse at reading others' feelings, though he hedges on whether that carries over to heads of state. Ask whether your pathway depends on one ally misreading the other's mood as much as misreading Kim's.</li>
+          <li><b>The Dobrynin question.</b> Markwica credits a skilled go-between with ending the missile crisis and faults Bush for sending no envoy to Baghdad. Ask whether a prevention step that builds a private channel belongs in your list, and who on the allied side could play that part.</li>
         </ol>
-        <p>The strongest objection: Price's evidence is about a weapon most states already agree is shameful, and a new line on the peninsula starts with no such reputation. A grader may ask whether a voluntary pledge or a new line on the peninsula would carry any of that weight, or whether it is, in Rafsanjani's phrase, only drops of ink on paper.</p>
-        <p>Questions for you to settle: Does your pathway cross a line both sides recognize, or one only the allies see? Is Price's anticipatory ban a prevention step or only a footnote? And which earlier author tells you what happens after a line is crossed: Schelling's focal points, or Byman and Waxman on escalation dominance? <span class="by">(S)</span></p>
+        <p>The strongest objection: Markwica's model needs detailed knowledge of a leader's emotions, identity, and feeling rules, and he limits his advice to cases where the coercer is stronger and the target leader holds supreme authority at home. A grader may ask what evidence anyone outside Pyongyang has about Kim's feelings, and whether a theory built on two well-documented crises can carry a prediction about a closed regime.</p>
+        <p>Questions for you to settle: Does Markwica add a mechanism to your pathway, or only a description of how it feels? Which of his practical steps, private channels, paired threats and offers, or a go-between, survives the strategy's shift to Seoul? And does Kim Yo Jong's statement this week count as evidence of feelings, or as a performance of them, which Markwica's methods chapter says you have to tell apart? <span class="by">(S)</span></p>
       </article>
 
       <p class="section-label">The Rest of the Day</p>
 
       <article id="a7">
-        <span class="kicker">The Readings So Far · 633, seven books in</span>
-        <h3><a href="#a7">Seven Books In, Somebody Finally Asked Who Wrote the Rules</a></h3>
-        <p>Every author before Price took the rules of the game as given and argued about the moves. Price asks who wrote the rulebook, and the answer reaches back across the shelf. Remember Woods on Thursday: Saddam had 13,000 artillery shells filled with mustard agent in 1991, and Woods thinks the most plausible reason none were fired is that Coalition threats of retribution deterred him. Price explains why the threat had a line to stand on. Schelling explained why "no gas" makes a good tacit bargain; Price explains why "gas" was a category to bargain over. Brodie built deterrence on the fear of retaliation; Price says fear follows lines culture has already drawn.</p>
-        <p>Monday, Markwica adds emotions, which will make the arithmetic even less tidy. (By the TTX, the rational actor will need a support group.) <span class="by">(S)</span></p>
+        <span class="kicker">The Readings So Far · 633, eight books in</span>
+        <h3><a href="#a7">Eight Books In, the Rational Actor Gets a Pulse</a></h3>
+        <p>For a week and a half the shelf has argued about a calm leader doing sums, and today the leader turns out to have a heartbeat. Brodie and Schelling built deterrence on the fear of retaliation, Pape and Byman and Waxman counted costs and denial, and Markwica takes the word "fear" in all of them and asks what fear actually does to a person. The connections run straight through the shelf. Woods co-wrote <i>The Saddam Tapes</i>, built on captured Iraqi recordings, and Markwica reads the same transcripts for feelings instead of strategy, so last Thursday's book and today's are, quite literally, listening to the same meetings. Jervis said people bend new information to fit what they already believe; Markwica says they also bend it to fit what they're allowed to feel. Price said norms decide which weapons are thinkable; Markwica says they also decide which emotions are, and that norms move too slowly to explain a leader who flips three times in a week.</p>
+        <p>Remember, too, our December 8 Lab on Hormuz with Byman and Waxman, where we said Iran's cheap harassment aims at American patience, the political rung, the step on the escalation ladder where the target is betting on our politics. Markwica would add that patience is a feeling. Tomorrow, Long flips the whole shelf around and asks what the small state on the receiving end can do about all this. (Eight books in, the targets finally get a book of their own.) <span class="by">(S)</span></p>
       </article>
 
       <article id="a8">
-        <span class="kicker">Technical Writing · Week 7, Day 5 · citations and Chicago style</span>
-        <h3><a href="#a8">Cite the Book You Read, Not the One You Heard About</a></h3>
-        <p>A citation should point to the exact version you read, and you should know whether the author changed it later. Zachary Shore makes the point in <i>Grad School Essentials</i>, in a chapter where he takes apart an argument by John Mueller that major war is going the way of dueling and slavery, practices that faded once they came to seem "repulsive, immoral, and uncivilized." In a footnote, Shore advises that whenever you are assigned an article, you check whether the author later published it as a book chapter, then compare the two, because Mueller's later version differs subtly from the original. Point out the changes, Shore says, and you'll impress your professors. (Mueller's "uncivilized," you'll notice, is Price's word too. The shelf talks to itself.)</p>
-        <p>For your paper, this matters because most of our books exist in more than one form, and the page numbers move. Take Price. The book first came out in 1997, but the copyright page of our copy says "First printing, Cornell Paperbacks, 2007," so we're holding the paperback. Before: "Price argues the taboo was a necessary condition (Price, 100)." After, as a first Chicago footnote for a reprint: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), 100. After that, the short form: Price, <i>Chemical Weapons Taboo</i>, 100. The full note tells the grader exactly which printing you held; the short note gets out of the way.</p>
-        <p>The pro tip is an old editor's trick: copy the publication line from the copyright page of the book in your hand, not from a library catalog or a classmate's bibliography, and check one quoted page against your copy before you submit. If your page 100 and the grader's page 100 say different things, you want to find out tonight, while the only person embarrassed is you. <span class="by">(S)</span></p>
+        <span class="kicker">Technical Writing · Week 8, Day 1 · active voice and agency</span>
+        <h3><a href="#a8">Somebody Did It. Say Who.</a></h3>
+        <p>Every sentence in a strategy paper should tell the reader who did what, and the two commonest ways to hide the doer are to let the research act, or to let nobody act. Helen Sword makes the point in <i>Stylish Academic Writing</i>, where she complains that academics still "ascribe agency to the research rather than to the researchers," and calls the two habits the "research as agent" sentence and the "agentless" sentence. Her fix is to let the authors speak as themselves, which she says makes sentences more energetic, more persuasive, and easier to understand.</p>
+        <p>Markwica's book is a gift for practicing this, because his whole argument is that particular people with particular feelings made the decisions. Before: "Coercive diplomacy failed in the Gulf because the emotional dimension was not adequately managed." That sentence has three abstractions and no human being. After: "Bush sent no envoy to Baghdad, and Saddam's anger hardened into defiance (Markwica, 264, 273)." Now there's a president, a dictator, a decision, and a consequence, and the reader can argue with every one of them. Notice also that the "before" version can't be wrong, which is exactly the problem; a sentence nobody can disagree with is a sentence nobody needed.</p>
+        <p>The pro tip is an old editor's trick: go through your draft and circle every "was" followed by a verb ending in "-ed," then ask "by whom?" each time. If the answer is Kim, Seoul, or Washington, put them at the front of the sentence. If you can't answer, you've found the spot where your argument is hiding something from the grader, and possibly from you. <span class="by">(S)</span></p>
       </article>
 
       <p class="section-label">News × the Books</p>
 
       <article id="a9">
-        <span class="kicker">Leadership × Price · via <i>Defense News</i>, December 9</span>
-        <h3><a href="#a9">Friendly Fire Gets a New Name. The Fire Stays the Same.</a></h3>
-        <p>The Pentagon is retiring the term "friendly fire." On December 4, a U.S. Air Force F-16 was shot down by American forces near the Strait of Hormuz, and the pilot ejected. Two days later, J.D. Simkins writes in a <i>Defense News</i> commentary, chief Pentagon spokesman Sean Parnell announced on X that "There is nothing 'friendly' about so-called friendly fire," and that, in consultation with the President, the department would use "incorrect targeting" instead. Central Command's own post said the pilot ejected "due to incorrect targeting by another U.S. aircraft."</p>
-        <p>Simkins, the editor of <i>Military Times</i> and <i>Defense News</i> and a Marine veteran of Iraq, is not a fan. He recalls a 155-millimeter artillery round falling short near Fallujah in 2006, when his battery was firing rocket-assisted rounds; nobody was hurt, and he has considered it friendly fire for twenty years. And he quotes retired Army Lt. Gen. Mark Hertling, who wrote that "incorrect targeting" could describe any number of battlefield mistakes, and that he was surprised the Pentagon chose to focus more on policing language than preventing more of these mishaps. Hertling says he'll keep saying "friendly fire" and "fratricide."</p>
-        <p>Price would find this whole episode familiar. His book is built on the claim that names are politics. In his first chapter he points out that ordinary explosives are chemicals too, and that labels such as "chemical," "conventional," and "weapons of mass destruction" are, in his words, not natural but "the products of politics." The word "conventional," he says, works to suspend cruel technologies from critical thought by numbing us into acceptance. A name decides which acts look shocking and which look routine. "Friendly fire" carries a little jolt of horror in its contradiction; "incorrect targeting" sounds like a spreadsheet error.</p>
-        <p>Our take: leaders are right that words matter, and Price proves it, which is exactly why this change runs the wrong way. A name that keeps the shock alive keeps people asking how it happened. A name that files the event under routine error makes the next one easier to shrug off. (Hertling's fix is cheaper: keep the old words and spend the effort on fewer shootdowns.) <span class="by">(S)</span></p>
-      </article>
-
-      <article id="a10">
-        <span class="kicker">Space × Sci-Fi × Price · via <i>Air &amp; Space Forces Magazine</i> and <i>Breaking Defense</i>, December 9 and 10</span>
-        <h3><a href="#a10">Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</a></h3>
-        <p>The Space Force is aiming to test a space-based interceptor in orbit next year. Air Force Secretary Troy Meink told the Spacepower conference in Orlando on December 9, "We are targeting on-orbit testing next year, as long as it's funded," Greg Hadley reports in <i>Air &amp; Space Forces Magazine</i>. The interceptors, meant to shoot down ballistic missiles in their boost phase for the Golden Dome missile defense, are being developed by twelve companies under contracts worth up to $3.2 billion. China is moving too: Reuters reported December 5 that China tried in October to shoot down a missile with a projectile fired from a satellite, and Adm. Samuel Paparo confirmed a test of a space-based payload for missile defense. Theresa Hitchens reports in <i>Breaking Defense</i> that Meink sees no link between the two programs.</p>
-        <p>Price would tell both programs to watch the calendar. The Hague ban on gas shells stuck, he argues in his last chapter, because it banned a weapon before anyone had developed it, an exercise in "anticipatory and mutual self-denial" rather than complaining after an enemy surprised you. Once a weapon becomes a standard tool, the usual history is that the protests fade. We think space weapons are in that window right now: tested, not yet standard.</p>
-        <p>The sci-fi parallel is Robert Heinlein's <i>The Moon Is a Harsh Mistress</i>, in which the lunar colonies revolt against Earth and win by hurling loads of rock down the gravity well with an electromagnetic catapult built to ship grain. Nobody had banned throwing rocks from the Moon, because nobody had imagined it was a weapon until it was one. Price would say that's the whole problem: by the time a weapon looks dangerous, someone already owns it.</p>
-        <p>Our take: whether or not anyone wants a ban, the moment to decide what counts as a normal use of orbit is now, while both sides are still testing. (Heinlein's Earth, for the record, waited until the rocks landed.) <span class="by">(S)</span></p>
+        <span class="kicker">Defense × Markwica · via <i>Defense News</i>, December 14</span>
+        <h3><a href="#a9">China Holds an Air Show, and the Audience Is the Point</a></h3>
+        <p>China's military used the biennial Zhuhai Airshow to show off an unusual amount of new hardware, and analysts say the show was the message. The People's Liberation Army, normally low-key at these events, brought upgraded J-20A stealth fighters, carrier-based J-35s, a long-awaited shipborne anti-submarine helicopter, the Z-20F, drones and anti-drone gear, humanoid combat robots, and a homemade fighter engine called the Tianshan to the show, which ran December 7 to 13, <i>Military Times</i> staff report in <i>Defense News</i>. Xinhua said the military would show at least 60 pieces of equipment of 33 types, and CGTN counted more than 1,100 companies from about 50 countries and regions. About 590,000 people came in 2024.</p>
+        <p>The analysts quoted are mostly talking about feelings. Experts said Chinese officials hoped Taiwan, Japan, and the United States would notice how much hardware there was and how modern it looked. Collin Koh of Nanyang Technological University in Singapore said Chinese citizens may come away more confident in their leadership despite economic problems, and that "there's no need to doubt the leadership of (President) Xi Jinping." Cornell's David Silbey said the display "continues to confirm the perception that China is steadily catching up to the U.S.," while adding that nothing shown was a game-changer.</p>
+        <p>Markwica would say that's exactly how to read a display of force: it lands on feelings first, and different feelings in different audiences. In his conclusion he looks at the standard advice to back up words with deeds, putting forces on alert or moving troops forward, and finds that "physical threats do not exert any uniform, let alone linear, effects. They may intimidate or provoke, depending on the target leaders' underlying appraisals." Saddam was frightened by 330,000 troops in the fall of 1990 and talked himself out of it when the number passed 700,000. At home, a show like Zhuhai aims at pride and hope, two of the three feelings, along with anger, that Markwica says make people dig in.</p>
+        <p>Our take: Zhuhai was a coercive signal aimed at three capitals and one home audience at once, and Markwica's warning is that the same jets can make Tokyo nervous and Taipei defiant, and make Beijing's own public prouder of a course that's hard to back away from. (Schelling once wrote that "displays can be effective." Markwica's addition is that you don't get to pick which feeling they produce.) <span class="by">(S)</span></p>
       </article>
 
       <p class="endmark">End of today's articles.</p>
 
       <section class="block notes" id="notes" aria-label="Seminar notes">
-        <h3>Seminar notes: Price, <i>The Chemical Weapons Taboo</i> · Friday, December 11</h3>
+        <h3>Seminar notes: Markwica, <i>Emotional Choices</i> · Monday, December 14</h3>
         <button type="button" class="copy-notes" data-target="notes-body">Copy notes for OneNote</button>
         <div id="notes-body">
-          <h4>Price · seminar Dec 11 · Cultures, Identities, and Norms</h4>
+          <h4>Markwica · seminar Dec 14 · Psychology, Culture, and Emotion</h4>
           <h4>Need to know</h4>
           <ul>
-            <li>Thesis: gas stayed off WWII battlefields because a norm, born at the Hague in 1899 and tied to being "civilized," set the threshold that deterrence then guarded (12, 100).</li>
-            <li>Norm: shared idea of what respectable states do; works as excuse, cost, enabler, identity (10).</li>
-            <li>Genealogy: the rule's family history; contingent, partly luck (7–9, 12).</li>
-            <li>Threshold: norms raise the bar for exceptions; gas had to be decisive, not just useful (122, 131).</li>
+            <li>Thesis: targets yield or resist mainly through five emotions (fear, anger, hope, pride, humiliation), shaped by culture and identity (15, 17–18).</li>
+            <li>Logic of affect: norms and identities are long-term conditions; emotions are short-term catalysts (15).</li>
+            <li>Feeling rules / display rules (Hochschild): what you may feel / may show (15–16). Saddam's fear taboo vs. Khrushchev's display-only rule (263).</li>
+            <li>Coercer dilemma: signals that scare also anger and humiliate; soothing feeds hope and pride (265–266).</li>
           </ul>
           <h4>Need to say</h4>
           <ul>
-            <li>Without the taboo, WWII "in all likelihood would have been a chemical war." (100)</li>
-            <li>Backup: norms define the situation "within which the assigning of costs and benefits gains meaning in the first place." (111)</li>
+            <li>Empathy is "just as important to the success of coercive diplomacy as the perceived credibility of threats." (272)</li>
+            <li>Backup: physical threats "may intimidate or provoke, depending on the target leaders' underlying appraisals." (268)</li>
           </ul>
           <h4>Rebuttals</h4>
           <ul>
-            <li>If someone says "It was just deterrence" → no gas vs. enemies who couldn't retaliate: Korea, Algeria, Afghanistan (4–5); Schelling's focal point needs a category first (Schelling 131; Price 7).</li>
-            <li>If someone says "Price claims the norm did everything" → he calls it "necessary if not sufficient" (100).</li>
-            <li>If someone says "Gas is banned because it's useless" → Waitt: "most promising of all weapons" vs. caves (5); half a million German gas bombs deemed not enough (130).</li>
+            <li>If someone says "Cuba is just Schelling's brinkmanship" → it worked only because Khrushchev thought the fear was real; a suspected bluff might have renewed his anger (271; Schelling 99).</li>
+            <li>If someone says "He claims feelings explain everything" → emotions primary in 50%; no data in about 25%, handed to rational choice or norms (258–259); "model pluralism" (261).</li>
+            <li>If someone says "It's couples counseling for tyrants" → he keeps the threat: coercers must induce enough fear (265); validating aggressors can backfire (270).</li>
           </ul>
           <h4>For seminar</h4>
           <ul>
-            <li>Ask: Was Churchill's July 1944 "no" the taboo or staff work? (123–124)</li>
-            <li>Ask: 1991 red line, taboo or nuclear shadow? (148–150; Woods 214)</li>
-            <li>Subtext: peace-studies scholar telling deterrence theorists the rules are made, and arms controllers to make more (169, 176). <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-10-tonight/#context">World Around the Book</a></li>
-            <li>Link: Schelling, "no gas" as a focal point (131).</li>
+            <li>Ask: Did Markwica refute Schelling on Cuba or prove him right by accident? (266, 271)</li>
+            <li>Ask: Should Bush have traded Gulf access in Nov 1990? (266, 268, 270)</li>
+            <li>Subtext: the strong fail because they don't learn how the weak feel; send a good envoy (272–273). <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-11-tonight/#context">World Around the Book</a></li>
+            <li>Link: Byman and Waxman, coercer controls pain, not "willingness to accept that pain" (237).</li>
           </ul>
           <h4>Paper (Korea): brainstorm</h4>
           <ul>
-            <li>Which Korea thresholds are already drawn, and which are blank? Could a rule agreed before first use work like the Hague ban (167)?</li>
+            <li>Is the turning point in the pathway a calculation or a humiliation, and whose? Two coercers now (NDS 20).</li>
           </ul>
           <h4>My notes</h4>
           <ul>
@@ -437,91 +435,87 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
 
       <section class="sources" id="sources" aria-label="Sources">
         <h2>Sources</h2>
-        <p class="fine">Keyed to the phrase each one supports. Price: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), printed pages. Schelling: Thomas C. Schelling, <i>Arms and Influence</i> (Yale University Press), printed pages. Woods: Kevin M. Woods, <i>The Mother of All Battles</i>, printed pages. Shore: Zachary Shore, <i>Grad School Essentials</i>, printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
+        <p class="fine">Keyed to the phrase each one supports. Markwica: Robin Markwica, <i>Emotional Choices: How the Logic of Affect Shapes Coercive Diplomacy</i> (Oxford: Oxford University Press, 2018), printed pages. Schelling: Thomas C. Schelling, <i>Arms and Influence</i> (New Haven, CT: Yale University Press), printed pages. Byman and Waxman: <i>The Dynamics of Coercion</i>, printed pages. Sword: Helen Sword, <i>Stylish Academic Writing</i>, printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
 
         <h3>Today's episode</h3>
         <ul>
-          <li>Churchill's July 6, 1944 memo; "a cold-blooded calculation"; "life or death" or shorten the war by a year; "silly conventions of the mind": Price, 123. Planners; public "might, however, be resentful"; "could have been avoided": 124. Disclosure: ours.</li>
-          <li>The troika of explanations: Price, 4. No gas against enemies who couldn't retaliate; "Something else has evidently worked": 4–5.</li>
-          <li>Hague 1899 ban before the weapon existed; World War I civilians not gassed: 12. "Anticipatory and mutual self-denial": 167. Chemical lobby campaign backfired: 167.</li>
-          <li>Six-month supply and half a million Luftwaffe gas bombs judged insufficient; decisive, not merely useful: 130–131.</li>
-          <li>Iraq never called gas humane; claimed to respect the Geneva Protocol; "Even in use its special status was reaffirmed": 141–142.</li>
-          <li>Schelling's "no gas" focal point (Denton's objection): Schelling, 131. Categories "not natural but are the products of politics": Price, 7. "A necessary if not sufficient condition": 100.</li>
-          <li>"Lessons to be learned for other efforts at arms control": 2. "For future efforts to attain bans on other weapons such as land mines": 169. Our read: this newsletter, December 10 evening edition.</li>
-          <li>"In all likelihood would have been a chemical war": 100.</li>
+          <li>Presidium, October 25, 1962; "sleeping with a wooden knife"; Mikoyan's question; "so that it will be easier to clean his trousers": Markwica, 158. Trade proposal; "This is not cowardice"; "We began and got cold feet": 159. Disclosure: ours.</li>
+          <li>Clausewitz, "the weaker side will yield at once": 1. Coercive diplomacy defined: 1. Stein, "We generally feel before we think": 4. Logic of affect; norms and identities long-term, emotions "short-term catalysts": 15. Hochschild's feeling rules and display rules: 15–16.</li>
+          <li>Five emotions; fear's flight, fight, and freeze: 17. Anger, pride, hope promote resistance; humiliation either way: 18. Coercer dilemma: 18, 265–266.</li>
+          <li>Khrushchev's display rule versus Saddam's fear taboo: 263. "I'm only afraid of God": 210. "Ignored, suppressed, and denied": 226. "What are we, a bunch of kids?": 228.</li>
+          <li>Schelling, "fully rational, cool-headed, and in control of oneself": Schelling, 37, quoted in Markwica, 270. Feigned emotion "bound to backfire": Markwica, 271. Kennedy "give way" to his "passions": 266, 269.</li>
+          <li>Emotions primary in 50 percent of decisions; no data in about 25 percent; ships turned around: 258–259. Model pluralism: 261.</li>
+          <li>Puzzle for the existing literature: 259. Our read: this newsletter, December 11 evening edition. UN Security Council framing: 264. Washington lacked knowledge of the Ba'ath leadership's emotions and moods: 273. Dobrynin as conduit; Bush sent no personal envoys: 272–273. Let targets air grievances: 273.</li>
+          <li>"Just as important to the success of coercive diplomacy as the perceived credibility of threats": 272.</li>
         </ul>
 
         <h3>The 90-Second Version</h3>
         <ul>
-          <li>Hague 1899 before gas shells existed; "civilized" standards: Price, 12. "In all likelihood would have been a chemical war": 100. "Incorrect targeting": <i>Defense News</i>, December 9 (see the news item). Names as politics: Price, 7. Markwica on December 14; TTX and paper December 18: syllabus, 3, 5.</li>
+          <li>Five emotions and culture: Markwica, 15–18. "Just as important to the success of coercive diplomacy as the perceived credibility of threats": 272. Zhuhai: <i>Defense News</i>, December 14 (see the news item). Displays land on feelings: Markwica, 268. Long December 15, Cunningham December 17, TTX and paper December 18: syllabus, 3, 5.</li>
         </ul>
 
-        <h3>Five Questions, and Not One of Them Answered by "Gas Is Gross"</h3>
+        <h3>The Week Ahead: Two Books, a Wargame, and a Paper Walk Into a Friday</h3>
         <ul>
-          <li>Syllabus questions: syllabus, 11.</li>
-          <li>Q1: Italy against Ethiopia, 1935–1936: Price, 10. Iraq's use as "a desperate and exceptional initiation of a terror weapon of last resort": 142. Half a million Luftwaffe gas bombs, six-month supply, not deemed sufficient: 130. No gas against enemies without retaliatory capability (Spanish civil war, Korea, Indochina, Algeria, Vietnam, Afghanistan): 4–5.</li>
-          <li>Q2: Hague Declaration banned a weapon before it was developed; "anticipatory and mutual self-denial": 167. Civilians not gassed in World War I; "got used to": 12, 169. Chemical lobby campaign backfired: 167. Taboo as its own rationale; forgetting origins: 174–176.</li>
-          <li>Q3: How norms work; "to be a certain kind of people means we just do not do certain things": 10. "Within which the assigning of costs and benefits gains meaning in the first place": 111. Gas had to be decisive, not just useful; machine guns: 131.</li>
-          <li>Q4: No longer legitimate to argue use is acceptable, "much less humane": 163. Mass-destruction category further removes gas from the arsenal: 162. "It is better to break our word than to lose the British Empire": 122. Churchill, "life or death" or shorten the war by a year: 123.</li>
-          <li>Q5: Deliberately vague threat; threshold: 148–150. Saddam most plausibly deterred: Woods, 214. Webster, "invite a new dimension": Price, 150.</li>
+          <li>Calendar; TTX 0830 to 1430; paper due 1700, December 18: syllabus, 3, 5. Markwica's text runs to page 278: Markwica, contents. Long's conclusion runs from page 170, with the appendix at 183: Long, contents. Long and Cunningham topics: syllabus, 13–14; Cunningham's full title, syllabus, 4. Priority and TTX-move plan: ours.</li>
         </ul>
 
-        <h3>Half a Million Gas Bombs Is Never Enough</h3>
+        <h3>Four Questions, Answered Without Losing Our Temper</h3>
         <ul>
-          <li>Six-month supply and half a million gas bombs at Normandy, not deemed sufficient: Price, 130–131. Tank, submarine, strategic bombing accepted: 1.</li>
-          <li>Genealogy: 7–9. Hague, World War I civilians, interwar rebirth: 12. "Civilized" discourse: 12, 164–165. Cultural norms as one of four approaches: syllabus, 3, 11.</li>
-          <li>Our read: this newsletter, evening edition, December 10 (World Around the Book). Land mines: Price, 169. "In all likelihood would have been a chemical war": 100.</li>
+          <li>Syllabus questions and "fear" as shorthand: syllabus, 12.</li>
+          <li>Q1: Appraisal theory: Markwica, 16. Fear's flight, fight, freeze: 17. Feeling and display rules; recognition-seeking; "short-term catalysts": 15–16. Saddam's fear taboo: 263.</li>
+          <li>Q2: Table 1.1, self-control "Limited": 28. Elegance; preferences "neither given nor stable"; parsimony and information costs: 260–261.</li>
+          <li>Q3: 25 percent no data, ships turned around; 12.5 percent minor; 12.5 percent relevant; 50 percent "the primary forces guiding choice behavior": 258–259.</li>
+          <li>Q4: Public costly threats can backfire: 267. Coercer dilemma: 265–266. Symbolic gestures and respect: 268–269. Threats and incentives together: 270. Learn identities and emotion norms; feigned emotion: 271. Empathy, private channels, Dobrynin: 272. Grievances: 273.</li>
         </ul>
 
-        <h3>Counterpoint: Schelling Found the Fence, Price Explains Who Built It</h3>
+        <h3>The Bear Hunter Brought a Wooden Knife</h3>
         <ul>
-          <li>Gas not used in World War II; Geneva Protocol "does not itself explain the non-use of gas"; reciprocity; "some gas" versus "no gas"; "almost uniquely a focus for agreement": Schelling, 131. Reciprocal avoidance of gas: 129 n. 3.</li>
-          <li>Churchill, "the only reason they have not used it against us is that they fear the retaliation"; "a cold-blooded calculation"; "silly conventions of the mind": Price, 123. Planners against it; public resentment: 124.</li>
-          <li>Explosives are chemicals; gunpowder recipes; categories "not natural but are the products of politics": Price, 7. No gas where no retaliation was possible: 4–5. "A necessary if not sufficient condition": 100. "Simply indeterminate": 170.</li>
+          <li>Wooden knife, Mikoyan, trousers: Markwica, 158. "This is not cowardice"; "We began and got cold feet": 159.</li>
+          <li>Five emotions and culture: 15–18. Stalinist culture of insecurity; Saddam's fear taboo: 263. More than 700,000 troops: 268. Jervis on fitting information to beliefs: Jervis, 143. "Only the level of pain it inflicts, not the adversary's willingness to accept that pain": Byman and Waxman, 237.</li>
+          <li>Our read: this newsletter, December 11 evening edition. UN Security Council: Markwica, 264. Dobrynin: 272. "Just as important…": 272.</li>
         </ul>
 
-        <h3>Three Questions for a Room Full of Rationalists</h3>
+        <h3>Counterpoint: Schelling Built the Brink, Markwica Explains Who Jumps</h3>
         <ul>
-          <li>Q1: "A cold-blooded calculation": Price, 123. Planners on morale; public "might, however, be resentful … if it felt that this could have been avoided": 124.</li>
-          <li>Q2: "Red line beyond which all previous bets are off": Price, 149. Threat left deliberately vague; Iraqi general's warning to Saddam: 149–150. Threshold that would change the character of the war: 148. Saddam deterred: Woods, 214.</li>
-          <li>Q3: Rafsanjani, "the poor man's atomic bombs"; "international laws are only drops of ink on paper"; value from manipulating the threat of use: Price, 153. Mass-destruction category; consolidation: 162–163.</li>
+          <li>"If 'brinkmanship' means anything, it means manipulating the shared risk of war"; climbers; "there has to be some uncertainty or anticipated irrationality": Schelling, 99. "It does not always help to be, or to be believed to be, fully rational, cool-headed, and in control of oneself": 37. "A nervous, hot-headed, frightened, desperate" decision: 230.</li>
+          <li>Khrushchev feared Kennedy would "give way" to his "passions": Markwica, 269 (paraphrased at 266). Suspected bluff "might have renewed his anger"; feigned emotion "is bound to backfire if targets question the genuineness": 271.</li>
+          <li>Public threats, buildup to more than 700,000; Saddam's fear receded in December; "may intimidate or provoke, depending on the target leaders' underlying appraisals": 267–268. Emotions primary in half; information demands: 259–261.</li>
         </ul>
 
-        <h3>Life or Death Is Where Taboos Go to Retire</h3>
+        <h3>Three Questions for a Room That Thinks It's Calm</h3>
         <ul>
-          <li>"With conventional and nuclear weapons as well as other weapons of mass destruction": NDS, 12. South Korea taking primary responsibility: NDS, 19–21.</li>
-          <li>Park Ji-won, "South Korea, US closely monitor North Korea-China-Russia security cooperation," <a href="https://www.koreatimes.co.kr/southkorea/defense/20261204/south-korea-us-closely-monitor-north-korea-china-russia-security-cooperation"><i>The Korea Times</i>, December 4, 2026</a>: Brunson's combined third-party intervention cell; Kim Gyu-ha on OPCON agreement and exercises that "better protect civilians."</li>
-          <li>1991 vague threat on the chemical threshold; Bush letter making the regime's elimination a war aim if Iraq used gas: Price, 148–150. Saddam deterred: Woods, 214. Norms raise the threshold for exceptions; "better to break our word…": Price, 122. "Life or death": 123. Prediction ours; logged in the running-cases file.</li>
+          <li>Q1: "Bound to backfire if targets question the genuineness": Markwica, 271. "Anticipated irrationality": Schelling, 99. Kennedy's feared loss of control: Markwica, 266.</li>
+          <li>Q2: "Came close to solving the coercer dilemma"; Saddam's emotions in November 1990; signal to withdraw for Gulf access: Markwica, 266. Might have yielded for Gulf access: 268. Validation "may thus be counterproductive in the long term": 270.</li>
+          <li>Q3: "Were themselves the primary forces guiding choice behavior": 259. No-data quarter; ships: 258. Reversals the other logics can't explain: 260.</li>
         </ul>
 
-        <h3>The 633 Paper: Draw the Line Before Anyone Crosses It</h3>
+        <h3>"The Height of Shamelessness" Is Not a No-Thank-You Note</h3>
         <ul>
-          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). South Korea as primary deterrer: NDS, 19–21.</li>
-          <li>Hague ban before the weapon existed; anticipatory self-denial: Price, 12, 167. Threshold and exceptions: 122–123. "Drops of ink on paper": 153.</li>
+          <li>Saadet Gökce, "North Korea to maintain nuclear-armed status despite calls for denuclearization, official says," <a href="https://aa.com.tr/en/asia-pacific/north-korea-to-maintain-nuclear-armed-status-despite-calls-for-denuclearization-official-says/4154969">Anadolu Agency, December 10, 2026</a>: Kim Yo Jong's statement via KCNA; "trigger-happy forces"; "the height of shamelessness"; "the constitutional position of our state"; "an inviolable eternal entity"; "special ability" common to losers; core of "national existence"; seventh NCG meeting Monday and Tuesday; "shared, unwavering goal"; NCG launched July 2023.</li>
+          <li>Targets "typically get angry at demands to do or undo something against their will": Markwica, 265. Humiliated targets with energy resist and seek revenge: 18, 265. Identity rejection intensifies anger and humiliation: 262. Public costly threats can backfire: 267. Dobrynin: 272. Compellence and deterrence: syllabus, 3 (compellence as Schelling's term). Prediction ours; logged in the running-cases file.</li>
         </ul>
 
-        <h3>Seven Books In, Somebody Finally Asked Who Wrote the Rules</h3>
+        <h3>The 633 Paper: Find the Feeling in the Pathway</h3>
         <ul>
-          <li>13,000 mustard shells; "the most plausible explanation remains that Saddam was deterred": Woods, 214. "No gas" as a focal point: Schelling, 131. Brodie on retaliation: by name and idea.</li>
+          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). "Capable of taking primary responsibility for deterring North Korea with critical but more limited U.S. support": NDS, 20.</li>
+          <li>Emotions as turning points; reversals: Markwica, 259–260. Power and empathy experiments: 20. Dobrynin; no envoy to Baghdad: 272–273. Information demands: 261. Advice limited to stronger coercers and leaders with supreme authority: 265. Felt versus performed emotion: chapter 3, 98, 109–110.</li>
         </ul>
 
-        <h3>Cite the Book You Read, Not the One You Heard About</h3>
+        <h3>Eight Books In, the Rational Actor Gets a Pulse</h3>
         <ul>
-          <li>Mueller critique; "repulsive, immoral, and uncivilized": Shore, 49–52. Check whether an assigned article later appeared as a book chapter and compare; Mueller's later version differs subtly: 50 n. 1.</li>
-          <li>Price first published 1997; "First printing, Cornell Paperbacks, 2007": copyright page of our copy (Price, front matter). Copyright-page trick: an old editor's trick.</li>
+          <li>Captured Iraqi records; Woods et al., <i>The Saddam Tapes</i>, cited: Markwica, 30 n. 137. Jervis on fitting information: Jervis, 143. Constructivism slow to explain reversals: Markwica, 260. December 8 Hormuz Lab: this newsletter and the running-cases log.</li>
         </ul>
 
-        <h3>Friendly Fire Gets a New Name. The Fire Stays the Same.</h3>
+        <h3>Somebody Did It. Say Who.</h3>
         <ul>
-          <li>J.D. Simkins, "Pentagon adopts 'incorrect targeting,' retires 'friendly fire' after F-16 shot down," <a href="https://www.defensenews.com/commentary/2026/12/09/pentagon-adopts-incorrect-targeting-retires-friendly-fire-after-f-16-shot-down/"><i>Defense News</i>, December 9, 2026</a> (commentary): December 4 shootdown near the Strait of Hormuz, pilot ejected; Parnell's posts; CENTCOM's "incorrect targeting by another U.S. aircraft"; Simkins's 2006 Fallujah account; Hertling's comments.</li>
-          <li>Explosives as chemicals; categories as "the products of politics"; "conventional" numbing acceptance: Price, 7.</li>
+          <li>"Ascribe agency to the research rather than to the researchers"; "research as agent" and "agentless" sentences; speaking as themselves makes sentences "more energetic, more persuasive, and easier to understand": Sword, 37–38.</li>
+          <li>Bush sent no envoy; Saddam's anger and defiance: Markwica, 264, 273. Circle-the-"was" trick: an old editor's trick.</li>
         </ul>
 
-        <h3>Space × Sci-Fi: The Moon Throws Rocks, and Nobody Signed Anything</h3>
+        <h3>China Holds an Air Show, and the Audience Is the Point</h3>
         <ul>
-          <li>Greg Hadley, "Meink: USSF Targeting Space-Based Interceptors Test in 2027," <a href="https://www.airandspaceforces.com/meink-ussf-space-based-interceptors-test-2027/"><i>Air &amp; Space Forces Magazine</i>, December 9, 2026</a>: Meink quote; twelve companies; contracts worth up to $3.2 billion; Golden Dome; Reuters report on China's October test; Paparo confirmation.</li>
-          <li>Theresa Hitchens, "Space Force will test space-based interceptors on orbit next year: Meink," <a href="https://breakingdefense.com/2026/12/space-force-will-test-space-based-interceptors-on-orbit-next-year-meink/"><i>Breaking Defense</i>, December 10, 2026</a>: boost-phase mission; Meink sees no link to China's test.</li>
-          <li>"Anticipatory and mutual self-denial": Price, 167. Protests usually fade as weapons become standard: 2. Heinlein, <i>The Moon Is a Harsh Mistress</i> (1966): plot points as summarized.</li>
+          <li><i>Military Times</i> staff, "China shows stealth jets, copters, drones at in-your-face air show for the world," <a href="https://www.defensenews.com/global/asia-pacific/2026/12/14/china-shows-stealth-jets-copters-drones-at-in-your-face-air-show-for-the-world/"><i>Defense News</i>, December 14, 2026</a>: December 7 to 13 show; J-20A, J-35, Z-20F, Tianshan engine, humanoid robots; Xinhua's 60 pieces of 33 types; CGTN's 1,100 companies from about 50 countries and regions; 590,000 attendees in 2024; Taiwan, Japan, and U.S. as intended audiences; Koh and Silbey quotes.</li>
+          <li>Deeds over words; "physical threats do not exert any uniform, let alone linear, effects"; 330,000 and 700,000 troops: Markwica, 267–268. Pride and hope promote resistance: 17–18. "Displays can be effective": Schelling, 40.</li>
         </ul>
       </section>
 
@@ -529,41 +523,42 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
         <h2>Q&amp;A · Test Yourself</h2>
         <p class="howto">Answer from memory first, then open each question to check.</p>
 
-        <h3 class="qa-h">Today's practice · from Shore, <i>Grad School Essentials</i></h3>
-        <p class="fine">The rule: cite the version you read, and check whether the author revised it (p. 50 n. 1).</p>
-        <p class="protip">Write a first Chicago footnote for Schelling, <i>Arms and Influence</i>, page 131, from the copyright page of your own copy.</p>
+        <h3 class="qa-h">Today's practice · from Sword, <i>Stylish Academic Writing</i></h3>
+        <p class="fine">The rule: put the people who acted at the front of the sentence, not "the research" or nobody (pp. 37–38).</p>
+        <p class="protip">Rewrite with a human subject: "It was decided that the missiles would be withdrawn once assurances regarding Cuba had been obtained."</p>
         <div class="mine">
           <label for="mine-practice">Your version:</label>
-          <textarea id="mine-practice" placeholder="Thomas C. Schelling, Arms and Influence (…"></textarea>
+          <textarea id="mine-practice" placeholder="Khrushchev…"></textarea>
           <small>Saved only in this browser on this device.</small>
         </div>
         <ul class="recall">
-          <li><details><summary>One possible answer</summary><p>Thomas C. Schelling, <i>Arms and Influence</i> (New Haven, CT: Yale University Press, [year on your copyright page]), 131. Then: Schelling, <i>Arms and Influence</i>, 131.</p></details></li>
+          <li><details><summary>One possible answer</summary><p>"Khrushchev proposed pulling the missiles out of Cuba if Kennedy promised not to invade (Markwica, 159)."</p></details></li>
         </ul>
 
         <h3 class="qa-h">Connect the dots</h3>
         <ul class="recall">
-          <li><details><summary>The Pentagon swaps "friendly fire" for "incorrect targeting." Link it to Price and to Jervis.</summary><p>Price: categories such as "conventional" are "the products of politics," and a routine-sounding name numbs us to cruelty (7). Jervis: people fit new information into existing beliefs (143), so a label decides which box the event lands in.</p></details></li>
-          <li><details><summary>The U.S. and China both test weapons in orbit. Link it to Price and to Schelling.</summary><p>Price: the Hague ban stuck because it came before the weapon, "anticipatory and mutual self-denial" (167). Schelling: simple limits like "no gas" make the best tacit bargains (131); "no weapons in orbit" is simple only while it's still true.</p></details></li>
+          <li><details><summary>China's Zhuhai air show aims at rivals and at its own public. Link it to Markwica and to Schelling.</summary><p>Markwica: physical threats "may intimidate or provoke, depending on the target leaders' underlying appraisals" (268); pride and hope promote resistance (17–18). Schelling: "displays can be effective" (40), speaking of a leader's impetuosity; Markwica adds that the same display can intimidate or provoke (268).</p></details></li>
+          <li><details><summary>Kim Yo Jong calls the allies' denuclearization call "the height of shamelessness." Link it to Markwica and to Woods.</summary><p>Markwica: targets get angry at demands to undo something, and humiliated targets with energy resist (18, 265). Woods: "Do not assume a common understanding of events with your adversary" (397).</p></details></li>
         </ul>
 
-        <h3 class="qa-h">Seminar recall: Price</h3>
+        <h3 class="qa-h">Seminar recall: Markwica</h3>
         <ul class="recall">
-          <li><details><summary>What does Price say World War II would have been without the taboo?</summary><p>"In all likelihood … a chemical war"; the taboo was "a necessary if not sufficient condition." <span class="pg">100</span></p></details></li>
-          <li><details><summary>What gas supply did Germany judge insufficient at Normandy?</summary><p>A six-month supply, including the Luftwaffe's half a million gas bombs and spray tanks. <span class="pg">130</span></p></details></li>
-          <li><details><summary>What two conditions did Churchill set in July 1944 for using gas?</summary><p>That it was "life or death" for Britain, or that it would shorten the war by a year. <span class="pg">123</span></p></details></li>
-          <li><details><summary>What made the 1899 Hague ban unusual?</summary><p>It banned a whole category of weapons before they were developed: "anticipatory and mutual self-denial." <span class="pg">12, 167</span></p></details></li>
-          <li><details><summary>How did Iraq treat its gas use in the 1980s, in Price's reading?</summary><p>As a desperate, exceptional last resort; it never argued gas was legitimate or humane. "Even in use its special status was reaffirmed." <span class="pg">141–142</span></p></details></li>
+          <li><details><summary>What did Khrushchev say Kennedy was sleeping with, and why?</summary><p>"A wooden knife," the kind a first-time bear hunter takes "so that it will be easier to clean his trousers." <span class="pg">158</span></p></details></li>
+          <li><details><summary>What were the five key emotions?</summary><p>Fear, anger, hope, pride, and humiliation. <span class="pg">17</span></p></details></li>
+          <li><details><summary>How did Khrushchev's and Saddam's fear rules differ?</summary><p>Khrushchev could feel fear but not show it; Saddam's fear taboo forbade both feeling and showing it. <span class="pg">263</span></p></details></li>
+          <li><details><summary>In what share of the sixteen decisions were emotions the primary force?</summary><p>50 percent; about 25 percent had no emotional evidence at all. <span class="pg">258–259</span></p></details></li>
+          <li><details><summary>What is the coercer dilemma?</summary><p>The signals most likely to arouse fear's flight mode also bring fight or freeze, anger, and humiliation; soothing measures cut fear and may trigger pride and hope. <span class="pg">265–266</span></p></details></li>
         </ul>
 
         <h3 class="qa-h">The Shelf</h3>
         <ul class="recall">
+          <li><details><summary>Markwica: what does he say empathy is as important as?</summary><p>"The perceived credibility of threats" (272).</p></details></li>
           <li><details><summary>Price: where do categories like "chemical" and "conventional" come from?</summary><p>They "are not natural but are the products of politics" (7).</p></details></li>
           <li><details><summary>Woods: what is the first of his closing insights, and how did Saddam define losing?</summary><p>"Do not assume a common understanding of events with your adversary"; losing meant being removed from power (397).</p></details></li>
           <li><details><summary>Jervis: what do people do with information that doesn't fit their beliefs?</summary><p>"We ignore information that does not fit, twist it so that it confirms, or at least does not contradict, our beliefs" (143).</p></details></li>
           <li><details><summary>Byman and Waxman: what can the United States determine in a coercive contest, and what can't it?</summary><p>"Only the level of pain it inflicts, not the adversary's willingness to accept that pain" (237).</p></details></li>
           <li><details><summary>Pape: what is his closing verdict on coercion's price?</summary><p>"No easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory" (331).</p></details></li>
-          <li><details><summary>Schelling: why was "no gas" a good tacit limit?</summary><p>Its simplicity makes it "almost uniquely a focus for agreement" (131).</p></details></li>
+          <li><details><summary>Schelling: what is brinkmanship?</summary><p>"Manipulating the shared risk of war" (99).</p></details></li>
           <li><details><summary>Brodie: what does he say about deterrence and superiority?</summary><p>"Deterrence per se does not depend on superiority" (274).</p></details></li>
           <li><details><summary>Gaddis: what did Eisenhower admit about massive retaliation in 1955?</summary><p>It "offers, of itself, no defense" against the enemy's "political and military nibbling" (176).</p></details></li>
           <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
@@ -587,14 +582,14 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
 
         <h3 class="qa-h">Writing drills</h3>
         <ul class="recall">
-          <li><details><summary>Shore's footnote advice on assigned articles: what is it?</summary><p>Check whether the author later published the article as a book chapter, and compare the versions (50 n. 1).</p></details></li>
-          <li><details><summary>Fix the citation: "Price argues the taboo was a necessary condition (Price, 100)."</summary><p>First note: Richard M. Price, <i>The Chemical Weapons Taboo</i> (1997; repr., Ithaca, NY: Cornell University Press, 2007), 100. Later: Price, <i>Chemical Weapons Taboo</i>, 100.</p></details></li>
-          <li><details><summary>Review (Thursday, thesis): make this arguable: "Norms played a role in the non-use of gas."</summary><p>"Gas stayed off the main battlefields of World War II because the Hague taboo set a threshold so high that only a life-or-death crisis could justify crossing it, and no belligerent's crisis got there (Price, 100, 122)."</p></details></li>
+          <li><details><summary>What two sentence types does Sword say hide the doer?</summary><p>The "research as agent" sentence and the "agentless" sentence (37).</p></details></li>
+          <li><details><summary>Fix it: "Coercive diplomacy failed in the Gulf because the emotional dimension was not adequately managed."</summary><p>"Bush sent no envoy to Baghdad, and Saddam's anger hardened into defiance (Markwica, 264, 273)."</p></details></li>
+          <li><details><summary>Review (Friday, citations): write the short-form note for Markwica, page 272.</summary><p>Markwica, <i>Emotional Choices</i>, 272.</p></details></li>
         </ul>
 
         <div class="mine">
-          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Why did gas stay off the battlefield?", with one page from each side (Price, 7 or 100; Schelling, 131).</label>
-          <textarea id="mine-crane" placeholder="Gas stayed in the depots because…"></textarea>
+          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Why do stronger coercers fail?", with one page from each side (Markwica, 268 or 272; Schelling, 99).</label>
+          <textarea id="mine-crane" placeholder="Stronger coercers fail because…"></textarea>
           <small>Saved only in this browser on this device.</small>
         </div>
       </section>
@@ -611,9 +606,9 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
             <tr><td>7 Dec</td><td>Pape, <i>Bombing to Win</i></td><td><span class="pill done">READ</span></td></tr>
             <tr><td>8 Dec</td><td>Byman &amp; Waxman, <i>The Dynamics of Coercion</i></td><td><span class="pill done">READ</span></td></tr>
             <tr><td>10 Dec</td><td>Woods, <i>The Mother of All Battles</i> (and Jervis)</td><td><span class="pill done">READ</span></td></tr>
-            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td><span class="pill now">SEMINAR</span></td></tr>
-            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td><span class="pill now">NEXT</span></td></tr>
-            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td></td></tr>
+            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td><span class="pill now">SEMINAR</span></td></tr>
+            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td><span class="pill now">NEXT</span></td></tr>
             <tr><td>17 Dec</td><td>Cunningham, <i>Under the Nuclear Shadow</i></td><td></td></tr>
             <tr><td>18 Dec</td><td>TTX, 0830–1430</td><td></td></tr>
           </tbody>
@@ -622,8 +617,8 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
       </section>
       <section>
         <h2>Countdowns</h2>
-        <div class="count"><span>Next seminar: Markwica (Dec 14)</span><b>3</b></div>
-        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>7</b></div>
+        <div class="count"><span>Next seminar: Long (Dec 15)</span><b>1</b></div>
+        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>4</b></div>
       </section>
       <section>
         <h2>Daily Lineup</h2>
@@ -700,6 +695,81 @@ document.querySelectorAll('.copy-notes').forEach(function(btn){
     }catch(e){ fallback(); }
   });
 });
+/* Mind map: draws #mindmap-data (JSON) as a picture you can copy into OneNote. Never remove. */
+(function(){
+  var dataEl=document.getElementById('mindmap-data'), box=document.getElementById('mindmap-box');
+  if(!dataEl||!box) return;
+  var d; try{ d=JSON.parse(dataEl.textContent); }catch(e){ return; }
+  var COLORS=['#1f6fb2','#b3261e','#2e7d32','#7b3fa0','#c06a00','#00838f','#6d4c41','#ad1457'];
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function wrap(s,max){ var w=String(s).split(/\s+/),out=[],cur=''; w.forEach(function(x){ if(cur && (cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; }); if(cur) out.push(cur); return out; }
+  var W=1600, CX=W/2, BX=310, LF=17, LH=22, TOP=110, FONT='Arial, Helvetica, sans-serif';
+  var br=d.branches||[], n=br.length, half=Math.ceil(n/2), right=br.slice(0,half), left=br.slice(half);
+  br.forEach(function(b,i){ b.color=COLORS[i%COLORS.length]; });
+  function prep(side){ var y=0; side.forEach(function(b){
+    b.lab=wrap(b.label,16); b.lv=(b.items||[]).map(function(t){ return wrap(t,36); });
+    b.lvh=b.lv.reduce(function(a,l){ return a+l.length*LH+14; },0)-14;
+    b.bh=b.lab.length*26+22; b.h=Math.max(b.lvh,b.bh)+34; b.y0=y; y+=b.h; }); return y; }
+  var hR=prep(right), hL=prep(left), body=Math.max(hR,hL,460), H=TOP+body+40, CY=TOP+body/2;
+  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+FONT+'">';
+  s+='<rect width="100%" height="100%" fill="#ffffff"/>';
+  s+='<text x="40" y="52" font-size="30" font-weight="700" fill="#1b1d21">'+esc(d.title||'')+'</text>';
+  if(d.subtitle) s+='<text x="40" y="84" font-size="18" fill="#5d6168">'+esc(d.subtitle)+'</text>';
+  function side(list,dir,sideH){
+    var off=TOP+(body-sideH)/2;
+    list.forEach(function(b){
+      var by=off+b.y0+b.h/2, bx=CX+dir*BX, bw=210;
+      s+='<path d="M'+(CX+dir*150)+' '+CY+' C'+(CX+dir*230)+' '+CY+' '+(bx-dir*150)+' '+by+' '+(bx-dir*bw/2)+' '+by+'" fill="none" stroke="'+b.color+'" stroke-width="5"/>';
+      var ly=by-b.lvh/2, lx=CX+dir*(BX+bw/2+60);
+      b.lv.forEach(function(lines){
+        var hh=lines.length*LH, my=ly+hh/2-6;
+        s+='<path d="M'+(bx+dir*bw/2)+' '+by+' C'+(bx+dir*(bw/2+30))+' '+by+' '+(lx-dir*40)+' '+my+' '+(lx-dir*10)+' '+my+'" fill="none" stroke="'+b.color+'" stroke-width="2.5"/>';
+        s+='<circle cx="'+(lx-dir*10)+'" cy="'+my+'" r="4" fill="'+b.color+'"/>';
+        lines.forEach(function(t,k){ s+='<text x="'+lx+'" y="'+(ly+LF+k*LH-2)+'" font-size="'+LF+'" fill="#1b1d21" text-anchor="'+(dir>0?'start':'end')+'">'+esc(t)+'</text>'; });
+        ly+=hh+14;
+      });
+      s+='<rect x="'+(bx-bw/2)+'" y="'+(by-b.bh/2)+'" width="'+bw+'" height="'+b.bh+'" rx="12" fill="'+b.color+'"/>';
+      b.lab.forEach(function(t,k){ s+='<text x="'+bx+'" y="'+(by-b.bh/2+11+20+k*26)+'" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">'+esc(t)+'</text>'; });
+    });
+  }
+  side(right,1,hR); side(left,-1,hL);
+  var cl=wrap(d.center||d.title||'',20), ch=cl.length*30+34;
+  s+='<rect x="'+(CX-150)+'" y="'+(CY-ch/2)+'" width="300" height="'+ch+'" rx="18" fill="#1b1d21"/>';
+  cl.forEach(function(t,k){ s+='<text x="'+CX+'" y="'+(CY-ch/2+17+24+k*30)+'" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">'+esc(t)+'</text>'; });
+  s+='</svg>';
+  box.innerHTML=s;
+  var png=null, btn=document.querySelector('.copy-map');
+  var url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})), img=new Image();
+  img.onload=function(){
+    try{
+      var c=document.createElement('canvas'); c.width=W*1.5; c.height=H*1.5;
+      var x=c.getContext('2d'); x.scale(1.5,1.5); x.drawImage(img,0,0);
+      var out=new Image(); out.src=c.toDataURL('image/png'); out.alt='Mind map: '+(d.title||'');
+      out.style.width='100%'; out.style.height='auto'; out.style.display='block';
+      box.innerHTML=''; box.appendChild(out);
+      c.toBlob(function(b){ png=b; },'image/png');
+    }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+  if(btn) btn.addEventListener('click',function(){
+    var label=btn.textContent;
+    function done(m){ btn.textContent=m; setTimeout(function(){ btn.textContent=label; },3500); }
+    var hint='Right-click the map and choose Copy image (on a phone, press and hold).';
+    function selectCopy(){
+      var im=box.querySelector('img'); if(!im){ done(hint); return; }
+      var r=document.createRange(); r.selectNode(im);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      sel.removeAllRanges(); done(ok?'Copied. Paste into OneNote.':hint);
+    }
+    try{
+      if(png && navigator.clipboard && window.ClipboardItem){
+        navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(function(){ done('Copied. Paste into OneNote.'); },selectCopy);
+      } else selectCopy();
+    }catch(e){ selectCopy(); }
+  });
+})();
 </script>
 
 </body>
