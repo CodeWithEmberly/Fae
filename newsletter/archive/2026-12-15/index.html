@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.copy-notes,.copy-map,.copy-outline{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#mindmap-box{background:#fff;border-radius:8px;overflow-x:auto;margin:6px 0 10px}
+#mindmap-box svg{display:block;width:100%;height:auto;min-width:640px}
+.notes #notes-body h4{margin:14px 0 4px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2026-12-15 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>633 books: <b>9</b> of 10 read</span>
+    <span>Seminar today: <b>Long</b> · Cunningham Thursday</span>
+    <span>TTX and paper due <b>Fri 18 Dec</b> · 3 days</span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Denton with Long · about 6 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-15.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-15.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Tuesday, December 15, 2026 · Seminar today: Long, Relationships · Thursday: Cunningham</p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Tonight's reading prep (Cunningham, for Thursday) posts at 1300: <a href="https://codewithemberly.github.io/Fae/newsletter/tonight/">The Long Game: Tonight</a> · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">The 90-Second Version</a></li>
+          <li class="toc-sub">Today's seminar: Long</li>
+          <li><a href="#a1">Four Questions, Answered While the Big Guy Wasn't Looking</a></li>
+          <li><a href="#a2">The Staring Contest Nobody Told Washington About</a></li>
+          <li><a href="#a3">Counterpoint: Schelling Counted the Weapons, Long Counted the Calendar</a></li>
+          <li><a href="#a4">Three Questions for the Smallest Country in the Room</a></li>
+          <li class="toc-sub">The Coercion Lab and the paper</li>
+          <li><a href="#a5">Taiwan's Red Light Needs a United Driver</a></li>
+          <li><a href="#a6">The 633 Paper: Who Is the Small State in Korea?</a></li>
+          <li class="toc-sub">The rest of the day</li>
+          <li><a href="#a7">Nine Books In, the Targets Get a Voice</a></li>
+          <li><a href="#a8">Quoted In Is Not the Same as Read</a></li>
+          <li><a href="#a9">Ankara Waited Out the Red Light</a></li>
+        </ol>
+        <p class="toc-after"><a href="#lines">Seminar moves</a> · <a href="#mindmap">Mind map</a> · <a href="#notes">Seminar notes</a> · <a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">The 90-Second Version · Tuesday</span>
+        <h3><a href="#a0">The 90-Second Version</a></h3>
+        <p>Today's seminar is Tom Long's <i>A Small State's Guide to Influence in World Politics</i>, and his answer to the day's big question is that small countries get their way by reading three things about the big partner: how far apart the two of them are, whether the big partner is paying attention, and whether its own officials agree with each other. The sentence to say at noon is on page 49: "Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes." In the news, President Trump says Turkey has made a deal to get rid of the Russian air defenses it bought in 2019, which could put American F-35s back on the table, and that is Long's point about waiting for the big partner's light to change. Thursday is Cunningham, and the TTX, the course's closing wargame, arrives with the paper on Friday, three days from now. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Today's Seminar · Long, <i>A Small State's Guide to Influence in World Politics</i></p>
+
+      <article id="a1">
+        <span class="kicker">Today's seminar questions, answered · Long</span>
+        <h3><a href="#a1">Four Questions, Answered While the Big Guy Wasn't Looking</a></h3>
+        <p>The syllabus asks four questions, and each answer below commits. Remember that the syllabus sets this up for us: coercion theory has mostly asked how strong states squeeze concessions out of weak ones, and the weak ones have shown up mainly as targets, the people on the receiving end of the memo. Long hands the microphone to the targets, and it turns out they have been taking notes. Pages are in Sources.</p>
+        <ol class="qs">
+          <li><b>How do small states leverage relationships to get what they want?</b> They borrow power, because they don't have much of their own. Long names three kinds. There is power from something the small state owns, like a port, oil, or a strategic spot on the map; Long gives it the mouthful "particular-intrinsic." There is power borrowed from the big partner itself, by talking the giant into acting for you, which he calls derivative. And there is strength in numbers, power built with a crowd of other small states, which he calls collective. Then the small state picks the play that fits the situation: wait and drag its feet when the giant is opposed, attentive, and united; redefine the problem when the giant is divided; and get on the agenda when the giant isn't looking. Our answer: the small state's main tool is attention, because it studies the giant full time, and Long's own summary is that "persistence and attention can outweigh capabilities."</li>
+          <li><b>What factors determine whether a relational strategy succeeds or fails?</b> Three dials, all on the big partner's side. How far its policy sits from what the small state wants, which Long calls policy divergence; whether the issue is on its radar, which he calls salience; and whether its officials agree, which he calls preference cohesion. Set each high or low and you get eight colored types, from red, where all three are high and the small state should wait, to green, where the two sides mostly agree. The small state's own choices still matter: Djibouti read a distracted, divided France correctly and invited the Americans, Japanese, and Chinese in, while Nepal bought Chinese arms, which turned a backburner issue in New Delhi into one India suddenly cared about and agreed on, and lost. Our answer: success is mostly timing and reading, and the one thing a small state fully controls is whether it reads the dials honestly. (Nepal's king, it is fair to say, did not.)</li>
+          <li><b>Why does understanding small state behavior matter?</b> Because, Long says, a great power's position in the world is made up "in large measure" of its relationships with small states, and great powers "devote much of their attention to them." (Great powers, it seems, spend their days on the people they say don't matter.) He goes further in his last pages: "Great powers are only leaders to the extent that they convince small states to follow." Our answer: for a 633 student it matters because the target in nearly every coercion case we have read was the smaller side, and a theory of coercion that never asks what the target can do back is half a theory.</li>
+          <li><b>If Long's description of relationships and influence were true, what would it mean for the practice of military coercion?</b> It would mean coercion works best in exactly the conditions great powers find hardest to keep up: full attention, a united government, and a big gap in goals, the red case. Long concedes that in that extreme the great power may get its way, though he adds that its ability to get the changes it wants "can be more limited," and Nepal in 1989 shows the squeeze at work. But he argues great powers rarely hold that posture for long, because they can't care about every small state all the time, and he warns that they "may overestimate their own capabilities of coercion." Against a coercer's demand, a small state can drag its feet and wait for the coercer's attention to wander. Our answer: coercion becomes a contest of attention spans, so the coercer's real enemy is its own calendar, and the seminar line on page 49 says as much.</li>
+        </ol>
+        <p>Chapter lessons for Long are on last night's page: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-14-tonight/">The Long Game: Tonight, December 14</a>. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">The Reading · Long · Relationships</span>
+        <h3><a href="#a2">The Staring Contest Nobody Told Washington About</a></h3>
+        <p>Almost every year, Tom Long says, a couple of his graduate students nominate Singapore, a city-state of 5.6 million people, as a rising power alongside China, India, and Brazil. Long uses the moment to make his first point, which is that "small" only means something next to someone bigger. New Zealand is small on the world stage and, in his words, "quite large to its Pacific Island neighbors." So Long defines a small state as the weaker side of a lopsided relationship, studies the pair instead of the whole system, and builds a scorecard from three questions about the big partner: how far apart are we, is it paying attention, and do its officials agree? The engine under the scorecard is what he calls the asymmetry of attention: "the greater the asymmetry of capabilities, the greater the asymmetry of attention." The small state stares; the giant glances.</p>
+        <p>That lands squarely on the shelf. Remember Byman and Waxman, who said a coercer controls "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Long explains a good part of that willingness: the target has been studying the coercer for years. Remember Markwica yesterday, whose powerful leaders are bad at reading the weak side's feelings. Long's great powers are bad at reading the weak side at all; even when they focus on a small state, he writes, their top leaders "may lean on vague and stereotypical representations." And remember Schelling's commitment: Long says a small state that does pick a fight with a giant "is often highly committed, complicating the large state's calculations."</p>
+        <p>Our read of the subtext, from last night's World Around the Book, is that this is a playbook for small-state foreign ministries that doubles as a polite warning to Washington: a great power's short attention span is the small state's best weapon, and its leadership lasts only as long as small states choose to follow (<a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-14-tonight/#context">our read, from last night's page</a>). The line for noon, again, is page 49: "Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes." (The book was pitched on a sunny day in Washington, which is about the only time Washington looks at anything for long.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Counterpoint · Long against Schelling · who holds the leverage</span>
+        <h3><a href="#a3">Counterpoint: Schelling Counted the Weapons, Long Counted the Calendar</a></h3>
+        <p>Long is right and Schelling is incomplete on the question 633 keeps asking, which is why the stronger side so often fails to get what it wants from the weaker one. Schelling tells you how a threat works at the moment it is made. Long tells you what happens to that threat over the following months, as the big power's attention drifts and its officials start arguing, and in a lopsided relationship the following months are where the small state wins.</p>
+        <p>Start with Schelling at full strength, because he has a strong case. Remember the line on page 2 of <i>Arms and Influence</i>: "The power to hurt is bargaining power." Small states have very little power to hurt a giant, and the giant has plenty, so in Schelling's terms the small state should bargain from weakness and usually lose. Long's own best coercion story seems to prove it. Nepal, wedged between India and China, signed a deal to buy arms from China in March 1988, after India had refused to sell it anti-aircraft guns. India, driven by "fears of Nepal becoming another Pakistan," let its commercial agreements with Nepal lapse in March 1989 and shut almost all the ports of entry. By April 1990 King Birendra had to lift a three-decade ban on political parties and accept a constitutional monarchy, and Long's verdict is "Birendra had overplayed his hand." That is the power to hurt, used as bargaining power, exactly as advertised. A Schelling fan can go further and say Long's best mechanism is borrowed. When Long writes that a small state picking a fight "is often highly committed, complicating the large state's calculations," he is describing what Schelling called the art of commitment, where the side that can't back down wins the game of nerves, only with a smaller flag on the car.</p>
+        <p>Schelling still loses the round, for two reasons Long supplies and Schelling's book doesn't. First, Schelling's threats live in a two-player game, and great powers never play just one. Long's great powers "cannot care about all small states and all issues or maintain cohesive preferences all the time," so their attention runs in what he calls "cycles of fixation and inattention." A threat that is credible during the fixation is stale by the inattention. Second, Long shows small states winning against a giant's stated policy without hurting anyone. In late 1993, the Pentagon "unanimously" opposed rapid NATO enlargement, and the Baltic states were left off the first list. Estonia didn't win by threatening anyone. It bought NATO-compatible weapons from Israel, sent officers and officials to NATO seminars and postings, joined the Partnership for Peace, helped build a Baltic peacekeeping force, and kept showing up, which helped keep it on NATO's agenda. Long is careful to say Estonia's actions alone didn't cause NATO's expansion, but Washington did come around. Estonia was in NATO by 2004. Djibouti didn't throw France out; it invited the Americans, the Japanese, and the Chinese in, while France was distracted and divided. Neither country had any power to hurt. Both had a better calendar.</p>
+        <p>What we concede: in a red case, where the giant disagrees, cares, and speaks with one voice, Schelling wins, and Long admits it. "If a great power cares, it will enforce its will over the small state's resistance," he writes, adding that in the extreme "that may be true." Nepal is the proof. Long's answer is only that great powers "usually will not exercise this type of determined, coherent opposition." That is a claim about how often the red light is on, not about whether it works, and it is the right claim for a strategist, because a small state already knows the giant could crush it, and the question it actually has to answer is whether the giant will still care next spring.</p>
+        <p>The line for noon is page 49: "Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes." Or more directly: Schelling counted the weapons, and Long counted the days until the coercer got bored. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">Questions to ask in seminar · Long</span>
+        <h3><a href="#a4">Three Questions for the Smallest Country in the Room</a></h3>
+        <ol class="qs">
+          <li><b>Is "patience and perseverance" a strategy, or a polite word for losing slowly?</b> Long says "patience and perseverance are fundamental to Taiwanese strategy" (Long, chapter 4, page 68).
+            <ul>
+              <li><b>One answer:</b> It's a strategy. <b>Why:</b> Long says patience "hardly means passivity," and that small states "must make patience productive by preparing for other possibilities when the winds do change" (pages 68 and 69).</li>
+              <li><b>The other answer:</b> It's losing slowly. <b>Why:</b> in a red case near-term change is unlikely (page 55), and patience depends on the small state keeping its own politics united, which Long calls the first challenge of patience (pages 68 and 69).</li>
+            </ul>
+            <p>Our take: the first answer wins, but only with the condition the second answer names. Patience is a strategy for a small state whose home front holds, and a slow loss for one whose home front splits, which is why today's Lab looks at Taiwan's legislature before it looks at Beijing.</p>
+          </li>
+          <li><b>Did Nepal lose in 1989 because it misread India, or because India simply had the power to hurt?</b> Long's verdict: "Birendra had overplayed his hand" (Long, chapter 5, page 101).
+            <ul>
+              <li><b>One answer:</b> The power to hurt. <b>Why:</b> India let its commercial agreements with Nepal lapse and shut almost every port of entry, a squeeze no Nepalese strategy could match (page 101; Schelling, page 2).</li>
+              <li><b>The other answer:</b> The misreading. <b>Why:</b> the same India gave ground to Bhutan in 2007 because Bhutan pressed quietly, while Nepal's Chinese arms purchase made India attentive and united at once (pages 98 and 101).</li>
+            </ul>
+            <p>Our take: the second answer wins. India's power was constant across both cases and the outcomes were opposite, so the variable that explains the difference is the small state's choice of moment, which fits the subtext that the giant's attention is the thing to manage.</p>
+          </li>
+          <li><b>Is the asymmetry of attention a weapon, or just the weather?</b> Long: "persistence and attention can outweigh capabilities" (Long, chapter 4, page 77).
+            <ul>
+              <li><b>One answer:</b> A weapon. <b>Why:</b> small states turn it into leverage on purpose, like Estonia, which helped keep itself on NATO's agenda after the Pentagon opposed rapid enlargement (pages 104 and 105).</li>
+              <li><b>The other answer:</b> The weather. <b>Why:</b> Long admits large states "can concentrate tremendous attention on a small state" whenever they choose, so the gap closes the moment the giant decides it should (page 48).</li>
+            </ul>
+            <p>Our take: the first answer wins, because the same sentence on page 48 finishes the thought: the giant can stare at one small state, "but not on all small states all the time." A weapon that works most of the time is still a weapon, and our read of the subtext is that Washington hasn't noticed it's pointed at its schedule.</p>
+          </li>
+        </ol>
+        <p><span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Coercion Lab and the Paper</p>
+
+      <article id="a5">
+        <span class="kicker">The Coercion Lab · Long · Taiwan · our analysis</span>
+        <h3><a href="#a5">Taiwan's Red Light Needs a United Driver</a></h3>
+        <p>We think Long would put Taiwan's biggest problem this month in Taipei's own legislature, and we think he'd be right. In a December 10 editorial, the <i>Taipei Times</i> reports that U.S. Senator Ruben Gallego, speaking at the Reagan National Defense Forum, said Washington should help Taiwan build its military but that Taiwan must show the political will to defend itself, with enough weapons and training to hold out on its own for at least two weeks while U.S. forces mobilize. Gallego called the opposition Chinese Nationalist Party, the KMT, "the biggest hindrance," and Senator Jim Banks also voiced support for Taiwan's defense. The editorial, which plainly takes the government's side, says the KMT and the smaller Taiwan People's Party used their combined majority to cut President William Lai's NT$1.25 trillion special defense budget, about 37.9 billion U.S. dollars, to a NT$780 billion version without joint development projects with the United States. The KMT says it backs self-defense and objected on grounds of transparency and oversight, and it offered its own drone program.</p>
+        <p>Now run the course checklist. There are two coercion attempts here. Beijing is coercing Taipei, insisting, as the editorial puts it, that Taiwan must be unified with China. Washington and Taipei are deterring Beijing from using force. On capability, the allies have it, but the editorial says Taiwan's defense ministry warned the cuts leave "significant gaps." On communication, the message is clear. Credibility is where Long comes in. Remember that he calls Taiwan the extreme red case, a great power that "radically opposes" Taiwan's preferences, considers the issue a "sacred commitment," and "brooks no internal discord." His advice for red is patience and perseverance, and he names the first challenge of patience plainly: "a small state must maintain preference unity." Taiwan's relationship with Washington is a different case, run on derivative power, the power a small state borrows by persuading the giant to act for it. We'd guess derivative power only works if the giant believes the small state is committed, and Gallego is saying out loud that Washington's attention depends on Taiwan's unity. In other words, Taipei's legislature is being watched by two great powers at once, and only one of them is rooting for it.</p>
+        <p>Our prediction: Beijing keeps the pressure below the level of war through 2027, and American congressional pressure on Taipei's legislature grows louder before any American support is actually cut. What would prove us wrong: Taiwan's legislature restoring the joint-development funding with the United States in the next six months, which would mean the home front held, or Washington visibly trimming support over the budget fight. (Long's red light, it turns out, has two drivers, and they are arguing about the brakes.)</p>
+        <p><b>TTX move:</b> for a team playing a small state facing a red light, Long would say don't pick the fight now; lock down your home front, make yourself the partner the big ally wants to keep, as Estonia did, and wait for the giant's attention to move. For a team playing the giant, his move is the seminar line: assume your coercion is weaker than it looks. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a6">
+        <span class="kicker">The 633 Paper · brainstorming only · Long</span>
+        <h3><a href="#a6">The 633 Paper: Who Is the Small State in Korea?</a></h3>
+        <p>The prompt asks for the most likely way deterrence fails on the Korean peninsula and leads to major regional war, given that the 2026 National Defense Strategy says South Korea is "capable of taking primary responsibility for deterring North Korea with critical but more limited U.S. support," and then what the United States should do about it. Long's gift is a question nobody else on the shelf asks: in each pair, who is the small state, and what can it do to the big one? All of this is brainstorming, not an outline.</p>
+        <ol class="qs">
+          <li><b>Seoul as the small state.</b> By Long's relational definition, South Korea is small next to the United States even though it is a major military power. Long says derivative power amplifies a small state's influence but comes with a "concomitant decline in control over outcomes." Ask what happens to control when the roles shift and Seoul carries primary responsibility, and whether Washington now has the small state's problem of watching a partner it can't steer.</li>
+          <li><b>The attention cycle.</b> Long's great powers swing between fixation and inattention. Ask whether a pathway's trigger could be a moment of American inattention, and who on the peninsula watches Washington's calendar most closely. (Remember the Schelling Lab on December 4: the danger is the guessing period while posture shifts.)</li>
+          <li><b>Pyongyang as a small state too.</b> North Korea draws derivative power from Beijing and Moscow, which our Pape Lab called the patrons-back problem. Ask whether a prevention step could work on those relationships rather than on Kim directly.</li>
+        </ol>
+        <p>The strongest objection: Long's book isn't a theory of war. His typology is a diagnostic, "not a full-fledged recipe," and he says his cases "were not selected randomly," so a grader may ask what Long adds to a pathway beyond vocabulary.</p>
+        <p>Questions for you to settle: Does Long add a mechanism, the attention gap, or only a lens? Is the National Defense Strategy's shift a new policymaker inheriting an old policy, one of Long's three moments when a great power's preferences come loose from its policy? And if Seoul is the small state, is it more likely to drag its feet or to act on its own? (Long's answer for most small states is "wait for Washington to get distracted," which, on current form, may not be a long wait.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Rest of the Day</p>
+
+      <article id="a7">
+        <span class="kicker">The Readings So Far · 633, nine books in</span>
+        <h3><a href="#a7">Nine Books In, the Targets Get a Voice</a></h3>
+        <p>For eight books the shelf has sat in the coercer's chair, and today Long turns the chair around. Brodie and Schelling asked how the strong make threats believable; Pape and Byman and Waxman asked what pressure breaks a target; Jervis, Woods, Price, and Markwica asked why targets so often see, value, and feel things the coercer didn't expect. Long asks what the target is doing about it, and the answer is that the target has been taking notes. The links run straight through. Long brings in Jervis by name when he explains how great powers misread small states. His Caribbean states pushed their language into the Arms Trade Treaty, which passed 156 to 3 in 2013, and that is Price's point that norms get built by whoever keeps showing up. And his attention gap is Markwica's empathy gap with the feelings taken out.</p>
+        <p>The connection to last year's books is the one to keep. Remember Wuthnow and Saunders in 628, who warned that a bigger challenge for the United States than Chinese overseas bases may be China persuading third parties to close bases and airspace to American forces. Those third parties are Long's small states, and Djibouti, host to the base on this seminar's syllabus page, is the proof that a small state chooses its patrons. And remember last night's Political Strategy item, which scored Canada's tariff fight with Washington as a red case that a new Congress might turn orange. (Two weeks ago the shelf was all superpowers. Now it turns out they were the supporting cast.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a8">
+        <span class="kicker">Technical Writing · Week 8, Day 2 · evidence and sources</span>
+        <h3><a href="#a8">Quoted In Is Not the Same as Read</a></h3>
+        <p>When you cite a quote you found inside someone else's book, say so, and say it in the citation. Wayne Booth and his coauthors make the rule in <i>The Craft of Research</i>: you can borrow evidence from secondary sources, the books and articles built on original material, but only if you can't get to the primary source the evidence came from. Otherwise, they warn, "you risk appearing careless or lazy." The polite version of that rule, when you can't get the original, is the phrase "quoted in."</p>
+        <p>Long hands you a perfect practice case. He quotes Kenneth Waltz saying it would be "ridiculous to construct a theory of international politics based on Malaysia and Costa Rica." Before: "Waltz argued that small states are irrelevant to international politics (Long, 17)." That sentence has two problems. It puts Long's page on Waltz's idea as if Long said it, and it inflates "ridiculous to construct a theory" into "irrelevant," which Waltz didn't write. After: "Waltz wrote that it would be 'ridiculous to construct a theory of international politics based on Malaysia and Costa Rica' (quoted in Long, 17)." Now the grader knows exactly whose words those are and where you saw them, and nobody has to take your summary on faith.</p>
+        <p>The pro tip is an old editor's trick: before you hand in a paper, search it for every quotation mark and ask, for each one, "Did I see this on the original page?" If not, add "quoted in." If you did, add the page. A source you never opened is a rumor with good manners. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a9">
+        <span class="kicker">Leadership × Long · via <i>Defense News</i> (Reuters), December 15</span>
+        <h3><a href="#a9">Ankara Waited Out the Red Light</a></h3>
+        <p>President Trump said Monday that Turkey has made a deal to get rid of its Russian S-400 air defense systems, which could open the way for Ankara to buy American F-35 stealth fighters, Steve Holland of Reuters reports in <i>Defense News</i>. "They want the F-35s and they have agreed to do what is necessary to get that," Trump told reporters at the G20 meeting in Doral, Florida, after meeting Turkish President Recep Tayyip Erdogan. He wouldn't say where the missiles are going. Bloomberg reported they were headed to Indonesia, and an Indonesian defense ministry spokesman told Reuters there is "no decision or procurement plan" to buy them.</p>
+        <p>Remember the back story. Turkey bought the S-400s from Russia in 2019, and the purchase brought American sanctions and got Turkey thrown out of the F-35 program. Congress passed a law that same year barring F-35 sales to Turkey as long as it keeps the S-400s. Since then, the article says, relations have warmed "largely due to the personal rapport between Trump and Erdogan."</p>
+        <p>Long would recognize this story, because it is Nepal's story with a better ending. Remember that by Long's relational definition, Turkey is the small state in this pair, the way New Zealand is small next to the world and big next to its island neighbors. In 1988 Nepal bought arms from China, and the purchase itself made India attentive and united, so Nepal paid for it. In 2019 Turkey bought arms from Russia, Washington reacted the same way, and Ankara paid for it too. The difference is what Ankara did next. It waited, and it worked the relationship at the top, where Long says preferences come loose: one of his three moments when a great power's policy and preferences split is when new policymakers inherit old policies. Long's reviewer Hillary Briffa complained that his outcomes kept hinging on individual leaders, and this is her complaint in a headline.</p>
+        <p>Our take: Ankara has turned a red case orange by leadership, and the president's warmth is its opening. But Long's orange light flashes for risk as well as reward, and the 2019 law is still on the books, so preference cohesion in Washington now runs through Congress, not the Oval Office. (Indonesia, for its part, would like everyone to know it has no plan to buy Turkey's used S-400s, thank you very much.) <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="block notes" id="lines" aria-label="Seminar moves">
+        <h3>Seminar moves: Long · Tuesday, December 15</h3>
+        <button type="button" class="copy-notes" data-target="lines-body">Copy moves for OneNote</button>
+        <div id="lines-body">
+          <ul>
+            <li><b>Ask the room: When a small state gets its way, was it the small state's skill or the great power's distraction?</b>
+              <ul>
+                <li><b>The small state's skill.</b> "Persistence and attention can outweigh capabilities." (77) Estonia bought NATO-compatible arms and joined Partnership for Peace "with no guarantee of membership." (104-105)</li>
+                <li><b>The great power's distraction.</b> Djibouti won because French salience "fell" and "preference cohesion was shattered." (82) And Long warns of "equifinality": the great power "might change its policy for reasons other than a small state's influence." (55)</li>
+              </ul>
+            </li>
+            <li><b>If someone says, "The power to hurt decides everything; look at Nepal":</b> India squeezed Nepal, "fears of Nepal becoming another Pakistan" (101), but the same India rewrote Bhutan's treaty in 2007 (98). Then ask: if size were the answer, why opposite results with the same giant?</li>
+            <li><b>If someone asks, "So should coercers just give up on small states?":</b> no, but they should discount their own odds: "Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes." (49) Then turn it: which coercion case on our shelf would have gone differently if the coercer had believed that?</li>
+            <li><b>If someone says, "Long proves small states usually win":</b> he claims less. "Our case studies were not selected randomly" (171), and the typology is "not a full-fledged recipe." (175) Invite the room: is a diagnostic without a prediction enough for a strategist?</li>
+            <li><b>Ask the room: Is Long just Markwica without the feelings?</b> Markwica: "high-power individuals tend to be less sensitive to the emotions of others." (Markwica, 20) Long: great powers "may lean on vague and stereotypical representations." (Long, 48) Does the strong side's blind spot come from the heart or from the schedule?</li>
+            <li><b>Ask the room: In Korea, who is the small state?</b> The NDS says South Korea can take "primary responsibility for deterring North Korea with critical but more limited U.S. support." (NDS, 20) Long says derivative power brings a "concomitant decline in control over outcomes." (64) As the roles shift, who loses control, Seoul or Washington?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block mindmap" id="mindmap" aria-label="Mind map">
+        <h3>Mind map: Long, <i>A Small State's Guide to Influence in World Politics</i> · Tuesday, December 15</h3>
+        <button type="button" class="copy-map">Copy picture for OneNote</button>
+        <button type="button" class="copy-outline">Copy as OneNote bullets</button>
+        <div id="mindmap-box"></div>
+        <script type="application/json" id="mindmap-data">
+{"title":"Long, A Small State's Guide to Influence in World Politics","subtitle":"633 seminar · Tuesday, December 15, 2026 · Relationships · read the circles clockwise from 1","center":"Long",
+"thesis":"Small states get their way by reading the big partner: how far apart they are, whether it is paying attention, and whether its officials agree.",
+"thesisCite":"Long, 51-56, 171-172; the line for noon, 49",
+"subtext":"A playbook for small-state foreign ministries that doubles as a polite warning to Washington: its short attention span is the small state's best weapon.",
+"subtextCite":"Our read, from the policymaker pitch (ix, 175), the attention gap (41, 172), and leaders on loan (181)",
+"chapters":[
+{"n":"1","label":"Introduction","pages":"1-16","points":["Singapore, a 'rising power'? (1)","Salient asymmetrical relationships (4)","Melos, IR's morality play (7)"]},
+{"n":"2","label":"Small states, big world","pages":"17-38","points":["Waltz: 'Malaysia and Costa Rica' (17)","Unipolarity 'might not be so benign' (25)","Panama takes the canal to the UN (31)"]},
+{"n":"3","label":"Conditions","pages":"39-59","points":["Asymmetry of attention (41)","Coercion overrated: line for noon (49)","Eight types, red to green (54)"]},
+{"n":"4","label":"Strategies","pages":"60-79","points":["Three sources of power (61)","Red: patience; Taiwan (68)","'Persistence and attention' (77)"]},
+{"n":"5","label":"Security","pages":"80-111","points":["Djibouti invites others in (82)","Bhutan's 2007 treaty (98); Nepal overplays (101)","Pentagon 'unanimously' opposed; Estonia in (104-105)"]},
+{"n":"6","label":"Economy","pages":"112-143","points":["Portugal uses the Troika as cover (138)","Greek mandate is not a constraint (142)"]},
+{"n":"7","label":"Institutions","pages":"144-169","points":["Keohane and Nye: institutions congenial to the weak (144)","Marshall Islands at the IMO (151)","Arms Trade Treaty, 156 to 3 (160)"]},
+{"n":"8","label":"Conclusion","pages":"170-182","points":["Red cases: Nepal, Moldova (171-172)","Bolivia works Brazil's rift (173-174)","Leaders only if small states follow (181)"]}
+],
+"tabs":[{"page":"41","label":"Attention gap"},{"page":"49","label":"The line for noon"},{"page":"54","label":"Traffic light table"},{"page":"68","label":"Red: Taiwan"},{"page":"77","label":"Persistence beats capabilities"},{"page":"101","label":"Nepal overplays"},{"page":"104","label":"Estonia vs. the Pentagon"},{"page":"181","label":"Leaders on loan"}]}
+        </script>
+      </section>
+
+      <section class="block notes" id="notes" aria-label="Seminar notes">
+        <h3>Seminar notes: Long, <i>A Small State's Guide to Influence in World Politics</i> · Tuesday, December 15</h3>
+        <button type="button" class="copy-notes" data-target="notes-body">Copy notes for OneNote</button>
+        <div id="notes-body">
+          <h4>Long · seminar Dec 15 · Relationships</h4>
+          <h4>Need to know</h4>
+          <ul>
+            <li>Thesis: small states win by reading the big partner; three dials (51-53).</li>
+            <li>Attention gap: "the greater the asymmetry of capabilities, the greater the asymmetry of attention" (41).</li>
+            <li>Dials: policy divergence, salience, preference cohesion; red = all high, "Lowest opportunity" (54).</li>
+            <li>Power: particular-intrinsic, derivative, collective; derivative = "decline in control over outcomes" (61, 64).</li>
+          </ul>
+          <h4>Need to say</h4>
+          <ul>
+            <li>See Seminar moves above (line for noon, page 49).</li>
+          </ul>
+          <h4>For seminar</h4>
+          <ul>
+            <li>Subtext: playbook for small states, warning to Washington: great powers "are only leaders to the extent that they convince small states to follow" (181). <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-14-tonight/#context">World Around the Book</a></li>
+            <li>Link: Byman and Waxman, coercer controls pain, not "willingness to accept that pain" (237).</li>
+          </ul>
+          <h4>Paper (Korea): brainstorm</h4>
+          <ul>
+            <li>Who is the small state in each pair, and whose attention cycle is the trigger? Great powers swing through "cycles of fixation and inattention" (178).</li>
+          </ul>
+          <h4>My notes</h4>
+          <ul>
+            <li>&nbsp;</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. Long: Tom Long, <i>A Small State's Guide to Influence in World Politics</i> (New York: Oxford University Press, 2022), printed pages. Schelling: Thomas C. Schelling, <i>Arms and Influence</i> (New Haven, CT: Yale University Press), printed pages. Byman and Waxman: <i>The Dynamics of Coercion</i>, printed pages. Markwica: <i>Emotional Choices</i>, printed pages. Booth et al.: Wayne C. Booth et al., <i>The Craft of Research</i>, 4th ed. (Chicago: University of Chicago Press, 2016), printed pages. NDS: <i>2026 National Defense Strategy</i>, printed pages (<a href="https://purl.fdlp.gov/GPO/gpo252287">public copy</a>). Syllabus: SAASS 633 AY27 syllabus. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>Nepal's March 1988 deal with China; March 1989 commercial agreements lapse and ports of entry shut; intelligence reports "increased the issue's salience and consolidated the preferences"; April 1990, parties legalized, constitutional monarchy; "Birendra had overplayed his hand": Long, 100-101. Disclosure: ours.</li>
+          <li>Three conditions: 52-53. Leaders "react to these conditions as they perceive them": 51. Red, "Lowest opportunity": 54. "An indication that stopping may be safer"; "push ahead": 56. Nepal "a sharp rebuke and punishing countermeasures": 172.</li>
+          <li>Bhutan's 1949 treaty and 2007 revision: 98. High-level attention "created fewer risks": 174. "The greater the asymmetry of capabilities, the greater the asymmetry of attention": 41. "The small state focuses intensively on the great power, while the great power divides its attention among many states and issues": 173.</li>
+          <li>Department of Defense "unanimously" opposed rapid enlargement, late 1993: 104. Estonia's arms, Partnership for Peace, seminars; NATO in 2004: 104-105. Djibouti: French salience fell, cohesion "shattered"; "invited others in": 82.</li>
+          <li>"The power to hurt is bargaining power": Schelling, 2. "If a great power cares, it will enforce its will over the small state's resistance"; "In the extreme, that may be true"; "usually will not exercise this type of determined, coherent opposition"; "cannot care about all small states and all issues": Long, 172. "Cycles of fixation and inattention": 178.</li>
+          <li>Our read: this newsletter, December 14 evening edition. Pitch to policymakers: ix. "Offers tools for policymakers to diagnose": 175. "Great powers are only leaders to the extent that they convince small states to follow": 181. "A deep understanding of the politics of the relevant great power is essential": 178.</li>
+          <li>"Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes": 49.</li>
+        </ul>
+
+        <h3>The 90-Second Version</h3>
+        <ul>
+          <li>Three conditions: Long, 51-53. "Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes": 49. Turkey and the S-400s: <i>Defense News</i>, December 15 (see the news item). Cunningham December 17, TTX and paper December 18: syllabus, 3, 5.</li>
+        </ul>
+
+        <h3>Four Questions, Answered While the Big Guy Wasn't Looking</h3>
+        <ul>
+          <li>Syllabus questions and framing (small states as targets): syllabus, 13.</li>
+          <li>Q1: Three sources of power: Long, 60-64 (Table 4.1, 61). Strategies by type (perseverance, foot-dragging; problem redefinition; agenda setting): 67-70. "Persistence and attention can outweigh capabilities": 77.</li>
+          <li>Q2: Three conditions: 51-53. Eight types, red "Lowest opportunity," green "Most likely": 54. Djibouti invites others in: 82-83. Nepal: 99-101.</li>
+          <li>Q3: Great powers' positions constituted "in large measure" by relationships with small states: 170. "Great powers are only leaders to the extent that they convince small states to follow": 181.</li>
+          <li>Q4: Red cases and Nepal: 171-172. "If a great power cares, it will enforce its will"; usually will not exercise "determined, coherent opposition": 172. Overestimate coercion: 49. Foot-dragging against compellence: 69.</li>
+        </ul>
+
+        <h3>The Staring Contest Nobody Told Washington About</h3>
+        <ul>
+          <li>Singapore, 5.6 million, students' rising-power nominations: Long, 1. New Zealand, "quite large to its Pacific Island neighbors": 14. "The greater the asymmetry of capabilities, the greater the asymmetry of attention": 41. Scorecard: 51-53.</li>
+          <li>"Only the level of pain it inflicts, not the adversary's willingness to accept that pain": Byman and Waxman, 237. Markwica on high-power individuals: Markwica, 20. "May lean on vague and stereotypical representations": Long, 48. "Is often highly committed, complicating the large state's calculations": 49.</li>
+          <li>Our read: this newsletter, December 14 evening edition. Pitched "on a sunny Washington, DC, day in 2015": x. Line for noon: 49.</li>
+        </ul>
+
+        <h3>Counterpoint: Schelling Counted the Weapons, Long Counted the Calendar</h3>
+        <ul>
+          <li>"The power to hurt is bargaining power": Schelling, 2. Commitment: Schelling, chapter 2, "The Art of Commitment."</li>
+          <li>Anti-aircraft gun requests refused 1972 and 1976; March 1988 deal with China; "fears of Nepal becoming another Pakistan"; March 1989 lapse and ports of entry shut; April 1990 parties legalized, constitutional monarchy; "Birendra had overplayed his hand": Long, 99-101. "Is often highly committed, complicating the large state's calculations": 49.</li>
+          <li>Great powers "cannot care about all small states and all issues or maintain cohesive preferences all the time": 172. "Cycles of fixation and inattention": 178.</li>
+          <li>Pentagon "unanimously" opposed rapid enlargement in late 1993; Baltics left out of first round: 104. Estonia's Israeli arms (1993), Partnership for Peace, seminars and postings, Baltic peacekeeping force, U.S.-Baltic Charter: 104-105. Membership in 2004: 105. Djibouti invites others in; France's salience fell and cohesion shattered: 82-83.</li>
+          <li>"If a great power cares, it will enforce its will over the small state's resistance"; "that may be true"; "usually will not exercise this type of determined, coherent opposition": 172. Line for noon: 49.</li>
+        </ul>
+
+        <h3>Three Questions for the Smallest Country in the Room</h3>
+        <ul>
+          <li>Q1: "Patience and perseverance are fundamental to Taiwanese strategy"; "hardly means passivity"; preference unity as the first challenge: Long, 68-69. "Must make patience productive": 69. Near-term change unlikely when all three score high: 55.</li>
+          <li>Q2: "Birendra had overplayed his hand"; border closure: 101. Bhutan's 2007 treaty: 98. Power to hurt: Schelling, 2.</li>
+          <li>Q3: "Persistence and attention can outweigh capabilities": 77. Estonia on NATO's agenda: 104-105. "Large states can concentrate tremendous attention on a small state—but not on all small states all the time": 48.</li>
+        </ul>
+
+        <h3>Taiwan's Red Light Needs a United Driver</h3>
+        <ul>
+          <li>"EDITORIAL: KMT must back defense," <a href="https://www.taipeitimes.com/News/editorials/archives/2026/12/10/2003869185"><i>Taipei Times</i>, December 10, 2026</a>: Gallego at the Reagan National Defense Forum; two weeks on its own while U.S. forces mobilize; KMT "the biggest hindrance"; Banks; NT$1.25 trillion (US$37.9 billion) request; NT$780 billion version excluding joint development with the United States; defense ministry warned of "significant gaps"; KMT's transparency and oversight objections and its own drone proposal; Beijing insists on unification. An editorial, so we label it as opinion.</li>
+          <li>Taiwan as the extreme red case; "radically opposes"; "sacred commitment"; "brooks no internal discord"; patience and perseverance; "a small state must maintain preference unity": Long, 68-69. Derivative power: 63-64; its dependence on the patron's belief in Taiwan's commitment is our inference. Prediction ours; logged in the running-cases file.</li>
+        </ul>
+
+        <h3>The 633 Paper: Who Is the Small State in Korea?</h3>
+        <ul>
+          <li>Prompt: SAASS 633 course paper prompt (faculty, December 2026). "Capable of taking primary responsibility for deterring North Korea with critical but more limited U.S. support": NDS, 20.</li>
+          <li>Relational definition of small states: Long, 1-5, 14. "Concomitant decline in control over outcomes": 64. Cycles of fixation and inattention: 45, 178. New policymakers inheriting old policies: 53. "Not a full-fledged recipe": 175. "Our case studies were not selected randomly": 171. December 4 Schelling Lab and December 7 Pape Lab: this newsletter and the running-cases log.</li>
+        </ul>
+
+        <h3>Nine Books In, the Targets Get a Voice</h3>
+        <ul>
+          <li>Long cites Jervis on misperception: Long, 73. Caribbean states and the Arms Trade Treaty, 156 to 3 in 2013: 160. Markwica on high-power individuals: Markwica, 20. China persuading third parties to close bases and airspace: Wuthnow and Saunders, e296. Djibouti: Long, 81-83; syllabus picture, 13. Canada item: this newsletter, December 14 evening edition.</li>
+        </ul>
+
+        <h3>Quoted In Is Not the Same as Read</h3>
+        <ul>
+          <li>Borrow evidence from secondary sources only without access to the primary sources; "you risk appearing careless or lazy": Booth et al., 66.</li>
+          <li>Waltz, "ridiculous to construct a theory of international politics based on Malaysia and Costa Rica," quoted in Long, 17. "Quoted in" check: an old editor's trick.</li>
+        </ul>
+
+        <h3>Ankara Waited Out the Red Light</h3>
+        <ul>
+          <li>Steve Holland, Reuters, "Trump says Turkey made a deal to get rid of Russian S-400 missile defenses," <a href="https://www.defensenews.com/air/2026/12/15/trump-says-turkey-made-a-deal-to-get-rid-of-russian-s-400-missile-defenses/"><i>Defense News</i>, December 15, 2026</a>: Trump's quote; G20 at Doral; meeting with Erdogan; S-400s acquired in 2019; sanctions and removal from the F-35 program; 2019 law; "largely due to the personal rapport between Trump and Erdogan"; Bloomberg's Indonesia report; Indonesian spokesman's "no decision or procurement plan."</li>
+          <li>Relational definition, New Zealand: Long, 14. Nepal: 99-101. New policymakers inheriting old policies: 53. Orange flashes for "risk and reward": 56. Briffa's review: <i>The Hague Journal of Diplomacy</i>, February 2023, as summarized in this newsletter's December 14 evening edition.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · from Booth et al., <i>The Craft of Research</i></h3>
+        <p class="fine">The rule: borrow evidence from a secondary source only when you can't reach the primary one (p. 66). Our addition: say "quoted in" when you do.</p>
+        <p class="protip">Fix the citation: "Thucydides showed that small states are always doomed (Long, 7)."</p>
+        <div class="mine">
+          <label for="mine-practice">Your version:</label>
+          <textarea id="mine-practice" placeholder="Long writes that…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>One possible answer</summary><p>"Long writes that the field turned Thucydides' story of Athens and Melos into 'one of IR's favorite morality plays' (Long, 7)." The idea is Long's reading of how the field used Thucydides, so it gets Long's page, and the overclaim "always doomed" comes out.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>Turkey may get its F-35s back after giving up the Russian S-400s. Link it to Long and to Schelling.</summary><p>Long: Nepal's 1988 Chinese arms purchase in a red case drew India's punishment (101); new policymakers inheriting old policies can split a great power's preferences (53). Schelling: "The power to hurt is bargaining power" (2), which is what the sanctions and the F-35 expulsion were.</p></details></li>
+          <li><details><summary>A U.S. senator says Taiwan must show the political will to defend itself. Link it to Long and to Byman and Waxman.</summary><p>Long: in a red case "a small state must maintain preference unity" (68), and derivative power is borrowed from the patron (63-64); our inference is that it depends on the patron believing the small state is committed. Byman and Waxman: the coercer controls pain, not the "willingness to accept that pain" (237).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Seminar recall: Long</h3>
+        <ul class="recall">
+          <li><details><summary>What are the three conditions on Long's scorecard?</summary><p>Policy divergence, relational issue salience, and preference cohesion. <span class="pg">51-53</span></p></details></li>
+          <li><details><summary>What is a "red" case, and what strategy fits it?</summary><p>All three conditions high: lowest opportunity; perseverance, underimplementation, foot-dragging. <span class="pg">54, 67-68</span></p></details></li>
+          <li><details><summary>What did Nepal do in 1988, and what did India do in 1989?</summary><p>Signed a deal to buy arms from China; let commercial agreements lapse and shut almost all ports of entry. <span class="pg">101</span></p></details></li>
+          <li><details><summary>What did the Pentagon think of rapid NATO enlargement in late 1993?</summary><p>It "unanimously" opposed it; the Baltics were left out of the first round. <span class="pg">104</span></p></details></li>
+          <li><details><summary>What are Long's three sources of small-state power?</summary><p>Particular-intrinsic, derivative, and collective. <span class="pg">61</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf</h3>
+        <ul class="recall">
+          <li><details><summary>Long: what does he say large states overestimate?</summary><p>"Their own capabilities of coercion and the likelihood that coercion will achieve desired political changes" (49).</p></details></li>
+          <li><details><summary>Markwica: what does he say empathy is as important as?</summary><p>"The perceived credibility of threats" (272).</p></details></li>
+          <li><details><summary>Price: where do categories like "chemical" and "conventional" come from?</summary><p>They "are not natural but are the products of politics" (7).</p></details></li>
+          <li><details><summary>Woods: what is the first of his closing insights, and how did Saddam define losing?</summary><p>"Do not assume a common understanding of events with your adversary"; losing meant being removed from power (397).</p></details></li>
+          <li><details><summary>Jervis: what do people do with information that doesn't fit their beliefs?</summary><p>"We ignore information that does not fit, twist it so that it confirms, or at least does not contradict, our beliefs" (143).</p></details></li>
+          <li><details><summary>Byman and Waxman: what can the United States determine in a coercive contest, and what can't it?</summary><p>"Only the level of pain it inflicts, not the adversary's willingness to accept that pain" (237).</p></details></li>
+          <li><details><summary>Pape: what is his closing verdict on coercion's price?</summary><p>"No easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory" (331).</p></details></li>
+          <li><details><summary>Schelling: what is brinkmanship?</summary><p>"Manipulating the shared risk of war" (99).</p></details></li>
+          <li><details><summary>Brodie: what does he say about deterrence and superiority?</summary><p>"Deterrence per se does not depend on superiority" (274).</p></details></li>
+          <li><details><summary>Gaddis: what did Eisenhower admit about massive retaliation in 1955?</summary><p>It "offers, of itself, no defense" against the enemy's "political and military nibbling" (176).</p></details></li>
+          <li><details><summary>Crane: what did 1950s Air Force policy say about limited war?</summary><p>"The best preparation for limited war is proper preparation for general war" (175).</p></details></li>
+          <li><details><summary>Zhang: where did Chinese Communist airpower concepts come from?</summary><p>Mao's plan for the invasion of Taiwan in 1949 (6).</p></details></li>
+          <li><details><summary>McDougall: what killed the missile gap?</summary><p>Reconnaissance satellites in 1961, which cut the CIA's count of Soviet missiles to at most fourteen (327–330).</p></details></li>
+          <li><details><summary>Schlight: what share of Air Force sorties in South Vietnam hit enemy troops engaged with allied forces, through October 1966?</summary><p>About 3 percent (216).</p></details></li>
+          <li><details><summary>Clodfelter: why did Rolling Thunder's industrial targets matter so little?</summary><p>A glut of imports and the Communists' limited needs made most of the North's industry superfluous (ebook 157).</p></details></li>
+          <li><details><summary>Randolph: how does he score the Easter Offensive for Hanoi?</summary><p>"A strategic success, despite its ambiguous, or even failed, military outcome" (339).</p></details></li>
+          <li><details><summary>Nguyen: what did Zhou Enlai advise Le Duc Tho in January 1973?</summary><p>"The most important [thing] is to let the Americans leave"; the situation would change in six months or a year (ebook 412).</p></details></li>
+          <li><details><summary>Haun: where was air power decisive in 1972, and why did Quang Tri fall?</summary><p>An Loc and Kontum; Quang Tri fell to bad weather and a lack of air superiority (167).</p></details></li>
+          <li><details><summary>Kitfield: why did the Air Force build Red Flag?</summary><p>Vietnam data showed a pilot needed about ten combat missions to have a reasonable chance of survival; from 1975 Red Flag gave them those missions in training (166).</p></details></li>
+          <li><details><summary>Olsen: what share of the air effort went against Warden's inner ring?</summary><p>2 percent; 740 of 43,123 strikes hit the "central nervous system" (167, 295).</p></details></li>
+          <li><details><summary>Fravel: who started eight of China's nine strategies since 1949?</summary><p>Senior military officers, subject only to the chairman's approval (ebook 429).</p></details></li>
+          <li><details><summary>Lambeth: what does he think most likely moved Milosevic in June 1999?</summary><p>The prospect of a NATO ground intervention; a "rational calculation that he had nothing to gain by holding out any longer" (192–193).</p></details></li>
+          <li><details><summary>Henriksen: what did key leaders expect from the bombing, and why?</summary><p>Two to four days would move Milosevic, because they believed Deliberate Force had done so in Bosnia in 1995 (ebook 13).</p></details></li>
+          <li><details><summary>Fuller: what does he call the drone's overlooked defining characteristic?</summary><p>Its endurance, which kept al-Qaeda's core in constant concealment (ebook 303, 308).</p></details></li>
+          <li><details><summary>Wasser: what was the defeat-ISIS strategy built to avoid?</summary><p>Turning the conflict into "a potentially endless commitment" for the United States, through a limited-liability, limited-risk, partner-led approach (298).</p></details></li>
+          <li><details><summary>Sekirin: what does he say drones are, and soldiers should not be?</summary><p>"Drones are discardable, soldiers should not be" (193).</p></details></li>
+          <li><details><summary>Wuthnow and Saunders: what may be a bigger challenge for the United States than PLA overseas basing?</summary><p>China's ability to deny access to U.S. forces by persuading third parties to close bases and airspace (e296).</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>When do Booth and his coauthors say you may borrow evidence from a secondary source?</summary><p>Only if you do not have access to the primary sources the evidence came from; otherwise "you risk appearing careless or lazy" (66).</p></details></li>
+          <li><details><summary>Fix it: "Waltz argued that small states are irrelevant to international politics (Long, 17)."</summary><p>"Waltz wrote that it would be 'ridiculous to construct a theory of international politics based on Malaysia and Costa Rica' (quoted in Long, 17)."</p></details></li>
+          <li><details><summary>Review (Monday, active voice): rewrite "The Baltic states were left out of the first round."</summary><p>"NATO left the Baltic states out of the first round of enlargement (Long, 104)."</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: one sentence answering today's Counterpoint, "Who holds the leverage in a lopsided standoff?", with one page from each side (Long, 49 or 172; Schelling, 2).</label>
+          <textarea id="mine-crane" placeholder="In a lopsided standoff, the leverage belongs to…"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 633</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>3 Dec</td><td>Brodie, <i>Strategy in the Missile Age</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>4 Dec</td><td>Schelling, <i>Arms and Influence</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>7 Dec</td><td>Pape, <i>Bombing to Win</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>8 Dec</td><td>Byman &amp; Waxman, <i>The Dynamics of Coercion</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>10 Dec</td><td>Woods, <i>The Mother of All Battles</i> (and Jervis)</td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>11 Dec</td><td>Price, <i>The Chemical Weapons Taboo</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>14 Dec</td><td>Markwica, <i>Emotional Choices</i></td><td><span class="pill done">READ</span></td></tr>
+            <tr><td>15 Dec</td><td>Long, <i>A Small State's Guide to Influence</i></td><td><span class="pill now">SEMINAR</span></td></tr>
+            <tr><td>17 Dec</td><td>Cunningham, <i>Under the Nuclear Shadow</i></td><td><span class="pill now">NEXT</span></td></tr>
+            <tr><td>18 Dec</td><td>TTX, 0830–1430</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">SAASS 628 is complete: all eighteen seminars, Gaddis through Wuthnow and Saunders, <span class="pill done">READ</span>. Dates from the 633 syllabus course calendar.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>Next seminar: Cunningham (Dec 17)</span><b>2</b></div>
+        <div class="count"><span>633 TTX and paper due, 1700 (Dec 18)</span><b>3</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+/* Mind map: draws #mindmap-data (JSON) as a route through the book, in OneNote's style, as a picture and as a native outline. Never remove. */
+(function(){
+  var dataEl=document.getElementById('mindmap-data'), box=document.getElementById('mindmap-box');
+  if(!dataEl||!box) return;
+  var d; try{ d=JSON.parse(dataEl.textContent); }catch(e){ return; }
+  var PEN=['#2f5597','#c00000','#548235','#7030a0','#c55a11','#00807f','#7f6000','#a5005b'], INK='#262626', GREY='#7f7f7f';
+  var FONT="Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function wrap(s,max){ var w=String(s).split(/\s+/),out=[],cur=''; w.forEach(function(x){ if(cur && (cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; }); if(cur) out.push(cur); return out; }
+  function T(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||16)+'"'+(o.bold?' font-weight="700"':'')+(o.italic?' font-style="italic"':'')+' fill="'+(o.fill||INK)+'" text-anchor="'+(o.anchor||'start')+'">'+t+'</text>'; }
+  var W=1400, CX=W/2, R=76, LH=20, s='';
+  var ch=d.chapters||[], k=Math.ceil(ch.length/2), top=ch.slice(0,k), bot=ch.slice(k);
+  ch.forEach(function(c,i){ c.color=PEN[i%PEN.length]; c.lv=(c.points||[]).map(function(p){ return wrap(p,34); }); c.lvh=c.lv.reduce(function(a,l){ return a+l.length*LH+8; },0); });
+  function xsFor(n){ var m=200, out=[]; for(var i=0;i<n;i++) out.push(n===1?CX:m+i*(W-2*m)/(n-1)); return out; }
+  var xt=xsFor(top.length), xb=xsFor(bot.length).reverse();
+  /* header */
+  s+=T(40,48,esc(d.title||''),{size:26});
+  s+='<line x1="40" y1="60" x2="560" y2="60" stroke="#bfbfbf" stroke-width="1"/>';
+  if(d.subtitle) s+=T(40,84,esc(d.subtitle),{size:15,fill:GREY});
+  /* top row: notes above circles */
+  var topLeaf=Math.max.apply(null,top.map(function(c){ return c.lvh; }).concat([0]));
+  var yTop=110+topLeaf+20+R;
+  function circle(c,x,y){
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#fff" stroke="'+c.color+'" stroke-width="3"/>';
+    s+=T(x,y-30,esc(c.n),{size:24,bold:true,fill:c.color,anchor:'middle'});
+    wrap(c.label,15).slice(0,2).forEach(function(t,i){ s+=T(x,y-4+i*18,esc(t),{size:16,bold:true,fill:c.color,anchor:'middle'}); });
+    if(c.pages) s+=T(x,y+44,'pp. '+esc(c.pages),{size:13,fill:GREY,anchor:'middle'});
+  }
+  function leaves(c,x,yStart){
+    var y=yStart, lx=x-150;
+    c.lv.forEach(function(lines){ s+='<circle cx="'+(lx+4)+'" cy="'+(y-5)+'" r="3" fill="'+c.color+'"/>'; lines.forEach(function(t){ s+=T(lx+14,y,esc(t),{size:15}); y+=LH; }); y+=8; });
+  }
+  top.forEach(function(c,i){ circle(c,xt[i],yTop); leaves(c,xt[i],yTop-R-14-c.lvh+LH); });
+  /* center: author, thesis, subtext */
+  var yC=yTop+R+70;
+  s+='<ellipse cx="'+CX+'" cy="'+yC+'" rx="140" ry="42" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>';
+  s+=T(CX,yC+9,esc(d.center||''),{size:28,bold:true,anchor:'middle'});
+  var tl=wrap(d.thesis||'',96), sl=wrap(d.subtext||'',96), bw=780, bx=CX-bw/2, by=yC+42+18, y=by+28;
+  var bh=20+(tl.length+sl.length)*22+(sl.length?12:0)+(d.thesisCite?22:0)+(d.subtextCite?22:0)+8;
+  s+='<line x1="'+CX+'" y1="'+(yC+42)+'" x2="'+CX+'" y2="'+by+'" stroke="'+INK+'" stroke-width="1.5"/>';
+  s+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="10" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/>';
+  tl.forEach(function(t,i){ s+=T(bx+20,y,(i?'':'<tspan font-weight="700">Thesis: </tspan>')+esc(t)); y+=22; });
+  if(d.thesisCite){ s+=T(bx+20,y,esc(d.thesisCite),{size:14,fill:GREY,italic:true}); y+=22; }
+  y+=12;
+  sl.forEach(function(t,i){ s+=T(bx+20,y,(i?'':'<tspan font-weight="700">Subtext: </tspan>')+esc(t)); y+=22; });
+  if(d.subtextCite){ s+=T(bx+20,y,esc(d.subtextCite),{size:14,fill:GREY,italic:true}); y+=22; }
+  /* bottom row: notes below circles */
+  var yBot=by+bh+60+R;
+  bot.forEach(function(c,i){ circle(c,xb[i],yBot); leaves(c,xb[i],yBot+R+30); });
+  var botLeaf=Math.max.apply(null,bot.map(function(c){ return c.lvh; }).concat([0]));
+  /* route: 1 to 2 to 3 along the top, down the right, back along the bottom */
+  s+='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a6a6a6"/></marker></defs>';
+  function route(x1,y1,x2,y2){ s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#a6a6a6" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'; }
+  for(var i=0;i+1<top.length;i++) route(xt[i]+R+8,yTop,xt[i+1]-R-10,yTop);
+  if(top.length&&bot.length){ var xr=xt[top.length-1], xr2=xb[0]; s+='<path d="M'+(xr+R*0.7)+' '+(yTop+R*0.7)+' C'+(xr+R*1.6)+' '+((yTop+yBot)/2)+' '+(xr2+R*1.6)+' '+((yTop+yBot)/2)+' '+(xr2+R*0.75)+' '+(yBot-R*0.75)+'" fill="none" stroke="#a6a6a6" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>'; }
+  for(var j=0;j+1<bot.length;j++) route(xb[j]-R-8,yBot,xb[j+1]+R+10,yBot);
+  /* tabs: pages to flag in the book */
+  var yT=yBot+R+30+botLeaf+30, tabs=d.tabs||[];
+  if(tabs.length){
+    s+=T(40,yT,'Tab these pages',{size:18,bold:true}); yT+=14;
+    var tw=150, th=64, gap=14, perRow=Math.floor((W-80+gap)/(tw+gap)), tx=40;
+    tabs.forEach(function(t,i){
+      if(i&&i%perRow===0){ tx=40; yT+=th+gap; }
+      s+='<rect x="'+tx+'" y="'+yT+'" width="'+tw+'" height="'+th+'" rx="6" fill="#fff2cc" stroke="#bf9000" stroke-width="1.2"/>';
+      s+=T(tx+12,yT+24,'p. '+esc(t.page),{size:17,bold:true,fill:'#7f6000'});
+      wrap(t.label,19).slice(0,2).forEach(function(l,k2){ s+=T(tx+12,yT+43+k2*16,esc(l),{size:13}); });
+      tx+=tw+gap;
+    });
+    yT+=th;
+  }
+  var H=yT+30;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+FONT.replace(/"/g,"'")+'"><rect width="100%" height="100%" fill="#ffffff"/>'+s+'</svg>';
+  box.innerHTML=svg;
+  /* native outline for OneNote */
+  var st='font-family:Calibri,sans-serif;font-size:11pt';
+  var outline='<div style="'+st+'"><p style="font-size:16pt;margin:0"><b>'+esc(d.center||'')+'</b> · '+esc(d.title||'')+'</p>'+
+    '<p style="margin:0"><b>Thesis:</b> '+esc(d.thesis||'')+(d.thesisCite?' <i>'+esc(d.thesisCite)+'</i>':'')+'</p>'+
+    (d.subtext?'<p style="margin:0"><b>Subtext:</b> '+esc(d.subtext)+(d.subtextCite?' <i>'+esc(d.subtextCite)+'</i>':'')+'</p>':'')+
+    '<p style="margin:6px 0 0"><b>Route through the book</b></p><ul>'+ch.map(function(c){ return '<li><b>'+esc(c.n)+'. '+esc(c.label)+'</b>'+(c.pages?' (pp. '+esc(c.pages)+')':'')+'<ul>'+(c.points||[]).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul></li>'; }).join('')+'</ul>'+
+    (tabs.length?'<p style="margin:6px 0 0"><b>Tab these pages</b></p><ul>'+tabs.map(function(t){ return '<li>p. '+esc(t.page)+': '+esc(t.label)+'</li>'; }).join('')+'</ul>':'')+'</div>';
+  var outlineText=(d.center||'')+' · '+(d.title||'')+'\nThesis: '+(d.thesis||'')+' '+(d.thesisCite||'')+(d.subtext?'\nSubtext: '+d.subtext+' '+(d.subtextCite||''):'')+'\nRoute through the book\n'+ch.map(function(c){ return '- '+c.n+'. '+c.label+(c.pages?' (pp. '+c.pages+')':'')+'\n'+(c.points||[]).map(function(p){ return '    - '+p; }).join('\n'); }).join('\n')+(tabs.length?'\nTab these pages\n'+tabs.map(function(t){ return '- p. '+t.page+': '+t.label; }).join('\n'):'');
+  var png=null, url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
+  img.onload=function(){
+    try{
+      var c=document.createElement('canvas'); c.width=W*1.5; c.height=H*1.5;
+      var x=c.getContext('2d'); x.scale(1.5,1.5); x.drawImage(img,0,0);
+      var out=new Image(); out.src=c.toDataURL('image/png'); out.alt='Mind map: '+(d.title||'');
+      out.style.width='100%'; out.style.height='auto'; out.style.display='block';
+      box.innerHTML=''; box.appendChild(out);
+      c.toBlob(function(b){ png=b; },'image/png');
+    }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+  function flash(btn,m){ var l=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',l); btn.textContent=m; setTimeout(function(){ btn.textContent=l; },3500); }
+  function selectCopy(node){ var r=document.createRange(); r.selectNode(node); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} sel.removeAllRanges(); return ok; }
+  var bPic=document.querySelector('.copy-map'), bOut=document.querySelector('.copy-outline');
+  if(bPic) bPic.addEventListener('click',function(){
+    var hint='Right-click the map and choose Copy image (on a phone, press and hold).';
+    function fb(){ var im=box.querySelector('img'); flash(bPic, im&&selectCopy(im)?'Copied. Paste into OneNote.':hint); }
+    try{ if(png && navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(function(){ flash(bPic,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+  if(bOut) bOut.addEventListener('click',function(){
+    function fb(){ var tmp=document.createElement('div'); tmp.innerHTML=outline; tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); var ok=selectCopy(tmp.firstChild); document.body.removeChild(tmp); flash(bOut, ok?'Copied. Paste into OneNote.':'Copy failed; use the seminar notes below.'); }
+    try{ if(navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([outline],{type:'text/html'}),'text/plain':new Blob([outlineText],{type:'text/plain'})})]).then(function(){ flash(bOut,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+})();
+</script>
+
+</body>
+</html>
