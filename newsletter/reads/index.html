@@ -1161,6 +1161,10 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   document.querySelectorAll('[data-widget=meter]').forEach(function(w){
     chips(w,function(c){w.querySelector('.meter i').style.width=c.dataset.v+'%'; w.querySelector('.out').textContent=c.dataset.msg;});
   });
+  // generic pick widget: chips carry data-msg
+  document.querySelectorAll('[data-widget=pick]').forEach(function(w){
+    chips(w,function(c){w.querySelector('.out').textContent=c.dataset.msg;});
+  });
   // generated marks
   var NS='http://www.w3.org/2000/svg';
   var bg=document.getElementById('br-ground');
