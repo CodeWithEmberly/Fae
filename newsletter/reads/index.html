@@ -113,6 +113,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 #long{--accent:#6fa8dc;--stagebg:linear-gradient(#cfe3f2 0%,#cfe3f2 52%,#2f6f9a 52%,#1d4b6b)}
 #cunningham{--accent:#e05a5a;--stagebg:radial-gradient(circle at 50% 40%,#1a2433,#07090d)}
 #ttx{--accent:var(--gold)}
+#thread{--accent:#d9a95b;--stagebg:radial-gradient(circle at 50% 30%,#241d14,#0e0b08)}
 
 @keyframes fly{from{transform:translateX(-60px)}to{transform:translateX(40px)}}
 @keyframes arc{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
@@ -132,6 +133,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   .steps{padding:10vh 0 20vh}
   .step{margin-bottom:60vh;background:rgba(18,15,12,.94)}
   .spine{width:44px}
+  .shelf{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -153,8 +155,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 </header>
 
 <section class="hero">
-  <h1>Ten books.<br>One coercion course.</h1>
-  <p class="lede">SAASS 633 told as nine illustrated stories (Woods and Jervis share one). Pape is a key-concepts explainer, about five minutes, with a chapter-by-chapter version underneath. Brodie and Schelling run chapter by chapter, about six or seven minutes each. The six books still ahead are short previews, two or three minutes each. Every story points you back to the pages to read for seminar. These are retellings and study aids. They don't replace the books.</p>
+  <h1>Nine books.<br>One argument.</h1>
+  <p class="lede">SAASS 633 as illustrated explainers. Each book gets its key concepts in about five minutes, one idea per scene, with the pages to read for seminar. A last story, The Thread, ties the nine books into one argument. These are study aids. They don't replace the books.</p>
   <p class="tag">Stop doomscrolling. Start coercing.</p>
   <p class="by">By 🎯 · The Long Game · December 2026</p>
   <p class="count" id="count"></p>
@@ -171,9 +173,136 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Thursday 3 December · Principles of Coercion</div>
     <h2>Strategy in the Missile Age</h2>
-    <div class="meta">Bernard Brodie · RAND, 1959 · chapter by chapter · about 7 minutes</div>
+    <div class="meta">Bernard Brodie · RAND, 1959 · the key concepts · about 5 minutes</div>
     <p class="thesis">Once both sides can wreck each other, stop planning to win by hitting first. Plan to survive being hit first.</p>
   </div>
+  <div class="scrolly explainer">
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <g fill="#f3e3b5" opacity=".7"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="18" r="1.2"/><circle cx="210" cy="40" r="1"/><circle cx="300" cy="22" r="1.3"/><circle cx="360" cy="55" r="1"/><circle cx="80" cy="70" r=".8"/></g>
+        <rect x="0" y="240" width="400" height="60" fill="#1e1a14"/>
+
+        <!-- 1 deterrence -->
+        <g data-show="1">
+          <text x="24" y="52" class="m" fill="#e0b35a">DETERRENCE · THE BLOW THAT COMES BACK</text>
+          <path d="M70 232 Q200 40 330 232" stroke="#ff8a7a" stroke-width="2" fill="none" stroke-dasharray="5 5"/><text x="60" y="130" class="m" fill="#ff8a7a">IF YOU STRIKE…</text>
+          <path d="M330 222 Q200 90 70 222" stroke="#e0b35a" stroke-width="3" fill="none"/><path d="M70 222 l14 -4 m-14 4 l6 -13" stroke="#e0b35a" stroke-width="3" fill="none"/><text x="236" y="130" class="m" fill="#e0b35a">…THIS COMES BACK</text>
+          <g fill="#2d3550"><use href="#ct" transform="translate(30 180)"/></g><g fill="#3a4466"><use href="#ct" transform="translate(300 180)"/></g>
+          <text x="24" y="276" class="i" fill="#f3e3b5">Preventive war is ruled out. Deterrence is the only plan left.</text>
+        </g>
+
+        <!-- 2 credibility -->
+        <g data-show="2">
+          <text x="24" y="52" class="m" fill="#e0b35a">CREDIBILITY · WILL THEY BELIEVE IT?</text>
+          <path d="M70 240 v-50 h50 v50z" fill="#3a3326"/><circle cx="95" cy="160" r="14" fill="#c9d1e0"/><rect x="82" y="174" width="26" height="20" fill="#c9d1e0"/>
+          <path d="M130 84 h236 v70 h-206 l-22 18 l6 -18 h-14z" fill="#f3ead2"/>
+          <text x="140" y="106" class="i" fill="#3a2f1c" font-size="12">"Where our interests are not vital,</text><text x="140" y="124" class="i" fill="#3a2f1c" font-size="12">how can a general threat of this</text><text x="140" y="142" class="i" fill="#3a2f1c" font-size="12">kind be believed?"</text>
+          <text x="140" y="212" class="i" fill="#ff8a7a">It was not believed in 1950.</text>
+          <text x="24" y="276" class="i" fill="#f3e3b5">A threat nobody believes deters nobody.</text>
+        </g>
+
+        <!-- 3 massive retaliation -->
+        <g data-show="3">
+          <text x="24" y="52" class="m" fill="#ff8a7a">MASSIVE RETALIATION · ONE BIG THREAT FOR EVERYTHING</text>
+          <circle cx="110" cy="150" r="66" fill="#ffd27a" opacity=".2" class="pulse"/><circle cx="110" cy="150" r="66" fill="none" stroke="#ffd27a" stroke-width="1.5"/><text x="68" y="146" class="m" fill="#ffe3a6">THE ONLY ANSWER</text><text x="78" y="160" class="m" fill="#ffe3a6">ON THE SHELF</text>
+          <g fill="#ff8a7a"><rect x="250" y="228" width="8" height="8"/><rect x="290" y="220" width="8" height="8"/><rect x="330" y="230" width="8" height="8"/><rect x="360" y="216" width="8" height="8"/></g>
+          <text x="244" y="200" class="m" fill="#ff8a7a">SMALL GRABS, "NIBBLING"</text>
+          <path d="M184 150 h50" stroke="#f3e3b5" stroke-width="2" stroke-dasharray="4 4"/><text x="240" y="154" class="i" fill="#f3e3b5" font-size="20">?</text>
+          <text x="24" y="276" class="i" fill="#ff8a7a" font-size="16">Verdict: fails.</text>
+        </g>
+
+        <!-- 4 survivability -->
+        <g data-show="4">
+          <text x="24" y="52" class="m" fill="#e0b35a">SURVIVABILITY · PROTECT THE FORCE THAT HITS BACK</text>
+          <rect x="20" y="246" width="230" height="10" fill="#2e2a22"/>
+          <g fill="#9aa3b5"><use href="#pl" transform="translate(40 232) scale(.6)"/><use href="#pl" transform="translate(110 232) scale(.6)"/><use href="#pl" transform="translate(180 232) scale(.6)"/></g>
+          <path d="M30 242 a30 24 0 0 1 60 0z M100 242 a30 24 0 0 1 60 0z M170 242 a30 24 0 0 1 60 0z" fill="#5d6a7e" opacity=".85"/>
+          <path d="M400 60 Q 280 60 210 200" stroke="#ff6a5a" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+          <rect x="260" y="262" width="140" height="38" fill="#14304a"/><g class="bob"><path d="M290 282 l60 0 q10 0 10 -5 q0 -5 -10 -5 l-60 0 q-8 0 -8 5 q0 5 8 5z" fill="#0b1520"/><rect x="316" y="266" width="10" height="7" fill="#0b1520"/></g>
+          <text x="24" y="84" class="i" fill="#f3e3b5">Shelters now. Submarines and</text><text x="24" y="102" class="i" fill="#f3e3b5">mobile missiles later.</text>
+        </g>
+
+        <!-- 5 stability -->
+        <g data-show="5">
+          <text x="24" y="52" class="m" fill="#e0b35a">STABILITY · NOBODY GAINS BY SHOOTING FIRST</text>
+          <path d="M260 60 v180" stroke="#ff8a7a" stroke-dasharray="6 5"/><text x="266" y="72" class="m" fill="#ff8a7a">SOVIET BORDER</text>
+          <rect x="60" y="240" width="30" height="46" fill="#3a3326"/><path d="M70 284 v-34 l5 -8 l5 8 v34z" fill="#c9d1e0"/><text x="30" y="232" class="m" fill="#e0b35a">BURIED, DEEP AT HOME</text><text x="30" y="216" class="i" fill="#e0b35a">can wait</text>
+          <path d="M224 240 v-44 l6 -10 l6 10 v44z" fill="#ff8a7a"/><text x="120" y="170" class="i" fill="#ff8a7a">must go first or die</text><text x="140" y="186" class="m" fill="#ff8a7a">EXPOSED, NEXT DOOR</text>
+          <text x="24" y="100" class="i" fill="#f3e3b5">"Symmetrical but not stable."</text>
+        </g>
+
+        <!-- 6 limited war -->
+        <g data-show="6">
+          <text x="24" y="52" class="m" fill="#e0b35a">LIMITED WAR · A FIGHT KEPT SMALL ON PURPOSE</text>
+          <path d="M150 60 q40 -10 60 20 q20 30 10 60 q30 40 0 80 q-20 30 -50 20 q-20 -30 -10 -60 q-30 -40 -20 -80z" fill="#3b4a66"/>
+          <path d="M120 142 h150" stroke="#ff8a7a" stroke-width="2" stroke-dasharray="6 4"/><text x="276" y="146" class="m" fill="#ff8a7a">KOREA</text>
+          <rect x="296" y="70" width="80" height="54" rx="4" fill="none" stroke="#e0b35a"/><ellipse cx="336" cy="92" rx="20" ry="9" fill="#e0b35a"/><text x="304" y="116" class="m" fill="#e0b35a">LEFT UNUSED</text>
+          <text x="24" y="100" class="i" fill="#f3e3b5">"A restraint on</text><text x="24" y="118" class="i" fill="#f3e3b5">means, not ends."</text>
+          <text x="24" y="276" class="i" fill="#f3e3b5">Wise, but "blundered into for the wrong reasons."</text>
+        </g>
+
+        <!-- 7 where Brodie sits -->
+        <g data-show="7">
+          <rect x="20" y="110" width="104" height="60" rx="6" fill="#55607a"/><text x="30" y="134" class="i" fill="#f6efe2" font-size="12">Douhet, Dulles</text><text x="30" y="154" class="m" fill="#f6efe2">STRIKE BIG</text>
+          <rect x="150" y="110" width="100" height="60" rx="6" fill="#22314f" stroke="#e0b35a" stroke-width="2"/><text x="178" y="136" class="i" fill="#f6efe2">Brodie</text><text x="164" y="154" class="m" fill="#f6efe2">SURVIVE, DETER</text>
+          <rect x="280" y="110" width="104" height="60" rx="6" fill="#8c3b22"/><text x="302" y="136" class="i" fill="#f6efe2">Schelling</text><text x="296" y="154" class="m" fill="#f6efe2">COMPELLENCE</text>
+          <path d="M150 140 h-26 m8 -6 l-8 6 l8 6 M280 140 h-26 m8 -6 l-8 6 l8 6" stroke="#f3e3b5" stroke-width="2" fill="none"/>
+          <text x="38" y="96" class="m" fill="#e0b35a">ARGUES WITH</text><text x="304" y="96" class="m" fill="#e0b35a">PICKS UP THE</text><text x="300" y="194" class="m" fill="#e0b35a">OTHER HALF</text>
+        </g>
+      </svg>
+      <div class="caption">Strategy in the Missile Age · the key concepts</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><h3>Deterrence</h3>
+        <p class="def">Stopping an attack by making the attacker fear what comes back.</p>
+        <p>Brodie starts from a choice the country had already made. America had ruled out preventive war, meaning starting a war now because one seems to be coming anyway. So it cannot count on landing the first blow, and deterrence has to work every time.</p>
+        <p>He calls deterrence a feeling of respect and fear in the enemy's mind. It does not depend on having more than the other side. "Deterrence per se does not depend on superiority." What counts is what you can still do after you have been hit.</p>
+        <p class="pg">Read: ch. 8, pp. 271–285 · superiority, pp. 274–276 · ch. 11, pp. 393, 397</p></div>
+
+      <div class="step" data-step="2"><h3>Credibility</h3>
+        <p class="def">Whether the other side believes you will carry out your threat.</p>
+        <p>This is the word Brodie gives the course. His test is a single question.</p>
+        <blockquote>"Where our interests are not vital, how can a general threat of this kind be believed?"</blockquote>
+        <p>He answers from experience. It was not believed in 1950, when North Korea attacked anyway. A threat to start a total war over a place you don't consider vital is a threat your own President would not carry out, and the enemy can work that out too.</p>
+        <p class="pg">Read: ch. 7, pp. 255, 259</p></div>
+
+      <div class="step" data-step="3"><h3>Massive retaliation <span class="verdict no">fails</span></h3>
+        <p class="def">The 1954 policy of answering even local aggression mainly with the threat of a huge nuclear strike.</p>
+        <p>Dulles announced it on January 12, 1954. America would respond "at places and with means of its own choosing." Within months his clarifications amounted virtually to a retraction, yet defense programs kept following the speech for years.</p>
+        <p>Brodie says it fails the credibility test. He predicts that a President given the choice will almost surely fight a limited war, and that planners who built only for the big one will be caught short. The claim that America couldn't afford more Koreas he calls "simply not true."</p>
+        <p class="pg">Read: ch. 7, pp. 248–263 · prediction p. 259 · ch. 10 on cost</p></div>
+
+      <div class="step" data-step="4"><h3>Survivability</h3>
+        <p class="def">Protecting the force that would hit back, so a surprise attack cannot wipe it out. This is Brodie's first principle.</p>
+        <p>In the mid-1950s the gap between belief and fact was wide.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="33" data-msg="About a third of SAC’s bombers airborne at any time." aria-pressed="true">What the public assumed</button><button class="chip" data-v="4" data-msg="About 4 percent. The rest sat on runways a surprise attack could reach." aria-pressed="false">What the 1956 hearings showed</button></div>
+          <div class="meter"><i style="width:33%"></i></div>
+          <div class="out">About a third of SAC’s bombers airborne at any time.</div>
+        </div>
+        <p>One Soviet megaton bomb could wreck every parked plane within seven miles. Brodie wants shelters now and predicts a moving force later, on land, at sea, or in the air. A bomber, he says, is "hardly worth buying" without a strong shelter.</p>
+        <p class="pg">Read: ch. 6, pp. 185, 217–220 · ch. 8 · ch. 11, p. 394</p></div>
+
+      <div class="step" data-step="5"><h3>Stability</h3>
+        <p class="def">Arranging your forces so that neither side gains by shooting first.</p>
+        <p>Deterrence can be overshot. If the enemy fears our over-readiness to react, he may decide to strike first. A secure force lets a President choose whether to use it. An insecure one makes him "trigger-happy." Brodie says we should not want the Soviet force insecure either, for the same reason.</p>
+        <p>He quotes Schelling: a balance is "symmetrical but not stable" when either side can wipe out the other's force by striking first. And he mocks the urge to pre-empt as "We must, therefore we can."</p>
+        <p class="pg">Read: ch. 11, pp. 397–401 · pp. 217–218 · pp. 302–303</p></div>
+
+      <div class="step" data-step="6"><h3>Limited war</h3>
+        <p class="def">A war both sides keep small on purpose. Building real forces for it is Brodie's second principle.</p>
+        <p>The point is to spare a President the choice between losing locally and starting a total war. The restraint, Brodie writes, is "a restraint on means, not ends," and you limit objectives in order to keep the war limited.</p>
+        <p>Korea is his test. The United States held nearly a monopoly on atomic bombs and didn't use them, which he calls wise but "blundered into for the wrong reasons." He is modest about the payoff. Limited wars can do little more than keep the world from getting worse.</p>
+        <p class="pg">Read: ch. 9, pp. 305–320 · means and ends, pp. 312–313 · ch. 11, pp. 394–397</p></div>
+
+      <div class="step" data-step="7"><h3>Where Brodie sits in the course</h3>
+        <p><b>He answers two orthodoxies.</b> Douhet and the airmen prized attack and treated money for defense as money stolen from bombers. Dulles offered one big threat for every problem. Brodie tells his own sponsor, the Air Force, to buy shelters and limited-war forces first.</p>
+        <p><b>Schelling picks up what he leaves out.</b> Brodie explains how to stop an enemy from acting. He says much less about how to make an enemy act, and he admits there is little experience to say what behavior actually deters. Schelling's answer to the credibility problem comes next: the threat that leaves something to chance.</p>
+        <p>Bring one question: can a threat be both believable and stable at the same time?</p></div>
+    </div>
+  </div>
+  <div class="coda deep-toggle"><button class="mark deep-btn" aria-expanded="false" data-deep="brodie-deep">Go deeper: chapter by chapter (about 7 minutes)</button></div>
+  <div class="deep" id="brodie-deep" hidden>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
@@ -331,6 +460,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
         <p class="pg">Read: pp. 390–409 · principles pp. 394–397 · stability pp. 397–401 · how to stop a total war, p. 404</p></div>
     </div>
   </div>
+  </div>
   <div class="coda">
     <div class="card"><h4>Carry to seminar</h4><p><b>Credibility</b> is Brodie's lasting gift: a threat your own government would never carry out is a bluff with a budget line. He tells you how to stop an enemy from acting. He says much less about making an enemy act, and that is Schelling's job.</p></div>
     <div class="card"><h4>Recall</h4>
@@ -349,9 +479,144 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   <div class="story-head">
     <div class="kicker">Seminar · Friday 4 December · Rational Choice and Risk</div>
     <h2>Arms and Influence</h2>
-    <div class="meta">Thomas C. Schelling · Yale, 1966 · chapter by chapter · about 6 minutes</div>
+    <div class="meta">Thomas C. Schelling · Yale, 1966 · the key concepts · about 5 minutes</div>
     <p class="thesis">Force is most useful as bargaining power, the threat of pain held in reserve. A threat works when the other side believes it.</p>
   </div>
+  <div class="scrolly explainer">
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <!-- 1 brute force vs power to hurt -->
+        <g data-show="1">
+          <text x="24" y="40" class="m" fill="#8c3b22">TWO KINDS OF MILITARY POWER</text>
+          <rect x="0" y="240" width="400" height="60" fill="#b98b5c"/>
+          <text x="30" y="80" class="i" fill="#3a2516" font-size="15">Brute force</text><text x="30" y="98" class="m" fill="#5a3b22">TAKES IT. WORKS WHEN USED.</text>
+          <g fill="#3a2516"><use href="#tk" transform="translate(40 226)"/></g><path d="M86 220 h60 m-10 -7 l10 7 l-10 7" stroke="#3a2516" stroke-width="3" fill="none"/>
+          <path d="M200 60 v200" stroke="#b98b5c" stroke-dasharray="4 5"/>
+          <text x="220" y="80" class="i" fill="#8c3b22" font-size="15">The power to hurt</text><text x="220" y="98" class="m" fill="#8c3b22">CHANGES A DECISION.</text><text x="220" y="112" class="m" fill="#8c3b22">WORKS BEST UNUSED.</text>
+          <path d="M290 240 v-34 l26 -20 l26 20 v34z" fill="#e9d3ad" stroke="#3a2516" stroke-width="2"/><rect x="308" y="216" width="14" height="24" fill="#3a2516"/>
+          <path d="M240 190 l26 22" stroke="#8c3b22" stroke-width="6" stroke-linecap="round"/><text x="222" y="180" class="m" fill="#8c3b22">HELD IN RESERVE</text>
+        </g>
+
+        <!-- 2 deterrence vs compellence -->
+        <g data-show="2">
+          <text x="24" y="40" class="m" fill="#8c3b22">TWO KINDS OF THREAT</text>
+          <rect x="0" y="240" width="400" height="60" fill="#b98b5c"/>
+          <path d="M110 240 v-120" stroke="#8c3b22" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="30" y="80" class="i" fill="#3a2516" font-size="15">Deterrence</text><text x="30" y="98" class="i" fill="#5a3b22">"Don't cross."</text><text x="30" y="270" class="m" fill="#3a2516">DRAW A LINE AND WAIT</text>
+          <path d="M200 60 v200" stroke="#b98b5c" stroke-dasharray="4 5"/>
+          <text x="220" y="80" class="i" fill="#8c3b22" font-size="15">Compellence</text><text x="220" y="98" class="i" fill="#8c3b22">"Move. By Tuesday."</text>
+          <path d="M230 180 h100 m-12 -8 l12 8 l-12 8" stroke="#8c3b22" stroke-width="3" fill="none"/>
+          <circle cx="350" cy="140" r="18" fill="none" stroke="#3a2516" stroke-width="2"/><path d="M350 140 v-11 M350 140 l8 5" stroke="#3a2516" stroke-width="2"/>
+          <text x="220" y="270" class="m" fill="#3a2516">ACT FIRST, KEEP ACTING</text>
+        </g>
+
+        <!-- 3 commitment -->
+        <g data-show="3">
+          <text x="24" y="40" class="m" fill="#8c3b22">COMMITMENT · REMOVE YOUR OWN EXIT</text>
+          <rect x="0" y="240" width="140" height="60" fill="#b98b5c"/><rect x="260" y="240" width="140" height="60" fill="#b98b5c"/><rect x="140" y="262" width="120" height="38" fill="#7fa3b5"/>
+          <path d="M140 240 h120" stroke="#6b4426" stroke-width="5"/><path d="M156 240 v12 M182 240 v12 M208 240 v12 M234 240 v12" stroke="#6b4426" stroke-width="3"/>
+          <g class="pulse on"><path d="M160 236 q8 -24 16 0 q5 -16 12 0 q8 -26 16 0 q5 -14 12 0z" fill="#e8743b"/></g>
+          <g fill="none" stroke="#3a2516" stroke-width="3" stroke-linecap="round"><circle cx="310" cy="190" r="8" fill="#3a2516"/><path d="M310 198 v24 M310 222 l-8 18 M310 222 l8 18 M310 206 l-10 10 M310 206 l12 6"/></g>
+          <text x="24" y="84" class="i" fill="#3a2516" font-size="15">"Bluntly, they can die."</text>
+          <text x="24" y="106" class="m" fill="#5a3b22">7,000 AMERICAN TROOPS IN WEST BERLIN</text>
+          <text x="272" y="278" class="m" fill="#3a2516">NO WAY BACK</text>
+        </g>
+
+        <!-- 4 threat that leaves something to chance -->
+        <g data-show="4">
+          <text x="24" y="40" class="m" fill="#8c3b22">THE THREAT THAT LEAVES SOMETHING TO CHANCE</text>
+          <path d="M0 230 L250 230 L262 300 L0 300z" fill="#b98b5c"/><path d="M330 230 L400 230 L400 300 L318 300z" fill="#b98b5c"/>
+          <text x="270" y="290" class="i" fill="#7a5233" font-size="11">the edge</text>
+          <g fill="none" stroke="#3a2516" stroke-width="3" stroke-linecap="round" transform="translate(84 0)">
+            <circle cx="120" cy="178" r="8" fill="#3a2516"/><path d="M120 186 v24 M120 210 l-8 18 M120 210 l8 18 M120 194 l-10 10 M120 194 l12 6"/>
+            <circle cx="170" cy="178" r="8" fill="#8c3b22" stroke="#8c3b22"/><path d="M170 186 v24 M170 210 l-8 18 M170 210 l8 18 M170 194 l-12 6 M170 194 l10 10" stroke="#8c3b22"/>
+            <path d="M132 200 Q145 215 158 200" stroke="#5a3b22" stroke-width="2"/>
+          </g>
+          <text x="24" y="84" class="i" fill="#3a2516">Roped together near the edge,</text><text x="24" y="102" class="i" fill="#3a2516">nobody fully controls the fall.</text>
+        </g>
+
+        <!-- 5 signaling by action -->
+        <g data-show="5">
+          <text x="24" y="40" class="m" fill="#8c3b22">COMMUNICATION · ACTIONS CARRY THE MESSAGE</text>
+          <rect x="0" y="210" width="400" height="90" fill="#7fa3b5"/>
+          <g fill="#3a2516" class="fly on"><use href="#pl" transform="translate(70 96) scale(.7)"/><use href="#pl" transform="translate(140 126) scale(.7)"/></g>
+          <g fill="#8c3b22"><path d="M250 214 h30 l-5 8 h-20z M300 228 h30 l-5 8 h-20z M340 210 h30 l-5 8 h-20z"/></g>
+          <text x="24" y="70" class="i" fill="#3a2516">Tonkin, August 1964:</text><text x="150" y="70" class="i" fill="#8c3b22">boats answered boats.</text>
+          <text x="24" y="270" class="m" fill="#3a2516">THE MESSAGE WAS PLAIN. MOST ARE NOT.</text>
+        </g>
+
+        <!-- 6 the three Cs -->
+        <g data-show="6">
+          <text x="24" y="40" class="m" fill="#8c3b22">THE COURSE CHECKLIST FOR ANY THREAT</text>
+          <rect x="24" y="80" width="108" height="120" rx="6" fill="#3a2516"/><text x="36" y="108" class="i" fill="#f6efe2" font-size="14">Capability</text><text x="36" y="132" class="m" fill="#e9d3ad">CAN YOU</text><text x="36" y="146" class="m" fill="#e9d3ad">HURT THEM?</text>
+          <rect x="146" y="80" width="108" height="120" rx="6" fill="#8c3b22"/><text x="158" y="108" class="i" fill="#f6efe2" font-size="14">Credibility</text><text x="158" y="132" class="m" fill="#e9d3ad">DO THEY</text><text x="158" y="146" class="m" fill="#e9d3ad">BELIEVE YOU</text><text x="158" y="160" class="m" fill="#e9d3ad">WOULD?</text>
+          <rect x="268" y="80" width="114" height="120" rx="6" fill="#5a3b22"/><text x="278" y="108" class="i" fill="#f6efe2" font-size="14">Communication</text><text x="278" y="132" class="m" fill="#e9d3ad">DO THEY KNOW</text><text x="278" y="146" class="m" fill="#e9d3ad">WHAT YOU WANT,</text><text x="278" y="160" class="m" fill="#e9d3ad">AND THAT THE</text><text x="278" y="174" class="m" fill="#e9d3ad">PAIN STOPS?</text>
+          <text x="24" y="240" class="i" fill="#3a2516">All three have to be present for a threat to work.</text>
+        </g>
+
+        <!-- 7 where Schelling sits -->
+        <g data-show="7">
+          <rect x="20" y="110" width="100" height="60" rx="6" fill="#22314f"/><text x="46" y="136" class="i" fill="#f6efe2">Brodie</text><text x="34" y="154" class="m" fill="#f6efe2">CREDIBILITY?</text>
+          <rect x="150" y="110" width="100" height="60" rx="6" fill="#8c3b22" stroke="#3a2516" stroke-width="2"/><text x="172" y="136" class="i" fill="#f6efe2">Schelling</text><text x="168" y="154" class="m" fill="#f6efe2">RISK, HURT</text>
+          <rect x="280" y="110" width="104" height="60" rx="6" fill="#5b6130"/><text x="296" y="136" class="i" fill="#f6efe2" font-size="12">Pape, Jervis</text><text x="300" y="154" class="m" fill="#f6efe2">PUSH BACK</text>
+          <path d="M150 140 h-26 m8 -6 l-8 6 l8 6 M280 140 h-26 m8 -6 l-8 6 l8 6" stroke="#3a2516" stroke-width="2" fill="none"/>
+          <text x="44" y="96" class="m" fill="#8c3b22">ANSWERS</text><text x="290" y="96" class="m" fill="#8c3b22">ANSWERED BY</text>
+        </g>
+      </svg>
+      <div class="caption">Arms and Influence · the key concepts</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><h3>Brute force and the power to hurt</h3>
+        <p class="def">Brute force takes what you want. The power to hurt changes what the enemy decides to do.</p>
+        <p>Brute force needs nothing from the enemy and succeeds when it is used. The power to hurt is the reverse. It is "most successful when held in reserve," and once you have to carry it out, it has partly failed.</p>
+        <blockquote>"The power to hurt is bargaining power."</blockquote>
+        <p>To use it is diplomacy, "vicious diplomacy, but diplomacy." For a century the hurting had to wait behind the winning. Nuclear weapons cut the line: "Victory is no longer a prerequisite for hurting the enemy."</p>
+        <p class="pg">Read: ch. 1, pp. 1–6 · quotes pp. 2–3 · p. 22</p></div>
+
+      <div class="step" data-step="2"><h3>Deterrence and compellence</h3>
+        <p class="def">Deterrence keeps someone from starting something. Compellence makes them stop, leave, or hand it over.</p>
+        <p>Schelling coined the second word because English lacked one. He warns that it is the harder job.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="You draw a line and wait. The enemy has to make the first move, and doing nothing counts as compliance.">Deterrence</button><button class="chip" data-msg="You have to move first and keep moving until they give in. It needs a deadline: too little time makes compliance impossible, too much makes it unnecessary.">Compellence</button></div>
+          <div class="out">Tap each one to see who has to move.</div>
+        </div>
+        <p>Cuba in October 1962 was compellence. Kennedy needed the missiles taken out, so the next move was his. He chose a quarantine that could not remove a missile but could wait.</p>
+        <p class="pg">Read: ch. 2, pp. 69–76 · deadline, pp. 71–72</p></div>
+
+      <div class="step" data-step="3"><h3>Commitment</h3>
+        <p class="def">Making a threat believable by arranging things so you cannot back down.</p>
+        <p>A threat is hard to believe when carrying it out would hurt you too. So you burn the bridge behind you. What could seven thousand American troops in West Berlin do against a Soviet attack?</p>
+        <blockquote>"Bluntly, they can die."</blockquote>
+        <p>They die in a way that guarantees the fighting can't stop there. Commitment also shifts the "last clear chance" to avoid the crash onto the other side. Khrushchev tried looking a little crazy. Schelling's answer for America: "We have to substitute brains and skill for obstinacy or insanity."</p>
+        <p class="pg">Read: ch. 2 · bridges and the last clear chance, pp. 43–45 · p. 42</p></div>
+
+      <div class="step" data-step="4"><h3>The threat that leaves something to chance</h3>
+        <p class="def">Raising a shared risk of disaster that neither side fully controls, so that the other side backs away first.</p>
+        <p>This is Schelling's answer to Brodie's credibility problem. You don't have to convince anyone you would coolly choose a war. You only have to show that a war might happen anyway once both sides crowd the edge.</p>
+        <blockquote>"A country can threaten to stumble into a war even if it cannot credibly threaten to invite one."</blockquote>
+        <p>Over Cuba, the Russians would have been out of their minds to start a major war on purpose. The danger was that each side kept adding steps. Afterward Khrushchev could say he backed away from the brink of war, which costs less than backing away from Kennedy.</p>
+        <p class="pg">Read: ch. 3, pp. 96–98 · minefield p. 106 · pp. 121–122</p></div>
+
+      <div class="step" data-step="5"><h3>Communication by action</h3>
+        <p class="def">Using what forces do, more than what leaders say, to tell the enemy what you want and what you will do next.</p>
+        <p>After the Gulf of Tonkin attacks in August 1964, sixty-four Navy aircraft hit five North Vietnamese ports within twelve hours. Schelling's verdict: "that night's diplomacy was carried out principally by pilots, not speechwriters."</p>
+        <p>Schelling calls Tonkin an extreme case. Signaling by maneuver is usually much clumsier. The bombing that began in February 1965 answered no particular act, and he warns that two sides can "bleed each other to death, drop by drop."</p>
+        <p class="pg">Read: ch. 4, pp. 145, 151, 168–172, 183</p></div>
+
+      <div class="step" data-step="6"><h3>Capability, credibility, communication</h3>
+        <p class="def">The three things any coercive threat needs. The phrase is the 633 syllabus's, built from Schelling's ideas.</p>
+        <p><b>Capability</b> is having the power to hurt. <b>Credibility</b> is making the other side believe you'd use it, which is a problem whenever using it would hurt you too. <b>Communication</b> is making sure they know exactly what you want and that the pain stops if they comply.</p>
+        <p>The last part matters. To be coercive, violence must be anticipated and avoidable by accommodation.</p>
+        <p class="pg">Read: syllabus, p. 3 · ch. 1, p. 2</p></div>
+
+      <div class="step" data-step="7"><h3>Where Schelling sits in the course</h3>
+        <p><b>He answers Brodie.</b> Brodie asked how a threat can be believed where interests are not vital. Schelling offers two answers: tie your own hands, or share a risk nobody controls.</p>
+        <p><b>Pape answers him</b> on Monday. He calls Schelling's gradual squeeze a risk strategy and says it fails, because governments give in when they see they will lose, and pain alone rarely shows them that. Jervis asks whether leaders even perceive threats the way Schelling's cool bargainers would.</p>
+        <p>Bring one question: how much violence must a state spend to show a power it would prefer to hold in reserve?</p></div>
+    </div>
+  </div>
+  <div class="coda deep-toggle"><button class="mark deep-btn" aria-expanded="false" data-deep="schelling-deep">Go deeper: chapter by chapter (about 6 minutes)</button></div>
+  <div class="deep" id="schelling-deep" hidden>
   <div class="scrolly">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
@@ -477,6 +742,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
         <p>Schelling's proof: apart from the test ban, the formal disarmament talks came to little, yet understandings were reached anyway. In the afterword, from his 2005 Nobel lecture, he points to an arrangement nobody admitted. Moscow officially denied a non-nuclear war in Europe was possible, yet spent heavily on non-nuclear forces there. He ranks that the most important East-West arms understanding of the era, with the possible exception of the ABM Treaty.</p>
         <p class="pg">Read: pp. 266, 270, 279 · afterword pp. 296–297</p></div>
     </div>
+  </div>
   </div>
   <div class="coda">
     <div class="card"><h4>Carry to seminar</h4><p>The course vocabulary lives here: <b>capability</b> (the power to hurt), <b>credibility</b> (they believe you'd use it), <b>communication</b> (they know what you want, and that the pain stops if they comply). Every author for the next two weeks builds on Schelling or tries to knock him down. Pape says risk strategies fail. Jervis asks whether leaders even perceive threats the way Schelling's cool bargainers would.</p></div>
@@ -790,48 +1056,159 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= BYMAN & WAXMAN ================= -->
 <article class="story" id="byman" data-book="byman">
   <div class="story-head">
-    <div class="kicker">Seminar · Tuesday 8 December</div>
+    <div class="kicker">Seminar · Tuesday 8 December · Rational Choice and Escalation</div>
     <h2>The Dynamics of Coercion</h2>
-    <div class="meta">Daniel Byman &amp; Matthew Waxman · Cambridge, 2002 · preview · about 3 minutes</div>
-    <p class="thesis">Coercion isn't one threat and one answer. It's a contest in which both sides keep moving, and the adversary gets a vote at every turn.</p>
-    <p class="preview-note">Preview: built from the book's widely cited argument, before tonight's reading prep. Page pointers will come from the prep page. Check specifics against the text.</p>
+    <div class="meta">Daniel Byman &amp; Matthew Waxman · Cambridge University Press and RAND, 2002 · the key concepts · about 5 minutes</div>
+    <p class="thesis">Coercion works when the coercer can keep raising the pain faster than the target can dodge it or hit back, and the United States usually can't, because its weak spots are political.</p>
   </div>
-  <div class="scrolly">
+  <div class="scrolly explainer">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <rect x="80" y="170" width="240" height="14" rx="3" fill="#2b5559"/>
-        <g fill="#4fb3a9"><circle cx="60" cy="140" r="14"/><rect x="46" y="156" width="28" height="44" rx="10"/></g>
-        <g fill="#d38a5c"><circle cx="340" cy="140" r="14"/><rect x="326" y="156" width="28" height="44" rx="10"/></g>
-        <g data-show="1"><path d="M110 120 Q200 70 290 120" stroke="#4fb3a9" stroke-width="2.5" fill="none" marker-end="url(#ah1)"/><path d="M290 150 Q200 200 110 150" stroke="#d38a5c" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
-          <text x="148" y="70" fill="#bfe8e3" font-family="Georgia" font-style="italic" font-size="13">move…</text><text x="200" y="215" fill="#f0c9ad" font-family="Georgia" font-style="italic" font-size="13">…counter-move</text></g>
-        <defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#4fb3a9"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#d38a5c"/></marker></defs>
-        <g data-show="2" font-family="ui-monospace,monospace" font-size="10" fill="#bfe8e3"><text x="120" y="40">POWER BASE EROSION</text><text x="120" y="60">UNREST</text><text x="120" y="80">DECAPITATION</text><text x="120" y="100">WEAKENING</text><text x="120" y="120">DENIAL</text></g>
-        <g data-show="3"><path d="M100 160 h30 v-20 h30 v-20 h30 v-20 h30 v-20 h30" stroke="#4fb3a9" stroke-width="4" fill="none"/><path d="M200 160 h30 v-14 h30 v-14 h30" stroke="#d38a5c" stroke-width="4" fill="none" opacity=".7"/><text x="100" y="40" fill="#bfe8e3" font-family="Georgia" font-style="italic" font-size="13">Escalation dominance: you can climb higher</text></g>
-        <g data-show="4" font-family="ui-monospace,monospace" font-size="10" fill="#f0c9ad"><text x="110" y="40">CASUALTY SENSITIVITY</text><text x="110" y="60">COALITION POLITICS</text><text x="110" y="80">DOMESTIC OPINION</text><text x="110" y="100">CIVILIAN HARM</text><text x="110" y="128" fill="#bfe8e3" font-family="Georgia" font-style="italic" font-size="12">…and the adversary knows them all.</text></g>
+        <!-- 1 coercion / paradox -->
+        <g data-show="1">
+          <text x="24" y="40" class="m" fill="#4fb3a9">THE PARADOX OF UNREALIZED POWER</text>
+          <g transform="rotate(-8 110 150)"><rect x="70" y="96" width="62" height="92" rx="6" fill="#bfe8e3"/><text x="84" y="150" class="i" fill="#0f2326" font-size="26">A♠</text></g>
+          <g transform="rotate(6 160 150)"><rect x="128" y="96" width="62" height="92" rx="6" fill="#bfe8e3"/><text x="142" y="150" class="i" fill="#0f2326" font-size="26">K♠</text></g>
+          <text x="66" y="212" class="m" fill="#bfe8e3">A GREAT BRIDGE HAND</text>
+          <g fill="#d38a5c"><circle cx="300" cy="130" r="16"/><circle cx="318" cy="150" r="16"/><circle cx="286" cy="156" r="16"/></g>
+          <text x="262" y="212" class="m" fill="#f0c9ad">THE GAME IS POKER</text>
+          <text x="24" y="262" class="i" fill="#bfe8e3">"Coercion is not destruction."</text>
+        </g>
+        <!-- 2 escalation dominance -->
+        <g data-show="2">
+          <text x="24" y="40" class="m" fill="#4fb3a9">ESCALATION DOMINANCE · WIN AT EVERY RUNG</text>
+          <g stroke="#2b5559" stroke-width="3"><path d="M150 70 v180 M250 70 v180"/><path d="M150 100 h100 M150 140 h100 M150 180 h100 M150 220 h100"/></g>
+          <g fill="#4fb3a9"><circle cx="150" cy="220" r="8"/><circle cx="150" cy="180" r="8"/><circle cx="150" cy="140" r="8"/><circle cx="150" cy="100" r="8"/></g>
+          <g fill="#d38a5c"><circle cx="250" cy="220" r="8"/><circle cx="250" cy="180" r="8"/></g>
+          <text x="46" y="104" class="m" fill="#bfe8e3">COERCER CAN</text><text x="46" y="118" class="m" fill="#bfe8e3">KEEP CLIMBING</text>
+          <text x="268" y="184" class="m" fill="#f0c9ad">TARGET HAS NO</text><text x="268" y="198" class="m" fill="#f0c9ad">ANSWER ABOVE HERE</text>
+          <text x="24" y="282" class="i" fill="#bfe8e3">Relevant "to every form of possible escalation."</text>
+        </g>
+        <!-- 3 two players -->
+        <g data-show="3">
+          <text x="24" y="40" class="m" fill="#4fb3a9">A GAME WITH TWO PLAYERS · THE CANAL, 1969–70</text>
+          <rect x="190" y="60" width="16" height="190" fill="#2b5559"/>
+          <g fill="#4fb3a9" class="fly on"><use href="#pl" transform="translate(60 100) scale(.7)"/></g>
+          <text x="40" y="150" class="m" fill="#bfe8e3">ISRAELI RAIDS WORK</text>
+          <g fill="#d38a5c"><rect x="250" y="190" width="14" height="30"/><rect x="280" y="190" width="14" height="30"/><rect x="310" y="190" width="14" height="30"/><path d="M257 190 l-10 -26 M287 190 l-10 -26 M317 190 l-10 -26" stroke="#d38a5c" stroke-width="3"/></g>
+          <text x="232" y="238" class="m" fill="#f0c9ad">EGYPT CALLS MOSCOW:</text><text x="232" y="252" class="m" fill="#f0c9ad">DEFENSES, CREWS, PILOTS</text>
+          <text x="24" y="284" class="i" fill="#bfe8e3">Better air force. Worse next move.</text>
+        </g>
+        <!-- 4 mechanisms -->
+        <g data-show="4">
+          <text x="24" y="40" class="m" fill="#4fb3a9">INSTRUMENT → MECHANISM → OUTCOME</text>
+          <g fill="#4fb3a9"><use href="#pl" transform="translate(30 140) scale(.6)"/></g><text x="26" y="180" class="m" fill="#bfe8e3">THE TOOL</text>
+          <path d="M84 142 h40 m-8 -6 l8 6 l-8 6" stroke="#bfe8e3" stroke-width="2" fill="none"/>
+          <g class="m" fill="#bfe8e3"><rect x="134" y="70" width="140" height="150" rx="6" fill="#173338" stroke="#2b5559"/><text x="146" y="94">POWER BASE EROSION</text><text x="146" y="120">UNREST</text><text x="146" y="146">DECAPITATION</text><text x="146" y="172">WEAKENING</text><text x="146" y="198">DENIAL</text></g>
+          <path d="M284 142 h40 m-8 -6 l8 6 l-8 6" stroke="#bfe8e3" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <text x="332" y="138" class="m" fill="#f0c9ad">THE</text><text x="332" y="152" class="m" fill="#f0c9ad">TARGET</text><text x="332" y="166" class="m" fill="#f0c9ad">YIELDS?</text>
+          <text x="24" y="270" class="i" fill="#bfe8e3">Who feels the squeeze, and can they say yes?</text>
+        </g>
+        <!-- 5 no best instrument -->
+        <g data-show="5">
+          <text x="24" y="40" class="m" fill="#4fb3a9">KOSOVO, 1999 · NOTHING WORKS ALONE</text>
+          <g fill="#4fb3a9"><use href="#pl" transform="translate(40 90) scale(.6)"/><use href="#pl" transform="translate(90 120) scale(.6)"/></g><text x="36" y="160" class="m" fill="#bfe8e3">78 DAYS OF BOMBING</text>
+          <rect x="250" y="80" width="70" height="110" fill="#173338" stroke="#d38a5c" stroke-width="2"/><circle cx="308" cy="138" r="4" fill="#d38a5c"/>
+          <path d="M240 70 L330 200 M330 70 L240 200" stroke="#4fb3a9" stroke-width="4"/>
+          <text x="240" y="216" class="m" fill="#f0c9ad">THE DOOR TO MOSCOW</text><text x="240" y="230" class="m" fill="#f0c9ad">SHUTS, 3 JUNE</text>
+          <text x="24" y="272" class="i" fill="#bfe8e3">"There is no best coercive instrument."</text>
+        </g>
+        <!-- 6 counter-coercion: domestic -->
+        <g data-show="6">
+          <text x="24" y="40" class="m" fill="#d38a5c">COUNTER-COERCION · AIM AT THE NERVES</text>
+          <rect x="60" y="120" width="120" height="60" fill="#2b5559"/><rect x="60" y="108" width="120" height="14" fill="#3f6f73"/>
+          <g fill="#f0c9ad"><circle cx="90" cy="160" r="5"/><circle cx="108" cy="160" r="5"/><circle cx="126" cy="160" r="5"/><circle cx="144" cy="160" r="5"/></g>
+          <text x="60" y="200" class="m" fill="#f0c9ad">AL FIRDOS BUNKER</text><text x="60" y="214" class="m" fill="#f0c9ad">13 FEBRUARY 1991</text>
+          <path d="M200 150 h50 m-8 -6 l8 6 l-8 6" stroke="#d38a5c" stroke-width="2" fill="none"/>
+          <path d="M270 96 h90 v80 l-45 26 l-45 -26z" fill="#173338" stroke="#bfe8e3" stroke-width="2"/><text x="284" y="140" class="m" fill="#bfe8e3">WASHINGTON</text><text x="290" y="156" class="m" fill="#bfe8e3">FLINCHES</text>
+          <text x="24" y="262" class="i" fill="#bfe8e3">The public was "actually unmoved."</text>
+        </g>
+        <!-- 7 coalitions -->
+        <g data-show="7">
+          <text x="24" y="40" class="m" fill="#d38a5c">THE LOWEST COMMON DENOMINATOR</text>
+          <g fill="#4fb3a9"><rect x="50" y="90" width="34" height="150"/><rect x="100" y="120" width="34" height="120"/><rect x="150" y="150" width="34" height="90"/></g>
+          <rect x="200" y="204" width="34" height="36" fill="#d38a5c"/>
+          <path d="M40 204 h210" stroke="#f0c9ad" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="258" y="200" class="m" fill="#f0c9ad">THE THREAT THE</text><text x="258" y="214" class="m" fill="#f0c9ad">MOST NERVOUS</text><text x="258" y="228" class="m" fill="#f0c9ad">ALLY WILL SIGN</text>
+          <text x="50" y="258" class="m" fill="#bfe8e3">WHAT EACH PARTNER WOULD THREATEN</text>
+          <text x="24" y="284" class="i" fill="#bfe8e3">It "emboldens rather than discourages."</text>
+        </g>
+        <!-- 8 link -->
+        <g data-show="8">
+          <rect x="20" y="110" width="100" height="60" rx="6" fill="#5b6130"/><text x="50" y="136" class="i" fill="#f6efe2">Pape</text><text x="46" y="154" class="m" fill="#f6efe2">DENIAL</text>
+          <rect x="140" y="110" width="118" height="60" rx="6" fill="#1f5a5a" stroke="#4fb3a9" stroke-width="2"/><text x="150" y="136" class="i" fill="#f6efe2" font-size="12">Byman, Waxman</text><text x="150" y="154" class="m" fill="#f6efe2">BOTH SIDES MOVE</text>
+          <rect x="280" y="110" width="104" height="60" rx="6" fill="#6a4a2c"/><text x="290" y="136" class="i" fill="#f6efe2" font-size="12">Woods, Jervis</text><text x="290" y="154" class="m" fill="#f6efe2">WHAT IS HEARD</text>
+          <path d="M140 140 h-16 m6 -5 l-6 5 l6 5 M280 140 h-18 m6 -5 l-6 5 l6 5" stroke="#bfe8e3" stroke-width="2" fill="none"/>
+          <text x="34" y="96" class="m" fill="#4fb3a9">THEY ANSWER</text><text x="284" y="96" class="m" fill="#4fb3a9">THURSDAY ASKS</text>
+        </g>
       </svg>
-      <div class="caption">Coercion as a contest</div>
+      <div class="caption">The Dynamics of Coercion · the key concepts</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>Two players, not one</h3>
-        <p>Byman and Waxman's core complaint about earlier theory: it treats coercion as a one-shot threat. In practice the adversary adapts, counter-coerces, and looks for the coercer's weak spots. Try a few rounds.</p>
-        <div class="widget" data-widget="moves">
-          <div class="out" id="moves-out">Press "Next round."</div>
-          <button class="chip" id="moves-btn">Next round</button>
+      <div class="step" data-step="1"><h3>Coercion, and the paradox of unrealized power</h3>
+        <p class="def">Threatening force, and sometimes using a little, so an adversary changes course while it still has the power to refuse.</p>
+        <p>In this book the word covers both compellence and deterrence. The puzzle is why it fails so often. After the Soviet Union fell the United States had no rival, yet Somali militants, Serb nationalists and an Iraqi dictator kept telling it no. Haiti's junta stepped down in 1994 on one credible threat. Kosovo took "78 days of intensive NATO bombing."</p>
+        <p>David Baldwin's line frames the book: the coercer "had a great bridge hand but happened to be playing poker."</p>
+        <p class="pg">Read: ch. 1, pp. 1–6 · Baldwin, pp. 18–19 · the four challenges, pp. 17–23</p></div>
+
+      <div class="step" data-step="2"><h3>Escalation dominance</h3>
+        <p class="def">The ability to keep raising the threatened costs while denying the adversary any way to cancel them or escalate in return.</p>
+        <p>The edge has to hold at every rung. It must be "relevant to every form of possible escalation," so wherever the target pushes back, the coercer can still win that particular fight. The coercer looks for <b>pressure points</b>: things the adversary cares about and also can't fully guard.</p>
+        <p>Korea is their example of rungs working together. Because conventional bombing of North Korea kept escalating, Eisenhower's atomic threat looked like something Washington might actually do.</p>
+        <p class="pg">Read: ch. 2, p. 30 · pp. 38–39 · footnote 20, p. 40 · Korea, pp. 39, 122</p></div>
+
+      <div class="step" data-step="3"><h3>Coercion is a game with two players</h3>
+        <p class="def">The target moves too, so a threat works only if the coercer can top every answer the target has.</p>
+        <p>In the War of Attrition in 1969 and 1970, Israeli deep-bombing raids wrecked Egyptian air defenses and rattled Egypt's leaders. Egypt did not concede. It called Moscow, which sent air defenses, then crews, then pilots. Israel accepted a ceasefire. One account quoted in the chapter: "despite the appearance of a draw, Israel had lost her first war."</p>
+        <p>So they refuse to grade coercion pass or fail. The real measure is "a marginal change in the probability" that the adversary behaves differently.</p>
+        <p class="pg">Read: ch. 2, pp. 33–41 · overcoercing and audience costs, pp. 36–37</p></div>
+
+      <div class="step" data-step="4"><h3>Mechanisms</h3>
+        <p class="def">A mechanism is the path from pain to concession. It is separate from the instrument that delivers the pain.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Power base erosion: squeeze the elites the regime depends on, so they turn on the leader.">Power base</button><button class="chip" data-msg="Unrest: make the public push the regime. In World War II over 900,000 Japanese and over 300,000 German civilians died and neither regime fell. “Many are punished to change the minds of a few.”">Unrest</button><button class="chip" data-msg="Decapitation: threaten the leader personally.">Decapitation</button><button class="chip" data-msg="Weakening: grind down the country as a whole.">Weakening</button><button class="chip" data-msg="Denial: convince the other side it cannot win. They say history “offers strong support” for it, then show where it runs out of things to hit.">Denial</button></div>
+          <div class="out">Tap one of the five mechanisms.</div>
         </div>
-        <p class="pg">These rounds are our illustrations of the pattern, not the book's cases.</p></div>
-      <div class="step" data-step="2"><h3>Mechanisms, not just instruments</h3>
-        <p>Ask <i>how</i> pressure is supposed to change a decision. Their list of mechanisms runs from eroding the regime's power base and stirring unrest, through decapitation, to weakening the state and denying it military success.</p>
-        <p>Instruments (air strikes, sanctions, threats of invasion, support to insurgents) work best in combination, and air power often succeeds by reinforcing other pressures. That last point is their direct shot at Pape.</p></div>
-      <div class="step" data-step="3"><h3>Escalation dominance</h3>
-        <p>Coercion favors the side that can raise costs on its opponent while denying the opponent the chance to answer in kind. The coercer who can climb higher, and be seen to be able to, shapes what the target thinks is possible.</p></div>
-      <div class="step" data-step="4"><h3>America's soft spots are public</h3>
-        <p>US coercion runs under constraints: sensitivity to casualties, coalition cohesion, domestic opinion, and concern for civilian harm. Adversaries study them and design counter-moves to hit them. Credibility, in this book, depends on the coercer's politics as much as its arsenal.</p></div>
+        <p>Pain "does not automatically translate into coercive leverage." Their verdict is that there is no best mechanism. Many cases fail because the tool never reached the mechanism.</p>
+        <p class="pg">Read: framework, pp. 27–28 · ch. 3, pp. 48–50 · denial and its limits, pp. 78–86</p></div>
+
+      <div class="step" data-step="5"><h3>No best instrument</h3>
+        <p class="def">Air strikes, invasion threats, sanctions, isolation and support for rebels add to each other, multiply each other, and sometimes sabotage each other.</p>
+        <blockquote>"There is no best coercive instrument."</blockquote>
+        <p>In Kosovo, Milosevic held out through the bombing while Russia still publicly opposed NATO. On June 3 Russia backed NATO's position, and he took terms offered long before. NATO's commander in Kosovo called Russia's decision "the single event that appeared to me to have the greatest significance." Grade each tool alone and you get the grade wrong.</p>
+        <p class="pg">Read: ch. 4, pp. 87–89 · sanctions, p. 113 · pp. 120–124</p></div>
+
+      <div class="step" data-step="6"><h3>Counter-coercion</h3>
+        <p class="def">The target's moves to raise the coercer's costs or split its support, such as working on American fear of casualties.</p>
+        <p>On February 13, 1991, F-117s destroyed the Al Firdos bunker in Baghdad and killed dozens of civilians the Iraqis had put inside. Attacks on Baghdad stopped for several days.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="14" data-msg="14 percent told a USA Today poll the strike changed their support for the war." aria-pressed="true">Changed their support</button><button class="chip" data-v="41" data-msg="41 percent said they backed the war more." aria-pressed="false">Backed the war more</button></div>
+          <div class="meter"><i style="width:14%"></i></div>
+          <div class="out">14 percent told a USA Today poll the strike changed their support for the war.</div>
+        </div>
+        <p>Enemies plan around the America they believe in. Aideed told a U.S. envoy, "We have studied Vietnam and Lebanon and know how to get rid of Americans."</p>
+        <p class="pg">Read: ch. 5, pp. 142–151 · p. 19</p></div>
+
+      <div class="step" data-step="7"><h3>The coercer's own limits</h3>
+        <p class="def">Coalitions, low stakes and weapons of mass destruction each take rungs off America's ladder.</p>
+        <p>A coalition drifts toward what its most cautious member will accept. They call it the <b>lowest common denominator effect</b>, and it "emboldens rather than discourages an adversary." In Bosnia, air strikes needed both a NATO and a UN key.</p>
+        <p>Even a small chemical, biological or nuclear arsenal denies Washington escalation dominance. And the cheap tools get used when commitment is weak, "the very situation that makes coercion harder." The United States can determine "only the level of pain it inflicts, not the adversary's willingness to accept that pain."</p>
+        <p class="pg">Read: coalitions, ch. 6, p. 162 · ch. 8, pp. 212–226 · Part Three, pp. 227–240 · quote p. 237</p></div>
+
+      <div class="step" data-step="8"><h3>Where Byman and Waxman sit in the course</h3>
+        <p><b>They answer Pape.</b> They accept his cost-and-benefit formula as a "starting point" and say he makes a convincing case for denial. Then they say his critique of bombing civilians is "often wrongly used" to dismiss coercive air power, and they reject his pass-or-fail scorecard.</p>
+        <p><b>They stretch Schelling's escalation</b> to cover domestic politics, coalitions and weapons of mass destruction, while staying in the rational-choice camp.</p>
+        <p><b>Woods and Jervis answer them</b> on Thursday by asking what the target actually hears. Bring one question: is escalation dominance just Pape's denial pointed in both directions?</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>Line them up: Schelling gives the vocabulary, Pape picks a winning mechanism, and Byman and Waxman say the question is wrong if it ignores the adversary's response and the coercer's own politics.</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>Success in these contests "seldom turns on superior firepower." Pape studied what bombs did to the target. Byman and Waxman study what the target did back, and what the coercer's own politics did to the campaign. Their fix is political too: build public and allied support long before the crisis.</p></div>
     <div class="card"><h4>Recall</h4>
-      <details><summary>What is counter-coercion?</summary><p>The target's effort to impose costs back on the coercer, often by aiming at known constraints such as casualty sensitivity or coalition unity, to make the coercer stop first.</p></details>
+      <details><summary>What is escalation dominance?</summary><p>Being able to keep raising threatened costs while the adversary can't cancel them or escalate in return, at every form of possible escalation (pp. 30, 38–39).</p></details>
+      <details><summary>How do they differ from Pape on scoring coercion?</summary><p>They refuse a yes-or-no grade. What counts is "a marginal change in the probability" that the adversary behaves differently, and tools that work only in combination still did their job (pp. 33–37).</p></details>
+      <details><summary>Name their five mechanisms.</summary><p>Power base erosion, unrest, decapitation, weakening and denial. They conclude there is no best one (pp. 48–50, 85).</p></details>
+      <details><summary>What is counter-coercion, and what does Al Firdos show?</summary><p>The target raising the coercer's costs or splitting its support. After Al Firdos, Washington restricted Baghdad strikes even though public opinion was "actually unmoved" (ch. 5).</p></details>
+      <details><summary>What is the lowest common denominator effect?</summary><p>A coalition threatens only what its most cautious member will accept, which emboldens the adversary (p. 162).</p></details>
     </div>
     <button class="mark" data-mark="byman" aria-pressed="false">Mark as finished</button>
   </div>
@@ -840,44 +1217,144 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= WOODS ================= -->
 <article class="story" id="woods" data-book="woods">
   <div class="story-head">
-    <div class="kicker">Seminar · Thursday 10 December</div>
+    <div class="kicker">Seminar · Thursday 10 December · Psychology and Cognition</div>
     <h2>The Mother of All Battles <span style="font-size:.5em">(and Jervis)</span></h2>
-    <div class="meta">Kevin M. Woods · Naval Institute Press, 2008 · with Robert Jervis · preview · about 3 minutes</div>
-    <p class="thesis">Read the Gulf War from Baghdad's side of the table, using Saddam's own captured records, and the coercion story looks different.</p>
-    <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. The Jervis selection isn't named on our syllabus extract, so his part is kept general. Check specifics against the text.</p>
+    <div class="meta">Kevin M. Woods · Institute for Defense Analyses, 2008 · with Robert Jervis, <i>Perception and Misperception in International Politics</i> · the key concepts · about 5 minutes</div>
+    <p class="thesis">Saddam ran every warning through a worldview built years earlier, so no Coalition threat meant to him what Washington thought it meant, and he left a crushing defeat convinced he had won.</p>
   </div>
-  <div class="scrolly">
+  <div class="scrolly explainer">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <rect x="120" y="150" width="160" height="80" rx="8" fill="#5a4330"/><circle cx="165" cy="185" r="24" fill="#2a1f16" stroke="#c9a27a" stroke-width="3"/><circle cx="235" cy="185" r="24" fill="#2a1f16" stroke="#c9a27a" stroke-width="3"/>
-        <g class="spin"><path d="M165 165 v40 M145 185 h40" stroke="#c9a27a" stroke-width="2"/></g><g class="spin"><path d="M235 165 v40 M215 185 h40" stroke="#c9a27a" stroke-width="2"/></g>
-        <path d="M165 209 L235 209" stroke="#8a6a4a" stroke-width="2"/>
-        <text x="130" y="246" fill="#c9a27a" font-family="ui-monospace,monospace" font-size="9">CAPTURED IRAQI RECORDS</text>
-        <g data-show="1"><text x="40" y="70" fill="#f1dcc0" font-family="Georgia" font-style="italic" font-size="14">After 2003, the regime's files</text><text x="40" y="88" fill="#f1dcc0" font-family="Georgia" font-style="italic" font-size="14">and meeting tapes became readable.</text></g>
-        <g data-show="2"><text x="40" y="60" fill="#f1dcc0" font-family="Georgia" font-style="italic" font-size="14">"They won't stomach a long</text><text x="40" y="78" fill="#f1dcc0" font-family="Georgia" font-style="italic" font-size="14">ground war."</text><text x="40" y="100" fill="#c9a27a" font-family="system-ui" font-size="10">(our paraphrase of a belief Woods documents)</text></g>
-        <g data-show="3"><rect x="30" y="40" width="160" height="70" fill="#1e2a35"/><text x="40" y="62" fill="#9fc3e0" font-family="system-ui" font-size="10">COALITION SAW</text><text x="40" y="84" fill="#dfeaf3" font-family="Georgia" font-style="italic" font-size="12">A rout in 100 hours</text>
-          <rect x="210" y="40" width="160" height="70" fill="#3a2414"/><text x="220" y="62" fill="#e7b98a" font-family="system-ui" font-size="10">BAGHDAD SAW</text><text x="220" y="84" fill="#f5e2cc" font-family="Georgia" font-style="italic" font-size="12">The regime survived. A win.</text></g>
-        <g data-show="4"><circle cx="200" cy="80" r="40" fill="none" stroke="#c9a27a" stroke-width="3"/><circle cx="200" cy="80" r="14" fill="#c9a27a"/><path d="M160 80 Q200 40 240 80 Q200 120 160 80z" fill="none" stroke="#c9a27a" stroke-width="2"/><text x="120" y="140" fill="#f1dcc0" font-family="Georgia" font-style="italic" font-size="13">Jervis: we see what we expect to see.</text></g>
+        <!-- 1 the archive -->
+        <g data-show="1">
+          <text x="24" y="40" class="m" fill="#c9a27a">THE TARGET, ON TAPE</text>
+          <rect x="110" y="110" width="180" height="96" rx="8" fill="#5a4330"/>
+          <circle cx="160" cy="158" r="28" fill="#2a1f16" stroke="#c9a27a" stroke-width="3"/><circle cx="240" cy="158" r="28" fill="#2a1f16" stroke="#c9a27a" stroke-width="3"/>
+          <g class="spin"><path d="M160 136 v44 M138 158 h44" stroke="#c9a27a" stroke-width="2"/></g><g class="spin"><path d="M240 136 v44 M218 158 h44" stroke="#c9a27a" stroke-width="2"/></g>
+          <text x="118" y="226" class="m" fill="#c9a27a">CAPTURED IN BAGHDAD, 2003</text>
+          <text x="24" y="270" class="i" fill="#f1dcc0">"Do not assume a common understanding</text><text x="24" y="288" class="i" fill="#f1dcc0">of events with your adversary."</text>
+        </g>
+        <!-- 2 assimilation -->
+        <g data-show="2">
+          <text x="24" y="40" class="m" fill="#c9a27a">ASSIMILATION · JERVIS</text>
+          <text x="24" y="100" class="m" fill="#9fc3e0">WARNING SENT</text>
+          <path d="M24 120 h110 m-10 -7 l10 7 l-10 7" stroke="#9fc3e0" stroke-width="3" fill="none"/>
+          <path d="M150 70 l70 30 v40 l-70 30z" fill="#5a4330" stroke="#c9a27a" stroke-width="2"/><text x="156" y="124" class="m" fill="#f1dcc0">BELIEFS</text>
+          <path d="M232 120 h110 m-10 -7 l10 7 l-10 7" stroke="#e7b98a" stroke-width="3" fill="none"/>
+          <text x="262" y="100" class="m" fill="#e7b98a">"CONSPIRACY" HEARD</text>
+          <text x="24" y="230" class="i" fill="#f1dcc0">"We ignore information that does not fit."</text>
+        </g>
+        <!-- 3 the worldview -->
+        <g data-show="3">
+          <text x="24" y="40" class="m" fill="#c9a27a">THE WORLDVIEW, BUILT BEFORE 1990</text>
+          <g class="i" fill="#f1dcc0"><rect x="30" y="70" width="340" height="40" rx="4" fill="#3a2a1c"/><text x="44" y="95">America shows "signs of fatigue."</text>
+          <rect x="30" y="122" width="340" height="40" rx="4" fill="#3a2a1c"/><text x="44" y="147">Kuwait's demands are "a deliberate conspiracy."</text>
+          <rect x="30" y="174" width="340" height="40" rx="4" fill="#3a2a1c"/><text x="44" y="199">America cannot accept 10,000 dead in a battle.</text></g>
+          <text x="24" y="258" class="i" fill="#e7b98a">Every warning arrived as evidence for the plot.</text>
+        </g>
+        <!-- 4 al-Khafji scorecards -->
+        <g data-show="4">
+          <text x="24" y="40" class="m" fill="#c9a27a">AL-KHAFJI, 29–31 JANUARY 1991</text>
+          <rect x="24" y="70" width="168" height="120" fill="#1e2a35"/><text x="36" y="92" class="m" fill="#9fc3e0">COALITION SCORECARD</text><text x="36" y="124" class="i" fill="#dfeaf3">"It defied military</text><text x="36" y="142" class="i" fill="#dfeaf3">logic."</text><text x="36" y="172" class="m" fill="#9fc3e0">SCHWARZKOPF</text>
+          <rect x="208" y="70" width="168" height="120" fill="#3a2414"/><text x="220" y="92" class="m" fill="#e7b98a">BAGHDAD SCORECARD</text><text x="220" y="124" class="i" fill="#f5e2cc">A four-to-one</text><text x="220" y="142" class="i" fill="#f5e2cc">victory ratio.</text><text x="220" y="172" class="m" fill="#e7b98a">A WIN, FROM HOUR ONE</text>
+          <text x="24" y="240" class="i" fill="#f1dcc0">Coalition metrics "were irrelevant" to Baghdad.</text>
+        </g>
+        <!-- 5 one set of eyes -->
+        <g data-show="5">
+          <text x="24" y="40" class="m" fill="#c9a27a">ONE MAN DECIDES · THE LEFT HOOK, 24 FEBRUARY</text>
+          <rect x="250" y="150" width="90" height="60" fill="#3a2a1c" stroke="#c9a27a"/><text x="268" y="184" class="m" fill="#f1dcc0">KUWAIT</text>
+          <path d="M60 240 q-20 -150 150 -150 q60 0 60 50 m-9 -11 l9 11 l9 -11" stroke="#9fc3e0" stroke-width="4" fill="none"/>
+          <text x="40" y="262" class="m" fill="#9fc3e0">THE MAIN ATTACK, FROM THE WEST</text>
+          <rect x="240" y="60" width="140" height="50" rx="4" fill="#5a4330"/><text x="250" y="82" class="m" fill="#f1dcc0">INTELLIGENCE, 18 FEB:</text><text x="250" y="98" class="m" fill="#f1dcc0">FAIRLY ACCURATE</text>
+          <text x="246" y="232" class="i" fill="#e7b98a" font-size="16">Read as a trick.</text>
+        </g>
+        <!-- 6 victory in the eye of the beholder -->
+        <g data-show="6">
+          <text x="24" y="40" class="m" fill="#c9a27a">VICTORY IS IN THE EYE OF THE BEHOLDER</text>
+          <path d="M110 150 Q200 80 290 150 Q200 220 110 150z" fill="none" stroke="#c9a27a" stroke-width="3"/><circle cx="200" cy="150" r="30" fill="#c9a27a"/><circle cx="200" cy="150" r="12" fill="#2a1f16"/>
+          <text x="40" y="250" class="i" fill="#f1dcc0">Losing = being removed from power.</text>
+          <text x="40" y="270" class="i" fill="#e7b98a">By that test, he did not lose in 1991.</text>
+        </g>
+        <!-- 7 deterrence that worked -->
+        <g data-show="7">
+          <text x="24" y="40" class="m" fill="#9fc3e0">THE THREAT THAT LANDED</text>
+          <g fill="#5a4330"><rect x="60" y="150" width="36" height="80" rx="16"/><rect x="110" y="150" width="36" height="80" rx="16"/><rect x="160" y="150" width="36" height="80" rx="16"/></g>
+          <text x="58" y="250" class="m" fill="#c9a27a">CHEMICAL, BIOLOGICAL</text><text x="58" y="264" class="m" fill="#c9a27a">NEVER USED</text>
+          <path d="M240 110 h110 v70 l-55 34 l-55 -34z" fill="none" stroke="#9fc3e0" stroke-width="3"/><text x="258" y="146" class="m" fill="#9fc3e0">THREAT OF</text><text x="258" y="162" class="m" fill="#9fc3e0">RETRIBUTION</text>
+          <text x="24" y="84" class="i" fill="#f1dcc0">It aimed at what he valued: his regime.</text>
+        </g>
+        <!-- 8 link -->
+        <g data-show="8">
+          <rect x="16" y="110" width="112" height="60" rx="6" fill="#1f5a5a"/><text x="24" y="136" class="i" fill="#f6efe2" font-size="12">Schelling to Byman</text><text x="24" y="154" class="m" fill="#f6efe2">THE THREAT SENT</text>
+          <rect x="146" y="110" width="110" height="60" rx="6" fill="#6a4a2c" stroke="#c9a27a" stroke-width="2"/><text x="156" y="136" class="i" fill="#f6efe2" font-size="12">Woods, Jervis</text><text x="156" y="154" class="m" fill="#f6efe2">THE THREAT HEARD</text>
+          <rect x="274" y="110" width="110" height="60" rx="6" fill="#3f4a37"/><text x="284" y="136" class="i" fill="#f6efe2" font-size="12">Price, Markwica</text><text x="284" y="154" class="m" fill="#f6efe2">NORMS, EMOTIONS</text>
+          <path d="M146 140 h-14 m6 -5 l-6 5 l6 5 M274 140 h-14 m6 -5 l-6 5 l6 5" stroke="#f1dcc0" stroke-width="2" fill="none"/>
+          <text x="30" y="96" class="m" fill="#c9a27a">THEY TEST</text><text x="296" y="96" class="m" fill="#c9a27a">NEXT UP</text>
+        </g>
       </svg>
-      <div class="caption">Iraqi Perspectives</div>
+      <div class="caption">Iraqi Perspectives · the key concepts</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>A coercion case read from the target's chair</h3>
-        <p>Woods, a researcher at the Institute for Defense Analyses, worked from Iraqi state records and recordings of Saddam's meetings captured after 2003. For once, you can test coercion theory against what the target actually believed, not what the coercer assumed.</p></div>
-      <div class="step" data-step="2"><h3>What Saddam expected</h3>
-        <p>The records show a leader who read the United States as unwilling to accept heavy casualties and who expected the war to turn on endurance. Coercion assumes the target computes costs and odds the way the coercer does. Here the inputs were different from the start.</p></div>
-      <div class="step" data-step="3"><h3>Same war, two scorecards</h3>
-        <div class="widget" data-widget="swap">
-          <div class="row"><button class="chip" data-s="0" aria-pressed="true">Washington's scorecard</button><button class="chip" data-s="1" aria-pressed="false">Baghdad's scorecard</button></div>
-          <div class="out">Iraq's army is expelled from Kuwait. Coercion and force have worked.</div>
+      <div class="step" data-step="1"><h3>The target's side of the story</h3>
+        <p class="def">Woods read the other side's mail: the regime's documents, audio tapes and video tapes captured after American troops took Baghdad in 2003.</p>
+        <p>His team at the Institute for Defense Analyses worked through thousands of pages in translation. So for once we can listen while the target of coercion talks to his own generals. Woods says the Coalition's victory story is "only half right at best." The scoreboard is right. What's missing is what Saddam thought was happening.</p>
+        <blockquote>"Do not assume a common understanding of events with your adversary."</blockquote>
+        <p class="pg">Read: Woods, ch. XI and epilogue, pp. 385–398 · quote p. 397</p></div>
+
+      <div class="step" data-step="2"><h3>Assimilation</h3>
+        <p class="def">Jervis's word for fitting new information into the beliefs you already hold, so you see what you expect to see.</p>
+        <p>Jervis is not saying leaders are crazy. Fitting evidence to belief is how everyone makes sense of a confusing world. "We ignore information that does not fit." His example is Göring, told that an Allied escort fighter had been shot down deep over Germany, giving a pilot "an official order that they weren't there."</p>
+        <p>In 1995 an Iraqi staff seminar briefed Saddam on how accurately American weapons had hit in 1991. He told the officers to correct the study.</p>
+        <p class="pg">Read: Jervis, ch. 4, pp. 117, 143–154</p></div>
+
+      <div class="step" data-step="3"><h3>The worldview came first</h3>
+        <p class="def">By the time Washington started warning Saddam, he had already decided what the warnings meant.</p>
+        <p>In a February 1990 speech he said America had shown "signs of fatigue." By the end of June 1990, Tariq Aziz recalled, Baghdad saw Kuwait's debt demands as "a deliberate conspiracy against Iraq." In July Saddam told the American ambassador that America could not accept 10,000 dead in one battle.</p>
+        <p>So each American threat arrived as one more piece of evidence for the plot. Jervis calls settling on an explanation too early, then defending it, premature cognitive closure.</p>
+        <p class="pg">Read: Woods, ch. V, pp. 69–84 · p. 12 note · Aziz, p. 70 · the long view, ch. IV, pp. 49–68</p></div>
+
+      <div class="step" data-step="4"><h3>Two scorecards</h3>
+        <p class="def">Each side grades a battle by its own yardstick, and yours can't predict an enemy who uses a different one.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Schwarzkopf and his staff were “perplexed.” The attack “defied military logic,” and the Iraqi units were wrecked from the air." aria-pressed="true">Coalition's al-Khafji</button><button class="chip" data-msg="A demonstration of what Arab warriors could do against a timid West. Baghdad tallied a four-to-one victory ratio and counted it a win from the first hours." aria-pressed="false">Baghdad's al-Khafji</button></div>
+          <div class="out">Schwarzkopf and his staff were “perplexed.” The attack “defied military logic,” and the Iraqi units were wrecked from the air.</div>
         </div>
-        <p>If surviving counts as winning, a "defeat" teaches the target that defying the coercer is survivable. That shapes the next round.</p></div>
-      <div class="step" data-step="4"><h3>Jervis's warning</h3>
-        <p>Jervis is the course's theorist of misperception: leaders fit new information into the beliefs they already hold. For coercion, that means a threat isn't what you send. It's what the other side receives.</p></div>
+        <p>The Coalition's metrics "were irrelevant" to Baghdad. Saddam came away deciding Coalition troops were "timid and casualty adverse," and that belief shaped how he read the ground war.</p>
+        <p class="pg">Read: Woods, ch. III, pp. 25–48 · pp. 43–45 · p. 280</p></div>
+
+      <div class="step" data-step="5"><h3>One set of eyes</h3>
+        <p class="def">The decision rested with Saddam alone, which limited dissent, and the people around him filtered what went upward.</p>
+        <p>Iraqi intelligence described the Coalition's left hook fairly accurately on 18 February. When the attack came in the west on 24 February, Saddam read it as a trick to pull his forces out of Kuwait. He refused to move an armored division: "I do not want to play with our reserves." Told that a whole Iraqi corps had been overrun, he answered, "This is lying."</p>
+        <p>A Republican Guard officer who forecast a month of bombing and a sweep through the desert drew no positive response.</p>
+        <p class="pg">Read: Woods, pp. 80–81 · ch. IX, pp. 277–301 · p. 295 · Hamdani, p. 197</p></div>
+
+      <div class="step" data-step="6"><h3>Victory is in the eye of the beholder</h3>
+        <p class="def">Saddam defined losing as being removed from power, and by that test he did not lose in 1991.</p>
+        <p>The lesson he took was that little Iraq stood up to the only superpower and survived, so the superpower was weaker than it looked. When Bush lost the 1992 election, Taha Ramadan told the room: "Now he [Bush] is removed and Saddam Hussein [still] exists."</p>
+        <p>Woods finds the line between Saddam's rational analysis and his self-deception hard to draw. He borrows a description of Stalin's worldview: "a curious mixture of shrewdness and nonsense."</p>
+        <p class="pg">Read: Woods, pp. 387, 392, 395–397</p></div>
+
+      <div class="step" data-step="7"><h3>The threat that landed <span class="verdict yes">worked</span></h3>
+        <p class="def">Woods thinks Saddam was most plausibly deterred from using chemical and biological weapons by Coalition threats of retribution.</p>
+        <p>That threat aimed at the one thing Saddam valued in his own terms, his regime. Woods sees no sign he was willing to martyr himself or his regime for Kuwait.</p>
+        <p>Jervis's advice follows. Try to see the world the way the other sees it, and design your behavior to work with the other's expectations. Expect that changing an adversary's image takes "prolonged and/or dramatic behavior." Woods pitches the archive for red teaming: playing the adversary honestly to challenge your own side's thinking.</p>
+        <p class="pg">Read: Woods, pp. 7, 214, 396–397 · Jervis, pp. 409–410</p></div>
+
+      <div class="step" data-step="8"><h3>Where Woods and Jervis sit in the course</h3>
+        <p><b>They test everyone so far.</b> Brodie, Schelling, Pape and Byman and Waxman argue about how much pain, delivered how, makes a rational target give in. Schelling said a threat must be communicated. Woods shows one delivered loud and clear and received as something else.</p>
+        <p><b>Pape answers back.</b> Saddam did start bargaining in mid-February 1991, once his army faced being crushed. Our read: that came after six months of threats had bounced off, and too late.</p>
+        <p>Bring one question: is escalation dominance something the coercer has, or something the target has to agree to?</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>Woods tests the rational-bargainer picture that runs from Schelling through Pape against an archive. The question to bring: if the target's beliefs are this far from the coercer's model, does credibility mean anything until you know who's listening?</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>Normal psychology explains most of Saddam's behavior, and the regime explains the rest: an ordinary mind, in a system where nobody could safely tell him he was wrong. The line for the room is Woods's first insight, page 397: "Do not assume a common understanding of events with your adversary."</p></div>
+    <div class="card"><h4>Recall</h4>
+      <details><summary>What is assimilation?</summary><p>Jervis's term for fitting incoming information into pre-existing beliefs, ignoring what doesn't fit and quickly noting what does (Jervis, pp. 117, 143).</p></details>
+      <details><summary>Why did American warnings fail before the war?</summary><p>Saddam already believed America was fatigued and that the crisis was "a deliberate conspiracy against Iraq," so each warning read as evidence for the plot (Woods, ch. V).</p></details>
+      <details><summary>How did the two sides score al-Khafji?</summary><p>The Coalition saw an attack that "defied military logic." Baghdad tallied a four-to-one victory ratio and concluded Coalition troops were "timid and casualty adverse" (pp. 43–45, 280).</p></details>
+      <details><summary>How did Saddam define victory?</summary><p>As staying in power. By that test he did not lose in 1991: "Victory is in the eye of the beholder" (epilogue).</p></details>
+      <details><summary>Which Coalition threat does Woods think worked, and why?</summary><p>The threat of retribution for chemical or biological use. It aimed at the regime's survival, the thing Saddam valued (p. 214).</p></details>
+    </div>
     <button class="mark" data-mark="woods" aria-pressed="false">Mark as finished</button>
   </div>
 </article>
@@ -885,42 +1362,174 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= PRICE ================= -->
 <article class="story" id="price" data-book="price">
   <div class="story-head">
-    <div class="kicker">Seminar · Friday 11 December</div>
+    <div class="kicker">Seminar · Friday 11 December · Cultures, Identities, and Norms</div>
     <h2>The Chemical Weapons Taboo</h2>
-    <div class="meta">Richard M. Price · Cornell, 1997 · preview · about 3 minutes</div>
-    <p class="thesis">The restraint on chemical weapons is not mainly about military utility or fear of retaliation. It's a norm that was built, and it shapes what states even consider.</p>
-    <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check specifics against the text.</p>
+    <div class="meta">Richard M. Price · Cornell, 1997 · the key concepts · about 5 minutes</div>
+    <p class="thesis">Gas stayed off the big battlefields because people built a rule that "civilized" countries don't go first with it, and every army's fear of retaliation ran along the line that rule had drawn.</p>
   </div>
-  <div class="scrolly">
+  <div class="scrolly explainer">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <path d="M0 220 Q100 200 200 222 T400 215 V300 H0z" fill="#2d3328"/>
-        <path d="M40 222 v-18 h120 v18" stroke="#56604c" stroke-width="4" fill="none"/>
-        <g data-show="1 2"><g class="pulse on" fill="#c9d7a0" opacity=".5"><ellipse cx="260" cy="200" rx="90" ry="26"/><ellipse cx="200" cy="185" rx="60" ry="18"/></g>
-          <text x="30" y="60" fill="#dfe8d3" font-family="Georgia" font-style="italic" font-size="14">Ypres, 1915. Then, mostly, restraint.</text></g>
-        <!-- gas mask -->
-        <g data-show="2 3 4" class="rise"><ellipse cx="200" cy="120" rx="42" ry="50" fill="#5f6a55"/><circle cx="184" cy="108" r="12" fill="#1b2019" stroke="#9fb79a" stroke-width="3"/><circle cx="216" cy="108" r="12" fill="#1b2019" stroke="#9fb79a" stroke-width="3"/><rect x="190" y="138" width="20" height="26" rx="5" fill="#3e4637"/></g>
-        <g data-show="3"><text x="30" y="40" fill="#dfe8d3" font-family="ui-monospace,monospace" font-size="10">1899 HAGUE · 1925 GENEVA PROTOCOL · …</text><text x="30" y="262" fill="#dfe8d3" font-family="Georgia" font-style="italic" font-size="13">"Civilized nations don't."</text></g>
-        <g data-show="4"><text x="30" y="40" fill="#dfe8d3" font-family="Georgia" font-style="italic" font-size="14">Some threats become unthinkable.</text></g>
+        <path d="M0 250 Q100 238 200 252 T400 246 V300 H0z" fill="#2d3328"/>
+
+        <!-- 1 the puzzle -->
+        <g data-show="1">
+          <text x="24" y="44" class="m" fill="#9fb79a">WEAPONS THAT BECAME NORMAL</text>
+          <g fill="#7f8a72"><use href="#tk" transform="translate(40 96) scale(1.3)"/><use href="#sh" transform="translate(130 100) scale(.9)"/><use href="#pl" transform="translate(230 86) scale(.9)"/></g>
+          <g class="m" fill="#dfe8d3"><text x="44" y="132">TANK</text><text x="132" y="132">SUBMARINE</text><text x="236" y="132">BOMBER</text></g>
+          <text x="24" y="176" class="m" fill="#c9d7a0">THE ONE THAT NEVER DID</text>
+          <rect x="44" y="190" width="26" height="46" rx="8" fill="#c9d7a0"/><rect x="52" y="182" width="10" height="10" fill="#c9d7a0"/>
+          <g class="pulse on" fill="#c9d7a0" opacity=".45"><ellipse cx="120" cy="206" rx="34" ry="12"/><ellipse cx="160" cy="220" rx="26" ry="9"/></g>
+          <text x="204" y="206" class="i" fill="#dfe8d3">"Something else has</text><text x="204" y="224" class="i" fill="#dfe8d3">evidently worked."</text>
+        </g>
+
+        <!-- 2 norm -->
+        <g data-show="2">
+          <text x="24" y="44" class="m" fill="#9fb79a">THE NORM SETS THE BOARD</text>
+          <rect x="40" y="62" width="320" height="170" rx="8" fill="none" stroke="#9fb79a" stroke-width="2.5"/>
+          <text x="54" y="84" class="m" fill="#9fb79a">WHAT RESPECTABLE STATES DO AND DON'T DO</text>
+          <rect x="96" y="110" width="208" height="96" rx="6" fill="#1b2019"/>
+          <text x="112" y="134" class="m" fill="#dfe8d3">THE COST-BENEFIT MATH</text>
+          <path d="M200 190 l-10 0 l10 -18 l10 18z" fill="#7f8a72"/><path d="M130 160 L270 176" stroke="#dfe8d3" stroke-width="3"/>
+          <text x="40" y="262" class="i" fill="#dfe8d3">Culture decides which numbers count at all.</text>
+        </g>
+
+        <!-- 3 genealogy -->
+        <g data-show="3">
+          <text x="24" y="44" class="m" fill="#9fb79a">GENEALOGY · HOW THE RULE GOT BUILT</text>
+          <path d="M40 150 H360" stroke="#9fb79a" stroke-width="2"/>
+          <g fill="#c9d7a0"><circle cx="50" cy="150" r="6"/><circle cx="130" cy="150" r="6"/><circle cx="210" cy="150" r="6"/><circle cx="280" cy="150" r="6"/><circle cx="350" cy="150" r="6"/></g>
+          <g class="m" fill="#dfe8d3"><text x="36" y="134">1899</text><text x="116" y="134">1915</text><text x="196" y="134">1922</text><text x="266" y="134">1925</text><text x="336" y="134">1993</text></g>
+          <g class="m" fill="#9fb79a"><text x="30" y="172">HAGUE</text><text x="114" y="172">YPRES</text><text x="176" y="172">WASHINGTON</text><text x="262" y="172">GENEVA</text><text x="340" y="172">CWC</text></g>
+          <text x="30" y="92" class="i" fill="#dfe8d3">Banned in 1899, before anyone</text><text x="30" y="110" class="i" fill="#dfe8d3">had built a gas shell.</text>
+          <text x="30" y="224" class="i" fill="#c9d7a0">366,795 Americans for abolition. 19 against.</text>
+        </g>
+
+        <!-- 4 no first use -->
+        <g data-show="4">
+          <text x="24" y="44" class="m" fill="#9fb79a">NO FIRST USE · A WEAPON YOU ONLY USE SECOND</text>
+          <g fill="#c9d7a0"><rect x="50" y="170" width="16" height="34" rx="5"/><rect x="72" y="170" width="16" height="34" rx="5"/><rect x="94" y="170" width="16" height="34" rx="5"/><rect x="290" y="170" width="16" height="34" rx="5"/><rect x="312" y="170" width="16" height="34" rx="5"/><rect x="334" y="170" width="16" height="34" rx="5"/></g>
+          <g class="m" fill="#dfe8d3"><text x="40" y="222">BRITAIN, FRANCE</text><text x="296" y="222">GERMANY</text></g>
+          <path d="M200 80 V236" stroke="#e05a4a" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text x="150" y="72" class="m" fill="#e05a4a">GENEVA PROTOCOL, 1925</text>
+          <text x="40" y="110" class="i" fill="#dfe8d3">September 1939:</text><text x="40" y="128" class="i" fill="#dfe8d3">"We won't go first."</text>
+          <text x="226" y="110" class="i" fill="#dfe8d3">"Neither will we, unless</text><text x="226" y="128" class="i" fill="#dfe8d3">you break it."</text>
+          <text x="40" y="270" class="i" fill="#c9d7a0">The pledge became the tripwire for retaliation.</text>
+        </g>
+
+        <!-- 5 the higher bar -->
+        <g data-show="5">
+          <text x="24" y="44" class="m" fill="#9fb79a">THE HIGHER BAR</text>
+          <path d="M40 200 H360" stroke="#7f8a72" stroke-width="3"/><text x="44" y="216" class="m" fill="#dfe8d3">USEFUL: THE TEST FOR EVERY OTHER WEAPON</text>
+          <path d="M40 90 H360" stroke="#c9d7a0" stroke-width="3" stroke-dasharray="8 6"/><text x="44" y="82" class="m" fill="#c9d7a0">DECISIVE: THE TEST FOR GAS ALONE</text>
+          <rect x="120" y="126" width="22" height="40" rx="7" fill="#c9d7a0"/><rect x="127" y="118" width="8" height="10" fill="#c9d7a0"/>
+          <path d="M131 112 v-14 m-6 8 l6 -8 l6 8" stroke="#c9d7a0" stroke-width="2" fill="none"/>
+          <text x="164" y="140" class="i" fill="#dfe8d3">Half a million gas bombs,</text><text x="164" y="158" class="i" fill="#dfe8d3">"not deemed sufficient."</text>
+          <text x="40" y="262" class="i" fill="#dfe8d3">Nobody held the machine gun to that standard.</text>
+        </g>
+
+        <!-- 6 civilized -->
+        <g data-show="6">
+          <text x="24" y="44" class="m" fill="#9fb79a">"CIVILIZED" · WHO IS INSIDE THE CLUB</text>
+          <circle cx="150" cy="156" r="78" fill="none" stroke="#9fb79a" stroke-width="2.5"/>
+          <g fill="#dfe8d3"><circle cx="120" cy="136" r="7"/><circle cx="160" cy="124" r="7"/><circle cx="184" cy="160" r="7"/><circle cx="130" cy="178" r="7"/><circle cx="160" cy="196" r="7"/></g>
+          <text x="104" y="250" class="m" fill="#9fb79a">GAS STAYS IN THE DEPOT</text>
+          <g class="pulse on" fill="#c9d7a0" opacity=".5"><ellipse cx="310" cy="108" rx="34" ry="12"/><ellipse cx="318" cy="196" rx="34" ry="12"/></g>
+          <g fill="#7f8a72"><circle cx="310" cy="108" r="7"/><circle cx="318" cy="196" r="7"/></g>
+          <g class="m" fill="#c9d7a0"><text x="262" y="134">ETHIOPIA, 1935–36</text><text x="278" y="222">IRAN, 1980s</text></g>
+          <text x="24" y="282" class="i" fill="#dfe8d3">"You are living on a civilized continent."</text>
+        </g>
+
+        <!-- 7 poor man's bomb -->
+        <g data-show="7">
+          <text x="24" y="44" class="m" fill="#9fb79a">THE POOR MAN'S BOMB</text>
+          <g opacity=".3" fill="#e05a4a"><path d="M250 120 q-8 -30 22 -38 q8 -22 34 -16 q26 -8 38 16 q26 6 18 38 q-4 16 -30 14 q-26 8 -52 0 q-26 2 -30 -14z"/><path d="M292 148 q-4 36 -14 70 h48 q-10 -34 -14 -70z"/></g>
+          <rect x="80" y="150" width="34" height="62" rx="11" fill="#c9d7a0"/><rect x="91" y="138" width="12" height="14" fill="#c9d7a0"/>
+          <path d="M126 180 h110 m-12 -8 l12 8 l-12 8" stroke="#dfe8d3" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <text x="126" y="168" class="m" fill="#dfe8d3">STANDS IN FOR</text>
+          <text x="40" y="92" class="i" fill="#dfe8d3">"We possess the</text><text x="40" y="110" class="i" fill="#dfe8d3">binary chemical."</text>
+          <path d="M30 244 H370" stroke="#e05a4a" stroke-width="3"/><text x="40" y="264" class="m" fill="#e05a4a">1991: "BEYOND WHICH ALL PREVIOUS BETS ARE OFF"</text>
+        </g>
+
+        <!-- 8 link -->
+        <g data-show="8">
+          <rect x="16" y="110" width="108" height="64" rx="6" fill="#8c3b22"/><text x="28" y="136" class="i" fill="#f6efe2">Schelling</text><text x="28" y="156" class="m" fill="#f6efe2">"NO GAS" IS A</text><text x="28" y="168" class="m" fill="#f6efe2">CLEAR LINE</text>
+          <rect x="146" y="110" width="108" height="64" rx="6" fill="#3f4a37" stroke="#9fb79a" stroke-width="2"/><text x="158" y="136" class="i" fill="#f6efe2">Price</text><text x="158" y="156" class="m" fill="#f6efe2">WHO DREW</text><text x="158" y="168" class="m" fill="#f6efe2">THE LINE</text>
+          <rect x="276" y="110" width="108" height="64" rx="6" fill="#4a2f63"/><text x="288" y="136" class="i" fill="#f6efe2">Markwica</text><text x="288" y="156" class="m" fill="#f6efe2">NORMS MOVE</text><text x="288" y="168" class="m" fill="#f6efe2">TOO SLOWLY</text>
+          <path d="M146 142 h-18 m7 -6 l-7 6 l7 6 M276 142 h-18 m7 -6 l-7 6 l7 6" stroke="#dfe8d3" stroke-width="2" fill="none"/>
+          <text x="34" y="96" class="m" fill="#9fb79a">ARGUES WITH</text><text x="284" y="96" class="m" fill="#9fb79a">ARGUED WITH BY</text>
+          <text x="24" y="230" class="i" fill="#dfe8d3">The course's first book from the</text><text x="24" y="248" class="i" fill="#dfe8d3">cultural norms school.</text>
+        </g>
       </svg>
-      <div class="caption">A genealogy of a norm</div>
+      <div class="caption">The Chemical Weapons Taboo · the key concepts</div>
     </div>
     <div class="steps">
       <div class="step" data-step="1"><h3>The puzzle</h3>
-        <p>Chemical weapons were used massively in the First World War and only rarely in major wars since, even though they aren't obviously less useful than weapons armies use freely. Why the restraint?</p></div>
-      <div class="step" data-step="2"><h3>Two answers. Pick one.</h3>
-        <div class="widget" data-widget="price">
-          <div class="row"><button class="chip" data-p="0">Utility and deterrence</button><button class="chip" data-p="1">Price's taboo</button></div>
-          <div class="out">Which explanation fits the record better?</div>
-        </div></div>
-      <div class="step" data-step="3"><h3>How a taboo gets built</h3>
-        <p>Price traces a genealogy: early bans, the 1925 Geneva Protocol, and above all a language that tied abstaining from gas to being a "civilized" state. The norm grew through argument and identity, and its meaning shifted over time.</p></div>
-      <div class="step" data-step="4"><h3>Why it's in a coercion course</h3>
-        <p>Coercion theory assumes every option is on the table and priced. Price says norms take some options off the table, or make using them cost far more than their battlefield effect. That changes which threats are credible.</p></div>
+        <p class="def">The tank, the submarine and strategic bombing all became normal tools of war. Gas never did.</p>
+        <p>Price tests the usual answers and finds each one short. Tap them.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="General Alden Waitt of the Chemical Warfare Service called gas “the most promising of all weapons for overcoming cave defenses” in the Pacific. It still wasn’t used.">Gas is useless</button><button class="chip" data-msg="A military historian’s point, which Price uses: tearing a man apart with high explosive isn’t obviously kinder than choking him.">Gas is uniquely cruel</button><button class="chip" data-msg="Price grants that deterrence did much of the work. But nobody gassed enemies who couldn’t gas back, in Korea, Algeria or Vietnam. And nobody was ever “deterred” from the machine gun.">Fear of retaliation</button></div>
+          <div class="out">Pick an explanation to see Price's reply.</div>
+        </div>
+        <blockquote>"Something else has evidently worked to restrain the use of chemical weapons."</blockquote>
+        <p class="pg">Read: ch. 1, pp. 1–5 · the whole argument, pp. 10–13</p></div>
+
+      <div class="step" data-step="2"><h3>Norm</h3>
+        <p class="def">A shared sense of what a respectable country does and doesn't do.</p>
+        <p>Price says a norm can work in more than one way. Tap each.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="An excuse: a reason offered for something done for other reasons.">Excuse</button><button class="chip" data-msg="A weight: one more cost in a cost-benefit decision.">Weight</button><button class="chip" data-msg="An enabler: it makes new practices possible.">Enabler</button><button class="chip" data-msg="Identity: part of who a country thinks it is. “To be a certain kind of people means we just do not do certain things.”">Identity</button></div>
+          <div class="out">Pick one.</div>
+        </div>
+        <p>His larger claim is that the norm comes before the arithmetic. It defines the situation "within which the assigning of costs and benefits gains meaning in the first place."</p>
+        <p class="pg">Read: ch. 1, p. 10 · ch. 5</p></div>
+
+      <div class="step" data-step="3"><h3>Genealogy</h3>
+        <p class="def">Tracing how a moral rule got built piece by piece, partly by accident, until people forgot anyone built it.</p>
+        <p>The 1899 Hague conference banned gas shells before anyone had made one. Captain Mahan cast the lone vote against, arguing they might be "more humane than those which kill or cripple." In 1922 Secretary of State Hughes pushed a total ban past his own experts, waving a poll of 366,795 Americans for abolition and 19 against. The 1925 Geneva Protocol borrowed his wording.</p>
+        <p>Price takes the method from Nietzsche and Foucault. The point is that people made this rule.</p>
+        <p class="pg">Read: method, pp. 7–8 · Hague, pp. 32–33 · Hughes, p. 82 · the poll, p. 85</p></div>
+
+      <div class="step" data-step="4"><h3>No first use</h3>
+        <p class="def">The pledge to use gas only in answer to an enemy's gas.</p>
+        <p>In September 1939 Britain and France promised to honor the Geneva Protocol, and Germany promised the same unless the enemy broke it first. A promise on paper became the tripwire that each side's threat to retaliate hung on.</p>
+        <p>Price concedes the limits of his own claim. The taboo was "a necessary if not sufficient condition," and fear of retaliation enforced it. But without the norm, he writes, World War II "in all likelihood would have been a chemical war."</p>
+        <p class="pg">Read: pp. 95, 100, 111</p></div>
+
+      <div class="step" data-step="5"><h3>The higher bar</h3>
+        <p class="def">Under the taboo, gas had to be decisive to earn a place in a war plan. Being useful wasn't enough.</p>
+        <p>On July 6, 1944, with flying bombs hitting London, Churchill asked his chiefs for "a cold-blooded calculation" of whether gas would pay. His planners talked him out of it. At Normandy the Germans had a six-month supply and half a million gas bombs, a stock "not deemed sufficient to wage CW."</p>
+        <p>The bar could still be cleared. Churchill said he would consider gas if it were "life or death."</p>
+        <p class="pg">Read: Churchill, pp. 122–124 · Normandy, pp. 130–131</p></div>
+
+      <div class="step" data-step="6"><h3>"Civilized"</h3>
+        <p class="def">The identity the taboo attached itself to: civilized countries don't go first with gas.</p>
+        <p>This is where the rule bends. When the British wanted to answer the 1915 chlorine attack in kind, Kitchener balked: "Before we fall to the level of the degraded Germans." Iraq gassed Iran for years in the 1980s but never defended gas as normal, and Tariq Aziz waved off critics with "You are living on a civilized continent."</p>
+        <blockquote>"Even in use its special status was reaffirmed."</blockquote>
+        <p class="pg">Read: Kitchener, p. 52 · Iraq, pp. 141–143</p></div>
+
+      <div class="step" data-step="7"><h3>The poor man's bomb</h3>
+        <p class="def">Gas as a cheap stand-in for nuclear weapons, whose threat value depends on the world assuming nobody should use it.</p>
+        <p>In April 1990 Saddam boasted that Iraq didn't need a nuclear bomb: "We possess the binary chemical." Washington answered by calling gas a "red line beyond which all previous bets are off" and kept the threat vague on purpose. Saddam's gas stayed in the bunker.</p>
+        <p>For coercion, the lesson is that threats ride on lines culture has already drawn. Price's verdict is that the taboo has hardened since.</p>
+        <p class="pg">Read: pp. 144–153 · the red line, pp. 147–150 · pp. 162–163</p></div>
+
+      <div class="step" data-step="8"><h3>Where Price sits in the course</h3>
+        <p><b>He answers the rational-choice books.</b> Schelling noticed that "no gas" is a simple line enemies can agree on without talking. Price asks why that line existed to be noticed. He also takes on the realist saying that "only useless weapons are banned," and calls rationalist theory "simply indeterminate."</p>
+        <p><b>He agrees with Woods</b> on the 1991 outcome. The threat worked. The two differ on why the line ran around gas.</p>
+        <p><b>Markwica answers him</b> on Monday. He calls the norms approach "static," because norms change over years and leaders change course within days.</p>
+        <p class="pg">Read: ch. 7, pp. 164–176 · "indeterminate," p. 170</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>This is the course's constructivist turn. Set Price against Schelling: can a threat to do something "unthinkable" still be a usable threat that leaves something to chance?</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>Price is the course's first book from the cultural norms school. He does not deny deterrence. He says deterrence ran along a line that people drew, and that a coercer plays a cost-benefit game on a board norms built. The line to bring is page 100: without the taboo, World War II "in all likelihood would have been a chemical war."</p></div>
+    <div class="card"><h4>Recall</h4>
+      <details><summary>Why can't fear of retaliation be the whole explanation?</summary><p>Nobody gassed enemies who couldn't answer in kind, in Korea, Algeria or Vietnam, and no army was ever "deterred" from the machine gun (pp. 4–5).</p></details>
+      <details><summary>What does Price concede to the deterrence school?</summary><p>The taboo was "a necessary if not sufficient condition." Fear of retaliation did much of the restraining in World War II (p. 100).</p></details>
+      <details><summary>What is a genealogy, and what does it show here?</summary><p>A history of how a moral rule was built piece by piece and partly by accident. The gas ban began in 1899, before gas shells existed, and survived on contingent events (pp. 7–8, 32–33).</p></details>
+      <details><summary>How did Iraq's gas use in the 1980s end up confirming the taboo?</summary><p>Baghdad denied and excused its gas and never defended it as normal. "Even in use its special status was reaffirmed" (pp. 141–142).</p></details>
+      <details><summary>What does the 1991 red line teach about coercion?</summary><p>Washington hung a deliberately vague threat on a threshold that already existed. Threats ride on lines culture has drawn (pp. 147–150).</p></details>
+    </div>
     <button class="mark" data-mark="price" aria-pressed="false">Mark as finished</button>
   </div>
 </article>
@@ -928,45 +1537,162 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= MARKWICA ================= -->
 <article class="story" id="markwica" data-book="markwica">
   <div class="story-head">
-    <div class="kicker">Seminar · Monday 14 December</div>
+    <div class="kicker">Seminar · Monday 14 December · Psychology, Culture, and Emotion</div>
     <h2>Emotional Choices</h2>
-    <div class="meta">Robin Markwica · Oxford, 2018 · preview · about 3 minutes</div>
-    <p class="thesis">Targets of coercive diplomacy don't only calculate. Fear, anger, hope, pride and humiliation shape whether they give in, what he calls the logic of affect.</p>
-    <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check the case studies and emotion list against the text.</p>
+    <div class="meta">Robin Markwica · Oxford, 2018 · the key concepts · about 5 minutes</div>
+    <p class="thesis">A threatened leader gives in or digs in mostly because of what he feels, and his culture and self-image decide which feelings he is even allowed to have.</p>
   </div>
-  <div class="scrolly">
+  <div class="scrolly explainer">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <path d="M150 250 v-40 q-40 -20 -40 -80 q0 -70 70 -80 q70 0 80 60 l14 30 h-14 v30 q0 20 -30 20 v60z" fill="#3a2b4d"/>
-        <g id="mk-bars" font-family="ui-monospace,monospace" font-size="9" fill="#e4d4f2">
-          <text x="280" y="70">FEAR</text><rect x="280" y="74" width="100" height="6" fill="#2b1f3a"/><rect id="mk-fear" x="280" y="74" width="20" height="6" fill="#b58ad6"/>
-          <text x="280" y="102">ANGER</text><rect x="280" y="106" width="100" height="6" fill="#2b1f3a"/><rect id="mk-anger" x="280" y="106" width="20" height="6" fill="#e0665a"/>
-          <text x="280" y="134">HOPE</text><rect x="280" y="138" width="100" height="6" fill="#2b1f3a"/><rect id="mk-hope" x="280" y="138" width="20" height="6" fill="#7fc6a4"/>
-          <text x="280" y="166">PRIDE</text><rect x="280" y="170" width="100" height="6" fill="#2b1f3a"/><rect id="mk-pride" x="280" y="170" width="20" height="6" fill="#e0b35a"/>
-          <text x="280" y="198">HUMILIATION</text><rect x="280" y="202" width="100" height="6" fill="#2b1f3a"/><rect id="mk-hum" x="280" y="202" width="20" height="6" fill="#d97aa0"/>
+        <!-- 1 the puzzle -->
+        <g data-show="1">
+          <text x="24" y="44" class="m" fill="#b58ad6">THE CURIOUS FAILURE OF MILITARY MIGHT</text>
+          <rect x="60" y="76" width="56" height="164" fill="#3a2b4d"/><text x="56" y="258" class="m" fill="#e4d4f2">CLAUSEWITZ</text><text x="62" y="66" class="i" fill="#e4d4f2">"yield at once"</text>
+          <rect x="200" y="212" width="56" height="28" fill="#b58ad6"/><text x="214" y="204" class="i" fill="#e4d4f2" font-size="16">17%</text>
+          <rect x="290" y="181" width="56" height="59" fill="#b58ad6"/><text x="304" y="173" class="i" fill="#e4d4f2" font-size="16">36%</text>
+          <text x="196" y="258" class="m" fill="#e4d4f2">THE RECORD: LOW AND HIGH ESTIMATE</text>
+          <text x="196" y="110" class="i" fill="#e4d4f2">How often coercive</text><text x="196" y="128" class="i" fill="#e4d4f2">diplomacy succeeds.</text>
         </g>
-        <g data-show="1"><text x="20" y="40" fill="#e4d4f2" font-family="Georgia" font-style="italic" font-size="13">Not just "what does it cost?"</text><text x="20" y="58" fill="#e4d4f2" font-family="Georgia" font-style="italic" font-size="13">but "how does it feel?"</text></g>
-        <g data-show="3"><text x="20" y="40" fill="#e4d4f2" font-family="Georgia" font-style="italic" font-size="13">Nasser, 1956 · Saddam, 1990–91</text></g>
+
+        <!-- 2 three logics -->
+        <g data-show="2">
+          <text x="24" y="44" class="m" fill="#b58ad6">THREE LENSES ON ONE DECISION</text>
+          <circle cx="76" cy="120" r="44" fill="none" stroke="#7d6a94" stroke-width="2"/><text x="76" y="118" class="m" fill="#e4d4f2" text-anchor="middle" font-size="8">CONSE-</text><text x="76" y="130" class="m" fill="#e4d4f2" text-anchor="middle" font-size="8">QUENCES</text><text x="76" y="186" class="i" fill="#e4d4f2" font-size="11" text-anchor="middle">"is it cheaper?"</text>
+          <circle cx="200" cy="120" r="44" fill="none" stroke="#7d6a94" stroke-width="2"/><text x="200" y="118" class="m" fill="#e4d4f2" text-anchor="middle" font-size="8">APPROPRI-</text><text x="200" y="130" class="m" fill="#e4d4f2" text-anchor="middle" font-size="8">ATENESS</text><text x="200" y="186" class="i" fill="#e4d4f2" font-size="11" text-anchor="middle">"is it who I am?"</text>
+          <circle cx="324" cy="120" r="44" fill="#3a2b4d" stroke="#b58ad6" stroke-width="3"/><text x="324" y="124" class="m" fill="#e4d4f2" text-anchor="middle">AFFECT</text><text x="324" y="186" class="i" fill="#e4d4f2" font-size="11" text-anchor="middle">"what do I feel?"</text>
+          <text x="24" y="250" class="i" fill="#e4d4f2">"We generally feel before we think."</text>
+        </g>
+
+        <!-- 3 tendencies -->
+        <g data-show="3">
+          <text x="24" y="44" class="m" fill="#b58ad6">EVERY EMOTION DOES TWO THINGS</text>
+          <path d="M150 250 v-40 q-40 -20 -40 -80 q0 -70 70 -80 q70 0 80 60 l14 30 h-14 v30 q0 20 -30 20 v60z" fill="#3a2b4d"/>
+          <circle cx="186" cy="128" r="22" fill="#e0665a" class="pulse on"/>
+          <path d="M100 100 h-50 m10 -7 l-10 7 l10 7" stroke="#e4d4f2" stroke-width="2" fill="none"/><text x="24" y="84" class="m" fill="#e4d4f2">APPRAISAL</text><text x="24" y="126" class="i" fill="#e4d4f2" font-size="11">bends what</text><text x="24" y="140" class="i" fill="#e4d4f2" font-size="11">you see</text>
+          <path d="M282 150 h60 m-10 -7 l10 7 l-10 7" stroke="#e4d4f2" stroke-width="2" fill="none"/><text x="296" y="134" class="m" fill="#e4d4f2">ACTION</text><text x="296" y="176" class="i" fill="#e4d4f2" font-size="11">pushes what</text><text x="296" y="190" class="i" fill="#e4d4f2" font-size="11">you do</text>
+        </g>
+
+        <!-- 4 fear exits -->
+        <g data-show="4">
+          <text x="24" y="44" class="m" fill="#b58ad6">ONE FEAR, THREE EXITS</text>
+          <g fill="#3a2b4d" stroke="#b58ad6" stroke-width="2"><rect x="40" y="90" width="80" height="130"/><rect x="160" y="90" width="80" height="130"/><rect x="280" y="90" width="80" height="130"/></g>
+          <g class="m" fill="#e4d4f2"><text x="60" y="112">FLIGHT</text><text x="184" y="112">FIGHT</text><text x="300" y="112">FREEZE</text></g>
+          <g class="i" fill="#e4d4f2" font-size="11"><text x="48" y="160">escape looks</text><text x="48" y="174">possible</text><text x="168" y="160">running is</text><text x="168" y="174">forbidden</text><text x="288" y="160">no exit</text><text x="288" y="174">in sight</text></g>
+          <text x="24" y="258" class="i" fill="#e4d4f2">Which door opens depends on the leader's norms.</text>
+        </g>
+
+        <!-- 5 feeling rules -->
+        <g data-show="5">
+          <text x="24" y="44" class="m" fill="#b58ad6">FEELING RULES AND DISPLAY RULES</text>
+          <circle cx="100" cy="120" r="30" fill="#3a2b4d" stroke="#b58ad6" stroke-width="2"/><circle cx="100" cy="124" r="12" fill="#b58ad6" opacity=".8"/>
+          <text x="54" y="176" class="m" fill="#e4d4f2">KHRUSHCHEV</text><text x="40" y="196" class="i" fill="#e4d4f2" font-size="12">May feel fear.</text><text x="40" y="212" class="i" fill="#e4d4f2" font-size="12">May not show it.</text>
+          <circle cx="290" cy="120" r="30" fill="#3a2b4d" stroke="#e0b35a" stroke-width="2"/><path d="M270 100 l40 40 M310 100 l-40 40" stroke="#e0665a" stroke-width="3"/>
+          <text x="268" y="176" class="m" fill="#e4d4f2">SADDAM</text><text x="232" y="196" class="i" fill="#e4d4f2" font-size="12">May not show fear.</text><text x="232" y="212" class="i" fill="#e4d4f2" font-size="12">May not feel it either.</text>
+          <text x="24" y="264" class="i" fill="#e0b35a">"I'm only afraid of God."</text>
+        </g>
+
+        <!-- 6 coercer dilemma -->
+        <g data-show="6">
+          <text x="24" y="44" class="m" fill="#b58ad6">THE COERCER DILEMMA</text>
+          <rect x="30" y="70" width="160" height="150" rx="6" fill="#3a2b4d"/><text x="44" y="92" class="m" fill="#e4d4f2">THREATEN HARDER</text>
+          <text x="44" y="124" class="i" fill="#b58ad6">fear ↑</text><text x="44" y="150" class="i" fill="#e0665a">anger ↑</text><text x="44" y="176" class="i" fill="#d97aa0">humiliation ↑</text>
+          <rect x="210" y="70" width="160" height="150" rx="6" fill="#3a2b4d"/><text x="224" y="92" class="m" fill="#e4d4f2">SOOTHE AND OFFER</text>
+          <text x="224" y="124" class="i" fill="#b58ad6">fear ↓</text><text x="224" y="150" class="i" fill="#7fc6a4">hope ↑</text><text x="224" y="176" class="i" fill="#e0b35a">pride ↑</text>
+          <text x="24" y="258" class="i" fill="#e4d4f2">Both levers have side effects that point the wrong way.</text>
+        </g>
+
+        <!-- 7 empathy -->
+        <g data-show="7">
+          <text x="24" y="44" class="m" fill="#b58ad6">EMPATHY AND THE GO-BETWEEN</text>
+          <g fill="#3a2b4d"><rect x="30" y="130" width="70" height="70"/><path d="M26 130 l39 -26 l39 26z"/><rect x="300" y="130" width="70" height="70"/><path d="M296 130 l39 -26 l39 26z"/></g>
+          <g class="m" fill="#e4d4f2"><text x="34" y="218">WASHINGTON</text><text x="318" y="218">MOSCOW</text></g>
+          <circle cx="200" cy="140" r="12" fill="#b58ad6"/><rect x="189" y="154" width="22" height="36" rx="8" fill="#b58ad6"/><text x="176" y="208" class="m" fill="#b58ad6">DOBRYNIN</text>
+          <path d="M106 160 h72 m-10 -6 l10 6 l-10 6 M222 160 h72 m-10 -6 l10 6 l-10 6" stroke="#e4d4f2" stroke-width="2" fill="none"/>
+          <text x="112" y="124" class="i" fill="#e0665a" font-size="11">ultimatum</text><text x="234" y="124" class="i" fill="#7fc6a4" font-size="11">respect</text>
+          <text x="24" y="262" class="i" fill="#e4d4f2">Kennedy "sleeping with a wooden knife."</text>
+        </g>
+
+        <!-- 8 link -->
+        <g data-show="8">
+          <rect x="16" y="76" width="108" height="56" rx="6" fill="#8c3b22"/><text x="26" y="98" class="i" fill="#f6efe2" font-size="12">Schelling, Pape</text><text x="26" y="118" class="m" fill="#f6efe2">CONSEQUENCES</text>
+          <rect x="16" y="150" width="108" height="56" rx="6" fill="#3f4a37"/><text x="26" y="172" class="i" fill="#f6efe2">Price</text><text x="26" y="192" class="m" fill="#f6efe2">APPROPRIATENESS</text>
+          <rect x="166" y="112" width="108" height="60" rx="6" fill="#4a2f63" stroke="#b58ad6" stroke-width="2"/><text x="178" y="138" class="i" fill="#f6efe2">Markwica</text><text x="178" y="158" class="m" fill="#f6efe2">AFFECT</text>
+          <path d="M166 132 l-38 -22 m10 0 l-10 0 l5 9 M166 152 l-38 22 m5 -9 l-5 9 l10 0" stroke="#e4d4f2" stroke-width="2" fill="none"/>
+          <text x="300" y="112" class="i" fill="#e4d4f2" font-size="22">50%</text><text x="300" y="130" class="m" fill="#e4d4f2">OF 16 DECISIONS</text><text x="300" y="144" class="m" fill="#e4d4f2">EMOTION LED</text>
+          <text x="300" y="178" class="i" fill="#b9a6cc" font-size="22">25%</text><text x="300" y="196" class="m" fill="#b9a6cc">NO EMOTION DATA</text>
+          <text x="24" y="254" class="i" fill="#e4d4f2">He adds a third lens. He keeps the other two.</text>
+        </g>
       </svg>
-      <div class="caption">The logic of affect</div>
+      <div class="caption">Emotional Choices · the key concepts</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>A third logic</h3>
-        <p>International relations already had a logic of consequences (rational cost-benefit) and a logic of appropriateness (norms). Markwica adds a <b>logic of affect</b>: emotions, shaped by culture and identity, drive choices in a crisis.</p></div>
-      <div class="step" data-step="2"><h3>Five emotions. Tap to see the pull.</h3>
-        <div class="widget" data-widget="emo">
-          <div class="row"><button class="chip" data-e="fear">Fear</button><button class="chip" data-e="anger">Anger</button><button class="chip" data-e="hope">Hope</button><button class="chip" data-e="pride">Pride</button><button class="chip" data-e="hum">Humiliation</button></div>
-          <div class="out">Pick one.</div>
+      <div class="step" data-step="1"><h3>The puzzle</h3>
+        <p class="def">Strong states threaten weak ones and keep getting told no.</p>
+        <p>Clausewitz thought that when one side is much stronger, "the weaker side will yield at once." The record disagrees.</p>
+        <div class="widget" data-widget="meter">
+          <div class="row"><button class="chip" data-v="100" data-msg="Clausewitz’s expectation: the weaker side yields at once." aria-pressed="true">The theory</button><button class="chip" data-v="17" data-msg="The low estimate from studies of the last two centuries: coercive diplomacy succeeds 17 percent of the time." aria-pressed="false">The record, low</button><button class="chip" data-v="36" data-msg="The high estimate: 36 percent. When the target refused, the coercer usually ended up at war." aria-pressed="false">The record, high</button></div>
+          <div class="meter"><i style="width:100%"></i></div>
+          <div class="out">Clausewitz’s expectation: the weaker side yields at once.</div>
         </div>
-        <p class="pg">The one-line effects are our gloss for study, not Markwica's coding.</p></div>
-      <div class="step" data-step="3"><h3>The cases</h3>
-        <p>Markwica tests the theory on targets who defied coercion: Egypt's Nasser in the 1956 Suez crisis and Saddam Hussein in 1990–91. Their choices look odd as cost-benefit math and make more sense once emotions are tracked through the record.</p></div>
-      <div class="step" data-step="4"><h3>So what for the coercer?</h3>
-        <p>How you threaten matters, not just what you threaten. Demands that humiliate, or that confirm the target's anger and pride, can make compliance less likely even as the military pressure rises.</p></div>
+        <p>Melos defied Athens. Milošević and Qaddafi defied Washington and NATO. All paid dearly and did it anyway. Markwica calls this "the curious failure of military might."</p>
+        <p class="pg">Read: ch. 1, pp. 1–2</p></div>
+
+      <div class="step" data-step="2"><h3>The logic of affect</h3>
+        <p class="def">Markwica's model: a leader's choices come from a mix of emotions, norms and identities, with emotions as the short-term trigger for change.</p>
+        <p>It joins two older models. The <b>logic of consequences</b>, the rational-choice view of Schelling and Pape, says a target gives in when that costs less. The <b>logic of appropriateness</b>, Price's school, says a target does what fits its norms and identity. Markwica's complaint is that both picture leaders thinking calmly.</p>
+        <p>He calls his approach <b>model pluralism</b>: use all three lenses and ask which did the most work in each decision.</p>
+        <p class="pg">Read: pp. 3–6, 15 · the side-by-side table, p. 28 · pluralism, pp. 25, 261</p></div>
+
+      <div class="step" data-step="3"><h3>Appraisal and action tendencies</h3>
+        <p class="def">Each emotion bends how a person sees the situation and pushes him toward certain actions.</p>
+        <p>Markwica tracks five emotions. Tap four of them here. Fear gets the next scene.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Anger: angry people make optimistic estimates of risk and want to confront whoever made them angry.">Anger</button><button class="chip" data-msg="Hope: Saddam ran on hope that he could scare the Americans off. A coercer’s sweeteners can feed the hope that the threat isn’t serious.">Hope</button><button class="chip" data-msg="Pride: Saddam ran on pride in his conquest. The coercer wants the target to feel no pride in his prize.">Pride</button><button class="chip" data-msg="Humiliation: with anger, it makes people dig in, though Markwica says it can go either way. His own table lists “No research available” for its appraisal tendencies.">Humiliation</button></div>
+          <div class="out">Pick an emotion.</div>
+        </div>
+        <p class="pg">Read: p. 7 · ch. 2, pp. 66–83 · the table, p. 88</p></div>
+
+      <div class="step" data-step="4"><h3>Fear</h3>
+        <p class="def">The emotion every coercer is trying to produce. It has three settings, and only one of them is giving in.</p>
+        <p><b>Flight</b> shows up when a person thinks escape is possible. <b>Fight</b> shows up when he thinks he can beat the threat, thinks conflict is coming anyway, or lives by norms that "disapprove of escaping in the face of danger." <b>Freeze</b> is "a state of shock and paralysis."</p>
+        <p>So the coercer has to scare the target enough to move him without shocking him into paralysis, and has to leave him a door he is allowed to use.</p>
+        <p class="pg">Read: p. 73 · pp. 86–87 · the squeeze, pp. 18–19</p></div>
+
+      <div class="step" data-step="5"><h3>Feeling rules and the fear taboo</h3>
+        <p class="def">A culture's rules about what you should feel and what you may show. The terms are the sociologist Arlie Hochschild's.</p>
+        <p>Khrushchev's rules forbade showing fear but let him feel it in private. Saddam's were stricter. His self-image as the Arab knight forbade him to show fear or even feel it. "I'm only afraid of God," he told the FBI in 2004.</p>
+        <p>That difference is most of Markwica's explanation for why one man folded and the other sat in Kuwait facing more than 700,000 coalition troops.</p>
+        <p class="pg">Read: pp. 15–16 · ch. 2, pp. 58–66 · the fear taboo, pp. 210, 263</p></div>
+
+      <div class="step" data-step="6"><h3>The coercer dilemma</h3>
+        <p class="def">The signals most likely to make a target afraid enough to back off are the same ones most likely to make him angry, humiliated or frozen.</p>
+        <p>The soothing moves have their own cost. They drain the fear and feed hope and pride. In 1962 Khrushchev read Kennedy's public quarantine as "arrogant and debasing" and told his crews to hurry the missiles. Then Kennedy went quiet and made no new threats.</p>
+        <p>Bush "came close to solving the coercer dilemma" in early November 1990. By January, Saddam's fear was buried under anger, humiliation, pride and hope.</p>
+        <p class="pg">Read: pp. 265–267</p></div>
+
+      <div class="step" data-step="7"><h3>Empathy</h3>
+        <p class="def">Understanding what the target feels and what he needs to hear before he can climb down.</p>
+        <p>Markwica's hero is Soviet ambassador Anatoly Dobrynin, whose carefully worded cables carried respect from Kennedy to Khrushchev. On October 25, 1962, Khrushchev told his colleagues Kennedy was "sleeping with a wooden knife," then proposed trading the missiles for a no-invasion pledge. He feared a Kennedy who might lose control. Bush sent no personal envoy to Baghdad.</p>
+        <blockquote>The capacity to empathize is "just as important to the success of coercive diplomacy as the perceived credibility of threats."</blockquote>
+        <p class="pg">Read: pp. 158–159 · power and empathy, p. 20 · pp. 271–273</p></div>
+
+      <div class="step" data-step="8"><h3>Where Markwica sits in the course</h3>
+        <p><b>He answers Schelling and Pape</b>, whose targets calmly weigh costs. He treats "fear" as a real emotion with side effects. Schelling said it doesn't always help to look "fully rational, cool-headed, and in control of oneself." Markwica says that only works if the target believes the emotion is real.</p>
+        <p><b>He answers Price</b> too. Norms are "static," and Khrushchev changed course several times in one week.</p>
+        <p><b>He limits his own claim.</b> Emotions were the primary force in 50 percent of his sixteen decisions. For about 25 percent the sources said nothing about emotion, and he hands those back to the other two logics.</p>
+        <p class="pg">Read: pp. 258–261 · the advice, pp. 264–273 · Schelling, p. 270</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>Pair him with Woods. Both look at Saddam from the inside, one through documents, one through emotions. Both say the target is not Schelling's cool bargainer.</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>Markwica is the affective psychology school, the third of the syllabus's four approaches after rational choice and cultural norms. He reads the same captured Iraqi tapes Woods used, for feelings where Woods read for strategy. His practical advice: learn the target's feeling rules, keep private channels open, use a skilled go-between, pair threats with offers, count respect as an incentive, and never fake an emotion the target might see through.</p></div>
+    <div class="card"><h4>Recall</h4>
+      <details><summary>What are the three logics of choice?</summary><p>Consequences (give in when it's cheaper), appropriateness (do what fits your norms and identity), and affect (emotions, shaped by culture, trigger the choice) (pp. 3–6).</p></details>
+      <details><summary>What is the coercer dilemma?</summary><p>The signals most likely to arouse fear also arouse anger and humiliation, and the soothing moves drain fear and feed hope and pride (pp. 265–266).</p></details>
+      <details><summary>Why did fear move Khrushchev and not Saddam?</summary><p>Khrushchev's rules let him feel fear in private. Saddam's Arab knight identity put a taboo on feeling it at all, which closed the flight exit (pp. 210, 263).</p></details>
+      <details><summary>What are fear's three settings?</summary><p>Flight, fight and freeze. Which one appears depends on whether escape looks possible and whether the leader's norms allow it (pp. 73, 86–87).</p></details>
+      <details><summary>How much does Markwica claim emotions explain?</summary><p>They were the primary force in half of sixteen decisions, a supporting factor in a quarter, and undocumented in a quarter (p. 258).</p></details>
+    </div>
     <button class="mark" data-mark="markwica" aria-pressed="false">Mark as finished</button>
   </div>
 </article>
@@ -974,40 +1700,173 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= LONG ================= -->
 <article class="story" id="long" data-book="long">
   <div class="story-head">
-    <div class="kicker">Seminar · Tuesday 15 December</div>
+    <div class="kicker">Seminar · Tuesday 15 December · Relationships</div>
     <h2>A Small State's Guide to Influence in World Politics</h2>
-    <div class="meta">Tom Long · Oxford, 2022 · preview · about 3 minutes</div>
-    <p class="thesis">Small states aren't just targets. "Small" describes an unequal relationship, and the weaker side has real ways to get what it wants.</p>
-    <p class="preview-note">Preview: built from the book's widely cited argument, before the reading prep. Check specifics against the text.</p>
+    <div class="meta">Tom Long · Oxford University Press, 2022 · the key concepts · about 5 minutes</div>
+    <p class="thesis">Small states get what they want less by muscle than by reading their lopsided relationships with big powers: how far apart the two sides are, whether the big power is paying attention, and whether its own officials agree.</p>
   </div>
-  <div class="scrolly">
+  <div class="scrolly explainer">
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 400 300">
-        <g fill="#203b52"><path d="M20 150 h150 l-20 30 h-110z"/><rect x="60" y="118" width="60" height="32"/><rect x="80" y="96" width="14" height="22"/></g>
-        <g fill="#203b52"><path d="M250 152 h130 l-18 26 h-96z"/><rect x="290" y="124" width="50" height="28"/></g>
-        <g class="bob"><path d="M190 196 h40 l-6 10 h-28z" fill="#f4efe6"/><path d="M210 196 v-44 l24 40z" fill="#fff"/><path d="M208 196 v-34 l-16 30z" fill="#e9e3d6"/></g>
-        <g data-show="2"><path d="M210 150 v-40" stroke="#1d4b6b" stroke-width="2" stroke-dasharray="4 3"/><text x="170" y="100" fill="#1d4b6b" font-family="ui-monospace,monospace" font-size="9" id="long-label">THREE SOURCES OF POWER</text></g>
-        <g data-show="1"><text x="20" y="40" fill="#1d4b6b" font-family="Georgia" font-style="italic" font-size="14">Small is a relationship,</text><text x="20" y="58" fill="#1d4b6b" font-family="Georgia" font-style="italic" font-size="14">not a size.</text></g>
-        <g data-show="3 4"><path d="M110 120 Q160 80 205 150" stroke="#1d4b6b" stroke-width="2" fill="none" stroke-dasharray="3 3"/><path d="M315 124 Q270 80 215 150" stroke="#1d4b6b" stroke-width="2" fill="none" stroke-dasharray="3 3"/><text x="20" y="40" fill="#1d4b6b" font-family="Georgia" font-style="italic" font-size="14">Work the big ships,</text><text x="20" y="58" fill="#1d4b6b" font-family="Georgia" font-style="italic" font-size="14">don't fight them.</text></g>
+        <!-- 1 small state -->
+        <g data-show="1">
+          <text x="20" y="36" class="i" fill="#1d4b6b" font-size="15">"Small" only means something</text><text x="20" y="56" class="i" fill="#1d4b6b" font-size="15">next to someone bigger.</text>
+          <g fill="#203b52"><use href="#sh" transform="translate(20 156) scale(2.1)"/></g>
+          <g fill="#f4efe6"><use href="#sh" transform="translate(196 156) scale(1)"/></g>
+          <g fill="#f4efe6"><use href="#sh" transform="translate(300 156) scale(.38)"/><use href="#sh" transform="translate(336 156) scale(.38)"/><use href="#sh" transform="translate(318 170) scale(.38)"/></g>
+          <path d="M190 200 h-30 m8 -6 l-8 6 l8 6" stroke="#eaf4fb" stroke-width="2" fill="none"/><path d="M266 200 h30 m-8 -6 l8 6 l-8 6" stroke="#eaf4fb" stroke-width="2" fill="none"/>
+          <text x="40" y="226" class="m" fill="#eaf4fb">SMALL ON THE WORLD STAGE</text><text x="238" y="226" class="m" fill="#eaf4fb">LARGE TO ITS NEIGHBORS</text>
+          <text x="20" y="270" class="i" fill="#eaf4fb">New Zealand is both at once.</text>
+        </g>
+
+        <!-- 2 asymmetry of attention -->
+        <g data-show="2">
+          <text x="20" y="36" class="m" fill="#1d4b6b">ASYMMETRY OF ATTENTION</text>
+          <g fill="#203b52"><use href="#sh" transform="translate(40 156) scale(2)"/></g>
+          <g fill="#f4efe6"><use href="#sh" transform="translate(300 156) scale(.7)"/></g>
+          <g stroke="#203b52" stroke-width="1.5" stroke-dasharray="3 5" fill="none"><path d="M110 100 L40 60 M110 100 L110 50 M110 100 L180 56 M110 100 L250 70 M110 100 L20 96"/></g>
+          <path d="M318 132 L128 104" stroke="#c0392b" stroke-width="3" fill="none"/><path d="M128 104 l14 -3 m-14 3 l11 9" stroke="#c0392b" stroke-width="3" fill="none"/>
+          <text x="232" y="110" class="m" fill="#c0392b">STARES</text><text x="200" y="64" class="m" fill="#203b52">GLANCES EVERYWHERE</text>
+          <text x="20" y="206" class="i" fill="#eaf4fb">"The greater the asymmetry of capabilities,</text><text x="20" y="224" class="i" fill="#eaf4fb">the greater the asymmetry of attention."</text>
+          <text x="20" y="264" class="m" fill="#eaf4fb">FOR THE GIANT, "DRIFT IS THE NORM."</text>
+        </g>
+
+        <!-- 3 three dials -->
+        <g data-show="3">
+          <rect x="16" y="40" width="368" height="210" rx="10" fill="#14344c"/>
+          <text x="30" y="66" class="m" fill="#6fa8dc">THREE THINGS TO READ ABOUT THE BIG PARTNER</text>
+          <g fill="none" stroke="#eaf4fb" stroke-width="3"><path d="M40 170 a40 40 0 0 1 80 0"/><path d="M160 170 a40 40 0 0 1 80 0"/><path d="M280 170 a40 40 0 0 1 80 0"/></g>
+          <g stroke="#6fa8dc" stroke-width="4" stroke-linecap="round"><path d="M80 170 L104 142"/><path d="M200 170 L176 142"/><path d="M320 170 L320 134"/></g>
+          <g fill="#eaf4fb"><circle cx="80" cy="170" r="5"/><circle cx="200" cy="170" r="5"/><circle cx="320" cy="170" r="5"/></g>
+          <text x="38" y="196" class="m" fill="#eaf4fb">POLICY DIVERGENCE</text><text x="176" y="196" class="m" fill="#eaf4fb">SALIENCE</text><text x="264" y="196" class="m" fill="#eaf4fb">PREFERENCE COHESION</text>
+          <text x="38" y="226" class="i" fill="#eaf4fb" font-size="11">how far apart?</text><text x="162" y="226" class="i" fill="#eaf4fb" font-size="11">are they looking?</text><text x="282" y="226" class="i" fill="#eaf4fb" font-size="11">do they agree?</text>
+        </g>
+
+        <!-- 4 traffic light -->
+        <g data-show="4">
+          <rect x="16" y="20" width="368" height="258" rx="10" fill="#14344c"/>
+          <rect x="40" y="40" width="64" height="200" rx="14" fill="#0b1f2e"/><rect x="66" y="240" width="12" height="30" fill="#0b1f2e"/>
+          <circle cx="72" cy="78" r="24" fill="#e05a4a"/><circle cx="72" cy="140" r="24" fill="#e8c24a"/><circle cx="72" cy="202" r="24" fill="#6fcf7a"/>
+          <text x="124" y="70" class="m" fill="#e05a4a">RED · TYPE 1 · ALL THREE HIGH</text><text x="124" y="90" class="i" fill="#eaf4fb">Lowest opportunity. Wait.</text>
+          <text x="124" y="132" class="m" fill="#e8c24a">YELLOW · TYPE 3</text><text x="124" y="152" class="i" fill="#eaf4fb">Nobody is looking. "High opportunity."</text>
+          <text x="124" y="194" class="m" fill="#6fcf7a">GREEN · TYPE 4</text><text x="124" y="214" class="i" fill="#eaf4fb">The two sides mostly agree. Push.</text>
+          <text x="124" y="256" class="m" fill="#6fa8dc">EIGHT TYPES. A SNAPSHOT THAT MOVES.</text>
+        </g>
+
+        <!-- 5 three sources of power -->
+        <g data-show="5">
+          <text x="20" y="36" class="m" fill="#1d4b6b">WHERE A SMALL STATE'S POWER COMES FROM</text>
+          <path d="M30 156 q30 -34 70 -8 q10 4 14 8z" fill="#8a9a5c"/><text x="34" y="112" class="m" fill="#203b52">OWNED</text>
+          <g fill="#203b52"><use href="#sh" transform="translate(150 156) scale(1.3)"/></g><path d="M234 150 h22" stroke="#203b52" stroke-width="2"/><g fill="#f4efe6"><use href="#sh" transform="translate(256 156) scale(.4)"/></g><text x="172" y="112" class="m" fill="#203b52">BORROWED</text>
+          <g fill="#f4efe6"><use href="#sh" transform="translate(300 156) scale(.4)"/><use href="#sh" transform="translate(332 156) scale(.4)"/><use href="#sh" transform="translate(364 156) scale(.4)"/></g><text x="318" y="112" class="m" fill="#203b52">POOLED</text>
+          <text x="20" y="200" class="m" fill="#eaf4fb">PARTICULAR-INTRINSIC</text><text x="160" y="200" class="m" fill="#eaf4fb">DERIVATIVE</text><text x="300" y="200" class="m" fill="#eaf4fb">COLLECTIVE</text>
+          <text x="20" y="252" class="i" fill="#eaf4fb">"Persistence and attention can outweigh capabilities."</text>
+        </g>
+
+        <!-- 6 Bhutan and Nepal -->
+        <g data-show="6">
+          <rect x="16" y="20" width="368" height="258" rx="10" fill="#14344c"/>
+          <text x="30" y="44" class="m" fill="#6fa8dc">SAME GIANT, OPPOSITE RESULTS</text>
+          <rect x="30" y="200" width="340" height="58" rx="6" fill="#0b1f2e"/><text x="176" y="234" class="i" fill="#eaf4fb" font-size="16">India</text>
+          <path d="M50 190 l40 -60 l24 30 l22 -36 l44 66z" fill="#6f8a9c"/><text x="78" y="118" class="i" fill="#eaf4fb">Bhutan</text>
+          <text x="40" y="76" class="m" fill="#6fcf7a">ASKED QUIETLY FROM 1979</text><text x="40" y="92" class="m" fill="#6fcf7a">NEW TREATY, 2007</text>
+          <path d="M220 190 l40 -60 l24 30 l22 -36 l44 66z" fill="#6f8a9c"/><text x="256" y="118" class="i" fill="#eaf4fb">Nepal</text>
+          <text x="216" y="76" class="m" fill="#e05a4a">BOUGHT CHINESE ARMS, 1988</text><text x="216" y="92" class="m" fill="#e05a4a">BORDER SHUT, 1989</text>
+          <path d="M226 196 h124" stroke="#e05a4a" stroke-width="5"/><path d="M56 196 h124" stroke="#6fcf7a" stroke-width="5" stroke-dasharray="10 8"/>
+        </g>
+
+        <!-- 7 coercion is costly -->
+        <g data-show="7">
+          <text x="20" y="36" class="m" fill="#1d4b6b">COERCING THE LITTLE GUY</text>
+          <g fill="#203b52"><use href="#sh" transform="translate(30 156) scale(2)"/></g>
+          <g fill="#f4efe6"><use href="#sh" transform="translate(290 156) scale(.7)"/></g>
+          <path d="M312 166 v50 m-12 -12 q12 18 24 0" stroke="#eaf4fb" stroke-width="3" fill="none"/>
+          <rect x="176" y="62" width="120" height="44" rx="4" fill="#f4efe6" stroke="#203b52"/><text x="186" y="80" class="m" fill="#203b52">COSTLY TO DO</text><text x="186" y="96" class="m" fill="#203b52">PAYOFF MARGINAL</text><path d="M176 84 L150 110" stroke="#203b52" stroke-width="1.5"/>
+          <text x="236" y="240" class="m" fill="#eaf4fb">"OFTEN HIGHLY COMMITTED"</text>
+          <text x="20" y="206" class="i" fill="#eaf4fb">Big powers overrate</text><text x="20" y="224" class="i" fill="#eaf4fb">their own coercion.</text>
+          <text x="20" y="272" class="m" fill="#eaf4fb">RED LIGHT ADVICE: "PATIENCE AND PERSEVERANCE"</text>
+        </g>
+
+        <!-- 8 where Long sits -->
+        <g data-show="8">
+          <rect x="16" y="20" width="368" height="258" rx="10" fill="#14344c"/>
+          <text x="30" y="44" class="m" fill="#6fa8dc">THEY WROTE FROM THE COERCER'S CHAIR</text>
+          <rect x="30" y="56" width="78" height="40" rx="6" fill="#8c3b22"/><text x="40" y="81" class="i" fill="#f6efe2" font-size="12">Schelling</text>
+          <rect x="116" y="56" width="78" height="40" rx="6" fill="#1f5a5a"/><text x="122" y="74" class="i" fill="#f6efe2" font-size="11">Byman and</text><text x="122" y="88" class="i" fill="#f6efe2" font-size="11">Waxman</text>
+          <rect x="202" y="56" width="78" height="40" rx="6" fill="#6a4a2c"/><text x="224" y="81" class="i" fill="#f6efe2" font-size="12">Jervis</text>
+          <rect x="288" y="56" width="82" height="40" rx="6" fill="#4a2f63"/><text x="300" y="81" class="i" fill="#f6efe2" font-size="12">Markwica</text>
+          <path d="M69 96 L180 150 M155 96 L192 150 M241 96 L208 150 M329 96 L220 150" stroke="#eaf4fb" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+          <rect x="130" y="152" width="140" height="50" rx="6" fill="#24577d" stroke="#6fa8dc" stroke-width="2"/><text x="182" y="174" class="i" fill="#f6efe2" font-size="14">Long</text><text x="146" y="192" class="m" fill="#f6efe2">THE TARGET'S CHAIR</text>
+          <text x="30" y="240" class="i" fill="#eaf4fb">"Great powers are only leaders to the extent</text><text x="30" y="258" class="i" fill="#eaf4fb">that they convince small states to follow."</text>
+        </g>
       </svg>
-      <div class="caption">Asymmetry</div>
+      <div class="caption">A Small State's Guide · the key concepts</div>
     </div>
     <div class="steps">
-      <div class="step" data-step="1"><h3>Small is relative</h3>
-        <p>Long defines a small state by its position in an unequal relationship, not by population or territory. The same country can be "small" against one partner and not against another.</p></div>
-      <div class="step" data-step="2"><h3>Where the influence comes from</h3>
-        <div class="widget" data-widget="long">
-          <div class="row"><button class="chip" data-l="0">Particular-intrinsic</button><button class="chip" data-l="1">Derivative</button><button class="chip" data-l="2">Collective</button></div>
+      <div class="step" data-step="1"><h3>Small state</h3>
+        <p class="def">The weaker side of a lopsided relationship. Long says most of the world's countries fit that description.</p>
+        <p>"Small" only means something next to someone bigger. New Zealand is small on the world stage and looks quite large to its Pacific Island neighbors. So Long studies pairs: Moldova and Russia, Nepal and India, Djibouti and France.</p>
+        <p>He is arguing with Waltz, who wrote that it would be "ridiculous to construct a theory of international politics based on Malaysia and Costa Rica." Long calls that the satellite view.</p>
+        <p class="pg">Read: ch. 1, pp. 1–5, 13–14 · the salient asymmetrical relationship, p. 4</p></div>
+
+      <div class="step" data-step="2"><h3>Asymmetry of attention</h3>
+        <p class="def">The small state watches the giant constantly. The giant has a whole world to watch.</p>
+        <blockquote>"The greater the asymmetry of capabilities, the greater the asymmetry of attention."</blockquote>
+        <p>"What Vietnamese leader could ignore Chinese dynamics?" Long asks. Great powers notice small states mostly in crises, in "an alternating cycle of fixation and inattention." The rest of the time, "drift is the norm." Their leaders know little about the small partner and lean on stereotypes.</p>
+        <p class="pg">Read: ch. 3, pp. 39–41, 45, 48 · ch. 8, p. 172</p></div>
+
+      <div class="step" data-step="3"><h3>The three dials</h3>
+        <p class="def">Three conditions of the relationship that decide how much room a small state has. Tap each one.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Policy divergence: how big a change the small state wants from where the great power's policy sits now.">Policy divergence</button><button class="chip" data-msg="Relational issue salience: whether the issue is on the great power's radar at all.">Salience</button><button class="chip" data-msg="Preference cohesion: whether the great power's own officials agree. New issues, new policymakers, or the collapse of a policy paradigm can split them.">Preference cohesion</button></div>
+          <div class="out">Pick a dial.</div>
+        </div>
+        <p>Long says these relational conditions explain outcomes better than a country's own characteristics.</p>
+        <p class="pg">Read: ch. 3, pp. 51–53 · ch. 8, pp. 171, 174–175</p></div>
+
+      <div class="step" data-step="4"><h3>The traffic light</h3>
+        <p class="def">Set each dial high or low and you get eight types of cases, color-coded from red to green.</p>
+        <p><b>Red</b>, Type 1: the great power disagrees, cares and is united. This is the lowest opportunity, and near-term change is unlikely. <b>Yellow</b>, Type 3: the small state wants a big change, but the great power isn't looking and nobody in its government is invested in the old policy. Long rates it "high opportunity." <b>Green</b>, Type 4: the two sides mostly agree, so push.</p>
+        <p>The reading is "a snapshot." Cases move. Fixation fades back into drift, and a united government can crack, which turns red into orange.</p>
+        <p class="pg">Read: ch. 3, pp. 51, 53–56 · strategies by color, ch. 4, pp. 66–77</p></div>
+
+      <div class="step" data-step="5"><h3>Three sources of power</h3>
+        <p class="def">What a small state has to work with once it has read the dials.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Particular-intrinsic: a resource the state owns, like location or oil.">Particular-intrinsic</button><button class="chip" data-msg="Derivative: power borrowed through a relationship with a great power.">Derivative</button><button class="chip" data-msg="Collective: power built with other smaller states.">Collective</button></div>
           <div class="out">Tap a source of power.</div>
-        </div></div>
-      <div class="step" data-step="3"><h3>Strategy, not size</h3>
-        <p>Small states win by choosing issues where they care more than the great power does, by tying their goals to a big partner's, and by acting through coalitions and institutions that magnify their voice.</p></div>
-      <div class="step" data-step="4"><h3>Why it's in a coercion course</h3>
-        <p>The coercion literature looks from the great power down. Long looks up: how weaker states resist, redirect, or harness a bigger state's pressure. That's useful for partners and allies in any TTX.</p></div>
+        </div>
+        <p>One strategy is <b>extraversion</b>: adopting a great power's own talking points to pull in money and support for your own ends. Central American leaders won trade talks with Washington in 2002 by pitching themselves as the friendly contrast to Hugo Chávez.</p>
+        <p class="pg">Read: ch. 4, pp. 60–64, 71, 73–75 · "persistence and attention can outweigh capabilities," p. 77</p></div>
+
+      <div class="step" data-step="6"><h3>Whisper versus shout</h3>
+        <p class="def">The book's best coercion story: two Himalayan states, one giant, opposite results.</p>
+        <p>Bhutan's king asked India to update their treaty from 1979, while on security "deference was the rule." Indian opinion fragmented, and a 2007 treaty removed Indian "guidance" and arms approval.</p>
+        <p>Nepal bought arms from China in 1988. Indian intelligence reports raised the issue's salience and unified India's leaders, moving Nepal from a backburner "violet" case to "red." In March 1989 India shut almost all its border crossings. Within a year the king had to accept a constitutional monarchy. "Birendra had overplayed his hand."</p>
+        <p class="pg">Read: ch. 5, pp. 96–101 · Nepal's "opportunity structure was misread," pp. 110–111</p></div>
+
+      <div class="step" data-step="7"><h3>Coercion costs the giant too</h3>
+        <p class="def">Coercing a small state is costly, the payoff is usually marginal, and a small state that picks the fight anyway "is often highly committed."</p>
+        <blockquote>"Large states may overestimate their own capabilities of coercion and the likelihood that coercion will achieve desired political changes."</blockquote>
+        <p>For a red case Long advises "patience and perseverance," with Taiwan facing Beijing as the extreme example, and foot-dragging against attempts to compel. In 2006 Bolivia seized refineries owned by Brazil's state oil company. Brazil's economy was a hundred times bigger, but its government was split, and Bolivia worked the rift.</p>
+        <p class="pg">Read: ch. 3, p. 49 · ch. 4, pp. 68–69 · Bolivia, pp. 122–125, 173–174</p></div>
+
+      <div class="step" data-step="8"><h3>Where Long sits in the course</h3>
+        <p><b>He turns the camera around.</b> The syllabus says coercion theory has mostly asked how strong states extract concessions, with small states as the targets. Long is its fourth approach, social relationships, after rational choice, cultural norms and Markwica's emotions.</p>
+        <p><b>He adds to the earlier books.</b> Byman and Waxman say the coercer controls "only the level of pain it inflicts, not the adversary's willingness to accept that pain." Long explains part of that willingness. He cites Jervis by name: great powers see small states through stereotypes.</p>
+        <p><b>His reviewer answers him.</b> Hillary Briffa praised the typology and said outcomes so often hinged on individual leaders that the book needed more theory about leaders.</p>
+        <p class="pg">Read: ch. 8, pp. 170–175, 179–181</p></div>
     </div>
   </div>
   <div class="coda">
-    <div class="card"><h4>Carry to seminar</h4><p>Bring the Byman and Waxman lens: a small state's best counter-coercion often runs through the great power's own constraints, such as coalition politics and domestic opinion.</p></div>
+    <div class="card"><h4>Carry to seminar</h4><p>The line for the room is on page 49: big powers may overestimate their own coercion. Then the last seminar question: if Long is right, what does that mean for military coercion? Start with the Himalayan pair. India's size explains how it could squeeze a neighbor. The three dials explain why it squeezed Nepal and rewrote a treaty for Bhutan. The book closes on page 181: "Great powers are only leaders to the extent that they convince small states to follow."</p></div>
+    <div class="card"><h4>Recall</h4>
+      <details><summary>How does Long define a small state?</summary><p>As the weaker side of a lopsided relationship. "Small" is relative to a partner, so the same country can be small in one pair and large in another (ch. 1).</p></details>
+      <details><summary>What are the three dials?</summary><p>Policy divergence (how big a change the small state wants), relational issue salience (whether the issue is on the great power's radar), and preference cohesion (whether the great power's officials agree) (pp. 52–53).</p></details>
+      <details><summary>What makes a case red, and what should the small state do?</summary><p>All three dials read high: the great power disagrees, cares and is united. It is the lowest opportunity. Long advises "patience and perseverance" and foot-dragging (pp. 54–56, 68–69).</p></details>
+      <details><summary>Why did Bhutan succeed with India where Nepal failed?</summary><p>Bhutan pressed quietly for decades while deferring on security, and Indian opinion fragmented. Nepal's Chinese arms deal raised salience and unified India's leaders, turning a backburner case red (pp. 97–101).</p></details>
+      <details><summary>What are the three sources of small-state power?</summary><p>Particular-intrinsic (something the state owns, like location or oil), derivative (borrowed from a great-power partner), and collective (built with other small states) (p. 61).</p></details>
+    </div>
     <button class="mark" data-mark="long" aria-pressed="false">Mark as finished</button>
   </div>
 </article>
@@ -1056,6 +1915,159 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   </div>
 </article>
 
+<!-- ================= THE THREAD ================= -->
+<article class="story" id="thread" data-book="thread">
+  <div class="story-head">
+    <div class="kicker">The whole shelf · read this one last</div>
+    <h2>The Thread</h2>
+    <div class="meta">Nine books, one argument · by 🎯 · about 5 minutes</div>
+    <p class="thesis">Every book on this shelf answers one question: how do you get someone to do what you want without having to conquer them? They disagree about where the answer lives.</p>
+  </div>
+  <div class="scrolly explainer">
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <!-- shared table: coercer left, target right -->
+        <g data-show="1 2 3 4 5">
+          <rect x="120" y="214" width="160" height="10" rx="3" fill="#3a2f22"/>
+          <g fill="#d9a95b"><circle cx="80" cy="178" r="13"/><rect x="66" y="193" width="28" height="46" rx="10"/></g>
+          <text x="52" y="258" class="m" fill="#d9a95b">COERCER</text>
+        </g>
+        <g data-show="1 2 3"><g fill="#8fa3b8"><circle cx="320" cy="178" r="13"/><rect x="306" y="193" width="28" height="46" rx="10"/></g><text x="300" y="258" class="m" fill="#8fa3b8">TARGET</text></g>
+
+        <!-- 1 the question -->
+        <g data-show="1">
+          <path d="M110 190 H286 m-12 -8 l12 8 l-12 8" stroke="#d9a95b" stroke-width="3" fill="none"/>
+          <text x="140" y="178" class="i" fill="#f1e8d8">"Do this, or else."</text>
+          <text x="30" y="60" class="i" fill="#f1e8d8" font-size="17">How do you win</text><text x="30" y="84" class="i" fill="#f1e8d8" font-size="17">without having to fight it out?</text>
+        </g>
+
+        <!-- 2 believable threat -->
+        <g data-show="2">
+          <path d="M110 190 H286 m-12 -8 l12 8 l-12 8" stroke="#d9a95b" stroke-width="3" fill="none"/>
+          <g class="m"><rect x="28" y="70" width="104" height="34" rx="5" fill="#22314f"/><text x="46" y="91" fill="#f1e8d8">CAPABILITY</text>
+          <rect x="148" y="70" width="104" height="34" rx="5" fill="#22314f"/><text x="164" y="91" fill="#f1e8d8">CREDIBILITY</text>
+          <rect x="268" y="70" width="104" height="34" rx="5" fill="#8c3b22"/><text x="276" y="91" fill="#f1e8d8">COMMUNICATION</text></g>
+          <text x="28" y="50" class="i" fill="#d9a95b">Part one · Brodie, Schelling</text>
+          <text x="28" y="130" class="i" fill="#f1e8d8">The answer lives in the threat.</text>
+        </g>
+
+        <!-- 3 which pressure -->
+        <g data-show="3">
+          <path d="M110 186 Q200 130 286 180 m-14 -2 l14 2 l-7 -12" stroke="#a8b46a" stroke-width="3" fill="none"/>
+          <path d="M290 204 Q200 250 112 204 m14 2 l-14 -2 l7 12" stroke="#4fb3a9" stroke-width="3" fill="none"/>
+          <text x="150" y="134" class="m" fill="#a8b46a">PAPE: DENY THE PLAN</text>
+          <text x="118" y="278" class="m" fill="#4fb3a9">BYMAN, WAXMAN: THE TARGET MOVES TOO</text>
+          <text x="28" y="50" class="i" fill="#d9a95b">Part two · Pape, Byman and Waxman</text>
+          <text x="28" y="76" class="i" fill="#f1e8d8">The answer lives in the pressure.</text>
+        </g>
+
+        <!-- 4 the target's head -->
+        <g data-show="4">
+          <g transform="translate(22 34)"><path d="M250 250 v-36 q-36 -18 -36 -72 q0 -64 64 -72 q64 0 72 54 l12 28 h-12 v26 q0 18 -28 18 v54z" fill="#27303d"/>
+          <g class="m"><rect x="226" y="92" width="122" height="24" rx="4" fill="#6a4a2c"/><text x="236" y="108" fill="#f1e8d8">SEES · JERVIS, WOODS</text>
+          <rect x="226" y="122" width="108" height="24" rx="4" fill="#3f4a37"/><text x="236" y="138" fill="#f1e8d8">VALUES · PRICE</text>
+          <rect x="226" y="152" width="108" height="24" rx="4" fill="#4a2f63"/><text x="236" y="168" fill="#f1e8d8">FEELS · MARKWICA</text></g>
+          </g>
+          <path d="M110 190 H226" stroke="#d9a95b" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="28" y="50" class="i" fill="#d9a95b">Part three · Jervis, Woods, Price, Markwica</text>
+          <text x="28" y="76" class="i" fill="#f1e8d8">The answer lives in the target's head.</text>
+        </g>
+
+        <!-- 5 the target acts -->
+        <g data-show="5">
+          <g fill="#6fa8dc"><circle cx="320" cy="186" r="9"/><rect x="310" y="197" width="20" height="34" rx="8"/></g><text x="290" y="258" class="m" fill="#6fa8dc">SMALL STATE</text>
+          <g fill="#6fa8dc" opacity=".55"><circle cx="352" cy="150" r="7"/><circle cx="366" cy="186" r="7"/><circle cx="350" cy="222" r="7"/></g>
+          <path d="M300 196 Q200 150 112 186 m14 -6 l-14 6 l12 8" stroke="#6fa8dc" stroke-width="3" fill="none"/>
+          <text x="150" y="150" class="m" fill="#6fa8dc">INFLUENCE RUNS UPHILL TOO</text>
+          <text x="28" y="50" class="i" fill="#d9a95b">Part four · Long</text>
+          <text x="28" y="76" class="i" fill="#f1e8d8">The target has been taking notes.</text>
+        </g>
+
+        <!-- 6 nuclear shadow -->
+        <g data-show="6">
+          <g opacity=".22" fill="#e05a5a"><path d="M130 110 q-10 -40 30 -50 q10 -30 45 -22 q35 -10 50 22 q35 8 25 50 q-5 20 -40 18 q-35 12 -70 0 q-35 2 -40 -18z"/><path d="M186 146 q-6 50 -18 96 h64 q-12 -46 -18 -96z"/></g>
+          <path d="M20 150 H380" stroke="#f3d6d6" stroke-dasharray="2 4"/><text x="20" y="142" class="m" fill="#f3d6d6">NUCLEAR THRESHOLD</text>
+          <g class="m" fill="#f3d6d6"><text x="30" y="200">MISSILES</text><text x="160" y="200">COUNTERSPACE</text><text x="310" y="200">CYBER</text></g>
+          <path d="M30 230 Q60 170 90 226" stroke="#e05a5a" stroke-width="2.5" fill="none"/><rect x="186" y="214" width="20" height="10" fill="#7fd3e0"/><g fill="#7fd3e0"><circle cx="316" cy="222" r="4"/><circle cx="336" cy="210" r="4"/><circle cx="346" cy="232" r="4"/></g><path d="M316 222 L336 210 L346 232z" fill="none" stroke="#7fd3e0"/>
+          <text x="28" y="50" class="i" fill="#d9a95b">Part five · Cunningham (preview)</text>
+          <text x="28" y="76" class="i" fill="#f1e8d8">The same game, under a ceiling.</text>
+        </g>
+
+        <!-- 7 the argument map -->
+        <g data-show="7">
+          <g id="th-spines"></g>
+          <rect x="20" y="226" width="360" height="8" fill="#6b4a2b"/>
+          <text x="28" y="50" class="i" fill="#d9a95b">Who argues with whom</text>
+          <path d="M112 116 Q127 86 142 116" stroke="#f1e8d8" stroke-width="2" fill="none"/>
+          <path d="M142 114 Q157 84 172 114" stroke="#f1e8d8" stroke-width="2" fill="none"/>
+          <path d="M112 106 Q186 44 262 106" stroke="#f1e8d8" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <path d="M82 100 Q186 14 292 100" stroke="#f1e8d8" stroke-width="2" fill="none" stroke-dasharray="2 4"/>
+        </g>
+
+        <!-- 8 TTX -->
+        <g data-show="8">
+          <rect x="60" y="40" width="280" height="220" rx="6" fill="#f3ead2"/>
+          <text x="80" y="68" class="m" fill="#3a2f1c">BEFORE YOU THREATEN ANYONE</text>
+          <g class="i" fill="#3a2f1c" font-size="12"><text x="100" y="98">Would we really do it?</text><text x="100" y="124">What does their plan run on?</text><text x="100" y="150">What will they do back?</text><text x="100" y="176">What do they see and feel?</text><text x="100" y="202">What is off the table?</text><text x="100" y="228">Who else gets a vote?</text></g>
+          <g fill="none" stroke="#8c3b22" stroke-width="2"><rect x="78" y="87" width="12" height="12"/><rect x="78" y="113" width="12" height="12"/><rect x="78" y="139" width="12" height="12"/><rect x="78" y="165" width="12" height="12"/><rect x="78" y="191" width="12" height="12"/><rect x="78" y="217" width="12" height="12"/></g>
+        </g>
+      </svg>
+      <div class="caption">SAASS 633 · the argument so far</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><h3>One question</h3>
+        <p class="def">Coercion is getting an adversary to do what you want by threat or limited force, short of simply taking it.</p>
+        <p>Everything on the shelf is an answer to how that works and why it so often doesn't. The books fall into four groups, and each group moves the answer one step further from the coercer and closer to the target.</p>
+        <p>Your newsletter put it this way on December 15: for eight books the shelf sat in the coercer's chair, and then Long turned the chair around.</p></div>
+
+      <div class="step" data-step="2"><h3>Part one · The threat</h3>
+        <p class="def">Brodie and Schelling ask how the strong make threats believable.</p>
+        <p><b>Brodie</b> starts it. A threat your own government would never carry out can't deter, so protect the force that hits back and build forces for small wars. <b>Schelling</b> turns that into a theory of bargaining: the power to hurt, held in reserve, with commitment and shared risk doing the work that cool calculation can't.</p>
+        <p>They hand the course its three words: <b>capability</b>, <b>credibility</b>, <b>communication</b>. Both assume a target who reads the threat the way it was sent.</p></div>
+
+      <div class="step" data-step="3"><h3>Part two · The pressure</h3>
+        <p class="def">Pape, and Byman and Waxman, ask what kind of pressure actually breaks a target.</p>
+        <p><b>Pape</b> tests the record and says hurting civilians rarely moves governments. What moves them is <b>denial</b>, wrecking their plan for winning, and it's never cheap. <b>Byman and Waxman</b> answer that he scores it like a one-move game. Coercion has two players. The target hits back at the coercer's political weak points, so what counts is <b>escalation dominance</b>, keeping the edge at every rung, and tools work in combination.</p>
+        <p>Both still treat the target as a calculator of costs and odds.</p></div>
+
+      <div class="step" data-step="4"><h3>Part three · The target's head</h3>
+        <p class="def">Jervis, Woods, Price and Markwica ask why targets so often see, value and feel things the coercer didn't expect.</p>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Jervis and Woods: leaders fit new information into what they already believe. Woods shows it from Baghdad's own records: Saddam left a crushing defeat convinced he had won, because he scored survival as winning.">Sees</button><button class="chip" data-msg="Price: norms come before the arithmetic. People built a rule that “civilized” countries don't go first with gas, and fear of retaliation ran along the line that rule had drawn.">Values</button><button class="chip" data-msg="Markwica: the coercer dilemma. The signals that scare a target also anger and humiliate him, so public, costly threats can produce defiance. Empathy matters as much as credibility.">Feels</button></div>
+          <div class="out">Tap each one.</div>
+        </div>
+        <p>This is where the rational bargainer of parts one and two gets complicated.</p></div>
+
+      <div class="step" data-step="5"><h3>Part four · The target acts</h3>
+        <p class="def">Long asks what the weaker side is doing about it.</p>
+        <p>His small states aren't just recipients of pressure. "Small" describes an unequal relationship, and the weaker side reads it: how far apart the two sides are, whether the great power is paying attention, and whether its own officials agree. The giant glances while the small state stares.</p>
+        <p>The links run straight back. Long brings in Jervis by name to explain how great powers misread small states. His Caribbean states pushed their language into the Arms Trade Treaty, which is Price's point that norms get built by whoever keeps showing up.</p></div>
+
+      <div class="step" data-step="6"><h3>Part five · Under the ceiling</h3>
+        <p class="def">Cunningham brings the whole argument back to great powers with nuclear weapons.</p>
+        <p>This scene is a preview, written before the reading prep. Her question is Brodie's and Schelling's, updated: when nuclear threats aren't believable, what do you threaten with? Her answer is the tools that sit below the nuclear threshold, such as conventional missiles, counterspace and cyber.</p>
+        <p>Read her with parts three and four in hand. A "limited" move only stays limited if the other side sees it that way.</p></div>
+
+      <div class="step" data-step="7"><h3>Who argues with whom</h3>
+        <div class="widget" data-widget="pick">
+          <div class="row"><button class="chip" data-msg="Schelling: graduated pain and risk coerce. Pape: “Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment.”">Schelling vs. Pape</button><button class="chip" data-msg="Pape: denial is the one strategy that works. Byman and Waxman: he gives bombing too little credit for reinforcing other pressures, and ignores the target’s counter-moves.">Pape vs. Byman, Waxman</button><button class="chip" data-msg="Brodie, Schelling and Pape assume a target that calculates. Jervis, Woods and Markwica show targets that misread, and feel, their way to defiance.">Calculators vs. people</button><button class="chip" data-msg="Most of the shelf looks down from the great power. Long looks up from the small state, and finds it has its own sources of influence.">Everyone vs. Long</button></div>
+          <div class="out">Tap a pairing.</div>
+        </div>
+        <p>If you can state each of these four disagreements in a sentence, you can place any reading in the course.</p></div>
+
+      <div class="step" data-step="8"><h3>Six questions for the TTX</h3>
+        <p>Each group of books leaves you a question to ask before you threaten anyone.</p>
+        <p><b>Would we really do it?</b> (Brodie, Schelling) <b>What does their plan run on?</b> (Pape) <b>What will they do back, and where are we soft?</b> (Byman and Waxman) <b>What do they see and feel when this arrives?</b> (Jervis, Woods, Markwica) <b>What have norms taken off the table, for them and for us?</b> (Price) <b>Who else at the table gets a vote?</b> (Long)</p>
+        <p>Cunningham adds a seventh on Thursday: what happens to all six under the nuclear shadow.</p></div>
+    </div>
+  </div>
+  <div class="coda">
+    <div class="card"><h4>The argument in one paragraph</h4><p>The course starts with the threat (Brodie, Schelling), moves to the pressure (Pape, Byman and Waxman), then into the target's head (Jervis, Woods, Price, Markwica), and then hands the target the pen (Long). Cunningham returns to great powers with all of that in hand. Each step makes coercion look harder and less under the coercer's control.</p></div>
+    <button class="mark" data-mark="thread" aria-pressed="false">Mark as finished</button>
+  </div>
+</article>
+
+
 <!-- ================= TTX ================= -->
 <section class="story" id="ttx">
   <div class="story-head">
@@ -1063,21 +2075,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
     <h2>TTX, 0830–1430. Paper due 1700.</h2>
     <div class="meta" id="ttx-count"></div>
   </div>
-  <div class="coda">
-    <div class="card"><h4>The whole shelf in nine lines</h4>
-      <ul>
-        <li><b>Brodie</b>: survive the first blow; credibility; stability.</li>
-        <li><b>Schelling</b>: power to hurt; compellence; commitment; risk that leaves something to chance.</li>
-        <li><b>Pape</b>: denial beats punishment; risk and decapitation fail.</li>
-        <li><b>Byman &amp; Waxman</b>: coercion is a two-sided dynamic; the coercer's constraints are a target.</li>
-        <li><b>Woods (and Jervis)</b>: the target's beliefs, not the coercer's model, decide the outcome.</li>
-        <li><b>Price</b>: norms take options off the table.</li>
-        <li><b>Markwica</b>: emotions drive defiance.</li>
-        <li><b>Long</b>: small states have their own sources of influence.</li>
-        <li><b>Cunningham</b>: coercion under the nuclear ceiling with information-age weapons.</li>
-      </ul>
-    </div>
-  </div>
+  <div class="coda"><div class="card"><h4>Before you go in</h4><p>Run <a href="#thread">The Thread</a> once more. Its last scene has the six questions to ask before you threaten anyone.</p></div></div>
 </section>
 
 <footer>
@@ -1096,7 +2094,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
     {id:'price',t:'The Chemical Weapons Taboo',a:'Price',d:'11 Dec',c:'#3f4a37'},
     {id:'markwica',t:'Emotional Choices',a:'Markwica',d:'14 Dec',c:'#4a2f63'},
     {id:'long',t:"Small State's Guide",a:'Long',d:'15 Dec',c:'#24577d'},
-    {id:'cunningham',t:'Under the Nuclear Shadow',a:'Cunningham',d:'17 Dec',c:'#6e1f24'}
+    {id:'cunningham',t:'Under the Nuclear Shadow',a:'Cunningham',d:'17 Dec',c:'#6e1f24'},
+    {id:'thread',t:'The Thread',a:'All nine',d:'Last',c:'#8a6a2e'}
   ];
   var KEY='633reads-done';
   var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -1104,7 +2103,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 
   // shelf
   var row=document.getElementById('shelfRow');
-  var heights=[220,200,190,215,205,185,210,225,198];
+  var heights=[220,200,190,215,205,185,210,225,198,232];
   BOOKS.forEach(function(b,i){
     var a=document.createElement('a'); a.href='#'+b.id; a.className='spine'+(done[b.id]?' done':'');
     a.style.background=b.c; a.style.height=heights[i]+'px'; a.id='spine-'+b.id;
@@ -1165,6 +2164,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
   document.querySelectorAll('[data-widget=pick]').forEach(function(w){
     chips(w,function(c){w.querySelector('.out').textContent=c.dataset.msg;});
   });
+  var ts=document.getElementById('th-spines');
+  if(ts) BOOKS.slice(0,9).forEach(function(b,i){var r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('x',70+i*30); r.setAttribute('y',120+(i%3)*6); r.setAttribute('width',24); r.setAttribute('height',106-(i%3)*6); r.setAttribute('fill',b.c); r.setAttribute('stroke','#f1e8d8'); r.setAttribute('stroke-opacity','.3'); ts.appendChild(r);});
   // generated marks
   var NS='http://www.w3.org/2000/svg';
   var bg=document.getElementById('br-ground');
@@ -1187,34 +2188,6 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
           decap:['pp-decap','Decapitation: strike leaders and command links. Fails. Leaders are hard to find and kill, and successors are rarely softer.'],
           deny:['pp-deny','Denial: wreck the enemy’s military plan for winning. This is the one that works, and it works best alongside ground forces.']};
   chips(pw,function(c){var k=c.dataset.k; Object.keys(PV).forEach(function(x){document.getElementById(PV[x][0]).setAttribute('opacity',x===k?'1':'.2')}); pw.querySelector('.out').textContent=PV[k][1];});
-
-  // Byman moves
-  var MOVES=[['Coercer: air strikes on military targets.','Target: disperses forces among civilians, so every strike risks civilian harm.'],
-             ['Coercer: economic sanctions.','Target: blames sanctions for hardship and rallies the public around the regime.'],
-             ['Coercer: threatens a ground campaign.','Target: bets the coercer won’t accept casualties, and tries to prove it.'],
-             ['Coercer: builds a broad coalition.','Target: works to split the coalition by courting its weakest member.']];
-  var mi=0, mout=document.getElementById('moves-out');
-  document.getElementById('moves-btn').addEventListener('click',function(){var m=MOVES[mi%MOVES.length]; mout.innerHTML='<b>Round '+(mi+1)+'.</b> '+m[0]+'<br>'+m[1]; mi++;});
-
-  // Woods swap
-  var sw=document.querySelector('[data-widget=swap]');
-  chips(sw,function(c){sw.querySelector('.out').textContent= c.dataset.s==='0' ? 'Iraq’s army is expelled from Kuwait. Coercion and force have worked.' : 'The regime survived the world’s strongest military. By that measure, the "Mother of All Battles" was won.';});
-
-  // Price
-  var pr=document.querySelector('[data-widget=price]');
-  chips(pr,function(c){pr.querySelector('.out').textContent= c.dataset.p==='0' ? 'The usual answer: gas is militarily marginal, or states fear retaliation. Price says neither fits the record well. Gas was used where it was useful, and restraint held in cases retaliation can’t explain.' : 'Price’s answer: a taboo built over time, tying abstention to being a “civilized” state. It makes use unthinkable for most, which is stronger than any cost calculation.';});
-
-  // Markwica
-  var em=document.querySelector('[data-widget=emo]');
-  var EM={fear:[90,'Fear: can push toward compliance, if the target sees a way out.'],anger:[90,'Anger: pushes toward defiance and risk-taking.'],hope:[90,'Hope: sustains resistance; the target holds out for a better outcome.'],pride:[90,'Pride: resists demands that look like submission.'],hum:[90,'Humiliation: one of the strongest drivers of defiance. Demands that shame often backfire.']};
-  var EMID={fear:'mk-fear',anger:'mk-anger',hope:'mk-hope',pride:'mk-pride',hum:'mk-hum'};
-  chips(em,function(c){var k=c.dataset.e; Object.keys(EMID).forEach(function(x){document.getElementById(EMID[x]).setAttribute('width',x===k?EM[x][0]:20)}); em.querySelector('.out').textContent=EM[k][1];});
-
-  // Long
-  var lw=document.querySelector('[data-widget=long]');
-  var LV=['Particular-intrinsic power: what the state itself brings, such as a strategic location, a resource, expertise, or simply caring more about the issue.','Derivative power: influence borrowed from a great power’s interests, by making your goal look like theirs.','Collective power: influence through coalitions and institutions, where small states pool their voices and set agendas.'];
-  var LL=['PARTICULAR-INTRINSIC','DERIVATIVE','COLLECTIVE'];
-  chips(lw,function(c){var i=+c.dataset.l; lw.querySelector('.out').textContent=LV[i]; document.getElementById('long-label').textContent=LL[i];});
 
   // Cunningham
   var cw=document.querySelector('[data-widget=cn]');
