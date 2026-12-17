@@ -113,6 +113,28 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 #long{--accent:#6fa8dc;--stagebg:linear-gradient(#cfe3f2 0%,#cfe3f2 52%,#2f6f9a 52%,#1d4b6b)}
 #cunningham{--accent:#e05a5a;--stagebg:radial-gradient(circle at 50% 40%,#1a2433,#07090d)}
 #ttx{--accent:var(--gold)}
+#ttx{--accent:#d9a95b}
+.pb{max-width:1100px;margin:0 auto;padding:0 1.2rem}
+.pb-h{font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:2.6rem 0 .6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.pb-note{font-family:var(--sans);font-size:.84rem;color:var(--mute);max-width:52rem}
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.pb-grid .card{margin:0}.pb .card ol,.pb .card ul{margin:.3rem 0;padding-left:1.2rem}.pb .card li{margin:.25rem 0}
+.pb-timer{font-family:var(--mono);font-size:2.6rem;margin:.2rem 0 .6rem;color:var(--ink)}.pb-timer.low{color:#e05a4a}
+.pb-builder{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;background:rgba(255,255,255,.02)}
+.pb-pick h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:.8rem 0 .4rem}
+.pb-pick .row{display:flex;flex-wrap:wrap;gap:.35rem}
+.pb-out{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.pb-bet{font-size:1.35rem;font-style:italic;margin:.2rem 0}
+.pb-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem;margin:.5rem 0 1rem}
+.pb-col{border-radius:8px;padding:.6rem .8rem;background:rgba(255,255,255,.04);border-left:3px solid var(--line);font-size:.95rem}
+.pb-col h5{margin:0 0 .3rem;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.pb-col ul{margin:0;padding-left:1.1rem}.pb-col li{margin:.3rem 0}
+.pb-col.pro{border-color:#a8e06a}.pb-col.pro h5{color:#a8e06a}.pb-col.con{border-color:#e05a4a}.pb-col.con h5{color:#e05a4a}.pb-col.sur{border-color:#6fa8dc}.pb-col.sur h5{color:#6fa8dc}
+.pb-script p{margin:.45rem 0}
+.pb-authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.5rem}
+.pb-authors details{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem}.pb-authors summary{font-weight:600}
+.pg{font-family:var(--sans);font-size:.78rem;color:var(--mute)}
+.chip:disabled{cursor:not-allowed}
 #thread{--accent:#d9a95b;--stagebg:radial-gradient(circle at 50% 30%,#241d14,#0e0b08)}
 
 @keyframes fly{from{transform:translateX(-60px)}to{transform:translateX(40px)}}
@@ -151,7 +173,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <div id="bar" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#">633 <b>Reads</b></a>
-  <nav><a href="#shelf">Shelf</a><a href="https://codewithemberly.github.io/Fae/newsletter/">Today's issue</a><a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map</a></nav>
+  <nav><a href="#shelf">Shelf</a><a href="#ttx">TTX</a><a href="https://codewithemberly.github.io/Fae/newsletter/">Today's issue</a><a href="https://codewithemberly.github.io/Fae/newsletter/map/">Course map</a></nav>
 </header>
 
 <section class="hero">
@@ -2184,11 +2206,85 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 <!-- ================= TTX ================= -->
 <section class="story" id="ttx">
   <div class="story-head">
-    <div class="kicker">Friday 18 December</div>
-    <h2>TTX, 0830–1430. Paper due 1700.</h2>
-    <div class="meta" id="ttx-count"></div>
+    <div class="kicker">Friday 18 December · 0830–1430 · paper due 1700</div>
+    <h2>TTX Playbook</h2>
+    <div class="meta">Deterrence by Debate: Crisis on the 38th · <span id="ttx-count"></span></div>
+    <p class="thesis">The game is closed book and closed notes. This is what to have in your head when you walk in: how a round runs, how to build a strategy from three cards, and how to attack or defend one in five minutes.</p>
   </div>
-  <div class="coda"><div class="card"><h4>Before you go in</h4><p>Run <a href="#thread">The Thread</a> once more. Its last scene has the seven questions to ask before you threaten anyone.</p></div></div>
+
+  <div class="pb">
+    <!-- A: the game -->
+    <h3 class="pb-h">1 · The game in one minute</h3>
+    <div class="pb-grid">
+      <div class="card"><h4>Who</h4><p>Five teams: <b>DPRK, Japan, PRC, ROK, USA</b>. Each scenario splits them into a Proposing side and an Opposing side. Every scenario happens at the same moment, early 2027, and rounds don't carry over.</p></div>
+      <div class="card"><h4>A round</h4><ol>
+        <li>White Cell briefs the scenario: who must change whose behavior.</li>
+        <li>Two <b>Primary Teams</b> build a strategy from the Threat Matrix cards. <b>5 minutes</b>, then brief it.</li>
+        <li>Opposing teams <b>rebut</b>. <b>5 minutes</b>.</li>
+        <li>All proposing teams may <b>surrebut</b>. <b>3 minutes</b>.</li>
+        <li>White Cell adjudicates.</li></ol></div>
+      <div class="card"><h4>Scoring</h4><p>The winning side gets <b>2 points</b> per team. White Cell can add a <b>bonus point</b> for a standout contribution. It judges <b>logical consistency</b> and <b>qualitative use of course material</b> ahead of realism.</p></div>
+      <div class="card"><h4>Timer</h4><p class="pb-timer" id="pb-clock">5:00</p><div class="row" style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="chip" data-t="300">Build 5:00</button><button class="chip" data-t="300">Rebut 5:00</button><button class="chip" data-t="180">Surrebut 3:00</button><button class="chip" data-t="0">Stop</button></div></div>
+    </div>
+
+    <!-- B: builder -->
+    <h3 class="pb-h">2 · Build it, or break it</h3>
+    <p class="pb-note">A strategy is one <b>instrument</b>, aimed at one <b>mechanism</b>, working through one <b>logic</b>, plus the story that ties them together. Pick the three and this shows what to say, which authors to cite, the rebuttal to expect and how to answer it. The instrument table and page numbers come from the seminar's shared TTX prep sheet (17 Dec). The real cards may differ.</p>
+    <div class="pb-builder">
+      <div class="pb-pick"><h4>Instrument</h4><div class="row" id="pb-inst"></div></div>
+      <div class="pb-pick"><h4>Mechanism</h4><div class="row" id="pb-mech"></div></div>
+      <div class="pb-pick"><h4>Logic</h4><div class="row" id="pb-logic"></div></div>
+      <div class="pb-out" id="pb-out"><p class="pb-note">Pick an instrument to start.</p></div>
+    </div>
+
+    <!-- C: the brief -->
+    <h3 class="pb-h">3 · The 60-second brief</h3>
+    <div class="card pb-script">
+      <p><b>1. The ask.</b> "We want <i>[target]</i> to <i>[do or stop doing X]</i>." Say whether you are deterring or compelling.</p>
+      <p><b>2. The bet.</b> "Our main effort is <i>[instrument]</i>, aimed at <i>[mechanism]</i>, working through <i>[logic]</i>."</p>
+      <p><b>3. The story.</b> "<i>[Target]</i> values <i>[Y]</i>. This threatens it because <i>[how]</i>. <i>[Author]</i> shows that <i>[idea, used, not name-dropped]</i>."</p>
+      <p><b>4. Why they believe it.</b> Capability, credibility, communication. What have we done that makes backing down costly for us?</p>
+      <p><b>5. The exit.</b> "If they comply, the pressure stops, and they can say <i>[face-saving line]</i>."</p>
+    </div>
+
+    <!-- D: always-ask checks -->
+    <h3 class="pb-h">4 · Seven checks that fit any scenario</h3>
+    <p class="pb-note">Use them to stress your own strategy before you brief, and as rebuttal lines against theirs.</p>
+    <div class="pb-grid" id="pb-checks"></div>
+
+    <!-- E: what White Cell rewards -->
+    <h3 class="pb-h">5 · What wins and what loses</h3>
+    <div class="pb-grid">
+      <div class="card"><h4>Proposing</h4><ul>
+        <li>Tie every element to <b>this</b> scenario's target and behavior.</li>
+        <li>Make the three cards fit together. An odd combination is fine if the story holds.</li>
+        <li>Use the author's idea. "Schelling said something about rational choice" earns nothing.</li>
+        <li>Pick elements you can defend. You can't change them later.</li>
+        <li>Steer toward a book you know better than the other side.</li></ul></div>
+      <div class="card"><h4>Opposing</h4><ul>
+        <li>You only have to show it <b>won't produce the behavior</b>.</li>
+        <li>Answer the "facts in evidence." Beat their strategy on its own terms.</li>
+        <li>Don't swap in your preferred cards. "I like this author better" loses.</li>
+        <li>Good moves: a different reading of their author, or new literature that speaks directly to their element.</li></ul></div>
+      <div class="card"><h4>Surrebuttal</h4><ul>
+        <li>Three minutes. Answer their best point first.</li>
+        <li>Defend the original strategy. You may <b>not</b> alter its key parts.</li>
+        <li>Concede the small point, hold the mechanism.</li>
+        <li>Bring a second author who backs the same element.</li></ul></div>
+    </div>
+
+    <!-- F: seats -->
+    <h3 class="pb-h">6 · Which books fit which seat</h3>
+    <p class="pb-note">These pairings are my suggestions from the course material. They are not from the game instructions.</p>
+    <div class="pb-grid" id="pb-seats"></div>
+
+    <!-- G: authors -->
+    <h3 class="pb-h">7 · Ten authors, one line each</h3>
+    <p class="pb-note">Cover the right-hand side and say each one out loud.</p>
+    <div class="pb-authors" id="pb-authors"></div>
+
+    <div class="card" style="margin-top:1.5rem"><h4>Last thing tonight</h4><p>Run <a href="#thread">The Thread</a> once. Its final scene has the seven questions to ask before you threaten anyone.</p></div>
+  </div>
 </section>
 
 <footer>
@@ -2208,7 +2304,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
     {id:'markwica',t:'Emotional Choices',a:'Markwica',d:'14 Dec',c:'#4a2f63'},
     {id:'long',t:"Small State's Guide",a:'Long',d:'15 Dec',c:'#24577d'},
     {id:'cunningham',t:'Under the Nuclear Shadow',a:'Cunningham',d:'17 Dec',c:'#6e1f24'},
-    {id:'thread',t:'The Thread',a:'All nine',d:'Last',c:'#8a6a2e'}
+    {id:'thread',t:'The Thread',a:'All nine',d:'Last',c:'#8a6a2e'},
+    {id:'ttx',t:'TTX Playbook',a:'18 Dec',d:'TTX',c:'#2b2b2b',skip:true}
   ];
   var KEY='633reads-done';
   var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -2216,7 +2313,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
 
   // shelf
   var row=document.getElementById('shelfRow');
-  var heights=[220,200,190,215,205,185,210,225,198,232];
+  var heights=[220,200,190,215,205,185,210,225,198,232,206];
   BOOKS.forEach(function(b,i){
     var a=document.createElement('a'); a.href='#'+b.id; a.className='spine'+(done[b.id]?' done':'');
     a.style.background=b.c; a.style.height=heights[i]+'px'; a.id='spine-'+b.id;
@@ -2225,8 +2322,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
     row.appendChild(a);
   });
   function updateCount(){
-    var n=BOOKS.filter(function(b){return done[b.id]}).length;
-    document.getElementById('count').innerHTML='<b>'+n+' of '+BOOKS.length+'</b> stories finished here';
+    var n=BOOKS.filter(function(b){return done[b.id]&&!b.skip}).length;
+    document.getElementById('count').innerHTML='<b>'+n+' of '+BOOKS.filter(function(b){return !b.skip}).length+'</b> stories finished here';
   }
   updateCount();
   var ttx=new Date('2026-12-18T08:30:00'); var days=Math.ceil((ttx-new Date())/864e5);
@@ -2302,6 +2399,132 @@ footer{border-top:1px solid var(--line);text-align:center;padding:3rem 1.2rem;fo
           deny:['pp-deny','Denial: wreck the enemy’s military plan for winning. This is the one that works, and it works best alongside ground forces.']};
   chips(pw,function(c){var k=c.dataset.k; Object.keys(PV).forEach(function(x){document.getElementById(PV[x][0]).setAttribute('opacity',x===k?'1':'.2')}); pw.querySelector('.out').textContent=PV[k][1];});
 
+  // ===== TTX playbook =====
+  (function(){
+    var AIR='Brodie 92, 130, 293 · Schelling 16–17 · Pape 55–72 · Byman and Waxman 88–98';
+    var INST=[
+      {n:'Strategic interdiction',m:['denial'],l:'RC',c:AIR},
+      {n:'Operational interdiction',m:['denial'],l:'RC',c:AIR},
+      {n:'Close air support',m:['denial'],l:'RC',c:AIR},
+      {n:'Strategic bombing',m:['punishment','risk','denial','decapitation'],l:'RCA',c:AIR},
+      {n:'Industry bombing',m:['denial'],l:'RCA',c:AIR},
+      {n:'City bombing',m:['punishment'],l:'RCA',c:AIR},
+      {n:'Limited conventional bombing',m:['punishment','risk'],l:'RCA',c:AIR},
+      {n:'Nuclear bombing',m:['punishment','risk'],l:'RCA',c:AIR},
+      {n:'Threatened nuclear attack',m:['punishment','risk'],l:'RCA',c:'Byman and Waxman 102–104 · Brodie 293 · Schelling 2–6'},
+      {n:'Threatened ground invasion',m:['denial','risk'],l:'RCA',c:'Byman and Waxman 3–4, 99–101'},
+      {n:'Invasion or land grab',m:['denial'],l:'RC',c:'Byman and Waxman 99–101'},
+      {n:'Precision missiles',m:['risk'],l:'RC',c:'Cunningham 9–10, 132–184'},
+      {n:'Offensive cyber',m:['risk'],l:'RC',c:'Cunningham 9–10, 185–241'},
+      {n:'Counterspace',m:['risk'],l:'RC',c:'Cunningham 9–10, 242–298'},
+      {n:'Economic sanctions',m:['punishment','weakening'],l:'RC',c:'Byman and Waxman 105–116'},
+      {n:'Diplomatic threats and demands',m:['punishment','denial','risk'],l:'RCA',c:'Schelling 35–36, 69–81 · Markwica 126–256'},
+      {n:'Combined pressure',m:['punishment','risk','denial','decapitation','weakening','powerbase','unrest'],l:'RCNA',c:'Byman and Waxman 120–123 · Woods 103–117'}
+    ];
+    var MECH={
+      punishment:{n:'Punishment',d:'Raise the costs to the country or its people until the government gives in.',
+        pro:'Schelling: “The power to hurt is bargaining power.” It works best held in reserve, as a threat. Brodie: what deters is fear of the blow that comes back.',
+        con:['Pape: punishment rarely moves governments. Japan lost about 900,000 civilians and factory absenteeism still ran about 8 percent.','Byman and Waxman: “Many are punished to change the minds of a few.” The coercer sets “only the level of pain it inflicts, not the adversary’s willingness to accept that pain.”','Markwica: pain that humiliates produces anger and defiance. That is the coercer dilemma.'],
+        sur:['Pape’s record is conventional bombing actually delivered. Our case is Schelling’s: the threat held in reserve.','Narrow it: we threaten what the regime itself values. Woods shows that was the one threat that landed on Saddam.']},
+      risk:{n:'Risk',d:'Hurt a little and promise more, or raise the chance that things slide out of anyone’s control.',
+        pro:'Schelling: “A country can threaten to stumble into a war even if it cannot credibly threaten to invite one.” Cunningham: information-age weapons “revive the significance of threats that leave something to chance.”',
+        con:['Pape: “Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment.”','Jervis: it only works if the target believes the chance is real, and people “see what they expect to see.”','Cunningham’s own caveat: the approach “has not yet been put to the test in a crisis or conflict.”','Brodie on stability: a frightened enemy may decide to shoot first.'],
+        sur:['Pape’s verdict covers conventional wars, and he excepts nuclear disputes. Under a nuclear shadow the shared risk is real, which is Schelling’s home ground.','Cunningham: Washington reacted to all three weapons. That is evidence the risk was felt.']},
+      denial:{n:'Denial',d:'Convince the target that its plan for winning will fail.',
+        pro:'Pape: “The key to success in conventional coercion is not punishment but denial.” Coercion succeeded 82 percent of the time when military vulnerability was high and 9 percent when it was low. Byman and Waxman say history “offers strong support.”',
+        con:['Pape himself: it needs a plan that runs on things you can hit. Guerrillas in the South needed about ten ounces per soldier a day.','Pape: “Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory.”','Byman and Waxman: there are two players. Egypt called Moscow. Even a small nuclear arsenal denies the coercer escalation dominance.','Woods: the target scores it differently. Saddam counted survival as winning.'],
+        sur:['Name the vulnerability: say what the target’s plan runs on and show we can reach it at this rung.','We accept Pape’s price. The threat is credible because we are prepared to win anyway.']},
+      decapitation:{n:'Decapitation',d:'Threaten the leaders and the links they command through.',
+        pro:'Woods: the threat that landed on Saddam aimed at what he valued most, his regime.',
+        con:['Pape: Instant Thunder cut Iraq’s power by more than 75 percent and all 43 top leaders survived. Decapitation is “primarily a problem of intelligence.”','Pape found “no document, at any level of government, of more than a page” explaining how hitting those targets produces a coup or paralysis.','Markwica: fear has three exits, flight, fight or freeze. A leader threatened personally may fight.'],
+        sur:['We are threatening, and a threat does not need to find him. It needs him to believe his hold on power is at stake, which is Woods’s point.','We leave an exit, so fear has somewhere to go besides fight.']},
+      weakening:{n:'Weakening',d:'Grind down the country as a whole so it can do less.',
+        pro:'Byman and Waxman: instruments add to and multiply each other. “There is no best coercive instrument.”',
+        con:['Byman and Waxman: the target adapts and counter-coerces while you grind.','Long: the small state that fights anyway “is often highly committed,” and coercing it is costly for marginal payoff.','Byman and Waxman: a coalition drifts to the lowest common denominator, which “emboldens rather than discourages an adversary.”'],
+        sur:['Byman and Waxman’s own measure is “a marginal change in the probability” of the behavior. We only have to move the odds.','Kosovo: Milosevic held out through the bombing and folded when Russia backed NATO. Pressures work in combination.']},
+      powerbase:{n:'Power base erosion',d:'Squeeze the elites the regime depends on, so they turn on the leader.',
+        pro:'Byman and Waxman list it as its own path from pain to concession, separate from hurting the public.',
+        con:['Woods: in Saddam’s Iraq one man decided. The elites were not where the decision lived.','Pape on Germany: Hitler “could have been overthrown had a majority of the senior military leadership opposed his rule.” They did not.'],
+        sur:['We are not asking the elites for a coup. We are raising the leader’s cost of keeping them loyal, which moves the odds.']},
+      unrest:{n:'Unrest',d:'Make the public push the regime.',
+        pro:'Byman and Waxman treat it as a distinct mechanism, and it costs the coercer little.',
+        con:['Pape: air power “has never driven the masses into the streets to demand anything.”','Byman and Waxman: over 900,000 Japanese and over 300,000 German civilians died and neither regime fell.'],
+        sur:['Those cases are wartime bombing of mobilized states. Concede them and hold that the regime fears unrest, which is the threat.']}
+    };
+    var LOGIC={
+      R:{n:'Rational',d:'Anticipated costs, benefits and probabilities shape choices.',c:'Brodie 293 · Schelling 2–6 · Pape 15–18 · Byman and Waxman 48–50',
+        con:['Jervis and Woods: “Do not assume a common understanding of events with your adversary.” The target fits your signal into what it already believes.','Markwica, quoting Stein: “We generally feel before we think.” Emotions led in half of his sixteen decisions.'],
+        sur:['By Markwica’s own count calculation led in the other half. Pape’s theory called 37 of 40 cases.']},
+      C:{n:'Cognitive',d:'Beliefs, perceptions and interpretations shape assessments.',c:'Schelling 35–36 · Woods 31–56',
+        con:['Woods: Saddam’s worldview was built before 1990, and every warning arrived as evidence for it. If beliefs are fixed, your signal won’t move them.'],
+        sur:['Jervis and Woods give the fix: study the worldview and aim at what the target already values. That is how our threat is built.']},
+      N:{n:'Normative',d:'Norms, identities and standards of appropriateness shape choices.',c:'Price 1–13, 164–176 · Markwica 1–35',
+        con:['Price: the taboo is “a necessary if not sufficient condition.” The bar is cleared when a leader thinks it is life or death.','Price’s genealogy runs from 1899 to 1993. Norms are built over decades, not in a crisis.'],
+        sur:['Price: in 1991 Washington hung its threat on a red line that already existed. We are using an existing threshold too.']},
+      A:{n:'Affective',d:'Emotions shape appraisals, preferences and behavioral choices.',c:'Markwica 17–18, 36–94',
+        con:['Markwica’s coercer dilemma: the signals that scare a target also anger and humiliate him. You can’t choose which emotion you trigger.','Feeling rules: his culture decides which feelings he may show. Admitting fear may be taboo.'],
+        sur:['Markwica: empathy and a good go-between matter as much as credibility. Our threat comes with a face-saving exit, the way Khrushchev could say he backed away from the brink of war and not from Kennedy.']}
+    };
+    var $=function(id){return document.getElementById(id)};
+    var st={i:null,m:null,l:null};
+    function chip(txt,on,fn,dis){var b=document.createElement('button'); b.className='chip'; b.textContent=txt; b.setAttribute('aria-pressed',on?'true':'false'); if(dis){b.disabled=true;b.style.opacity=.3;} b.addEventListener('click',fn); return b;}
+    function draw(){
+      var I=$('pb-inst'),M=$('pb-mech'),L=$('pb-logic'); I.innerHTML='';M.innerHTML='';L.innerHTML='';
+      INST.forEach(function(x,k){I.appendChild(chip(x.n,st.i===k,function(){st.i=k; if(x.m.indexOf(st.m)<0) st.m=x.m.length===1?x.m[0]:null; if(st.l&&x.l.indexOf(st.l)<0) st.l=null; draw();}));});
+      var cur=st.i===null?null:INST[st.i];
+      Object.keys(MECH).forEach(function(k){M.appendChild(chip(MECH[k].n,st.m===k,function(){st.m=k;draw();},cur&&cur.m.indexOf(k)<0));});
+      'RCNA'.split('').forEach(function(k){L.appendChild(chip(LOGIC[k].n,st.l===k,function(){st.l=k;draw();},cur&&cur.l.indexOf(k)<0));});
+      var o=$('pb-out');
+      if(!cur){o.innerHTML='<p class="pb-note">Pick an instrument to start. Mechanisms and logics the prep sheet does not pair with it are greyed out.</p>';return;}
+      var h='<p class="pb-bet">'+cur.n+(st.m?' → '+MECH[st.m].n:' → …')+(st.l?' → '+LOGIC[st.l].n:' → …')+'</p>';
+      h+='<p class="pg">Cite for the instrument: '+cur.c+'</p>';
+      function list(t,a,cls){return '<div class="pb-col '+cls+'"><h5>'+t+'</h5><ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';}
+      if(st.m){var m=MECH[st.m]; h+='<p><b>'+m.n+'.</b> '+m.d+'</p><div class="pb-cols">'+list('Say this',[m.pro],'pro')+list('Expect this rebuttal',m.con,'con')+list('Answer it',m.sur,'sur')+'</div>';}
+      if(st.l){var l=LOGIC[st.l]; h+='<p><b>'+l.n+' logic.</b> '+l.d+'</p><p class="pg">Cite for the logic: '+l.c+'</p><div class="pb-cols">'+list('Expect this rebuttal',l.con,'con')+list('Answer it',l.sur,'sur')+'</div>';}
+      if(!st.m||!st.l) h+='<p class="pb-note">Now pick '+(!st.m?'a mechanism':'a logic')+'.</p>';
+      else h+='<p class="pb-note">Opposing instead? Read the middle column as your lines, and expect the right-hand column back.</p>';
+      o.innerHTML=h;
+    }
+    if($('pb-inst')) draw();
+
+    var CHECKS=[
+      ['Would we really do it?','Brodie: “Where our interests are not vital, how can a general threat of this kind be believed?” (p. 255)'],
+      ['Deter or compel?','Schelling: compellence is harder. The threatener has to move first and keep moving, and the target has to be seen giving in.'],
+      ['Does the pain stop if they comply?','Schelling’s communication: the target must know exactly what is wanted and that complying ends it.'],
+      ['Who holds the edge at each rung?','Byman and Waxman: escalation dominance. Even a small nuclear, chemical or biological arsenal denies it to Washington.'],
+      ['Will the coalition hold?','Byman and Waxman: it drifts to what its most cautious member accepts, the lowest common denominator (p. 162).'],
+      ['What will they hear?','Jervis and Woods: people “see what they expect to see.” Saddam left a defeat convinced he had won.'],
+      ['What is the weaker side doing?','Long: the giant glances while the small state stares. It reads your attention, your divisions and your calendar.']
+    ];
+    var ck=$('pb-checks'); if(ck) CHECKS.forEach(function(c){var d=document.createElement('div'); d.className='card'; d.innerHTML='<h4>'+c[0]+'</h4><p>'+c[1]+'</p>'; ck.appendChild(d);});
+
+    var SEATS=[
+      ['DPRK','Long: the small state in every pairing, and “often highly committed.” Byman and Waxman: its arsenal denies others escalation dominance. Cunningham uses North Korea’s cyber force as her example of brinkmanship. Woods: a regime that scores survival as winning.'],
+      ['PRC','Cunningham’s whole book: missiles, cyber and counterspace as substitutes for nuclear threats, now on a ladder with rungs. Long: a great power that glances at small neighbors.'],
+      ['USA','Byman and Waxman: the limits are political, casualties, coalitions and low stakes. Brodie: the credibility of a threat made for someone else’s territory.'],
+      ['ROK','Long: small next to the United States and China, with derivative power borrowed from a patron. Byman and Waxman: the cautious member a coalition drifts toward.'],
+      ['Japan','Long again: collective and derivative power. Price: norms and identity shape which options a government will even consider.']
+    ];
+    var se=$('pb-seats'); if(se) SEATS.forEach(function(c){var d=document.createElement('div'); d.className='card'; d.innerHTML='<h4>'+c[0]+'</h4><p>'+c[1]+'</p>'; se.appendChild(d);});
+
+    var AUTH=[
+      ['Brodie','Survive the first blow. Credibility and stability. “Deterrence per se does not depend on superiority.”'],
+      ['Schelling','“The power to hurt is bargaining power.” Compellence, commitment, and the threat that leaves something to chance.'],
+      ['Pape','Denial works. Punishment, risk and decapitation fail. Coercion is “never much cheaper” than victory.'],
+      ['Byman and Waxman','Two players. Escalation dominance, counter-coercion, and “no best coercive instrument.”'],
+      ['Jervis','Assimilation: people “see what they expect to see.”'],
+      ['Woods','The target’s side. Saddam’s worldview came first, and he scored survival as victory.'],
+      ['Price','The taboo was built. Norms decide which costs count, “a necessary if not sufficient condition.”'],
+      ['Markwica','The logic of affect. The coercer dilemma: what scares also angers and humiliates. Empathy matters.'],
+      ['Long','Small is a relationship. Policy divergence, salience, preference cohesion. The giant glances, the small state stares.'],
+      ['Cunningham','Strategic substitution: missiles, cyber and counterspace “revive the significance of threats that leave something to chance.”']
+    ];
+    var au=$('pb-authors'); if(au) AUTH.forEach(function(a){var d=document.createElement('details'); d.innerHTML='<summary>'+a[0]+'</summary><p>'+a[1]+'</p>'; au.appendChild(d);});
+
+    var clock=$('pb-clock'),tick=null,left=0;
+    function show(){clock.textContent=Math.floor(left/60)+':'+('0'+(left%60)).slice(-2); clock.classList.toggle('low',left>0&&left<=30);}
+    if(clock) document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){clearInterval(tick); left=+b.dataset.t; if(!left){left=300;show();return;} show(); tick=setInterval(function(){left--; show(); if(left<=0){clearInterval(tick); clock.textContent='Time';}},1000);});});
+  })();
 })();
 </script>
 </body>
