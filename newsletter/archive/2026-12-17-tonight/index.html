@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.copy-notes,.copy-map,.copy-outline{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#mindmap-box{background:#fff;border-radius:8px;overflow-x:auto;margin:6px 0 10px}
+#mindmap-box svg{display:block;width:100%;height:auto;min-width:640px}
+.notes #notes-body h4{margin:14px 0 4px}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-17 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Thursday, December 17, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10a (TTX eve). -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight: Game Eve, for Friday's TTX</h2>
+        <ol>
+          <li><a href="#t1">Five Flags, Three Cards, and No Notes Allowed</a></li>
+          <li><a href="#t2">Pick One of Each, Then Make Them Rhyme</a></li>
+          <li><a href="#t3">Ten Authors Walk Into a Seminar, and Each One Corrects the Last</a></li>
+          <li><a href="#t4">Four Ways to Read a Dictator's Mind</a></li>
+          <li><a href="#t5">Five Seats at the Table, Sized by What They Can Actually Threaten</a></li>
+          <li class="toc-sub">Build it, break it: three practice rounds</li>
+          <li><a href="#t6">Practice Round 1: An Island Nobody Should Die For</a></li>
+          <li><a href="#t7">Practice Round 2: Scaring Seoul Into Skipping Drills</a></li>
+          <li><a href="#t8">Practice Round 3: Keep the Gas Masks in the Closet</a></li>
+          <li class="toc-sub">To finish</li>
+          <li><a href="#t9">How to Lose a Round While Being Right</a></li>
+          <li><a href="#t10">Ten Authors, Ten Lines, One Breath Each</a></li>
+          <li><a href="#bed">The Bedtime Version: Snow Place Like Home</a></li>
+        </ol>
+        <p class="toc-after">After the articles: <a href="#mindmap">Concept map of the whole course</a> · <a href="#notes">Game notes for OneNote</a> · <a href="#sources">Sources</a> · <a href="#qa">Recall and self-quiz</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">The Game in One Minute · Deterrence by Debate: Crisis on the 38th · Friday, December 18</span>
+        <h3><a href="#t1">Five Flags, Three Cards, and No Notes Allowed</a></h3>
+        <p>Tomorrow at 0830 the seminar stops reading about coercion and starts arguing it out loud, and the faculty have named the game "Deterrence by Debate: Crisis on the 38th." It runs until 1430, it's worth ten percent of the course, and it's closed book and closed notes, so everything you carry into the room tonight has to fit in your head. That is why tonight's edition has no new reading and no chapter lessons. It has one job, which is to wire the ten authors together so that when somebody says "denial," meaning wrecking the other side's military plan, you hear Pape, Byman and Waxman, and Brodie all at once.</p>
+        <p>The setup is simple. The seminar splits into five country teams: North Korea, Japan, China, South Korea and the United States. A faculty panel called the White Cell hands out a scenario, in which one or more countries have to change a target country's behavior through threats, and the teams divide into a Proposing side and an Opposing side. Every scenario takes place at the same moment in early 2027, and nothing carries over from one round to the next. The faculty call that "no path dependency," which means you can lose round one with an idea and try a different idea in round two without anyone calling you inconsistent. (Real governments should be so lucky.)</p>
+        <p>Each round runs in five steps, on a clock. First, the White Cell gives the scenario. Second, two Proposing teams, the Primary Teams, use the Threat Matrix (a placemat and a deck of cards) to build a coercive strategy in no more than five minutes, then brief it as a story about why it should change the target's behavior. Third, the Opposing teams get no more than five minutes to confer, and then they rebut: why the strategy won't work. Fourth comes the surrebuttal, a word you'll hear a lot tomorrow, which just means the Proposing side's answer to the rebuttal; they get three minutes to confer and then defend the original strategy. Fifth, the White Cell decides.</p>
+        <p>Scoring is two points for every team on the winning side, and the White Cell may hand one bonus point to a standout team. Remember what the White Cell is grading. Realism counts a little (the instructions' example is that North Korea can't suddenly field giant robots, which rules out our favorite plan), but logical consistency and effective use of course material come first. So a beautiful, realistic plan with no authors in it loses to a slightly odd plan that uses Schelling and Pape correctly. The instructions also say plainly that team points are not the course grade, and that this is the first year the faculty have run the game, so expect a few rules to get clarified on the fly.</p>
+        <p>The one sentence to carry in tomorrow: every strategy is an instrument, a mechanism and a logic, and the win goes to the team that tells the best story about why those three fit this target. We'll say it again, in different words, all night. And yes, the paper is still due at 1700 the same day. The faculty apparently believe in stress inoculation. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t2">
+        <span class="kicker">The Three Cards and the Story · Instrument, Mechanism, Logic</span>
+        <h3><a href="#t2">Pick One of Each, Then Make Them Rhyme</a></h3>
+        <p>A coercive strategy in this game has exactly three parts, and you pick one card for each. The <b>instrument</b> is the tool of national power doing the threatening: air power, sanctions, a ground invasion, a cyberattack. The <b>mechanism</b> is the pressure point the tool is aimed at, the thing in the target country that's supposed to give way. The <b>logic</b> is what's going on inside the target leader's head when it gives way: is he adding up costs and benefits, reading the situation through his own beliefs, following a rule about what his kind of country does, or reacting to a feeling? The instructions say to assume all your other instruments are humming along in the background. You are placing one bet on your main line of effort.</p>
+        <p>The faculty showed three sample cards, and they're worth memorizing because they tell you which authors the White Cell expects to hear. The instrument card for Air Power lists Schelling, Pape, Byman and Waxman, Woods and Markwica. The mechanism card for Denial, glossed as preventing military and political victory, lists Pape and Byman and Waxman. The logic card for Rational, glossed as cost-benefit analysis, lists Schelling, Pape, and Byman and Waxman. The instructions say the cards name authors only as a starting point, and that the whole Threat Matrix is drawn mainly from Byman and Waxman's <i>The Dynamics of Coercion</i> while using all the readings. We haven't seen the rest of the deck, so our guess (and it's a guess) is that it follows the mechanisms and instruments Byman and Waxman list.</p>
+        <p>Remember what those mechanisms are, because Byman and Waxman named five of the most common on page 50, and the game leans on their book. Power base erosion threatens a regime's relationship with its core supporters. Unrest creates popular anger at the regime. Decapitation puts the leadership's personal safety at risk. Weakening damages the country as a whole. Denial prevents battlefield success, or political victories won by military aggression. On that same page they say the same coercive instrument can play on different mechanisms, and their example is air strikes, which might stir unrest, weaken the country and wear down its army all at once. In other words, the instrument card doesn't pick your mechanism for you. You have to say which pressure point you're pushing on and why.</p>
+        <p>Then comes the fit, which is where we expect most teams to lose. Your logic card has to name a state of mind that your mechanism can actually set off in this particular target. Pick Denial and the Rational logic, and your story is Pape's: the target leader looks at the battlefield, sees his military plan can't take or hold the ground he wants, and does the math. Pape puts it this way on page 10: once a state is persuaded its objectives can't be achieved, costs it could bear while there was a chance of success "become intolerable." That fits a conventional army trying to grab territory. It fits a lot worse against a leader whose real fear is losing his throne, because a battlefield loss doesn't touch the thing he's actually protecting. Woods would point out that Saddam defined losing as being removed from power (page 397), so a story about thwarting Saddam's army never reached the thing Saddam cared about most.</p>
+        <p>So the test for any strategy, ours or the other side's, runs in that order: instrument, then mechanism, then logic, then the story that ties them to this target. Ask whether the instrument can reach the pressure point, whether pressing the pressure point produces that state of mind, and whether that state of mind produces the behavior the White Cell asked for. If any link is a stretch, that's where the rebuttal will land. Since the instructions forbid changing your cards later in the round, choose cards you can defend for twenty minutes, not cards that sound impressive for two. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t3">
+        <span class="kicker">The Web · How the Ten Authors Connect · the centerpiece</span>
+        <h3><a href="#t3">Ten Authors Walk Into a Seminar, and Each One Corrects the Last</a></h3>
+        <p>The ten authors of 633 make one long argument, told in course order, in which each author picks up what the last one said and fixes, extends or attacks it. If you can tell that story tomorrow, you can find an author for any card the White Cell throws at you. We'll go author by author, with one idea, one page, and the author each one argues with.</p>
+        <p><b>Brodie starts the argument in 1959.</b> Bernard Brodie wrote <i>Strategy in the Missile Age</i> at RAND as the hydrogen bomb made the old way of winning wars obsolete, and his big move was to separate deterring a war from winning one. "Deterrence per se does not depend on superiority," he writes on page 274, which means you don't need more bombs than the Soviets, you need bombs that survive a first strike. That's why he spends his conclusion on shelters for bombers and on the Polaris submarine, a retaliatory force "of low vulnerability" (page 395). Remember also his fear of accident: he quotes Thucydides warning about "the vast influence of accident in war" on page 405. And his seminar line came straight from Korea. "Where our interests are not vital, how can a general threat of this kind be believed?" (page 255). Brodie was arguing with John Foster Dulles's massive retaliation, the idea that the threat of a nuclear strike could deter every small war, and he tested it on, of all places, a North Korean attack southward across the armistice line. For a game called Crisis on the 38th, that page is gold.</p>
+        <p><b>Schelling takes Brodie's fear and turns it into a lever.</b> Thomas Schelling's <i>Arms and Influence</i> opens with the idea that "the power to hurt is bargaining power" (page 2), and that it works best held in reserve (page 3). He splits threats into two kinds. Deterrence keeps someone from starting something, and the defender just digs in and waits. Compellence makes someone stop or undo something, and it has to be definite, with a deadline and a clear demand (pages 69 to 72). Then he takes Brodie's accident and weaponizes it. "A country can threaten to stumble into a war even if it cannot credibly threaten to invite one" (pages 97 to 98). Or more directly, you don't have to convince the other side you'd choose suicide; you only have to convince them that things might get out of hand. He calls that "the threat that leaves something to chance" (page 121). Brodie wanted to keep accident out of war. Schelling wanted to rent it out.</p>
+        <p><b>Pape says Schelling's slow squeeze fails, at least without nukes.</b> Robert Pape's <i>Bombing to Win</i> tested thirty-three strategic air campaigns and came back with a blunt verdict: in conventional war, "the key to success" is "not punishment but denial" (page 10), meaning you win by wrecking the enemy's military plan to hold the ground in dispute, not by hurting his civilians. His list of six propositions on page 20 is the cheat sheet. Punishment "will rarely succeed." Risk strategies "will fail," because they're watered-down punishment, which is a direct shot at Schelling's slow squeeze. Denial strategies "work best." But Pape carves out one big exception on that same page: in nuclear disputes, punishment and risk work and denial doesn't matter. So Pape and Schelling both survive tomorrow, in different rooms. Pape owns conventional fights over territory. Schelling owns anything in the nuclear shadow.</p>
+        <p><b>Byman and Waxman make it a two-player game and supply the Threat Matrix.</b> Daniel Byman and Matthew Waxman, writing for RAND, agree with Pape, on our reading, more than they let on, but they complain that his critique of air power gets misused, and they make two changes that matter tomorrow. First, coercion runs both ways: "in virtually any military crisis, both parties (or more) will attempt to coerce each other" (page 30). Second, the coercer wants escalation dominance, which they define on page 30 as the ability to raise the threatened costs while denying the adversary any chance to cancel those costs or escalate back. Then they swap Pape's categories for their five mechanisms (page 50), and in a footnote on that page they fold Pape's punishment into power base erosion, unrest and weakening, and say risk isn't a mechanism at all but a way of applying force. Their seminar line is the one to say whenever somebody's strategy is all firepower: the United States can determine "only the level of pain it inflicts, not the adversary's willingness to accept that pain" (page 237). Remember too that "there is no best mechanism" (page 85). For a game built on their book, that's the house rule.</p>
+        <p><b>Jervis and Woods say it's the target's picture that decides.</b> Robert Jervis's <i>Perception and Misperception</i> says people "see what they expect to see and … assimilate incoming information to pre-existing images" (page 117). Assimilate is his word for fitting every new fact into the belief you already hold. His practical advice is that what matters is not how you would read your own signal, "but how others will understand it" (page 187). Kevin Woods's <i>The Mother of All Battles</i> is the case study that proves it. Saddam Hussein believed the United States had "displayed some signs of fatigue" since leaving Lebanon after its Marines were killed (page 76), and we think that belief is why Coalition warnings in 1990 kept bouncing off him. Woods's first lesson, on page 397, is the seminar line: "Do not assume a common understanding of events with your adversary." His second is that victory is in the eye of the beholder, and Saddam defined losing as being removed from power, so by his own lights he won in 1991. Jervis and Woods are arguing with every rational model before them, which all quietly assume the signal arrives the way it was sent.</p>
+        <p><b>Price says some choices never make it onto the cost-benefit sheet.</b> Richard Price's <i>The Chemical Weapons Taboo</i> asks why gas stayed off the battlefields of the Second World War, and he rejects the easy answer that it was all deterrence. His evidence is the cases where nobody could retaliate in kind and gas still wasn't used, from the Korean War to the French in Algeria (pages 4 and 5). His conclusion is that without the taboo, the war "in all likelihood would have been a chemical war" (page 100), and he's careful to call the norm "necessary if not sufficient" (page 100). The line to remember for the Normative card is on page 111: norms define the situation within which "the assigning of costs and benefits gains meaning in the first place." Price is arguing with Schelling and Brodie on their home turf. Before you can count costs, something has to tell you which weapons are even on the menu.</p>
+        <p><b>Markwica says feelings decide, and culture sets which feelings are allowed.</b> Robin Markwica's <i>Emotional Choices</i> starts from the two older logics, the logic of consequences (counting costs, the rational card) and the logic of appropriateness (following norms, Price's card), which he lays out on page 3, and he adds a third, the logic of affect. Five emotions drive a target leader's choice, fear, anger, hope, pride and humiliation (page 17), and fear alone can produce three different reactions: flight, fight, or freeze. The coercer's squeeze is that the same signal can push either way. Physical threats "may intimidate or provoke," he writes on page 268, depending on how the target appraises them. His seminar line: empathy is "just as important to the success of coercive diplomacy as the perceived credibility of threats" (page 272). He argues with Schelling's cool bargainer, who never gets angry or humiliated.</p>
+        <p><b>Long says the small country has weapons too.</b> Tom Long's <i>A Small State's Guide to Influence in World Politics</i> flips the camera around. Remember his asymmetry of attention: a large state can concentrate tremendous attention on a small one, "but not on all small states all the time" (page 48), while the small state's leaders are, in effect, experts on the big one. That's why his seminar line warns that "large states may overestimate their own capabilities of coercion" (page 49), and why "persistence and attention can outweigh capabilities" (page 77). He sorts a small state's power into three kinds on page 61: particular-intrinsic (what the small state owns), derivative (what it borrows from its relationship with a great power) and collective (what it gets from banding with other small states). Long is arguing with Byman and Waxman's coercer-centered view, and in a game where South Korea and Japan are allies of a great power, we'd bet derivative power is the card the other teams forget to play.</p>
+        <p><b>Cunningham brings it home: new weapons make new risk.</b> Fiona Cunningham's <i>Under the Nuclear Shadow</i> starts from what she calls the limited-war dilemma, how to use force for limited aims "without triggering a catastrophic nuclear war" (page 2). China's answer was to threaten escalation with cyberattacks, anti-satellite weapons and precision conventional missiles instead of nuclear first use. She sorts the ways a state can aim those weapons into two postures on page 10: brinkmanship, which is cheap and "high-risk, high-reward," and calibrated escalation, which is costlier but has safeguards. And she gives you the line that ties the whole course into a bow: "information-age weapons revive the significance of threats that leave something to chance" (page 13). Her line is Schelling, alive again, running on hackers and satellites. For tomorrow, remember her two notes on North Korea: Pyongyang has signaled it would use tactical nuclear weapons to prevent "the expansion and protraction of a war" (page 6), and its cyber posture sits "close to the brinkmanship end" (page 314). (Remember that our Cunningham pages are located from her book's index, so they may be off by one.)</p>
+        <p>So the story, in one breath: Brodie said survive and fear accidents; Schelling said use the fear of accidents as leverage; Pape said that only works with nukes, and conventional coercion runs on denial; Byman and Waxman said both sides coerce at once and listed the pressure points; Jervis and Woods said none of it works unless the target sees it the way you meant it; Price said norms decide what's even on the table; Markwica said emotions decide what the target does with what's on the table; Long said the small player can win anyway with attention and borrowed power; and Cunningham said new weapons have brought Schelling's risk back to life. Each author answers the one before. That story is the web, and it's what the White Cell is listening for. The concept map below the articles draws it as a picture. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t4">
+        <span class="kicker">The Four Logics · Four Lenses on the Target</span>
+        <h3><a href="#t4">Four Ways to Read a Dictator's Mind</a></h3>
+        <p>We suspect most teams will treat the logic card as an afterthought, and it's the card that decides whether the story hangs together. The course gives you four lenses, which line up with the syllabus's own list of approaches (rational choice, cultural norms, affective psychology and social relationships) plus the cognitive school that Jervis and Woods built. Each lens asks a different question about the person across the table.</p>
+        <p><b>Rational:</b> what does he gain and lose? This is the game card glossed as cost-benefit analysis, and its authors are Schelling, Pape, and Byman and Waxman. Markwica calls it the logic of consequences: target leaders give in "only if acquiescence entails lower costs or more benefits than resistance" (page 3). It's the default lens, which is exactly why a good rebuttal often starts by asking whether the target is really doing the math the briefers assume.</p>
+        <p><b>Cognitive:</b> what does he believe is happening? Jervis and Woods own this one, and their point is that the target fits your threat into the picture he already has (Jervis, page 117), so a threat you think is crystal clear may land as a bluff, an insult, or one more proof of the conspiracy he already believed in. (Your own signal always looks obvious from your side of the table.) Saddam's belief in American "fatigue" (Woods, page 76) is the classic case, and Woods's line on page 397 is the whole lens in eleven words.</p>
+        <p><b>Normative:</b> what does a country like his do? Price is the anchor, with Markwica's description of the logic of appropriateness on page 3: leaders accept or reject demands depending on whether giving in fits their norms about proper conduct, given who they think they are. Price's page 111 is the line that lets you play this card against a rational strategy: norms set the stage on which costs and benefits mean anything.</p>
+        <p><b>Affective:</b> what is he feeling? Remember Markwica's five emotions (page 17) and his warning that threats "may intimidate or provoke" (page 268), which is a polite way of saying the same threat can send a leader to the negotiating table or to the barricades. This lens is the best rebuttal tool in the game, because almost every coercive strategy assumes the target feels fear, and Markwica shows fear can produce a fight as easily as a retreat.</p>
+        <p>Where do Long and Cunningham sit? Long changes who's doing the looking. His relationships approach, the syllabus's "social relationships," tells you the target may have more leverage than its size suggests, and that's a fact any of the four lenses has to account for. We'd call Cunningham a rational-choice author at heart (her weapons create risk that a calculating leader has to price), but she's also a cognitive one, since the risk only works if the target believes things could spin out of control. Our advice: when you pick the logic card, say out loud which authors back it, and name one author from a different lens whose objection you've already thought about. White Cell judges love a team that rebuts itself first. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t5">
+        <span class="kicker">Seat Cards · Our suggestions, not game material</span>
+        <h3><a href="#t5">Five Seats at the Table, Sized by What They Can Actually Threaten</a></h3>
+        <p>You don't know which seat you'll have tomorrow, and the White Cell may move you, so we've drawn up a quick card for each of the five. These pairings are our suggestions, built from the books and from the 2026 National Defense Strategy, the public document the course paper also starts from. None of them is game material.</p>
+        <p><b>United States.</b> The biggest toolbox at the table: air power, nuclear threats, sanctions and a network of allies. The catch is written into its own strategy. The 2026 National Defense Strategy says the Pentagon will push allies to take "primary responsibility" for their own defense on the Korean Peninsula "with critical but limited support from U.S. forces" (page 19). So the American seat has the tools, but its credibility is the soft spot, and North Korea, Long's attentive small state, will be watching for exactly that. Authors that fit: Schelling for commitment and risk, Byman and Waxman for escalation dominance, and Brodie's page 255 for the question every rebuttal will ask, which is whether a general threat is believed where interests aren't vital. Likely move: a nuclear-shadowed denial strategy, conventional forces aimed at stopping an attack, with Schelling's risk humming in the background.</p>
+        <p><b>South Korea.</b> The strategy describes South Korea as having a powerful military, high defense spending, a robust defense industry and mandatory conscription, and as capable of taking primary responsibility for deterring North Korea (page 20). That makes Seoul the natural Pape team, with denial as its home mechanism. It also gives Seoul Long's derivative power, the leverage it borrows from its relationship with Washington (page 61), which is worth playing when the scenario is about holding the alliance together. Likely move: denial, rational logic, with the American relationship as the background instrument.</p>
+        <p><b>Japan.</b> The strategy names Japan, like South Korea, as a U.S. treaty ally under direct North Korean military threat, within range of missiles carrying conventional and nuclear warheads (page 12). Japan's believable cards are economic pressure and diplomacy, played through relationships, which makes it Long's seat: derivative power through Washington, and collective power through banding with Seoul. Price fits here too, if a scenario touches weapons that norms keep off the table. Likely move: sanctions or diplomatic pressure, aimed at power base erosion or weakening, with a rational or normative logic. (Japan's seat is the quiet one at the table, which in Long's book is not a weakness.)</p>
+        <p><b>China.</b> The strategy calls China the second most powerful country in the world and points to its historic military buildup (page 9). Cunningham is the obvious author, with her brinkmanship and calibrated-escalation postures for cyber, space and missiles (page 10). Byman and Waxman's two-way coercion fits too, since China can counter-coerce anyone who leans on its neighbor. And Long's attention gap applies to China as a great power that can't watch everything at once. Likely move: cyber or counterspace threats in a calibrated posture, aimed at risk, with a rational logic that leans on Schelling. Whoever draws China tomorrow gets the course's newest author as a ready-made playbook.</p>
+        <p><b>North Korea.</b> The strategy describes aging conventional forces, missiles that can strike South Korea and Japan with conventional and nuclear weapons, and nuclear forces increasingly able to threaten the American homeland (pages 12 and 13). Cunningham says Pyongyang chose the nuclear answer to the limited-war dilemma, signaling tactical nuclear use to stop a war from expanding (page 6), and keeps a brinkmanship cyber posture (page 314). That's Schelling's seat: the threat that leaves something to chance. Markwica and Woods fit for any team trying to coerce it, because pride and the fear of losing power are where its decisions start. Likely move: risk, rational or affective logic, with the nuclear shadow doing the work.</p>
+        <p>One pattern across all five seats: the two biggest powers have the most instruments and the shortest attention spans, and the three closest to the peninsula have the most at stake. That's Long's asymmetry of attention, drawn on a map. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Build it, break it: three practice rounds (our practice scenarios, not the real ones)</p>
+
+      <article id="t6">
+        <span class="kicker">Practice Round 1 · Denial, Rational · a made-up scenario for practice</span>
+        <h3><a href="#t6">An Island Nobody Should Die For</a></h3>
+        <p>One word on the italic tags in these rounds. They name the negotiation openers from Chris Voss's <i>Never Split the Difference</i> that we've used all season: a label names what the other side seems to be betting or feeling, a mirror repeats their last few words as a question, a calibrated question starts with "how" or "what," a no-oriented question lets them say a safe no, and an accusation audit says their objection before they can.</p>
+        <p><b>The scenario (ours):</b> North Korean forces land on a small South Korean island near the maritime border and dig in. The White Cell asks South Korea and the United States to compel them to leave, without a wider war. Compellence, remember, is the hard kind: Schelling says it "has to be definite," with a deadline and a clear demand (page 72).</p>
+        <p><b>The Primary Teams' cards:</b> Instrument, Air Power. Mechanism, Denial. Logic, Rational.</p>
+        <p><b>The 60-second brief:</b> "Our ask is simple: leave the island by a set deadline. Our bet is denial. Pape's finding on page 10 is that conventional coercion runs on 'not punishment but denial,' wrecking the target's plan to hold the ground in dispute. The story: allied air power cuts the island off: no resupply, no reinforcement, no way to hold it. Once Pyongyang is persuaded the objective can't be achieved, Pape says on page 10 that costs it could bear 'become intolerable.' Why they'd believe it: they can see the boats sinking. The exit: pull back to the old line and we stop, because coercion works best with the pain held in reserve, as Schelling says on page 3."</p>
+        <p><b>The best rebuttal, on the strategy's own terms:</b> "It sounds like you're betting Pape's rules hold here. What does Pape say about nuclear disputes?" Then the page. Pape's own proposition on page 20 is that "denial strategies are not useful in nuclear disputes." North Korea is a nuclear power, and Cunningham notes on page 6 that it has signaled tactical nuclear use to prevent "the expansion and protraction of a war." Add Byman and Waxman's page 30: both parties coerce each other, and you haven't shown escalation dominance, since Pyongyang can counter-escalate to the nuclear rung. <i>(label, then a calibrated "what")</i></p>
+        <p><b>The best surrebuttal, without changing the cards:</b> "You're probably thinking a nuclear threat ends the conversation. Fair. But how believable is a nuclear threat over a sandbar?" Then use Brodie against them, on the very scenario he imagined. "Where our interests are not vital, how can a general threat of this kind be believed?" (page 255). Kim's threat is Brodie's problem turned around: a general threat over a small, non-vital prize isn't credible, so the conventional fight stays conventional, which is Pape's home ground. And the denial stays local, which keeps the ask definite, the way Schelling's compellence needs it (page 72). <i>(accusation audit, then a calibrated "how")</i></p>
+        <p><b>Our take:</b> the surrebuttal wins on points if the briefers kept the ask small, and loses if they let it creep. The moment the demand grows beyond the island, Kim's interests become vital and Brodie's question flips back onto the allies. So keep the ask the size of the island, and resist the urge to throw in a few demands for good measure. The White Cell will be watching for exactly that kind of mission creep, and so, presumably, will Kim. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Practice Round 2 · Unrest, Affective · a made-up scenario for practice</span>
+        <h3><a href="#t7">Scaring Seoul Into Skipping Drills</a></h3>
+        <p><b>The scenario (ours):</b> North Korea and China, as Primary Teams, try to coerce South Korea into suspending a large joint exercise with the United States. South Korea is the target.</p>
+        <p><b>The Primary Teams' cards:</b> Instrument, Offensive cyber. Mechanism, Unrest. Logic, Affective.</p>
+        <p><b>The 60-second brief:</b> "Our ask: postpone the drills. Our bet: frightened voters. Unrest, in Byman and Waxman's list on page 50, means creating popular dissatisfaction with a regime. The story: a few well-timed outages in Seoul's power and banking, small enough to deny, big enough to notice, and a clear message that it stops when the drills stop. The logic is fear. Markwica says on page 17 that target leaders tend to back down 'if they believe that they can avoid this attack by acceding.' Our exit is cheap: postponing a drill costs Seoul nothing it can't reschedule. And cyber gives us Cunningham's leverage, the threat that leaves something to chance (page 13)."</p>
+        <p><b>The best rebuttal, on the strategy's own terms:</b> "Would it be crazy to say this strategy produces anger instead of fear?" Markwica, the author the Primary Teams brought, says on page 268 that threats "may intimidate or provoke," depending on how the target appraises them, and lists anger among his five emotions (page 17). A cyberattack on a democracy's power grid is the textbook provocation, and Long would add that South Korea's leverage is derivative (page 61): the attack pushes Seoul toward Washington, which is the opposite of what Pyongyang wants. And the Primary Teams' own author on cyber, Cunningham, says the United States reacted to all three of China's new weapons to blunt them (page 314). <i>(no-oriented question, then the author they chose)</i></p>
+        <p><b>The best surrebuttal, without changing the cards:</b> "What makes this a fight-or-flight choice for Seoul, rather than an easy step?" Then concede the anger, but argue that Markwica's flight reaction comes when leaders believe they can avoid the attack by giving in (page 17), and the ask is small enough to make giving in easy. Add Cunningham's brinkmanship posture, cheap and "high-risk, high-reward" (page 10), which is exactly what a weaker side picks. <i>(calibrated "what", then a concession)</i></p>
+        <p><b>Our take:</b> the rebuttal wins this one. The Primary Teams chose Markwica and then pretended he only wrote about fear. When you choose an author, you get all of him, including the parts that argue against you. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t8">
+        <span class="kicker">Practice Round 3 · Decapitation, Rational · a made-up scenario for practice</span>
+        <h3><a href="#t8">Keep the Gas Masks in the Closet</a></h3>
+        <p><b>The scenario (ours):</b> A border clash is escalating, and the White Cell asks the United States and South Korea to deter North Korea from using chemical weapons. This is deterrence, the easier kind, where the defender digs in and waits (Schelling, page 72).</p>
+        <p><b>The Primary Teams' cards:</b> Instrument, Diplomatic threats and demands. Mechanism, Decapitation. Logic, Rational.</p>
+        <p><b>The 60-second brief:</b> "Our ask: no chemicals. Our bet: the leader's own safety. Decapitation, in Byman and Waxman's terms on page 50, means putting the leadership's personal security at risk. The story has a precedent. In 1991 Saddam had chemical weapons dispersed and ready and never used them, and Woods says on page 214 the most plausible explanation is that he was deterred by threats of 'significant' retribution, with 'no indication' he was willing to martyr himself. So we tell Pyongyang privately and clearly: use chemicals and the response is aimed at you personally. Don't, and the clash stays a clash."</p>
+        <p><b>The best rebuttal, on the strategy's own terms:</b> "It seems like you're counting on Kim to read this the way Saddam did. How do you know he defines losing the same way?" Woods himself warns on page 397 not to assume a common understanding with the adversary, and says Saddam defined losing as removal from power. A threat aimed at the leader turns a border clash into a life-or-death fight, and Pape's page 20 says surrender terms carrying heavy punishment won't be accepted. You may have handed Kim a reason to use everything. <i>(label, then a calibrated "how")</i></p>
+        <p><b>The best surrebuttal, without changing the cards:</b> "Use chemicals?" Pause. "That's the condition. The threat triggers only on use, so the regime-survival exit stays open the whole time." Schelling's three requirements on pages 2 to 4 are pain anticipated, avoidable by giving in, and a victim who knows what's wanted, and this threat meets all three. Woods's same page 397 cuts their way too: if losing means removal, then the surest way for Kim to keep his throne is to keep the gas in storage. Add Price, page 100: the taboo is "necessary if not sufficient," so the threat isn't working alone. <i>(mirror, then the authors already named)</i></p>
+        <p><b>Our take:</b> the surrebuttal wins, because it says the condition out loud. A threat aimed at a leader works when he can see the exit and fails when he thinks you're coming for him either way. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">To finish</p>
+
+      <article id="t9">
+        <span class="kicker">What Wins and What Loses · from the faculty's instructions</span>
+        <h3><a href="#t9">How to Lose a Round While Being Right</a></h3>
+        <p>The instructions spell out how the White Cell will judge, and they're more specific than most rubrics, so here they are in plain words, with the traps we expect teams to fall into.</p>
+        <ol class="qs">
+          <li><b>Attack the facts in evidence.</b> A rebuttal goes after the Primary Teams' strategy on its own terms. You may not swap in your own instrument, mechanism or authors and argue your plan is better. The trap: a team that loves Markwica rebuts every round with emotions, even when the strategy never touched them.</li>
+          <li><b>"This author says something different about that element" beats "I like this author better."</b> The instructions say the second one is useless. The move that works is a competing reading of an author already on the table (Pape's nuclear exception against a Pape brief) or new literature that bears directly on the element in play.</li>
+          <li><b>Never change your cards in surrebuttal.</b> The instructions say a surrebuttal may not alter the original strategy. The trap: quietly upgrading "air power" to "air power plus the nuclear umbrella" when the rebuttal lands. The White Cell will notice.</li>
+          <li><b>Tell a story, don't list authors.</b> "Schelling said something about rational choice" is the instructions' own example of not enough. Say who does what to whom, and why the target changes its behavior.</li>
+          <li><b>Pick cards you can defend.</b> The instructions say to choose elements you can defend, or to steer the debate toward literature you know better than the other side. Choose with the rebuttal in mind.</li>
+          <li><b>Keep the target and the behavior in view.</b> Every story should end with the target doing the specific thing the White Cell asked for.</li>
+        </ol>
+        <p>Our take: tomorrow's points go to the team that uses the other side's authors better than the other side does. That was round two's lesson. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t10">
+        <span class="kicker">Ten Authors, One Line Each · for recall</span>
+        <h3><a href="#t10">Ten Authors, Ten Lines, One Breath Each</a></h3>
+        <p>Last pass. Say each one back out loud on the drive home, and the self-quiz in the Recall block below the articles will test you both ways.</p>
+        <ol class="qs">
+          <li><b>Brodie:</b> deterring isn't winning, so protect the force that hits back; "deterrence per se does not depend on superiority." Page 274.</li>
+          <li><b>Schelling:</b> the power to hurt is bargaining power, and you can threaten to stumble into a war you'd never choose. Pages 97 to 98.</li>
+          <li><b>Pape:</b> in conventional war, denial works, punishment rarely does, and risk fails; nukes are the exception. Page 20.</li>
+          <li><b>Byman and Waxman:</b> both sides coerce at once; you control the pain, "not the adversary's willingness to accept that pain." Page 237.</li>
+          <li><b>Jervis:</b> people "see what they expect to see." Page 117.</li>
+          <li><b>Woods:</b> "Do not assume a common understanding of events with your adversary." Page 397.</li>
+          <li><b>Price:</b> norms decide what's on the menu; without the taboo, a chemical war. Page 100.</li>
+          <li><b>Markwica:</b> fear, anger, hope, pride and humiliation decide (page 17), and threats "may intimidate or provoke." Page 268.</li>
+          <li><b>Long:</b> "large states may overestimate their own capabilities of coercion." Page 49.</li>
+          <li><b>Cunningham:</b> new weapons "revive the significance of threats that leave something to chance." Page 13.</li>
+        </ol>
+        <p>Now turn it around. We'll give the idea, and you name the author before the next one starts. The answers are in the Recall block, so no peeking until you've said them out loud.</p>
+        <ol class="qs">
+          <li>Who said a small player's persistence and attention can beat a big player's capabilities?</li>
+          <li>Who said a country can threaten to stumble into a war it would never choose?</li>
+          <li>Who found that gas stayed off the battlefield even where nobody could retaliate?</li>
+          <li>Who said you can't assume your adversary sees the same events you see, and drew it from Baghdad?</li>
+          <li>Who listed five mechanisms, from power base erosion to denial, and said there's no best one?</li>
+          <li>Who said fear can produce flight, fight or freeze?</li>
+          <li>Who said risk strategies fail in conventional war but work in nuclear disputes?</li>
+          <li>Who asked how a general threat can be believed where our interests aren't vital, using a North Korean attack as the example?</li>
+          <li>Who said hackers and satellite killers have brought back threats that leave something to chance?</li>
+          <li>Who said people fit new information into the picture they already hold?</li>
+        </ol>
+        <p>If you hesitated on more than two, go back to the web above and listen to that author's paragraph again. If you got all ten, you know more 633 than the White Cell's scenario writers probably expect, which is a nice feeling to take to bed.</p>
+        <p>And one more time, the sentence for tomorrow: an instrument, aimed at a mechanism, triggering a logic, told as a story about this target. Brodie fears the accident, Schelling rents it out, Cunningham builds a new one, and everyone in between argues about whether the target is even listening. Get some sleep. The White Cell will be awake early. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · the whole course</span>
+        <h3><a href="#bed">Snow Place Like Home</a></h3>
+        <p>The winter moon was big and round, and the snow was soft on the hill.</p>
+        <p>Little Badger was at the bottom. His warm burrow was way up at the top.</p>
+        <p>He held a little tin lantern. "It is so far," he whispered. "I do not know the whole path."</p>
+        <p>A frosty nose poked from a snowdrift. It was Snow Hare.</p>
+        <p>"Nobody knows the whole path," said Snow Hare. "But I know the way to the pine trees."</p>
+        <p><i>I know this piece of the snowy way. Hold your lantern up, and we'll be okay.</i></p>
+        <p>Hop, hop, crunch. They reached the pine trees, where Fluffy Owl was waiting.</p>
+        <p>"Do you know the rest of the way?" asked Little Badger.</p>
+        <p>"Just the next piece," said Owl. "I know the way over the frozen brook."</p>
+        <p><i>I know this piece of the snowy way. Hold your lantern up, and we'll be okay.</i></p>
+        <p>Swoosh, glide, crunch. They crossed the brook, where Shaggy Goat was chewing a twig.</p>
+        <p>"I know the last piece," said Goat. "Right up the steep rocks."</p>
+        <p><i>I know this piece of the snowy way. Hold your lantern up, and we'll be okay.</i></p>
+        <p>Trot, climb, crunch. They reached a round, wooden door at the top of the hill.</p>
+        <p>Big Badger was waiting to open it wide.</p>
+        <p>Little Badger set his lantern down. He was home, safe and warm, and fast asleep.</p>
+        <p><b>For the grown-up:</b> No friend on the hill knows the whole path home, and nobody has to; each one knows a piece and hands the lantern on. That's tonight's web of ten authors: Brodie knows the first stretch, Schelling picks up where he stops, and so on up the hill to Cunningham, each author answering the last. Tomorrow, the trick is knowing who comes next. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's articles.</p>
+
+      <section class="block mindmap" id="mindmap" aria-label="Concept map">
+        <h3>Concept map: the whole course, <i>633 Coercion and Deterrence</i> · Thursday, December 17</h3>
+        <button type="button" class="copy-map">Copy picture for OneNote</button>
+        <button type="button" class="copy-outline">Copy as OneNote bullets</button>
+        <div id="mindmap-box"></div>
+        <script type="application/json" id="mindmap-data">{"title":"SAASS 633: how ten authors fit together","subtitle":"TTX eve · Thursday, December 17 · Cunningham pages index-located, may be off by one","focus":"How do you change another country's behavior with threats?","thesis":"Aim one instrument at one pressure point, trigger a state of mind that fits this target, and tell it as one story","thesisCite":"B&W 30, 50; game instructions","subtext":"Each author corrects the one before, so the team that knows the other side's authors best wins the round","subtextCite":"our read","concepts":[{"id":"threat","label":"The threat","sub":"the instrument card","col":2,"row":0},{"id":"denial","label":"Wreck the plan","sub":"denial","col":1,"row":1},{"id":"pain","label":"Hurt, or risk worse","sub":"punishment and risk","col":2,"row":1},{"id":"leader","label":"Shake the leader","sub":"his backers, his safety","col":3,"row":1},{"id":"costs","label":"Costs","sub":"he does the math","col":0,"row":2},{"id":"feel","label":"Feelings","sub":"fear, anger, pride","col":2,"row":2},{"id":"beliefs","label":"Beliefs","sub":"his picture of events","col":3,"row":2},{"id":"rules","label":"Rules","sub":"what his kind of country does","col":4,"row":2},{"id":"behavior","label":"He changes course","sub":"or digs in","col":2,"row":3}],"links":[{"from":"threat","to":"denial","label":"wrecks his war plan","page":"Pape 10"},{"from":"threat","to":"pain","label":"hurts, or risks worse","page":"Schelling 2-3"},{"from":"threat","to":"leader","label":"squeezes his backers","page":"B&W 50"},{"from":"denial","to":"costs","label":"makes holding on pointless","page":"Pape 10"},{"from":"pain","to":"feel","label":"may intimidate or provoke","page":"Markwica 268"},{"from":"leader","to":"beliefs","label":"filtered through his picture","page":"Jervis 117"},{"from":"costs","to":"behavior","label":"yields if cheaper","page":"Markwica 3","at":0.45},{"from":"feel","to":"behavior","label":"flight, fight, or freeze","page":"Markwica 17"},{"from":"beliefs","to":"behavior","label":"decide what he sees","page":"Woods 397","at":0.3},{"from":"rules","to":"behavior","label":"take options off the menu","page":"Price 111","at":0.75}],"quotes":[{"text":"not the adversary's willingness to accept that pain","page":"B&W 237"},{"text":"Do not assume a common understanding of events with your adversary","page":"Woods 397"},{"text":"revive the significance of threats that leave something to chance","page":"Cunningham 13"}],"tabs":[{"page":"Brodie 255","label":"the Korea question"},{"page":"Schelling 97-98","label":"stumble into a war"},{"page":"Pape 20","label":"six propositions"},{"page":"B&W 50","label":"five mechanisms"},{"page":"Markwica 17","label":"five emotions"},{"page":"Long 49","label":"big states overestimate"}]}</script>
+      </section>
+
+      <section class="block notes" id="notes" aria-label="Game notes">
+        <h3>Game notes: Deterrence by Debate · Thursday, December 17</h3>
+        <button type="button" class="copy-notes" data-target="notes-body">Copy notes for OneNote</button>
+        <div id="notes-body">
+          <h4>The three cards</h4>
+          <ul>
+            <li><b>Instrument:</b> the tool that threatens (air power, sanctions, cyber).</li>
+            <li><b>Mechanism:</b> the pressure point. B&amp;W's five: power base erosion, unrest, decapitation, weakening, denial (B&amp;W 50).</li>
+            <li><b>Logic:</b> the target's state of mind: rational, cognitive, normative, affective.</li>
+            <li><b>Fit:</b> the logic must be one this mechanism can trigger in this target. Denial works when costs "become intolerable" (Pape 10).</li>
+          </ul>
+          <h4>The web in ten bullets</h4>
+          <ul>
+            <li><b>Brodie:</b> survive first; "deterrence per se does not depend on superiority" (274). Korea test: "how can a general threat of this kind be believed?" (255)</li>
+            <li><b>Schelling:</b> "threaten to stumble into a war" (97-98); compellence "has to be definite" (72).</li>
+            <li><b>Pape:</b> risk strategies "will fail"; denial "work best"; nukes the exception (20).</li>
+            <li><b>B&amp;W:</b> "both parties (or more) will attempt to coerce each other" (30); "not the adversary's willingness to accept that pain" (237).</li>
+            <li><b>Jervis:</b> "see what they expect to see" (117).</li>
+            <li><b>Woods:</b> "Do not assume a common understanding of events with your adversary" (397).</li>
+            <li><b>Price:</b> "in all likelihood would have been a chemical war" (100).</li>
+            <li><b>Markwica:</b> threats "may intimidate or provoke" (268).</li>
+            <li><b>Long:</b> "large states may overestimate their own capabilities of coercion" (49).</li>
+            <li><b>Cunningham:</b> "revive the significance of threats that leave something to chance" (13).</li>
+          </ul>
+          <h4>What wins</h4>
+          <ul>
+            <li>Rebut on the strategy's own terms; no swapping in your own cards or authors.</li>
+            <li>"This author says something different about that element," never "I like this author better."</li>
+            <li>Never change cards in surrebuttal.</li>
+            <li>Tell a story: who does what to whom, and why the target moves.</li>
+            <li>Pick cards you can defend for twenty minutes.</li>
+          </ul>
+          <h4>My notes</h4>
+          <ul>
+            <li>&nbsp;</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <p>Course books are cited by printed page. <b>A note on Cunningham's pages:</b> our copy of <i>Under the Nuclear Shadow</i> is an ebook with no printed page numbers, so every Cunningham page is located from the book's own index and may be off by one. Game details are paraphrased from the faculty's "Deterrence by Debate" game instructions (633 course materials, pages 1 to 5); the three sample cards are its Figure 1. The 2026 National Defense Strategy is cited by its printed page: <a href="https://purl.fdlp.gov/GPO/gpo252287">https://purl.fdlp.gov/GPO/gpo252287</a>.</p>
+
+        <h3>The Game in One Minute: Five Flags, Three Cards, and No Notes Allowed</h3>
+        <ul>
+          <li>Game name: instructions, 1. Date, 0830 to 1430, ten percent, paper due 1700: 633 syllabus, 3 and 5. Closed book and notes: instructions, 2.</li>
+          <li>Five teams, White Cell, Proposing and Opposing sides, early-2027 setting, no path dependency: instructions, 1 to 2.</li>
+          <li>Five steps; five, five and three minutes; Threat Matrix as placemat and deck: instructions, 1 to 2.</li>
+          <li>Two points per winning team, possible bonus point; realism counts but logical consistency and course material come first; the giant-robot example: instructions, 2.</li>
+          <li>Team points aren't the grade; first year the game has run: instructions, 5. Paper due 1700: syllabus.</li>
+        </ul>
+
+        <h3>The Three Cards and the Story: Pick One of Each, Then Make Them Rhyme</h3>
+        <ul>
+          <li>Instrument, mechanism, logic; one of each; other instruments assumed in the background; a bet on the main line of effort; cards can't change: instructions, 3 to 4.</li>
+          <li>The three sample cards and their authors; Threat Matrix drawn mainly from Byman and Waxman; authors as a starting point: instructions, 3 (Figure 1).</li>
+          <li>Five common mechanisms and their definitions; same instrument, several mechanisms; the air-strike example: Byman and Waxman, 50.</li>
+          <li>"Become intolerable" once objectives can't be achieved: Pape, 10. Saddam defined losing as removal from power: Woods, 397.</li>
+          <li>The rest of the deck following Byman and Waxman's lists is our guess.</li>
+        </ul>
+
+        <h3>The Web: Ten Authors Walk Into a Seminar, and Each One Corrects the Last</h3>
+        <ul>
+          <li>Brodie: "Deterrence per se does not depend on superiority": 274. Polaris, "of low vulnerability": 395. "The vast influence of accident in war" (Thucydides): 405. "Where our interests are not vital, how can a general threat of this kind be believed?"; the Dulles declaration and massive retaliation; the North Korean attack southward: 255.</li>
+          <li>Schelling: "The power to hurt is bargaining power": 2. Most successful held in reserve: 3. Deterrence and compellence; digging in and waiting; compellence "has to be definite," with a deadline: 69 to 72. "A country can threaten to stumble into a war even if it cannot credibly threaten to invite one": 97 to 98. "The threat that leaves something to chance": 121.</li>
+          <li>Pape: thirty-three campaigns; "The key to success in conventional coercion is not punishment but denial": 10. Six propositions ("will rarely succeed," "will fail," "work best"); nuclear coercion, where risk can work and denial isn't useful: 20.</li>
+          <li>Byman and Waxman: Pape's critique "wrongly used" against air power: 31. "Both parties (or more) will attempt to coerce each other"; escalation dominance defined: 30. Five mechanisms; the footnote folding punishment into three mechanisms and treating risk as an application of force: 50. "No best mechanism": 85. "Only the level of pain it inflicts, not the adversary's willingness to accept that pain": 237.</li>
+          <li>Jervis: "see what they expect to see and to assimilate incoming information to pre-existing images": 117. "Not how you would understand it, but how others will understand it": 187.</li>
+          <li>Woods: Lebanon, "displayed some signs of fatigue": 76. "Do not assume a common understanding…"; victory in the eye of the beholder; losing as removal from power: 397.</li>
+          <li>Price: non-use where no one could retaliate, including Korea and Algeria: 4 to 5. "In all likelihood would have been a chemical war"; "necessary if not sufficient": 100. "Within which the assigning of costs and benefits gains meaning in the first place": 111.</li>
+          <li>Markwica: logics of consequences and appropriateness: 3. Five emotions; flight, fight, freeze: 17. "May intimidate or provoke": 268. Empathy "just as important…": 272.</li>
+          <li>Long: attention, "but not on all small states all the time"; small states' leaders as experts on the large state: 48. "Large states may overestimate…": 49. Three kinds of power: 61. "Persistence and attention can outweigh capabilities": 77.</li>
+          <li>Cunningham: the limited-war dilemma, "without triggering a catastrophic nuclear war": 2. North Korea's tactical-nuclear signal, "the expansion and protraction of a war": 6. Brinkmanship, "high-risk, high-reward," and calibrated escalation: 10. "Information-age weapons revive the significance of threats that leave something to chance": 13. North Korea's cyber posture "close to the brinkmanship end": 314.</li>
+          <li>Brodie at RAND and Byman and Waxman writing for RAND: each book's front matter. "Rent it out" and the one-breath summary are ours.</li>
+        </ul>
+
+        <h3>The Four Logics: Four Ways to Read a Dictator's Mind</h3>
+        <ul>
+          <li>Approaches named in the course aims (rational choice, cultural norms, affective psychology, social relationships): 633 syllabus, 3.</li>
+          <li>Rational card glossed as cost-benefit analysis: instructions, 3. Logic of consequences, "only if acquiescence entails lower costs or more benefits than resistance"; logic of appropriateness: Markwica, 3.</li>
+          <li>Cognitive: Jervis, 117; Woods, 76, 397. Normative: Price, 111. Affective: Markwica, 17, 268. Cunningham as a risk author: 13.</li>
+        </ul>
+
+        <h3>Seat Cards: Five Seats at the Table</h3>
+        <ul>
+          <li>Allies to take "primary responsibility" on the Korean Peninsula "with critical but limited support from U.S. forces": 2026 National Defense Strategy, 19.</li>
+          <li>South Korea's powerful military, high defense spending, robust defense industry, conscription; capable of primary responsibility: NDS, 20.</li>
+          <li>North Korea a direct threat to South Korea and Japan, both treaty allies; aging conventional forces; missiles with conventional and nuclear warheads; nuclear forces able to threaten the homeland: NDS, 12 to 13.</li>
+          <li>China the second most powerful country; historic buildup: NDS, 9.</li>
+          <li>Brodie, 255; Long, 48, 61; Cunningham, 6, 10, 314. The seat pairings and likely moves are our suggestions.</li>
+        </ul>
+
+        <h3>Practice Round 1: An Island Nobody Should Die For</h3>
+        <ul>
+          <li>The scenario is ours, for practice. Compellence "has to be definite": Schelling, 72. Held in reserve: 3.</li>
+          <li>"Not punishment but denial"; "become intolerable": Pape, 10. "Denial strategies are not useful in nuclear disputes": Pape, 20.</li>
+          <li>"The expansion and protraction of a war": Cunningham, 6. Two-way coercion and escalation dominance: Byman and Waxman, 30. "Where our interests are not vital…": Brodie, 255.</li>
+          <li>Voss techniques (label, calibrated question, accusation audit, mirror, no-oriented question) are named as techniques only.</li>
+        </ul>
+
+        <h3>Practice Round 2: Scaring Seoul Into Skipping Drills</h3>
+        <ul>
+          <li>The scenario is ours. Unrest defined: Byman and Waxman, 50. Flight response, "if they believe that they can avoid this attack by acceding"; anger among the five emotions: Markwica, 17. "May intimidate or provoke": 268.</li>
+          <li>Derivative power: Long, 61. U.S. reacted to all three capabilities: Cunningham, 314. Brinkmanship "high-risk, high-reward": 10. Threats that leave something to chance: 13.</li>
+        </ul>
+
+        <h3>Practice Round 3: Keep the Gas Masks in the Closet</h3>
+        <ul>
+          <li>The scenario is ours. Deterrence as digging in and waiting: Schelling, 72. Three requirements of coercion: 2 to 4.</li>
+          <li>Decapitation defined: Byman and Waxman, 50. Saddam's chemical dispersal, never used, deterred by threats of "significant" retribution, "no indication" he would martyr himself: Woods, 214. Losing as removal from power: 397.</li>
+          <li>Surrender terms with heavy punishment not accepted: Pape, 20. "Necessary if not sufficient": Price, 100.</li>
+        </ul>
+
+        <h3>What Wins and What Loses: How to Lose a Round While Being Right</h3>
+        <ul>
+          <li>Facts in evidence; no substituting elements or authors; "I like this author better" versus a different reading of the same element; surrebuttal may not alter the strategy; the "Schelling said something about rational choice" example; pick defensible elements or steer to literature you know; keep target and behavior in mind: instructions, 3 to 5 (paraphrased).</li>
+        </ul>
+
+        <h3>Ten Authors, One Line Each</h3>
+        <ul>
+          <li>Each line repeats a page cited above: Brodie 274; Schelling 97 to 98; Pape 20; Byman and Waxman 237; Jervis 117; Woods 397; Price 100; Markwica 17, 268; Long 49 (and 77 in the self-quiz); Cunningham 13.</li>
+        </ul>
+
+        <h3>The Bedtime Version: Snow Place Like Home</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief; printed as written.</li>
+          <li>The "For the grown-up" link to the course web is ours (see The Web, above).</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Self-quiz answers: idea to author</h3>
+        <ul class="recall">
+<li><details><summary>1. A small player's persistence and attention can beat a big player's capabilities.</summary><p>Long. "Persistence and attention can outweigh capabilities." <span class="pg">77</span></p></details></li>
+<li><details><summary>2. A country can threaten to stumble into a war it would never choose.</summary><p>Schelling. <span class="pg">97 to 98</span></p></details></li>
+<li><details><summary>3. Gas stayed off the battlefield even where nobody could retaliate.</summary><p>Price: the Spanish civil war, Korea, Indochina and Algeria, Vietnam, Afghanistan. <span class="pg">4 to 5</span></p></details></li>
+<li><details><summary>4. Don't assume your adversary sees the same events you see.</summary><p>Woods, from Saddam's records. <span class="pg">397</span></p></details></li>
+<li><details><summary>5. Five mechanisms, and no best one.</summary><p>Byman and Waxman: power base erosion, unrest, decapitation, weakening, denial. <span class="pg">50, 85</span></p></details></li>
+<li><details><summary>6. Fear can produce flight, fight or freeze.</summary><p>Markwica. <span class="pg">17</span></p></details></li>
+<li><details><summary>7. Risk strategies fail in conventional war but can work in nuclear disputes.</summary><p>Pape. <span class="pg">20</span></p></details></li>
+<li><details><summary>8. How can a general threat be believed where our interests aren't vital?</summary><p>Brodie, imagining a North Korean attack across the armistice line. <span class="pg">255</span></p></details></li>
+<li><details><summary>9. Hackers and satellite killers bring back threats that leave something to chance.</summary><p>Cunningham. <span class="pg">13</span></p></details></li>
+<li><details><summary>10. People fit new information into the picture they already hold.</summary><p>Jervis. <span class="pg">117</span></p></details></li>
+        </ul>
+        <h3 class="qa-h">Self-quiz: author to idea</h3>
+        <ul class="recall">
+<li><details><summary>Brodie</summary><p>Deterring isn't winning; protect the force that hits back. "Deterrence per se does not depend on superiority." <span class="pg">274</span></p></details></li>
+<li><details><summary>Schelling</summary><p>The power to hurt is bargaining power; threats that leave something to chance. <span class="pg">2, 121</span></p></details></li>
+<li><details><summary>Pape</summary><p>Conventional coercion runs on denial, not punishment; nuclear disputes are the exception. <span class="pg">10, 20</span></p></details></li>
+<li><details><summary>Byman and Waxman</summary><p>Coercion is two-way; escalation dominance; five mechanisms; you control the pain, not the will to bear it. <span class="pg">30, 50, 237</span></p></details></li>
+<li><details><summary>Jervis</summary><p>People see what they expect to see; what matters is how others will understand your signal. <span class="pg">117, 187</span></p></details></li>
+<li><details><summary>Woods</summary><p>Saddam read every warning through his belief in U.S. "fatigue"; don't assume a common understanding. <span class="pg">76, 397</span></p></details></li>
+<li><details><summary>Price</summary><p>The chemical taboo kept gas off WWII battlefields; norms give costs and benefits their meaning. <span class="pg">100, 111</span></p></details></li>
+<li><details><summary>Markwica</summary><p>The logic of affect: five emotions; threats may intimidate or provoke; empathy matters as much as credibility. <span class="pg">17, 268, 272</span></p></details></li>
+<li><details><summary>Long</summary><p>Small states win with attention and borrowed power; large states overestimate their coercion. <span class="pg">48, 49, 61</span></p></details></li>
+<li><details><summary>Cunningham</summary><p>The limited-war dilemma; brinkmanship or calibrated escalation; new weapons revive Schelling's risk. <span class="pg">2, 10, 13</span></p></details></li>
+        </ul>
+      </section>
+
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+/* Concept map: draws #mindmap-data (JSON) as concepts joined by labeled arrows, in OneNote's style, as a picture and as a native outline. Never remove. */
+(function(){
+  var dataEl=document.getElementById('mindmap-data'), box=document.getElementById('mindmap-box');
+  if(!dataEl||!box) return;
+  var d; try{ d=JSON.parse(dataEl.textContent); }catch(e){ return; }
+  var INK='#262626', GREY='#7f7f7f', BLUE='#2f5597', FONT="Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function wrap(s,max){ var w=String(s).split(/\s+/),out=[],cur=''; w.forEach(function(x){ if(cur && (cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; }); if(cur) out.push(cur); return out; }
+  function T(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||16)+'"'+(o.bold?' font-weight="700"':'')+(o.italic?' font-style="italic"':'')+' fill="'+(o.fill||INK)+'" text-anchor="'+(o.anchor||'start')+'">'+t+'</text>'; }
+  var W=1400, COLW=280, X0=140, ROWH=200, s='', edgesS='', labelsS='';
+  var nodes={}, maxRow=0;
+  /* header and focus question */
+  s+=T(40,48,esc(d.title||''),{size:26});
+  s+='<line x1="40" y1="60" x2="560" y2="60" stroke="#bfbfbf" stroke-width="1"/>';
+  if(d.subtitle) s+=T(40,84,esc(d.subtitle),{size:15,fill:GREY});
+  var y=118;
+  if(d.focus){ s+=T(40,y,'<tspan font-weight="700">Focus question: </tspan>'+esc(d.focus),{size:19,fill:BLUE}); y+=26; }
+  if(d.thesis){ wrap('Answer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Answer: </tspan>'+esc(t.replace(/^Answer: /,'')),{size:16}); y+=21; }); }
+  if(d.subtext){ wrap('Subtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Subtext: </tspan>'+esc(t.replace(/^Subtext: /,'')),{size:16,fill:'#404040'}); y+=21; }); }
+  var TOP=y+70;
+  (d.concepts||[]).forEach(function(n){
+    var lines=wrap(n.label,22), sub=n.sub?wrap(n.sub,28):[];
+    var w=232, h=22+lines.length*21+sub.length*17+(n.ext?17:0)+8;
+    n.x=X0+n.col*COLW; n.y=TOP+n.row*ROWH; n.w=w; n.h=h; nodes[n.id]=n; maxRow=Math.max(maxRow,n.row);
+  });
+  function edgePoint(n,tx,ty){ var dx=tx-n.x, dy=ty-n.y; if(!dx&&!dy) return [n.x,n.y]; var t=Math.min((n.w/2+6)/Math.abs(dx||1e-9),(n.h/2+6)/Math.abs(dy||1e-9)); return [n.x+dx*t,n.y+dy*t]; }
+  s+='<defs><marker id="cm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#595959"/></marker></defs>';
+  (d.links||[]).forEach(function(l){
+    var a=nodes[l.from], b=nodes[l.to]; if(!a||!b) return;
+    var p=edgePoint(a,b.x,b.y), q=edgePoint(b,a.x,a.y);
+    edgesS+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#595959" stroke-width="1.8"'+(l.dashed?' stroke-dasharray="6 5"':'')+' marker-end="url(#cm-ar)"/>';
+    var at=(l.at==null?0.5:l.at), mx=p[0]+(q[0]-p[0])*at, my=p[1]+(q[1]-p[1])*at, txt=l.label+(l.page?' ('+l.page+')':''), ls=wrap(txt,26), lw=Math.max.apply(null,ls.map(function(t){ return t.length; }))*6.9+14, lh=ls.length*16+6;
+    labelsS+='<rect x="'+(mx-lw/2)+'" y="'+(my-lh/2)+'" width="'+lw+'" height="'+lh+'" rx="4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.8"/>';
+    ls.forEach(function(t,i){ labelsS+=T(mx,my-lh/2+15+i*16,esc(t),{size:13,italic:true,fill:'#404040',anchor:'middle'}); });
+  });
+  var nodesS='';
+  (d.concepts||[]).forEach(function(n){
+    var c=n.ext?GREY:(n.color||BLUE);
+    nodesS+='<rect x="'+(n.x-n.w/2)+'" y="'+(n.y-n.h/2)+'" width="'+n.w+'" height="'+n.h+'" rx="14" fill="'+(n.ext?'#f2f2f2':'#ffffff')+'" stroke="'+c+'" stroke-width="'+(n.ext?1.5:2.5)+'"'+(n.ext?' stroke-dasharray="5 4"':'')+'/>';
+    var yy=n.y-n.h/2+24;
+    if(n.ext){ nodesS+=T(n.x,yy-4,esc(n.ext),{size:12,fill:GREY,anchor:'middle',bold:true}); yy+=13; }
+    wrap(n.label,22).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:17,bold:true,fill:n.ext?'#404040':c,anchor:'middle'}); yy+=21; });
+    if(n.sub) wrap(n.sub,28).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:13,fill:GREY,anchor:'middle'}); yy+=17; });
+  });
+  s+=edgesS+nodesS+labelsS;
+  y=TOP+maxRow*ROWH+120;
+  s+=T(40,y-12,'Dashed gray boxes are ideas from earlier books. Read each arrow as a sentence: box, arrow label, box.',{size:13,fill:GREY,italic:true});
+  /* quotes to know */
+  var quotes=d.quotes||[];
+  if(quotes.length){ y+=24; s+=T(40,y,'Quotes to know',{size:18,bold:true}); y+=26;
+    quotes.forEach(function(q){ wrap('"'+q.text+'" ('+q.page+')',150).forEach(function(t,i){ s+=T(i?58:40,y,(i?'':'&#8226; ')+esc(t),{size:15}); y+=20; }); y+=4; }); }
+  /* tabs */
+  var tabs=d.tabs||[];
+  if(tabs.length){ y+=18; s+=T(40,y,'Tab these pages',{size:18,bold:true}); y+=14;
+    var tw=150, th=64, gap=14, per=Math.floor((W-80+gap)/(tw+gap)), tx=40;
+    tabs.forEach(function(t,i){ if(i&&i%per===0){ tx=40; y+=th+gap; }
+      s+='<rect x="'+tx+'" y="'+y+'" width="'+tw+'" height="'+th+'" rx="6" fill="#fff2cc" stroke="#bf9000" stroke-width="1.2"/>';
+      s+=T(tx+12,y+24,'p. '+esc(t.page),{size:17,bold:true,fill:'#7f6000'});
+      wrap(t.label,19).slice(0,2).forEach(function(l,k){ s+=T(tx+12,y+43+k*16,esc(l),{size:13}); });
+      tx+=tw+gap; });
+    y+=th; }
+  var H=y+30;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+FONT.replace(/"/g,"'")+'"><rect width="100%" height="100%" fill="#ffffff"/>'+s+'</svg>';
+  box.innerHTML=svg;
+  /* native outline: each arrow becomes a sentence */
+  function nm(id){ var n=nodes[id]; return n?n.label+(n.ext?' ['+n.ext+']':''):id; }
+  var props=(d.links||[]).map(function(l){ return nm(l.from)+' → '+l.label+' → '+nm(l.to)+(l.page?' ('+l.page+')':''); });
+  var outline='<div style="font-family:Calibri,sans-serif;font-size:11pt"><p style="font-size:16pt;margin:0"><b>'+esc(d.title||'')+'</b></p>'+
+    (d.focus?'<p style="margin:0"><b>Focus question:</b> '+esc(d.focus)+'</p>':'')+(d.thesis?'<p style="margin:0"><b>Answer:</b> '+esc(d.thesis)+(d.thesisCite?' <i>('+esc(d.thesisCite)+')</i>':'')+'</p>':'')+(d.subtext?'<p style="margin:0"><b>Subtext:</b> '+esc(d.subtext)+(d.subtextCite?' <i>('+esc(d.subtextCite)+')</i>':'')+'</p>':'')+
+    '<p style="margin:6px 0 0"><b>How the ideas connect</b></p><ul>'+props.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>'+
+    (quotes.length?'<p style="margin:6px 0 0"><b>Quotes to know</b></p><ul>'+quotes.map(function(q){ return '<li>"'+esc(q.text)+'" ('+esc(q.page)+')</li>'; }).join('')+'</ul>':'')+
+    (tabs.length?'<p style="margin:6px 0 0"><b>Tab these pages</b></p><ul>'+tabs.map(function(t){ return '<li>p. '+esc(t.page)+': '+esc(t.label)+'</li>'; }).join('')+'</ul>':'')+'</div>';
+  var outlineText=(d.title||'')+(d.focus?'\nFocus question: '+d.focus:'')+(d.thesis?'\nAnswer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''):'')+(d.subtext?'\nSubtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''):'')+'\nHow the ideas connect\n'+props.map(function(p){ return '- '+p; }).join('\n')+(quotes.length?'\nQuotes to know\n'+quotes.map(function(q){ return '- "'+q.text+'" ('+q.page+')'; }).join('\n'):'')+(tabs.length?'\nTab these pages\n'+tabs.map(function(t){ return '- p. '+t.page+': '+t.label; }).join('\n'):'');
+  var png=null, url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
+  img.onload=function(){
+    try{ var c=document.createElement('canvas'); c.width=W*1.5; c.height=H*1.5; var x=c.getContext('2d'); x.scale(1.5,1.5); x.drawImage(img,0,0);
+      var out=new Image(); out.src=c.toDataURL('image/png'); out.alt='Concept map: '+(d.title||''); out.style.width='100%'; out.style.height='auto'; out.style.display='block';
+      box.innerHTML=''; box.appendChild(out); c.toBlob(function(b){ png=b; },'image/png'); }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+  function flash(btn,m){ var l=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',l); btn.textContent=m; setTimeout(function(){ btn.textContent=l; },3500); }
+  function selectCopy(node){ var r=document.createRange(); r.selectNode(node); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} sel.removeAllRanges(); return ok; }
+  var bPic=document.querySelector('.copy-map'), bOut=document.querySelector('.copy-outline');
+  if(bPic) bPic.addEventListener('click',function(){
+    var hint='Right-click the map and choose Copy image (on a phone, press and hold).';
+    function fb(){ var im=box.querySelector('img'); flash(bPic, im&&selectCopy(im)?'Copied. Paste into OneNote.':hint); }
+    try{ if(png && navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(function(){ flash(bPic,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+  if(bOut) bOut.addEventListener('click',function(){
+    function fb(){ var tmp=document.createElement('div'); tmp.innerHTML=outline; tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); var ok=selectCopy(tmp.firstChild); document.body.removeChild(tmp); flash(bOut, ok?'Copied. Paste into OneNote.':'Copy failed; use the seminar notes below.'); }
+    try{ if(navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([outline],{type:'text/html'}),'text/plain':new Blob([outlineText],{type:'text/plain'})})]).then(function(){ flash(bOut,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+})();
+</script>
+
+</body>
+</html>
