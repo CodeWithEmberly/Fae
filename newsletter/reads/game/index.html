@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis on the 38th: the card duel</title>
+<meta name="claude:search" content="A phone card game for practicing a coercion-strategy debate exercise. The player builds a strategy from instrument, mechanism and logic cards, answers a rebuttal from a cartoon judge, and collects type matchups between strategy cards and target traits. Bright, rounded cartoon style with pastel skies and blob characters. A study game, like a card battler or flash-duel trainer.">
+<meta name="author" content="🎯">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2440;--sky1:#aee3ff;--sky2:#fff3c9;--card:#fffdf6;--i:#ff9db0;--m:#8fd3c0;--l:#ffd36b;--good:#7ed957;--bad:#ff6b6b;--ok:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Fredoka",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky1),var(--sky2) 70%);min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:12px 14px 150px;position:relative;z-index:2}
+.hills{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none}
+.cloud{position:fixed;z-index:0;opacity:.9;animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(110vw)}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;box-shadow:0 3px 0 var(--ink);font-size:.9rem}
+.pill.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+h1{font-size:2.3rem;line-height:1;margin:.4em 0 .2em;text-align:center;text-shadow:3px 3px 0 #fff}
+h2{font-size:1.25rem;margin:.6em 0 .3em}
+p{margin:.4em 0;line-height:1.35}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:12px 14px;box-shadow:0 5px 0 var(--ink);margin:10px 0}
+.scene{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin:4px 0 -6px}
+.scene svg{width:96px;height:110px;flex:0 0 auto}
+.scene .vs{font-weight:700;font-size:1.4rem;padding-bottom:36px}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.trait{background:#e9e2ff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:500}
+.tag{display:inline-block;border:2.5px solid var(--ink);border-radius:8px;padding:0 8px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fff}
+.hand h3{margin:12px 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gc{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 6px 6px;text-align:center;box-shadow:0 4px 0 var(--ink);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.gc b{font-size:.92rem;line-height:1.1;display:block}
+.gc small{display:block;font-size:.66rem;line-height:1.15;opacity:.75;margin-top:4px}
+.gc.i{background:#ffe3e8}.gc.m{background:#dff5ee}.gc.l{background:#fff1c7}
+.gc[aria-pressed=true]{transform:translateY(-6px) rotate(-2deg);box-shadow:0 8px 0 var(--ink);outline:4px solid #fff}
+.gc.i[aria-pressed=true]{background:var(--i)}.gc.m[aria-pressed=true]{background:var(--m)}.gc.l[aria-pressed=true]{background:var(--l)}
+.big{display:block;width:100%;background:#ff7eb6;border:3px solid var(--ink);border-radius:18px;padding:12px;font-size:1.15rem;font-weight:700;box-shadow:0 5px 0 var(--ink);margin:14px 0 6px}
+.big:disabled{background:#ddd;opacity:.6}
+.big:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.big.alt{background:#8fd3ff}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;margin:8px 0;box-shadow:0 4px 0 var(--ink);font-size:.95rem;line-height:1.3}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.opt.right{background:#d9f7c8}.opt.wrong{background:#ffd5d5}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:8px 0 8px 0;box-shadow:0 4px 0 var(--ink)}
+.bubble.them{background:#ffe9d6}
+.bubble .who{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.clock{height:14px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin:8px 0}
+.clock i{display:block;height:100%;background:var(--good);width:100%}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.mini{border:3px solid var(--ink);border-radius:14px;padding:6px;text-align:center;font-size:.8rem;font-weight:600;background:#fff}
+.mini span{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.mini.s2{background:#d9f7c8}.mini.s1{background:#fff1c7}.mini.s0{background:#ffd5d5}
+.note{font-size:.9rem;border-left:5px solid var(--ink);padding:2px 0 2px 10px;margin:8px 0}
+.note.plus{border-color:var(--good)}.note.minus{border-color:var(--bad)}
+.stamp{font-size:1.7rem;font-weight:700;text-align:center;border:4px solid var(--ink);border-radius:16px;padding:6px;margin:10px 0;transform:rotate(-2deg);animation:pop .35s ease-out}
+.stamp.win{background:var(--good)}.stamp.lose{background:var(--bad);color:#fff}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
+.small{font-size:.8rem;opacity:.8}
+.dex li{margin:.45em 0;line-height:1.3}.dex .lock{opacity:.4}
+ul{padding-left:1.1rem;margin:.3em 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="cloud" style="top:8%;animation-duration:70s" width="130" height="60" viewBox="0 0 130 60"><path d="M20 50 a18 18 0 0 1 8 -34 a24 24 0 0 1 46 -4 a20 20 0 0 1 36 18 a14 14 0 0 1 -4 20z" fill="#fff" stroke="#2b2440" stroke-width="3"/></svg>
+<svg class="cloud" style="top:26%;animation-duration:95s;animation-delay:-40s" width="100" height="46" viewBox="0 0 130 60"><path d="M20 50 a18 18 0 0 1 8 -34 a24 24 0 0 1 46 -4 a20 20 0 0 1 36 18 a14 14 0 0 1 -4 20z" fill="#fff" stroke="#2b2440" stroke-width="3"/></svg>
+<svg class="hills" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 90 Q70 30 150 80 T300 70 T400 60 V150 H0z" fill="#9fe08a" stroke="#2b2440" stroke-width="3"/><path d="M0 120 Q90 70 190 115 T400 100 V150 H0z" fill="#6fcf7c" stroke="#2b2440" stroke-width="3"/></svg>
+<div id="app"></div>
+
+<script>
+(function(){
+var INK='#2b2440';
+// ---------- characters (original) ----------
+var TEAM={DPRK:['#ff8f8f','star'],PRC:['#ffb86b','cap'],USA:['#8fb8ff','bow'],ROK:['#9be7c4','leaf'],Japan:['#f6a6ff','bun'],WC:['#ffffff','judge']};
+function buddy(code,flip){
+  var t=TEAM[code],c=t[0],h=t[1],hat='';
+  if(h==='star') hat='<path d="M48 4 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1z" fill="#ffe066" stroke="'+INK+'" stroke-width="2.5" transform="translate(0 -4) scale(.6) translate(32 4)"/>';
+  if(h==='cap') hat='<path d="M30 26 q18 -22 36 0z" fill="#5b8def" stroke="'+INK+'" stroke-width="3"/><path d="M62 25 h14" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>';
+  if(h==='bow') hat='<path d="M48 16 l-12 -8 v16z M48 16 l12 -8 v16z" fill="#ff5f8f" stroke="'+INK+'" stroke-width="3"/><circle cx="48" cy="16" r="3.5" fill="'+INK+'"/>';
+  if(h==='leaf') hat='<path d="M48 20 q-4 -18 14 -18 q0 16 -14 18z" fill="#58c26a" stroke="'+INK+'" stroke-width="3"/>';
+  if(h==='bun') hat='<circle cx="48" cy="12" r="8" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/>';
+  if(h==='judge') hat='<circle cx="40" cy="40" r="7" fill="none" stroke="'+INK+'" stroke-width="2.5"/><circle cx="56" cy="40" r="7" fill="none" stroke="'+INK+'" stroke-width="2.5"/><path d="M47 40 h2" stroke="'+INK+'" stroke-width="2.5"/>';
+  var sign=code==='WC'?'<g transform="rotate(-25 78 62)"><rect x="70" y="50" width="20" height="11" rx="3" fill="#c98b4a" stroke="'+INK+'" stroke-width="2.5"/><path d="M80 61 v20" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/></g>'
+    :'<path d="M82 46 v40" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><rect x="62" y="30" width="34" height="18" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><text x="79" y="43" text-anchor="middle" font-size="'+(code.length>3?8:10)+'" font-weight="700" fill="'+INK+'" font-family="Fredoka,sans-serif">'+code+'</text>';
+  return '<svg viewBox="0 0 100 114" class="bob" style="'+(flip?'transform:scaleX(1)':'')+'"><ellipse cx="48" cy="108" rx="26" ry="5" fill="'+INK+'" opacity=".18"/>'
+   +'<path d="M30 70 q-16 6 -12 22" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M66 68 q10 -2 16 -8" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
+   +'<path d="M38 96 v10 M58 96 v10" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
+   +'<rect x="28" y="56" width="40" height="42" rx="16" fill="'+c+'" stroke="'+INK+'" stroke-width="3"/>'
+   +'<circle cx="48" cy="40" r="22" fill="'+(code==='WC'?'#fff':'#ffe9cf')+'" stroke="'+INK+'" stroke-width="3"/>'
+   +(code==='WC'?'':'<circle cx="40" cy="40" r="2.6" fill="'+INK+'"/><circle cx="56" cy="40" r="2.6" fill="'+INK+'"/>')
+   +(code==='WC'?'<circle cx="40" cy="40" r="2" fill="'+INK+'"/><circle cx="56" cy="40" r="2" fill="'+INK+'"/>':'')
+   +'<path d="M42 49 q6 5 12 0" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/>'+hat+sign+'</svg>';
+}
+// ---------- cards ----------
+var INST={air:{n:'Air power',a:'Schelling · Pape · Byman & Waxman · Woods · Markwica',f:['punishment','risk','denial','decapitation']},
+  nuke:{n:'Nuclear threat',a:'Brodie · Schelling · Byman & Waxman',f:['punishment','risk']},
+  ground:{n:'Ground forces',a:'Byman & Waxman · Pape',f:['denial','risk']},
+  info:{n:'Missiles, cyber, counterspace',a:'Cunningham',f:['risk']},
+  sanc:{n:'Sanctions',a:'Byman & Waxman',f:['punishment','weakening','powerbase','unrest']},
+  dip:{n:'Diplomatic demands',a:'Schelling · Markwica',f:['punishment','denial','risk']}};
+var MECH={punishment:{n:'Punishment',a:'Raise the pain until they give in',b:-1,
+    con:'Pape: punishment rarely moves governments. Byman and Waxman: “Many are punished to change the minds of a few.”',sur:'Schelling: “The power to hurt is bargaining power.” We bargain with the pain held in reserve, not the pain delivered.'},
+  risk:{n:'Risk',a:'Hurt a little, promise more',b:0,
+    con:'Pape: “Risk strategies will fail. They are diluted, and therefore weaker, versions of punishment.”',sur:'Pape’s verdict covers conventional wars. Cunningham: these threats “leave something to chance,” and that chance is what the target fears.'},
+  denial:{n:'Denial',a:'Preventing military and political victory',b:1,
+    con:'Pape’s own caveat: “Coercion is no easier, only sometimes cheaper, and never much cheaper, than imposing demands by military victory.”',sur:'We accept Pape’s price. The threat is believable because we are ready to win anyway.'},
+  decapitation:{n:'Decapitation',a:'Threaten the leaders themselves',b:-1,
+    con:'Pape: all 43 top Iraqi leaders survived Instant Thunder. Decapitation is “primarily a problem of intelligence.”',sur:'A threat doesn’t have to find him. He has to believe his hold on power is at stake, which is Woods’s point.'},
+  weakening:{n:'Weakening',a:'Grind the whole country down',b:0,
+    con:'Byman and Waxman: the coercer sets “only the level of pain it inflicts, not the adversary’s willingness to accept that pain.”',sur:'Byman and Waxman measure “a marginal change in the probability.” We only have to move the odds.'},
+  powerbase:{n:'Power base erosion',a:'Turn the regime’s elites',b:0,
+    con:'Pape on Germany: Hitler “could have been overthrown had a majority of the senior military leadership opposed his rule.” They didn’t.',sur:'We aren’t asking for a coup. We raise the leader’s cost of keeping his backers loyal.'},
+  unrest:{n:'Unrest',a:'Make the public push the regime',b:-1,
+    con:'Pape: air power “has never driven the masses into the streets to demand anything.”',sur:'We don’t need a revolt. We need the regime to fear one.'}};
+var LOGIC={R:{n:'Rational',a:'Cost-benefit analysis',con:'Markwica, quoting Stein: “We generally feel before we think.” Emotions led in half of his sixteen decisions.',sur:'By Markwica’s own count calculation led in the other half, and Pape’s theory called 37 of 40 cases.'},
+  C:{n:'Cognitive',a:'Beliefs and perceptions',con:'Jervis: people “see what they expect to see.” Your signal may arrive as something else.',sur:'Jervis and Woods give the fix: study the worldview and aim at what the target already values. That’s how this threat is built.'},
+  N:{n:'Normative',a:'Norms and identity',con:'Price: the taboo is “a necessary if not sufficient condition.” The bar is cleared when a leader thinks it’s life or death.',sur:'Price: in 1991 Washington hung its threat on a red line that already existed. We do the same.'},
+  A:{n:'Affective',a:'Emotions shape the choice',con:'Markwica: fear has three exits, flight, fight or freeze. You don’t get to pick which one.',sur:'Markwica: empathy and a good go-between matter as much as credibility. Our threat leaves a way out.'}};
+var TR={nuke:'Has nuclear weapons',supply:'Plan runs on ships, fuel and supply',cheap:'Cheap, low-supply tactics',resolve:'Hardened, committed regime',proud:'Leader can’t be seen backing down',closed:'Fixed worldview, one man decides',norm:'An existing red line or norm applies',casualty:'Casualty-sensitive democracy',split:'Coalition with a cautious member',dependent:'Runs on networks and satellites',trade:'Economy depends on the coercer',small:'Small state, fully focused on this',lowstakes:'Coercer’s own stakes are low',elite:'Regime rests on a narrow elite',regime:'Leader values regime survival above all'};
+// ---------- type chart ----------
+var RULES=[
+ {id:'r1',t:'nuke',k:'m',c:'risk',d:2,why:'Schelling: under a nuclear shadow you can “threaten to stumble into a war” even when nobody would start one on purpose.'},
+ {id:'r2',t:'nuke',k:'m',c:'denial',d:-1,why:'Byman and Waxman: even a small nuclear arsenal denies the coercer escalation dominance.',sur:'We only ask for what this rung can deliver, and at this rung we still hold the edge.'},
+ {id:'r3',t:'nuke',k:'m',c:'decapitation',d:-2,why:'Brodie on stability: make a nuclear-armed leader fear for his survival and he may decide to shoot first.',sur:'Our threat is retribution after he acts, not a first move. Woods shows that kind of threat landed on Saddam.'},
+ {id:'r4',t:'supply',k:'m',c:'denial',d:2,why:'Pape: a plan that runs on fuel and supply can be starved. Coercion succeeded 82 percent of the time when military vulnerability was high.'},
+ {id:'r5',t:'cheap',k:'m',c:'denial',d:-2,why:'Pape: you can’t deny a plan that needs almost nothing. Guerrillas ran on about ten ounces per soldier a day.',sur:'This activity still needs one thing we can reach, and we name it. Pape: match the strategy to the target’s specific vulnerability.'},
+ {id:'r6',t:'resolve',k:'m',c:'punishment',d:-2,why:'Pape: punishment rarely moves a committed government. Japan lost about 900,000 civilians and kept working.',sur:'Schelling’s point is the pain held in reserve. We bargain with the threat and don’t count on the damage.'},
+ {id:'r7',t:'resolve',k:'m',c:'unrest',d:-2,why:'Pape: air power “has never driven the masses into the streets to demand anything.”',sur:'We don’t need a revolt. We need the regime to fear one, and that fear is the lever.'},
+ {id:'r8',t:'proud',k:'l',c:'A',d:-2,why:'Markwica’s coercer dilemma: the signals that scare a leader also anger and humiliate him.',sur:'Markwica: empathy matters as much as credibility. Our demand goes privately, through a go-between, with a face-saving exit.'},
+ {id:'r9',t:'proud',k:'i',c:'dip',d:1,why:'Markwica: a good go-between and a face-saving exit give fear somewhere to go besides fight.'},
+ {id:'r10',t:'closed',k:'l',c:'R',d:-2,why:'Woods: “Do not assume a common understanding of events with your adversary.” He fits every signal into what he already believes.',sur:'By Markwica’s own count calculation led in half his cases, and Pape’s theory called 37 of 40.'},
+ {id:'r11',t:'closed',k:'l',c:'C',d:2,why:'Jervis and Woods: study the worldview and aim at what the target already believes and values.'},
+ {id:'r12',t:'norm',k:'l',c:'N',d:2,why:'Price: in 1991 Washington hung its threat on a red line that already existed.'},
+ {id:'r13',t:'casualty',k:'m',c:'punishment',d:1,why:'Byman and Waxman: adversaries aim at a democracy’s sensitivity to casualties.'},
+ {id:'r14',t:'casualty',k:'m',c:'risk',d:1,why:'Schelling’s bargain: shared risk favors the side that is less afraid of it.'},
+ {id:'r15',t:'split',k:'m',c:'weakening',d:1,why:'Byman and Waxman: a coalition drifts to what its most cautious member accepts, the lowest common denominator.'},
+ {id:'r16',t:'dependent',k:'i',c:'info',d:2,why:'Cunningham: a target that runs on networks and satellites lives in a glass house.'},
+ {id:'r17',t:'trade',k:'i',c:'sanc',d:2,why:'Byman and Waxman: look for pressure points, things the adversary values and can’t fully guard.'},
+ {id:'r18',t:'trade',k:'m',c:'weakening',d:1,why:'Byman and Waxman: instruments add to each other, and trade dependence is a pressure point.'},
+ {id:'r19',t:'small',k:'m',c:'weakening',d:-1,why:'Long: coercing a small state is costly for marginal payoff, and the one that resists “is often highly committed.”',sur:'Byman and Waxman measure “a marginal change in the probability.” We only have to move the odds.'},
+ {id:'r20',t:'small',k:'m',c:'punishment',d:-1,why:'Long: the giant glances while the small state stares. It can outlast your attention.',sur:'Long’s own traffic light: when the giant is attentive and united, the small state’s opening is smallest. We keep it that way.'},
+ {id:'r21',t:'lowstakes',k:'i',c:'nuke',d:-2,why:'Brodie: “Where our interests are not vital, how can a general threat of this kind be believed?”',sur:'Schelling: commitment makes it believable. Troops in the way “can die,” and that ties our hands.'},
+ {id:'r22',t:'elite',k:'m',c:'powerbase',d:2,why:'Byman and Waxman: squeeze the elites the regime depends on. It is a path separate from hurting the public.'},
+ {id:'r23',t:'regime',k:'m',c:'decapitation',d:2,why:'Woods: the threat that landed on Saddam aimed at what he valued most, his regime.'}
+];
+var NONORM={id:'r24',d:-1,why:'Price: norms are built over decades, not in a crisis. No existing red line applies here.',sur:'We lean on a standard the target already claims for itself, so nothing new has to be built.'};
+function misfit(i,m){return {id:'r25',d:-1,why:'Logical consistency: '+INST[i].n.toLowerCase()+' doesn’t naturally deliver '+MECH[m].n.toLowerCase()+'. White Cell marks down stories whose cards don’t fit.',sur:'Odd pairings are allowed if the story holds. Ours: the instrument is the signal, and the mechanism is what the target fears comes next.'};}
+// ---------- practice scenarios (invented) ----------
+var SC=[
+ {who:['USA','ROK'],tgt:'DPRK',verb:'deter',ask:'Stop the DPRK from carrying out a nuclear test it is visibly preparing.',tr:['nuke','resolve','proud']},
+ {who:['PRC'],tgt:'ROK',verb:'compel',ask:'Get the ROK to remove a new missile-defense radar.',tr:['trade','small','dependent']},
+ {who:['DPRK'],tgt:'USA',verb:'compel',ask:'Get the USA and ROK to cancel a large joint exercise.',tr:['casualty','split','dependent']},
+ {who:['Japan','USA'],tgt:'PRC',verb:'compel',ask:'Get the PRC to pull its coast guard back from disputed islands.',tr:['nuke','supply','lowstakes']},
+ {who:['USA'],tgt:'DPRK',verb:'compel',ask:'Get the DPRK to freeze missile tests and return to talks.',tr:['nuke','proud','elite']},
+ {who:['ROK'],tgt:'DPRK',verb:'deter',ask:'Stop the DPRK from sending more drones across the DMZ.',tr:['cheap','nuke','closed']},
+ {who:['PRC'],tgt:'DPRK',verb:'deter',ask:'Keep the DPRK from a test that would embarrass Beijing.',tr:['trade','elite','proud']},
+ {who:['USA','Japan','ROK'],tgt:'PRC',verb:'deter',ask:'Stop the PRC from harassing shipping in the Yellow Sea.',tr:['nuke','dependent','supply']},
+ {who:['DPRK'],tgt:'Japan',verb:'compel',ask:'Get Japan to lift its sanctions.',tr:['casualty','split','norm']},
+ {who:['PRC'],tgt:'Japan',verb:'compel',ask:'Get Japan to refuse new US missile deployments.',tr:['trade','casualty','split']},
+ {who:['USA'],tgt:'ROK',verb:'deter',ask:'Keep the ROK from starting its own nuclear weapons program.',tr:['norm','trade','small']},
+ {who:['ROK','USA'],tgt:'DPRK',verb:'deter',ask:'Keep the DPRK from using chemical weapons in a border crisis.',tr:['norm','regime','closed']}
+];
+// ---------- scoring ----------
+function scoreCard(sc,k,id,pick){
+  var notes=[],v=0;
+  if(k==='m') v+=MECH[id].b;
+  RULES.forEach(function(r){if(r.k===k&&r.c===id&&sc.tr.indexOf(r.t)>-1){v+=r.d;notes.push(r);}});
+  if(k==='l'&&id==='N'&&sc.tr.indexOf('norm')<0){v+=NONORM.d;notes.push(NONORM);}
+  if(k==='i'&&pick){ if(INST[id].f.indexOf(pick.m)>-1) v+=1; else {var mf=misfit(id,pick.m);v+=mf.d;notes.push(mf);} }
+  return {v:v,notes:notes};
+}
+function judge(sc,pick){
+  var r={i:scoreCard(sc,'i',pick.i,pick),m:scoreCard(sc,'m',pick.m),l:scoreCard(sc,'l',pick.l)};
+  r.total=r.i.v+r.m.v+r.l.v;
+  var order=['m','l','i'],w=order[0]; order.forEach(function(k){if(r[k].v<r[w].v)w=k;}); r.weak=w;
+  var s=order[0]; order.forEach(function(k){if(r[k].v>r[s].v)s=k;}); r.strong=s;
+  return r;
+}
+function nameOf(k,id){return k==='i'?INST[id].n:k==='m'?MECH[id].n:LOGIC[id].n+' logic';}
+function rebuttalFor(k,id,res){
+  var neg=res[k].notes.filter(function(n){return n.d<0}).sort(function(a,b){return a.d-b.d})[0];
+  if(neg) return {why:neg.why,sur:neg.sur,id:neg.id};
+  if(k==='m') return {why:MECH[id].con,sur:MECH[id].sur};
+  if(k==='l') return {why:LOGIC[id].con,sur:LOGIC[id].sur};
+  return {why:'Byman and Waxman: “There is no best coercive instrument.” On its own, '+INST[id].n.toLowerCase()+' gives the target time to adapt and hit back.',sur:'Agreed that no instrument works alone. The rules assume the others run in the background. This is our main effort, and it is the one this target can’t guard.'};
+}
+// ---------- state ----------
+var KEY='c38-v1',save={best:0,dex:{},games:0};
+try{var s0=JSON.parse(localStorage.getItem(KEY)); if(s0) save=s0;}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+function learn(notes){notes.forEach(function(n){if(n.id) save.dex[n.id]=1;}); persist();}
+var G=null,app=document.getElementById('app'),timer=null;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return s;}
+function top(){return '<div class="bar"><span class="pill">Round '+(G.r+1)+' of '+G.deck.length+'</span><span class="pill">'+G.pts+' pts</span></div>';}
+function scene(sc){return '<div class="scene">'+sc.who.slice(0,2).map(function(c){return buddy(c)}).join('')+'<span class="vs">→</span>'+buddy(sc.tgt)+'</div>';}
+function traits(sc){return '<div class="traits">'+sc.tr.map(function(t){return '<span class="trait">'+TR[t]+'</span>'}).join('')+'</div>';}
+function scenarioPanel(sc){return scene(sc)+'<div class="panel"><span class="tag">'+sc.verb+'</span> <b>'+sc.who.join(' + ')+' → '+sc.tgt+'</b><p>'+sc.ask+'</p><p class="small">What we know about '+sc.tgt+' here:</p>'+traits(sc)+'</div>';}
+
+function home(){
+  clearInterval(timer);
+  var n=Object.keys(save.dex).length;
+  app.innerHTML='<h1>Crisis on<br>the 38th</h1><p style="text-align:center;font-weight:600">The card duel · practice for Deterrence by Debate</p>'
+   +'<div class="scene" style="justify-content:center">'+buddy('ROK')+buddy('WC')+buddy('DPRK')+'</div>'
+   +'<div class="panel"><p><b>How to play.</b> Each round you get a scenario and a target with three traits. Play one <b>instrument</b>, one <b>mechanism</b> and one <b>logic</b> card. White Cell rebuts your weakest card. Answer it without changing your strategy.</p><p>On even rounds you sit on the opposing side and pick the rebuttal.</p><p>Cards match up against traits the way the books say they should. Every matchup you meet goes in your notebook.</p></div>'
+   +'<button class="big" id="go">Play 8 rounds</button><button class="big alt" id="dex">Matchup notebook · '+n+' of 25</button>'
+   +'<p class="small" style="text-align:center">Best score: '+save.best+' · by 🎯<br>Scenarios and most cards are practice inventions. The real ones are White Cell’s.</p>';
+  document.getElementById('go').onclick=start; document.getElementById('dex').onclick=dex;
+}
+function dex(){
+  var all=RULES.concat([NONORM,{id:'r25',d:-1,why:'Logical consistency: an instrument that doesn’t deliver your mechanism costs you.'}]);
+  app.innerHTML='<div class="bar"><button class="pill btn" id="back">← Back</button><span class="pill">'+Object.keys(save.dex).length+' of 25</span></div><h2>Matchup notebook</h2><div class="panel dex"><ul>'
+   +all.map(function(r){var got=save.dex[r.id]; var label=r.t?(TR[r.t]+' × '+(r.k==='i'?INST[r.c].n:r.k==='m'?MECH[r.c].n:LOGIC[r.c].n)):(r.id==='r24'?'No norm in play × Normative':'Instrument × Mechanism fit');
+     return '<li class="'+(got?'':'lock')+'"><b>'+(got?(r.d>0?'▲ ':'▼ ')+label:'??? × ???')+'</b>'+(got?'<br>'+r.why:'')+'</li>';}).join('')+'</ul></div>';
+  document.getElementById('back').onclick=home;
+}
+function start(){G={deck:shuffle(SC).slice(0,8),r:0,pts:0,wins:0};round();}
+function round(){ if(G.r>=G.deck.length) return end(); (G.r%2===0?propose:oppose)(G.deck[G.r]); window.scrollTo(0,0);}
+
+// ---------- proposing ----------
+function propose(sc){
+  var hand={i:shuffle(Object.keys(INST)).slice(0,3),m:shuffle(Object.keys(MECH)).slice(0,3),l:shuffle(Object.keys(LOGIC)).slice(0,3)},pick={i:null,m:null,l:null};
+  function draw(){
+    function row(k,cls,title,src){return '<h3>'+title+'</h3><div class="cards">'+hand[k].map(function(id){return '<button class="gc '+cls+'" data-k="'+k+'" data-id="'+id+'" aria-pressed="'+(pick[k]===id)+'"><b>'+src[id].n+'</b><small>'+src[id].a+'</small></button>'}).join('')+'</div>';}
+    app.innerHTML=top()+'<span class="tag">You are proposing</span>'+scenarioPanel(sc)
+     +'<div class="hand">'+row('i','i','Instrument',INST)+row('m','m','Mechanism',MECH)+row('l','l','Logic',LOGIC)+'</div>'
+     +'<button class="big" id="brief" '+(pick.i&&pick.m&&pick.l?'':'disabled')+'>Brief it</button>';
+    app.querySelectorAll('.gc').forEach(function(b){b.onclick=function(){pick[b.dataset.k]=b.dataset.id;var y=window.scrollY;draw();window.scrollTo(0,y);};});
+    document.getElementById('brief').onclick=function(){clash(sc,pick);};
+  }
+  draw();
+}
+function clash(sc,pick){
+  var res=judge(sc,pick),wk=res.weak,wid=pick[wk],reb=rebuttalFor(wk,wid,res);
+  var others=Object.keys(MECH).filter(function(m){return m!==pick.m});
+  var opts=shuffle([
+    {t:reb.sur,v:2,tag:'right'},
+    {t:'Fine. Then our main effort is '+MECH[shuffle(others)[0]].n.toLowerCase()+' instead.',v:-2,tag:'swap'},
+    {t:'We just find '+shuffle(['Schelling','Pape','Long','Price','Brodie'])[0]+' more convincing than their author.',v:0,tag:'weak'}]);
+  var left=20;
+  app.innerHTML=top()+'<div class="row3">'+['i','m','l'].map(function(k){return '<div class="mini"><span>'+(k==='i'?'Instrument':k==='m'?'Mechanism':'Logic')+'</span>'+nameOf(k,pick[k]).replace(' logic','')+'</div>'}).join('')+'</div>'
+   +'<div class="scene" style="justify-content:flex-start">'+buddy(sc.tgt)+'</div>'
+   +'<div class="bubble them"><span class="who">Opposing side rebuts your '+nameOf(wk,wid).toLowerCase()+'</span>'+reb.why+'</div>'
+   +'<p><b>Surrebuttal.</b> You have 20 seconds, and you can’t change your cards.</p><div class="clock"><i id="tick"></i></div>'
+   +opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o.t+'</button>'}).join('');
+  function done(o){clearInterval(timer);verdict(sc,pick,res,o,reb);}
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){done(opts[+b.dataset.i]);};});
+  clearInterval(timer); timer=setInterval(function(){left-=.25;var t=document.getElementById('tick'); if(!t){clearInterval(timer);return;} t.style.width=(left/20*100)+'%'; if(left<=5)t.style.background='#ff6b6b'; if(left<=0)done({t:'(Time ran out.)',v:0,tag:'time'});},250);
+  window.scrollTo(0,0);
+}
+function cardNotes(res,pick){
+  var h='';
+  ['i','m','l'].forEach(function(k){var c=res[k],cls=c.v>=2?'s2':c.v>=0?'s1':'s0';
+    h+='<div class="mini '+cls+'" style="text-align:left;margin:6px 0"><span>'+nameOf(k,pick[k])+' · '+(c.v>=2?'strong':c.v>=0?'holds':'weak')+'</span>'
+      +(c.notes.length?c.notes.map(function(n){return '<div class="note '+(n.d>0?'plus':'minus')+'" style="font-weight:400">'+n.why+'</div>'}).join(''):'<div class="note" style="font-weight:400">No trait here helps or hurts this card.</div>')+'</div>';
+    learn(c.notes);});
+  return h;
+}
+function verdict(sc,pick,res,o,reb){
+  var total=res.total+o.v,win=total>=2,tight=win&&res.i.v>=1&&res.m.v>=1&&res.l.v>=1,pts=win?(tight?3:2):0;
+  G.pts+=pts; if(win)G.wins++;
+  var say=o.tag==='right'?(win?'You defended the card on its own terms.':'Good surrebuttal, but it couldn’t carry cards that don’t fit this target. Look at the red ones below.'):o.tag==='swap'?'You changed your strategy. The rules forbid that in a surrebuttal, and it cost you.':o.tag==='time'?'No surrebuttal, so the rebuttal stands.':'“I like this author better” earns nothing with White Cell.';
+  app.innerHTML=top()+'<div class="scene" style="justify-content:center">'+buddy('WC')+'</div>'
+   +'<div class="stamp '+(win?'win':'lose')+'">'+(win?'Proponents win · +'+pts:'Opposition wins')+'</div>'
+   +'<div class="bubble"><span class="who">White Cell</span>'+say+(tight?' All three cards fit this target, so you get the bonus point.':'')+(o.tag!=='right'?'<br><br><b>The answer that works:</b> '+reb.sur:'')+'</div>'
+   +'<h2>Why your cards scored the way they did</h2>'+cardNotes(res,pick)
+   +'<button class="big" id="next">Next round</button>';
+  document.getElementById('next').onclick=function(){G.r++;round();};
+  window.scrollTo(0,0);
+}
+
+// ---------- opposing ----------
+function oppose(sc){
+  var pick,res,tries=0;
+  do{pick={i:shuffle(Object.keys(INST))[0],m:shuffle(Object.keys(MECH))[0],l:shuffle(Object.keys(LOGIC))[0]};res=judge(sc,pick);tries++;}
+  while(tries<60&&!(res[res.weak].v<0&&res[res.strong].v>=1));
+  var wk=res.weak,st=res.strong,reb=rebuttalFor(wk,pick[wk],res),strongLine=rebuttalFor(st,pick[st],{i:{notes:[]},m:{notes:[]},l:{notes:[]}});
+  var alt=shuffle(Object.keys(MECH).filter(function(m){return m!==pick.m}))[0];
+  var opts=shuffle([
+    {t:'On their '+nameOf(wk,pick[wk]).toLowerCase()+': '+reb.why,tag:'right'},
+    {t:'On their '+nameOf(st,pick[st]).toLowerCase()+': '+strongLine.why,tag:'strong'},
+    {t:'They picked the wrong cards. '+MECH[alt].n+' is the better mechanism for this target.',tag:'sub'}]);
+  var t0=Date.now();
+  app.innerHTML=top()+'<span class="tag">You are opposing</span>'+scenarioPanel(sc)
+   +'<div class="bubble them"><span class="who">'+sc.who.join(' + ')+' brief their strategy</span>Our main effort is <b>'+INST[pick.i].n.toLowerCase()+'</b>, aimed at <b>'+MECH[pick.m].n.toLowerCase()+'</b>, working through <b>'+LOGIC[pick.l].n.toLowerCase()+'</b> logic.</div>'
+   +'<div class="row3">'+['i','m','l'].map(function(k){return '<div class="mini"><span>'+(k==='i'?'Instrument':k==='m'?'Mechanism':'Logic')+'</span>'+nameOf(k,pick[k]).replace(' logic','')+'</div>'}).join('')+'</div>'
+   +'<p><b>Pick your rebuttal.</b> Find the card this target punishes.</p>'
+   +opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o.t+'</button>'}).join('');
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var o=opts[+b.dataset.i],fast=(Date.now()-t0)<15000,win=o.tag==='right',pts=win?(fast?3:2):0; G.pts+=pts; if(win)G.wins++;
+    var say=win?'You hit their weakest card with the facts in evidence.'+(fast?' Quick, too: bonus point.':''):o.tag==='strong'?'That card fits this target well, so they surrebut easily. The weak one was their '+nameOf(wk,pick[wk]).toLowerCase()+'.':'That substitutes your preferred cards for theirs. The rules call this a poor rebuttal: answer the strategy they briefed.';
+    app.innerHTML=top()+'<div class="scene" style="justify-content:center">'+buddy('WC')+'</div>'
+     +'<div class="stamp '+(win?'win':'lose')+'">'+(win?'Opposition wins · +'+pts:'Proponents win')+'</div>'
+     +'<div class="bubble"><span class="who">White Cell</span>'+say+(win?'':'<br><br><b>The rebuttal that works:</b> '+reb.why)+'</div>'
+     +'<h2>How their cards fit this target</h2>'+cardNotes(res,pick)+'<button class="big" id="next">Next round</button>';
+    document.getElementById('next').onclick=function(){G.r++;round();}; window.scrollTo(0,0);
+  };});
+}
+function end(){
+  save.games++; if(G.pts>save.best) save.best=G.pts; persist();
+  var n=Object.keys(save.dex).length;
+  app.innerHTML='<h1>'+G.pts+' points</h1><p style="text-align:center;font-weight:600">'+G.wins+' of '+G.deck.length+' rounds won · best '+save.best+'</p>'
+   +'<div class="scene" style="justify-content:center">'+buddy('USA')+buddy('WC')+buddy('Japan')+'</div>'
+   +'<div class="panel"><p>Your notebook has <b>'+n+' of 25</b> matchups. Each one is a line you can say out loud at the table.</p></div>'
+   +'<button class="big" id="go">Play again</button><button class="big alt" id="dex">Open the notebook</button>';
+  document.getElementById('go').onclick=start; document.getElementById('dex').onclick=dex;
+}
+window.__c38={judge:judge,SC:SC,INST:INST,MECH:MECH,LOGIC:LOGIC};
+home();
+})();
+</script>
+</body>
+</html>
