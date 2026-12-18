@@ -8,6 +8,13 @@
     <itunes:author>The Long Game</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>The Long Game: Friday, December 18, 2026</title>
+      <description>Denton interviews the author of the day's SAASS reading. The author is an AI voice, and every word comes from the book. Sources at https://codewithemberly.github.io/Fae/newsletter/</description>
+      <enclosure url="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-18.mp3" length="2541051" type="audio/mpeg"/>
+      <guid isPermaLink="false">tlg-2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 05:00:00 -0500</pubDate>
+    </item>
+    <item>
       <title>The Long Game: Thursday, December 17, 2026</title>
       <description>Denton interviews the author of the day's SAASS reading. The author is an AI voice, and every word comes from the book. Sources at https://codewithemberly.github.io/Fae/newsletter/</description>
       <enclosure url="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-17.mp3" length="2522945" type="audio/mpeg"/>
@@ -97,13 +104,6 @@
       <enclosure url="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-12-01.mp3" length="2947103" type="audio/mpeg"/>
       <guid isPermaLink="false">tlg-2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 05:00:00 -0500</pubDate>
-    </item>
-    <item>
-      <title>The Long Game: Monday, November 30, 2026</title>
-      <description>Denton interviews the author of the day's SAASS reading. The author is an AI voice, and every word comes from the book. Sources at https://codewithemberly.github.io/Fae/newsletter/</description>
-      <enclosure url="https://codewithemberly.github.io/Fae/newsletter/podcast/2026-11-30.mp3" length="2935478" type="audio/mpeg"/>
-      <guid isPermaLink="false">tlg-2026-11-30</guid>
-      <pubDate>Mon, 30 Nov 2026 05:00:00 -0500</pubDate>
     </item>
   </channel>
 </rss>
