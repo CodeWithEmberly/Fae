@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game: Tonight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.copy-notes,.copy-map,.copy-outline{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#mindmap-box{background:#fff;border-radius:8px;overflow-x:auto;margin:6px 0 10px}
+#mindmap-box svg{display:block;width:100%;height:auto;min-width:640px}
+.notes #notes-body h4{margin:14px 0 4px}
+</style>
+
+<style>/* THEME: sunset (afternoon "Tonight" edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#1c1219;      /* dusk plum */
+  --ink:#f6e9e3;        /* warm white */
+  --muted:#c6abb2;
+  --rule:#3d2632;
+  --accent:#ff9466;     /* sunset coral */
+  --accent-soft:#2f1a27;/* deep rose */
+  --stamp:#ffc46b;      /* amber */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#5a2a33 0,#3a1d2b 140px,#1c1219 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \263E";color:var(--stamp);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Tonight: after-class prep for this evening's reading.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived evening edition, 2026-12-18 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, December 18, 2026 · Afternoon Edition</p>
+      <p class="toc-after"><a href="https://codewithemberly.github.io/Fae/newsletter/">This morning's issue and podcast</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+
+      <!-- The after-class run replaces everything inside <main>. See PLAYBOOK section 10. -->
+
+      <nav class="toc" aria-label="Contents">
+        <h2>Tonight</h2>
+        <ol>
+          <li><a href="#t1">No reading tonight: 633 is done</a></li>
+          <li><a href="#t7">Political strategy × Byman and Waxman</a></li>
+          <li><a href="#wk">The Week Ahead</a></li>
+          <li><a href="#bed">The Bedtime Version</a></li>
+        </ol>
+        <p class="toc-after"><a href="#sources">Sources</a> · <a href="#qa">Recall</a></p>
+      </nav>
+
+      <article id="t1">
+        <span class="kicker">Tonight · No reading</span>
+        <h3><a href="#t1">The Threat Worked. Nobody Had to Read Anything.</a></h3>
+        <p>There is no reading tonight, and for once that is good news. The tabletop exercise (the TTX, the course's closing war game) ran from 0830 to 1430 today, the paper goes to your instructor by 1700, and the 633 calendar stops right there. December 18 is the last date on it, so this page has no next book to prep.</p>
+        <p>The syllabus marks the occasion with a photo captioned "North Korean students celebrating the end of their coercion course." (We assume the faculty chose that picture before they assigned a paper about deterring North Korea, though we would not bet the TTX points on it.) That paper is capped at 2,500 words and counts for 60 percent of the grade, and the game counts for another 10. If the paper is in, the heavy lifting of the course is done.</p>
+        <p>Remember where all this started. On December 3, Brodie told us that deterring a war is a different job from winning one. The next day Schelling gave the course its spine, and it is worth hearing one more time on the way home: "To be coercive, violence has to be anticipated. And it has to be avoidable by accommodation." Or more directly, a threat only works if the other side sees it coming and can still make it go away by giving in. Every author since has argued about one half of that sentence. Pape, Byman and Waxman, and Cunningham fought over how the pain gets delivered, and Jervis, Woods, Price, Markwica, and Long fought over whether the target sees it the way we meant it.</p>
+        <p>If you want something for the drive anyway, last night's Game Eve edition in the archive still has the whole ten-author web in one story, and every chapter lesson from the course sits in the archived evening pages. Our take: ten books in two weeks, a game, and a paper is enough for one course. The threat of more reading has been fully deterred, at least until the next syllabus shows up. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="t7">
+        <span class="kicker">Political Strategy × Byman and Waxman · via Punchbowl News AM and electoral-vote.com, December 18</span>
+        <h3><a href="#t7">The Chip Wall Leaks, and the Defense Bill Is Late for Its Bus</a></h3>
+        <p>Two stories from Capitol Hill today tell an adversary the same thing: Washington's pressure tools look stronger on paper than in practice. The first is about chips. Electoral-vote.com reports that Commerce Secretary Howard Lutnick spent about three hours before the Senate Banking Committee on Thursday, and that senators of both parties gave him a rough time. The fight was over why Megaspeed, a middleman in a chip-smuggling operation, took so long to land on the Commerce Department's entity list, the blacklist that bars American firms from selling to a company. Senator Mike Rounds asked why it took 18 months. Records show about $800 million in shipments to Megaspeed between July 2025 and February 2026, and a CBS News report on a June memo puts the smuggled chips at no less than $1.2 billion.</p>
+        <p>The second story is about the defense bill. Punchbowl reports that Senator Cory Booker held the floor late Thursday to slow the farm bill and the judicial nominees, and that the Senate expects to stay through the weekend and possibly into next week. Meanwhile, the National Defense Authorization Act's prospects have soured. Punchbowl says there is growing acceptance that its more than six-decade streak of passing on time will likely be broken, over disputes about the Iran war and Republican demands for a huge Pentagon boost. Democrats are weighing a "skinny NDAA" once they take over in January. (Same bill, smaller portions, still no reservation.)</p>
+        <p>Byman and Waxman would read both stories as coercion problems. Export controls work like sanctions, and they write that sanctions "are easy to undermine or counter," because targets find other suppliers and smugglers move in wherever trade is cut off, which is the Megaspeed story in one sentence. They also write that public support is critical to keeping a coercive strategy credible, meaning believable, and that adversaries notice how sensitive American politics is and may discount American threats because of it. A defense bill on track to lose a six-decade streak over a war and a budget is just the sort of thing an adversary writes down.</p>
+        <p>Our take: the leak matters more than the slipping defense bill. Remember that Byman and Waxman judge pressure by whether the target can route around it, and a control that loses a billion dollars of chips out the back door fails that test whatever the rule says. To be fair to Congress, Punchbowl reports that export-control bills were moving on a fast track late Thursday, and Senator Tom Cotton has asked the intelligence community to preserve its records on the diversions. The Senate is finally shopping for a barn lock. It would be nice to know how many horses are still inside. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="wk">
+        <span class="kicker">The Week Ahead · December 21 to 25</span>
+        <h3><a href="#wk">An Empty Calendar, Used Correctly</a></h3>
+        <p>Next week has no seminar on any calendar we have. The 633 syllabus ends today, and the next course's schedule isn't in our files yet, so we can't tell you which book to open first, and we would rather say so than guess. (The syllabus, like any good deterrent, stopped exactly where it said it would.)</p>
+        <p>That makes the reading load zero pages, and the priority is rest. If the paper is turned in, there is nothing left to do for 633 except remember it, and the best way to remember it is the one-sentence version: a threat works when the target sees it coming, believes it, and has a way to make it stop. Schelling said the first and last parts. Brodie, Pape, Byman and Waxman, and Cunningham argued over how to make the threat believable and how to deliver the pain, and the five authors on perception, norms, emotion, and relationships asked whether the target heard what we thought we said.</p>
+        <p>The evening page will stay short until a new syllabus arrives, and it picks up the full format with the next course's first book. Our take: an empty calendar in late December is the one deadline nobody should try to beat, and the only coercion on next week's agenda should be over who gets the last of the leftovers. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="bed">
+        <span class="kicker">The Bedtime Version · the whole of 633</span>
+        <h3><a href="#bed">Up, Up, and to Bed</a></h3>
+        <p>The sun dipped low in the cloud kingdom. The puffy castles turned pink and gold.</p>
+        <p><i>The wind goes hush, the sky turns deep, it is time for kites to go to sleep.</i></p>
+        <p>But Little Kite did not want to sleep. He was small, he was red, and he wanted to loop the loop. "I will fly all night!" he snapped his tail.</p>
+        <p>Big Cloud rolled over. He was a very kind cloud, but his tummy was full of heavy bedtime rain.</p>
+        <p><i>The wind goes hush, the sky turns deep, it is time for kites to go to sleep.</i></p>
+        <p>Big Cloud did not want to soak Little Kite. Instead, he puffed his cheeks and held out one single, shiny drop of water. Plink.</p>
+        <p>It hung in the air. Little Kite looked at the wet drop. He looked at his thin paper wings. Wet wings cannot loop the loop.</p>
+        <p>Big Cloud moved aside. He left a warm, easy breeze pointing straight to an open castle window.</p>
+        <p>Little Kite thought for a moment. Then he puffed out his chest. "I think I will go home now," he decided, all by himself.</p>
+        <p>He rode the gentle path right through the window and curled up nicely in his string.</p>
+        <p>Big Cloud smiled and swallowed his rain. The sky stayed dry, and everyone was safe and soft.</p>
+        <p><i>The wind goes hush, the sky turns deep, it is time for kites to go to sleep.</i></p>
+        <p><b>For the grown-up:</b> This one is the whole course in a single raindrop. Big Cloud shows the rain before it falls and leaves an open window, which is Schelling's rule that a threat has to be seen coming and has to be avoidable by giving in. Little Kite goes home proud and "all by himself," which is Markwica's point that a target who can back down with his self-respect intact is more likely to do it. And the rain never falls, which is what success looks like in deterrence: nothing happens. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of tonight's edition.</p>
+
+      <section class="sources" id="sources">
+        <h2>Sources</h2>
+        <h3>No reading tonight</h3>
+        <ul>
+          <li>Last calendar date December 18, TTX 0830 to 1430: SAASS 633 AY27 syllabus, 3 and 15; calendar, 5.</li>
+          <li>"North Korean students celebrating the end of their coercion course": syllabus, 15 (photo caption).</li>
+          <li>Paper about deterrence failure on the Korean peninsula: faculty paper prompt, posted to Teams December 4 (paraphrased).</li>
+          <li>Paper capped at 2,500 words, 60 percent; TTX 10 percent; due to instructor by 1700 on December 18: syllabus, 3.</li>
+          <li>Deterring is a different job from winning ("the confusion between deterring and winning"): Brodie, <i>Strategy in the Missile Age</i>, 274.</li>
+          <li>Brodie on December 3, Schelling on December 4, and the other seminar dates: syllabus calendar, 5.</li>
+          <li>"To be coercive, violence has to be anticipated. And it has to be avoidable by accommodation": Schelling, <i>Arms and Influence</i>, 2.</li>
+          <li>Game Eve edition and its ten-author web: <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-17-tonight/">December 17 evening edition</a>.</li>
+        </ul>
+        <h3>Political strategy × Byman and Waxman</h3>
+        <ul>
+          <li>Lutnick's roughly three hours before Senate Banking on December 17, criticism from both parties, the Megaspeed entity-list dispute, Rounds's 18-month question, about $800 million in shipments July 2025 to February 2026, CBS report on a June 2026 memo putting smuggled chips at no less than $1.2 billion: electoral-vote.com, December 18, "Lutnick Testified" and "Nvidia Chips Were Diverted on an Industrial Scale."</li>
+          <li>Booker held the floor Thursday night; Senate expected through the weekend and possibly next week; NDAA prospects soured, more than six-decade on-time streak likely broken over the Iran war and the Pentagon boost; Democrats weighing a "skinny NDAA" in January; hotlines running late Thursday on export-control bills: Punchbowl News AM, December 18, 2026, "Booker slows already slow Senate."</li>
+          <li>Cotton asked ODNI to preserve records of intelligence on chip diversions to China: Punchbowl News AM, December 18, 2026, "Cotton's turn as a Trump critic."</li>
+          <li>Sanctions "are easy to undermine or counter"; other states fill the gap; cutting trade increases smuggling: Byman and Waxman, <i>The Dynamics of Coercion</i>, 109.</li>
+          <li>Public support "is critical to sustaining credible coercive strategies": Byman and Waxman, 20. Adversaries notice U.S. domestic sensitivities and may discount U.S. threats: 130.</li>
+        </ul>
+        <h3>The Week Ahead</h3>
+        <ul>
+          <li>No seminar after December 18 on the 633 calendar: syllabus, 5 and 15. The next course's calendar is not on file; we don't guess at it.</li>
+          <li>The one-sentence version restates Schelling, 2, and the course aims (capability, credibility, communication): syllabus, 3.</li>
+        </ul>
+        <h3>The Bedtime Version</h3>
+        <ul>
+          <li>Story written by Google Gemini (gemini-pro-latest) from our brief.</li>
+          <li>For the grown-up: a threat must be anticipated and avoidable by accommodation: Schelling, 2. Recognition lets a target retreat with its self-esteem intact: Markwica, <i>Emotional Choices</i>, 35 and 268.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa">
+        <h2>Recall</h2>
+        <h3 class="qa-h">Tonight</h3>
+        <ul class="recall">
+<li><details><summary>1. Schelling's two conditions for violence to be coercive?</summary><p>It has to be anticipated, and it has to be avoidable by accommodation. <span class="pg">Schelling, 2</span></p></details></li>
+<li><details><summary>2. Why do Byman and Waxman think sanctions often disappoint?</summary><p>They are easy to undermine or counter: other states fill the gap, and cutting trade breeds smuggling. <span class="pg">109</span></p></details></li>
+<li><details><summary>3. What do Byman and Waxman say keeps a coercive strategy credible at home?</summary><p>Public support; and adversaries who see American sensitivities at home may discount American threats. <span class="pg">20, 130</span></p></details></li>
+<li><details><summary>4. The course in one sentence?</summary><p>A threat works when the target sees it coming, believes it, and can make it stop by giving in. <span class="pg">Schelling, 2; syllabus, 3</span></p></details></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+/* Concept map: draws #mindmap-data (JSON) as concepts joined by labeled arrows, in OneNote's style, as a picture and as a native outline. Never remove. */
+(function(){
+  var dataEl=document.getElementById('mindmap-data'), box=document.getElementById('mindmap-box');
+  if(!dataEl||!box) return;
+  var d; try{ d=JSON.parse(dataEl.textContent); }catch(e){ return; }
+  var INK='#262626', GREY='#7f7f7f', BLUE='#2f5597', FONT="Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function wrap(s,max){ var w=String(s).split(/\s+/),out=[],cur=''; w.forEach(function(x){ if(cur && (cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; }); if(cur) out.push(cur); return out; }
+  function T(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||16)+'"'+(o.bold?' font-weight="700"':'')+(o.italic?' font-style="italic"':'')+' fill="'+(o.fill||INK)+'" text-anchor="'+(o.anchor||'start')+'">'+t+'</text>'; }
+  var W=1400, COLW=280, X0=140, ROWH=200, s='', edgesS='', labelsS='';
+  var nodes={}, maxRow=0;
+  /* header and focus question */
+  s+=T(40,48,esc(d.title||''),{size:26});
+  s+='<line x1="40" y1="60" x2="560" y2="60" stroke="#bfbfbf" stroke-width="1"/>';
+  if(d.subtitle) s+=T(40,84,esc(d.subtitle),{size:15,fill:GREY});
+  var y=118;
+  if(d.focus){ s+=T(40,y,'<tspan font-weight="700">Focus question: </tspan>'+esc(d.focus),{size:19,fill:BLUE}); y+=26; }
+  if(d.thesis){ wrap('Answer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Answer: </tspan>'+esc(t.replace(/^Answer: /,'')),{size:16}); y+=21; }); }
+  if(d.subtext){ wrap('Subtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Subtext: </tspan>'+esc(t.replace(/^Subtext: /,'')),{size:16,fill:'#404040'}); y+=21; }); }
+  var TOP=y+70;
+  (d.concepts||[]).forEach(function(n){
+    var lines=wrap(n.label,22), sub=n.sub?wrap(n.sub,28):[];
+    var w=232, h=22+lines.length*21+sub.length*17+(n.ext?17:0)+8;
+    n.x=X0+n.col*COLW; n.y=TOP+n.row*ROWH; n.w=w; n.h=h; nodes[n.id]=n; maxRow=Math.max(maxRow,n.row);
+  });
+  function edgePoint(n,tx,ty){ var dx=tx-n.x, dy=ty-n.y; if(!dx&&!dy) return [n.x,n.y]; var t=Math.min((n.w/2+6)/Math.abs(dx||1e-9),(n.h/2+6)/Math.abs(dy||1e-9)); return [n.x+dx*t,n.y+dy*t]; }
+  s+='<defs><marker id="cm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#595959"/></marker></defs>';
+  (d.links||[]).forEach(function(l){
+    var a=nodes[l.from], b=nodes[l.to]; if(!a||!b) return;
+    var p=edgePoint(a,b.x,b.y), q=edgePoint(b,a.x,a.y);
+    edgesS+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#595959" stroke-width="1.8"'+(l.dashed?' stroke-dasharray="6 5"':'')+' marker-end="url(#cm-ar)"/>';
+    var at=(l.at==null?0.5:l.at), mx=p[0]+(q[0]-p[0])*at, my=p[1]+(q[1]-p[1])*at, txt=l.label+(l.page?' ('+l.page+')':''), ls=wrap(txt,26), lw=Math.max.apply(null,ls.map(function(t){ return t.length; }))*6.9+14, lh=ls.length*16+6;
+    labelsS+='<rect x="'+(mx-lw/2)+'" y="'+(my-lh/2)+'" width="'+lw+'" height="'+lh+'" rx="4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.8"/>';
+    ls.forEach(function(t,i){ labelsS+=T(mx,my-lh/2+15+i*16,esc(t),{size:13,italic:true,fill:'#404040',anchor:'middle'}); });
+  });
+  var nodesS='';
+  (d.concepts||[]).forEach(function(n){
+    var c=n.ext?GREY:(n.color||BLUE);
+    nodesS+='<rect x="'+(n.x-n.w/2)+'" y="'+(n.y-n.h/2)+'" width="'+n.w+'" height="'+n.h+'" rx="14" fill="'+(n.ext?'#f2f2f2':'#ffffff')+'" stroke="'+c+'" stroke-width="'+(n.ext?1.5:2.5)+'"'+(n.ext?' stroke-dasharray="5 4"':'')+'/>';
+    var yy=n.y-n.h/2+24;
+    if(n.ext){ nodesS+=T(n.x,yy-4,esc(n.ext),{size:12,fill:GREY,anchor:'middle',bold:true}); yy+=13; }
+    wrap(n.label,22).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:17,bold:true,fill:n.ext?'#404040':c,anchor:'middle'}); yy+=21; });
+    if(n.sub) wrap(n.sub,28).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:13,fill:GREY,anchor:'middle'}); yy+=17; });
+  });
+  s+=edgesS+nodesS+labelsS;
+  y=TOP+maxRow*ROWH+120;
+  s+=T(40,y-12,'Dashed gray boxes are ideas from earlier books. Read each arrow as a sentence: box, arrow label, box.',{size:13,fill:GREY,italic:true});
+  /* quotes to know */
+  var quotes=d.quotes||[];
+  if(quotes.length){ y+=24; s+=T(40,y,'Quotes to know',{size:18,bold:true}); y+=26;
+    quotes.forEach(function(q){ wrap('"'+q.text+'" ('+q.page+')',150).forEach(function(t,i){ s+=T(i?58:40,y,(i?'':'&#8226; ')+esc(t),{size:15}); y+=20; }); y+=4; }); }
+  /* tabs */
+  var tabs=d.tabs||[];
+  if(tabs.length){ y+=18; s+=T(40,y,'Tab these pages',{size:18,bold:true}); y+=14;
+    var tw=150, th=64, gap=14, per=Math.floor((W-80+gap)/(tw+gap)), tx=40;
+    tabs.forEach(function(t,i){ if(i&&i%per===0){ tx=40; y+=th+gap; }
+      s+='<rect x="'+tx+'" y="'+y+'" width="'+tw+'" height="'+th+'" rx="6" fill="#fff2cc" stroke="#bf9000" stroke-width="1.2"/>';
+      s+=T(tx+12,y+24,'p. '+esc(t.page),{size:17,bold:true,fill:'#7f6000'});
+      wrap(t.label,19).slice(0,2).forEach(function(l,k){ s+=T(tx+12,y+43+k*16,esc(l),{size:13}); });
+      tx+=tw+gap; });
+    y+=th; }
+  var H=y+30;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+FONT.replace(/"/g,"'")+'"><rect width="100%" height="100%" fill="#ffffff"/>'+s+'</svg>';
+  box.innerHTML=svg;
+  /* native outline: each arrow becomes a sentence */
+  function nm(id){ var n=nodes[id]; return n?n.label+(n.ext?' ['+n.ext+']':''):id; }
+  var props=(d.links||[]).map(function(l){ return nm(l.from)+' → '+l.label+' → '+nm(l.to)+(l.page?' ('+l.page+')':''); });
+  var outline='<div style="font-family:Calibri,sans-serif;font-size:11pt"><p style="font-size:16pt;margin:0"><b>'+esc(d.title||'')+'</b></p>'+
+    (d.focus?'<p style="margin:0"><b>Focus question:</b> '+esc(d.focus)+'</p>':'')+(d.thesis?'<p style="margin:0"><b>Answer:</b> '+esc(d.thesis)+(d.thesisCite?' <i>('+esc(d.thesisCite)+')</i>':'')+'</p>':'')+(d.subtext?'<p style="margin:0"><b>Subtext:</b> '+esc(d.subtext)+(d.subtextCite?' <i>('+esc(d.subtextCite)+')</i>':'')+'</p>':'')+
+    '<p style="margin:6px 0 0"><b>How the ideas connect</b></p><ul>'+props.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>'+
+    (quotes.length?'<p style="margin:6px 0 0"><b>Quotes to know</b></p><ul>'+quotes.map(function(q){ return '<li>"'+esc(q.text)+'" ('+esc(q.page)+')</li>'; }).join('')+'</ul>':'')+
+    (tabs.length?'<p style="margin:6px 0 0"><b>Tab these pages</b></p><ul>'+tabs.map(function(t){ return '<li>p. '+esc(t.page)+': '+esc(t.label)+'</li>'; }).join('')+'</ul>':'')+'</div>';
+  var outlineText=(d.title||'')+(d.focus?'\nFocus question: '+d.focus:'')+(d.thesis?'\nAnswer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''):'')+(d.subtext?'\nSubtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''):'')+'\nHow the ideas connect\n'+props.map(function(p){ return '- '+p; }).join('\n')+(quotes.length?'\nQuotes to know\n'+quotes.map(function(q){ return '- "'+q.text+'" ('+q.page+')'; }).join('\n'):'')+(tabs.length?'\nTab these pages\n'+tabs.map(function(t){ return '- p. '+t.page+': '+t.label; }).join('\n'):'');
+  var png=null, url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
+  img.onload=function(){
+    try{ var c=document.createElement('canvas'); c.width=W*1.5; c.height=H*1.5; var x=c.getContext('2d'); x.scale(1.5,1.5); x.drawImage(img,0,0);
+      var out=new Image(); out.src=c.toDataURL('image/png'); out.alt='Concept map: '+(d.title||''); out.style.width='100%'; out.style.height='auto'; out.style.display='block';
+      box.innerHTML=''; box.appendChild(out); c.toBlob(function(b){ png=b; },'image/png'); }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+  function flash(btn,m){ var l=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',l); btn.textContent=m; setTimeout(function(){ btn.textContent=l; },3500); }
+  function selectCopy(node){ var r=document.createRange(); r.selectNode(node); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} sel.removeAllRanges(); return ok; }
+  var bPic=document.querySelector('.copy-map'), bOut=document.querySelector('.copy-outline');
+  if(bPic) bPic.addEventListener('click',function(){
+    var hint='Right-click the map and choose Copy image (on a phone, press and hold).';
+    function fb(){ var im=box.querySelector('img'); flash(bPic, im&&selectCopy(im)?'Copied. Paste into OneNote.':hint); }
+    try{ if(png && navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(function(){ flash(bPic,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+  if(bOut) bOut.addEventListener('click',function(){
+    function fb(){ var tmp=document.createElement('div'); tmp.innerHTML=outline; tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); var ok=selectCopy(tmp.firstChild); document.body.removeChild(tmp); flash(bOut, ok?'Copied. Paste into OneNote.':'Copy failed; use the seminar notes below.'); }
+    try{ if(navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([outline],{type:'text/html'}),'text/plain':new Blob([outlineText],{type:'text/plain'})})]).then(function(){ flash(bOut,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+})();
+</script>
+
+</body>
+</html>
