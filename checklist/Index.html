@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily checklist</title>
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea and notes; tasks below are ticked off and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1915);--ink:light-dark(#241d17,#f7eedf);--soft:light-dark(#675b50,#bfb0a0);--line:light-dark(#e6ddd2,#40372f);--gold:light-dark(#ffc928,#5a4300);--red:light-dark(#c8102e,#ff8a8f);--field:light-dark(#fff,#2a241e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Andika,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(44px,12vw,64px);font-weight:800}
+h2{font-size:26px}h3{font-size:20px}p{margin:0}
+.wrap{max-width:1000px;margin:auto;padding:24px max(16px,4vw)}
+header{background:var(--gold)}
+.date{margin-bottom:20px}
+.brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#reminders{font-size:20px;font-weight:700;line-height:1.35}
+#reminders p+p{margin-top:8px}
+label.note{display:block;font-weight:700;margin-bottom:4px}
+textarea{width:100%;min-height:58px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px;resize:vertical;field-sizing:content}
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.apps a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:#241d17;color:#fff;text-decoration:none;font-weight:700}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:12px}
+.track{height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
+.track div{height:100%;width:0;background:var(--red);transition:width .25s}
+#count{font-weight:700}
+#status{color:var(--red);font-weight:700}#status:empty{display:none}
+#list{columns:2 380px;column-gap:48px}
+section{break-inside:avoid;margin-bottom:28px}
+ul{list-style:none;margin:6px 0 0;padding:0}
+li{border-bottom:1px solid var(--line)}
+li label{display:flex;gap:14px;padding:12px 0;min-height:52px;cursor:pointer}
+li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
+li input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat}
+li input:checked+span b{color:var(--soft);text-decoration:line-through}
+li b{font-weight:400}
+li small{display:block;font-size:14px;color:var(--soft)}small:empty{display:none}
+li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
+.tip{border-top:1px solid var(--line);color:var(--soft)}
+.tip h2{color:var(--ink);margin-bottom:6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="day">Today</h1>
+  <p class="date" id="date">Loading today's list…</p>
+  <div class="brief">
+    <div id="reminders"></div>
+    <div><h3>German today</h3><p id="german"></p></div>
+    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the foods planned in Solid Starts" disabled></textarea></div>
+    <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
+  </div>
+  <div class="apps" id="apps"></div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <p id="count" aria-live="polite"></p>
+  <div class="track"><div id="fill"></div></div>
+  <p id="status" role="status"></p>
+</div></div>
+<main class="wrap" id="list"></main>
+<div class="tip"><div class="wrap"><h2>If she is fussy</h2>
+<p>Check potty, diaper, hunger, tiredness, temperature, and discomfort. Then try a change of activity or place.</p></div></div>
+<!--PREVIEW-->
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const call = (fn, ...args) => new Promise((ok, no) =>
+    google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
+  const notes = [...document.querySelectorAll('[data-note]')];
+  const dirty = new Set();
+  let day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
+
+  function link(url, text) {
+    if (!/^https:\/\//.test(url)) return null;
+    const a = el('a', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
+  }
+
+  function row(t) {
+    const li = el('li'), label = el('label'), box = el('input'), text = el('span');
+    box.type = 'checkbox'; box.dataset.item = t.item;
+    box.addEventListener('change', () => { progress(); send(t.item, box.checked); });
+    text.append(el('b', t.text), el('small'));
+    label.append(box, text); li.append(label);
+    const a = link(t.link, 'Open guide'); if (a) li.append(a);
+    return li;
+  }
+
+  function progress() {
+    const need = [...document.querySelectorAll('li input:not([data-optional])')];
+    const done = need.filter(b => b.checked).length;
+    $('count').textContent = need.length && done === need.length
+      ? 'Geschafft! Everything is done.' : `${done} of ${need.length} done`;
+    $('fill').style.width = (need.length ? done / need.length * 100 : 0) + '%';
+  }
+
+  function show(d) {
+    if (day && day.date !== d.date) dirty.clear();
+    day = d;
+    const at = new Date(d.date + 'T12:00:00');
+    const f = (lang, o) => at.toLocaleDateString(lang, o);
+    $('day').textContent = f('en-US', { weekday: 'long' });
+    $('date').textContent = `${f('de-DE', { weekday: 'long' })}, ${f('en-US', { month: 'long', day: 'numeric' })}` +
+      (d.caregiver ? `. ${d.caregiver}'s day with ${d.baby}` : '');
+    $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
+    $('german').textContent = d.german;
+    $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
+    for (const n of notes) {
+      n.disabled = false;
+      if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
+    }
+    // Rebuild rows only when the list itself changed, so taps and focus are never lost.
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.tasks.map(t => [t.item, t.text, t.link, t.optional])])]);
+    if (next !== shape) {
+      shape = next;
+      $('list').replaceChildren(...d.sections.map(s => {
+        const sec = el('section'), ul = el('ul'); ul.append(...s.tasks.map(row));
+        sec.append(el('h2', s.name), ul); return sec;
+      }));
+    }
+    const boxes = [...document.querySelectorAll('li input')];
+    d.sections.flatMap(s => s.tasks).forEach((t, i) => {
+      const b = boxes[i]; b.checked = t.done;
+      if (t.optional) b.dataset.optional = '';
+      b.nextElementSibling.lastChild.textContent = t.time ? `Done at ${t.time}` : '';
+    });
+    progress();
+  }
+
+  // Saves run one at a time. The screen follows the server once the last one lands.
+  function send(item, value) {
+    const date = day.date; pending++; writes++;
+    return queue = queue.then(() => call('save', date, item, value)).then(d => {
+      pending--;
+      $('status').textContent = d.stale ? 'A new day has started. Here is today\'s list.' : '';
+      if (!pending || d.stale) show(d);
+      return true;
+    }).catch(() => {
+      pending--;
+      $('status').textContent = 'That did not save. Check the connection and try again.';
+      if (!pending) show(day);
+      return false;
+    });
+  }
+
+  async function refresh() {
+    if (pending || document.hidden) return;
+    const seen = writes;
+    try {
+      const d = await call('getDay');
+      if (seen !== writes) return;
+      $('status').textContent = ''; show(d);
+    } catch (e) {
+      if (!day) $('date').textContent = 'The list could not load. Trying again shortly.';
+      $('status').textContent = 'No connection. Trying again shortly.';
+    }
+  }
+
+  for (const n of notes) {
+    let timer;
+    const flush = async () => {
+      clearTimeout(timer);
+      if (!dirty.has(n)) return;
+      const sent = n.value;
+      if (await send(n.dataset.note, sent) && n.value === sent) dirty.delete(n);
+    };
+    n.addEventListener('input', () => { dirty.add(n); clearTimeout(timer); timer = setTimeout(flush, 1200); });
+    n.addEventListener('blur', flush);
+  }
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 30000);
+  refresh();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Daily baby care checklist
+
+A shared checklist that anyone with the link can tick off, with no sign-in. It resets each day. It runs on Google's servers from a Google Sheet, so no computer has to stay on.
+
+## Set up (once, on a computer, about 10 minutes)
+
+1. Go to https://sheets.new and name the Sheet. In **File > Settings**, check the time zone. The list resets at midnight there.
+2. Choose **Extensions > Apps Script**. Replace everything in `Code.gs` with this folder's `Code.gs`.
+3. Click **+ > HTML**, name it `Index`, and replace everything in it with this folder's `Index.html`. Save.
+4. Pick `setup` in the function menu and click **Run**. Google asks for permission and may warn that it has not verified the app. That app is this script. Choose **Advanced**, then **Go to project**, then **Allow**.
+5. Choose **Deploy > New deployment > Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy** and copy the web app URL.
+6. Open the URL in a private window and tick a box to test it. Then send it to the caregiver, who can add it to their home screen.
+
+Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
+
+## Change the list
+
+Edit the Sheet, from a phone if you like. Open pages pick up changes within about 30 seconds.
+
+| Tab | What it does |
+| --- | --- |
+| Settings | Names and the two app links |
+| Tasks | `Days` is `Every day`, `As needed`, or a list such as `Mon, Wed, Fri`. `Link` is optional |
+| Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
+| German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
+| Log | What was ticked, and when |
+
+`{baby}` becomes the name in Settings. If you change the code later, use **Deploy > Manage deployments > Edit > New version** to keep the same URL.
+
+`python3 preview.py out.html` builds a preview that needs no Google account.
