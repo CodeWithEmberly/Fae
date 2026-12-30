@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. Bright colors (sunny yellow, sky blue, pink and mint bands) with rounded lettering, and a stacking toy in the bar that stays on screen, which gains a ring as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. Bright colors (sunny yellow, sky blue, pink and mint bands) with rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
@@ -315,18 +315,38 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 
   const act = (text, cls, fn) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
 
-  // A wooden stacking toy in the header: one ring for each part of the day, filled in when that part is finished.
+  // A toy in the sticky bar, a different one each weekday. It has one piece for each part of the day, filled in when that part is finished.
   const RINGS = ['#ff5a5f', '#ffb000', '#22b573', '#2f80ed', '#9b51e0', '#ff6fb1'];
   function drawStack() {
     const parts = secs.map((s, i) => rows.filter(r => r.sec === i && !r.optional)).filter(p => p.length).slice(0, 6);
     const full = parts.map(p => p.every(r => r.status())), n = parts.length;
-    const NS = 'http://www.w3.org/2000/svg', svg = $('stack');
+    const NS = 'http://www.w3.org/2000/svg', svg = $('stack'), wood = '#b98a5a';
     const shape = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const top = 92 - n * 13;
-    svg.replaceChildren(shape('rect', { x: 53, y: Math.max(top - 12, 2), width: 6, height: 92 - Math.max(top - 12, 2), rx: 3, fill: '#b98a5a' }),
-      shape('rect', { x: 14, y: 90, width: 84, height: 10, rx: 5, fill: '#a87a4b' }),
-      ...parts.map((p, i) => { const w = 78 - i * (n > 4 ? 9 : 12); return shape('rect', Object.assign({ x: 56 - w / 2, y: 78 - i * 13, width: w, height: 11, rx: 5.5 },
-        full[i] ? { fill: RINGS[i] } : { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: .55 })); }));
+    const piece = (tag, i, at, line) => shape(tag, Object.assign(at, { 'data-part': '', 'data-full': full[i] ? '1' : '0' },
+      full[i] ? (line ? { fill: 'none', stroke: RINGS[i], 'stroke-width': 7, 'stroke-linecap': 'round' } : { fill: RINGS[i] })
+        : { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: .55 }));
+    const kind = day ? (new Date(day.date + 'T12:00:00').getDay() + 6) % 7 % 5 : 0;
+    let out;
+    if (kind === 0) { // stacking rings on a peg
+      const top = 92 - n * 13;
+      out = [shape('rect', { x: 53, y: Math.max(top - 12, 2), width: 6, height: 92 - Math.max(top - 12, 2), rx: 3, fill: wood }), shape('rect', { x: 14, y: 90, width: 84, height: 10, rx: 5, fill: '#a87a4b' }),
+        ...parts.map((p, i) => { const w = 78 - i * (n > 4 ? 9 : 12); return piece('rect', i, { x: 56 - w / 2, y: 78 - i * 13, width: w, height: 11, rx: 5.5 }); })];
+    } else if (kind === 1) { // a tower of cubes
+      const sizes = parts.map((p, i) => 32 - i * 4), f = Math.min(1, 96 / sizes.reduce((a, b) => a + b, 0));
+      let y = 102;
+      out = sizes.map((z, i) => { z *= f; y -= z; return piece('rect', i, { x: 56 - z / 2, y, width: z, height: z - 1, rx: 2 }); });
+    } else if (kind === 2) { // rainbow arches
+      out = parts.map((p, i) => { const r = 46 - i * (n > 4 ? 7.5 : 10); return piece('path', i, { d: `M${56 - r} 98A${r} ${r} 0 0 1 ${56 + r} 98` }, true); });
+    } else if (kind === 3) { // beads on a wire
+      const gap = Math.min(22, 96 / n);
+      out = [shape('line', { x1: 4, y1: 56, x2: 108, y2: 56, stroke: wood, 'stroke-width': 3, 'stroke-linecap': 'round' }),
+        ...parts.map((p, i) => piece('circle', i, { cx: 56 + (i - (n - 1) / 2) * gap, cy: 56, r: gap / 2 - 1.5 }))];
+    } else { // a flower with one petal for each part
+      out = [shape('line', { x1: 56, y1: 60, x2: 56, y2: 102, stroke: '#22b573', 'stroke-width': 4, 'stroke-linecap': 'round' }),
+        ...parts.map((p, i) => piece('ellipse', i, { cx: 56, cy: 24, rx: 9, ry: 15, transform: `rotate(${i * 360 / n} 56 44)` })),
+        shape('circle', { cx: 56, cy: 44, r: 8, fill: '#ffb000' })];
+    }
+    svg.replaceChildren(...out);
     svg.setAttribute('aria-label', F('Parts of the day finished: {0} of {1}', full.filter(Boolean).length, n));
   }
 
