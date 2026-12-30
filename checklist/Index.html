@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Warm wood and linen colors with rounded lettering, and a stacking toy that gains a ring as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1915);--ink:light-dark(#241d17,#f7eedf);--soft:light-dark(#675b50,#bfb0a0);--line:light-dark(#e6ddd2,#40372f);--gold:light-dark(#ffc928,#5a4300);--red:light-dark(#c8102e,#ff8a8f);--field:light-dark(#fff,#2a241e)}
+/* Beech wood, linen and the blue, pink and red of Montessori materials. */
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf5,#1f1a15);--ink:light-dark(#2e2620,#f4ebdd);--soft:light-dark(#6d6156,#bdae9c);--line:light-dark(#e8dfd2,#3f352b);--wood:light-dark(#ecd3ae,#3a2c1c);--accent:light-dark(#2f5687,#a3c4ee);--warn:light-dark(#b3261e,#ffb4ab);--box:light-dark(#f6e3dc,#3a2a26);--field:light-dark(#fff,#2a231c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Andika,sans-serif;margin:0;line-height:1.1}
-h1{font-size:clamp(44px,12vw,64px);font-weight:800}
+h1,h2,h3{font-family:Quicksand,Andika,sans-serif;font-weight:700;margin:0;line-height:1.15}
+h1{font-size:clamp(40px,11vw,60px)}
 h2{font-size:26px}h3{font-size:20px}p{margin:0}
 .wrap{max-width:1000px;margin:auto;padding:24px max(16px,4vw)}
-header{background:var(--gold)}
+header{background:var(--wood)}
 .date{margin-bottom:14px}
 .brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #reminders{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.35}
@@ -24,13 +25,13 @@ label.note{display:block;font-weight:700;margin-bottom:4px}
 textarea{width:100%;min-height:58px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px;resize:vertical;field-sizing:content}
 textarea::placeholder{color:var(--soft);opacity:1}
 .apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.apps a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:#241d17;color:#fff;text-decoration:none;font-weight:700}
+.apps a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
 .bar{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{padding-block:12px}
 .track{height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
-.track div{height:100%;width:0;background:var(--red);transition:width .25s}
+.track div{height:100%;width:0;background:var(--accent);transition:width .25s}
 #count{font-weight:700}
-#status{color:var(--red);font-weight:700}#status:empty{display:none}
+#status{color:var(--warn);font-weight:700}#status:empty{display:none}
 #list{columns:2 380px;column-gap:48px}
 section{break-inside:avoid;margin-bottom:28px}
 ul{list-style:none;margin:6px 0 0;padding:0}
@@ -42,49 +43,51 @@ summary::before{content:"";flex:none;width:10px;height:10px;margin:0 4px;border-
 details[open]>summary::before{transform:rotate(45deg)}
 summary h2{flex:1}summary span{font-weight:700;color:var(--soft)}
 .hint{color:var(--soft);font-size:15px}
-li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--red);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
+li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--accent);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
 #guide details{border-bottom:1px solid var(--line)}#guide summary{color:var(--ink);font-weight:700}
 #step{background:var(--bg);border-radius:16px;padding:20px;margin-bottom:22px}#step h2{font-size:26px;margin:6px 0 4px}#step .hint{font-weight:700}
-#step a{display:inline-block;padding:8px 0;color:var(--red)}#step details{padding:0}#step summary{color:var(--red);font-size:15px;gap:6px}#step summary::before{width:7px;height:7px;border-width:2px}
+#step a{display:inline-block;padding:8px 0;color:var(--accent)}#step details{padding:0}#step summary{color:var(--accent);font-size:15px;gap:6px}#step summary::before{width:7px;height:7px;border-width:2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-weight:700;font-size:18px;min-height:52px;padding:8px 28px}
+button.go{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700;font-size:18px;min-height:52px;padding:8px 28px}
 #viewall{padding-left:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips:empty{display:none}
 .chips button,.add button{background:var(--field);border-color:var(--ink)}
 .add{display:flex;gap:8px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
-.rules a,#step .rules a{display:inline;padding:0;color:var(--red);font-weight:700}
+.rules a,#step .rules a{display:inline;padding:0;color:var(--accent);font-weight:700}
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 .top{text-align:right;margin-bottom:-6px}#lang,#help{background:var(--field);border-color:var(--ink);font-weight:700}
 html{scroll-padding-top:84px}
 li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{padding-block:0}#foodhome #foodbox{padding-top:24px}
-#cautions p{background:light-dark(#fff3c4,#372c10);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--red)}
+#cautions p{background:var(--box);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--warn)}
 #ask h2{margin-bottom:2px}#ask .hint{margin-bottom:14px}#ask details{border-bottom:1px solid var(--line)}#ask summary{font-weight:700;padding:6px 0}
 #ask details p{padding:0 0 6px 30px;max-width:65ch}#ask details small{display:block;padding:0 0 14px 30px;color:var(--soft);font-size:14px}#ask details small:empty{display:none}
 #ask input{margin-bottom:8px}#noanswer{color:var(--soft);padding:10px 0}
 #errand h2{margin-bottom:2px}#errand .hint{margin-bottom:14px}#errand .moods{margin-bottom:14px}
 #errand input,#ask input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
-#ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
-.thanks{font-weight:700;color:var(--red);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
-.more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--red)}
+#ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--warn);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
+.thanks{font-weight:700;color:var(--accent);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
+.more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--accent)}
 #guide{padding-bottom:0}#guide:empty{display:none}#guide summary h2{font-size:22px}#guide .rules{list-style:decimal;font-weight:700;font-size:18px}
 #plan{margin:18px 0 -6px}#plan button{background:var(--field);border-color:var(--ink)}#plan button[aria-pressed=true]{background:var(--ink)}.fb{font-size:15px;margin-top:6px}.fb:empty{display:none}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}#stack{flex:none;width:clamp(76px,22vw,112px);height:auto;margin-bottom:10px}
+textarea,input,#step{border-radius:14px}li input{border-radius:50%}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
-li input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat}
+li input:checked{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat}
 li input:checked+span b{color:var(--soft);text-decoration:line-through}
 li b{font-weight:400}
 li small{display:block;font-size:14px;color:var(--soft)}small:empty{display:none}
-li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
+li a{display:inline-block;padding:0 0 12px 42px;color:var(--accent)}
 button{font:inherit;font-size:15px;min-height:44px;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:22px;padding:4px 16px;cursor:pointer}
 button.ask{flex:none;margin-top:4px;border:0;padding:4px 0 4px 8px;color:var(--soft);text-decoration:underline}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .why{padding:0 0 14px 42px}.why[hidden]{display:none}.why div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.rules{margin:8px 0 6px;padding:12px 16px 12px 34px;list-style:disc;background:light-dark(#fff3c4,#372c10);border-radius:10px}
+.rules{margin:8px 0 6px;padding:12px 16px 12px 34px;list-style:disc;background:var(--box);border-radius:10px}
 .rules li{border:0;padding:3px 0}
 #songs a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 .rules small{display:inline;font-size:14px;font-weight:700;color:var(--ink)}
-#feedback{background:var(--gold)}#feedback h2{margin-bottom:12px}#observe2{font-weight:700;margin:-6px 0 10px}#observed{margin-bottom:30px}
+#feedback{background:var(--wood)}#feedback h2{margin-bottom:12px}#observe2{font-weight:700;margin:-6px 0 10px}#observed{margin-bottom:30px}
 #feedback .brief+h2{margin-top:32px}
 .moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#feedback button{border-color:var(--ink);background:var(--field)}#feedback button[aria-pressed=true]{background:var(--ink)}
 #messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
@@ -92,15 +95,16 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 [hidden]{display:none!important}
 .tip{border-top:1px solid var(--line);color:var(--soft)}
 .tip h2{color:var(--ink);margin-bottom:6px}.tip p{max-width:65ch}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top"><button type="button" id="help">Help</button> <button type="button" id="lang">Deutsch</button></div>
-  <h1 id="day">Today</h1>
-  <p class="date" id="date">Loading today's list…</p>
+  <div class="title"><div><h1 id="day">Today</h1>
+  <p class="date" id="date">Loading today's list…</p></div>
+  <svg id="stack" viewBox="0 0 112 104" role="img"></svg></div>
   <p id="cheer"></p>
   <div id="messages"></div>
   <div id="reminders"></div>
@@ -202,6 +206,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Today': 'Heute', 'Tomorrow': 'Morgen', 'Solids tomorrow': 'Essen morgen', 'Note for tomorrow': 'Notiz für morgen',
     'Good': 'Gut', 'Very hard': 'Sehr schwer', 'Good to hear. Thank you!': 'Schön zu hören. Danke!',
     'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.': 'Es tut uns leid, dass es so schwer war. Bitte schreib uns, was passiert ist, oder komm heute Abend zu uns.',
+    'Parts of the day finished: {0} of {1}': 'Geschaffte Tagesabschnitte: {0} von {1}',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -357,6 +362,21 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     box.replaceChildren(...thanks, el('p', F(todo.length === 1 ? '{0}. 1 job left today' : '{0}. {1} jobs left today', secs[r.sec].name, todo.length), 'hint'), el('h2', r.text), ...extra, acts, ...undo);
   }
 
+  // A wooden stacking toy in the header: one ring for each part of the day, filled in when that part is finished.
+  const RINGS = ['#c9584c', '#e3a93b', '#5f8f6b', '#2f5687', '#8a5a9a', '#d98aa0'];
+  function drawStack() {
+    const parts = secs.map((s, i) => rows.filter(r => r.sec === i && !r.optional)).filter(p => p.length).slice(0, 6);
+    const full = parts.map(p => p.every(r => r.status())), n = parts.length;
+    const NS = 'http://www.w3.org/2000/svg', svg = $('stack');
+    const shape = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const top = 92 - n * 13;
+    svg.replaceChildren(shape('rect', { x: 53, y: Math.max(top - 12, 2), width: 6, height: 92 - Math.max(top - 12, 2), rx: 3, fill: '#b98a5a' }),
+      shape('rect', { x: 14, y: 90, width: 84, height: 10, rx: 5, fill: '#a87a4b' }),
+      ...parts.map((p, i) => { const w = 78 - i * (n > 4 ? 9 : 12); return shape('rect', Object.assign({ x: 56 - w / 2, y: 78 - i * 13, width: w, height: 11, rx: 5.5 },
+        full[i] ? { fill: RINGS[i] } : { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: .55 })); }));
+    svg.setAttribute('aria-label', F('Parts of the day finished: {0} of {1}', full.filter(Boolean).length, n));
+  }
+
   function progress() {
     const need = rows.filter(r => !r.optional);
     const done = need.filter(r => r.status() === 'Done').length;
@@ -378,6 +398,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (secs[up]) secs[up].box.open = true;
       current = up;
     }
+    drawStack();
     renderStep();
   }
 
