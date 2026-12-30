@@ -263,6 +263,7 @@ const DEFAULTS = {
     ['How do I give her a choice?', 'Hold up two things, such as two shirts or two books, and watch which one she looks at or reaches for. Then go with her choice.', 'The Montessori Baby'],
     ['She wants to be held all the time. What can I do?', 'Move slowly from entertaining her to simply being beside her. Lie next to her on the floor, then sit a little farther away each time. Tell her when you leave the room and when you come back.', 'The Montessori Baby'],
     ['She cries when I leave the room. Is that normal?', 'Yes, from about 6 to 16 months. Say where you are going, call out from the other room, and tell her when you are back. Stay cheerful, because she feels your worry.', 'The Montessori Baby'],
+    ['She cries when her parents leave. What do I do?', 'This is normal from about 6 to 16 months. Stay calm and close. Name the feeling: "You are sad. Mama and Papa are leaving. They come back." Hold her if she wants that. Then sit on the floor near her toys and let her come to play when she is ready. Do not rush to distract her.', 'The Montessori Baby'],
     ['She wants to walk. Should I hold her hands?', 'Offer one finger and let her lead. Do not hold both hands above her head. That puts her in a position her body is not ready for.', 'The Montessori Baby'],
     ['She falls when she pulls up. What do I do?', 'Stay calm and check that she is okay. If you do not react with shock, she often goes straight back to playing. Falling is also how she learns to protect her head.', 'The Montessori Baby'],
     ['Which toys are best for her now?', 'Simple ones that she works herself: a ball and a box with a hole, stacking rings, nesting cups, a basket of balls. No lights, sounds, or batteries.', 'The Montessori Baby'],
@@ -285,6 +286,8 @@ const DEFAULTS = {
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['She cries when her parents leave. What do I do?', 'Sie weint, wenn ihre Eltern gehen. Was mache ich?'],
+    ['This is normal from about 6 to 16 months. Stay calm and close. Name the feeling: "You are sad. Mama and Papa are leaving. They come back." Hold her if she wants that. Then sit on the floor near her toys and let her come to play when she is ready. Do not rush to distract her.', 'Das ist von etwa 6 bis 16 Monaten normal. Bleib ruhig und in ihrer Nähe. Benenne das Gefühl: „Du bist traurig. Mama und Papa gehen jetzt. Sie kommen wieder.“ Halte sie, wenn sie das möchte. Setz dich dann zu ihren Spielsachen auf den Boden und lass sie zum Spielen kommen, wenn sie so weit ist. Lenk sie nicht hastig ab.'],
     ['{baby} leads. You follow.', '{baby} führt. Du folgst.'],
     ['Watch first. Help only when she needs it.', 'Schau zuerst zu. Hilf nur, wenn sie es braucht.'],
     ['Do not interrupt her when she is focused.', 'Unterbrich sie nicht, wenn sie konzentriert ist.'],
