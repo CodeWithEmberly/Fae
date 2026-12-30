@@ -63,6 +63,7 @@ html{scroll-padding-top:84px}
 #errand h2{margin-bottom:2px}#errand .hint{margin-bottom:14px}#errand .moods{margin-bottom:14px}
 #errand input,#ask input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 #ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
+.thanks{font-weight:700;color:var(--red);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -140,6 +141,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <div id="feedback"><div class="wrap">
   <h2>How was today?</h2>
   <div class="moods" id="moods"></div>
+  <p id="moodmsg" role="status"></p>
   <div class="brief">
     <div><label class="note" for="fromcarer" id="carerlabel">From the caregiver</label><textarea id="fromcarer" data-note="note:caregiver" maxlength="500" placeholder="What went well? What was hard? What do you need?" disabled></textarea></div>
     <div><label class="note" for="fromparents">From the parents</label><textarea id="fromparents" data-note="note:parents" maxlength="500" placeholder="A thank you, and one thing for tomorrow" disabled></textarea></div>
@@ -180,6 +182,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Search: potty, crying, choice, food': 'Suche: Töpfchen, Weinen, Wahl, Essen', 'No question matches. Please ask her parents.': 'Keine passende Frage. Bitte frag ihre Eltern.',
     'Allergen: {0}.': 'Allergen: {0}.', 'This is new for her. Give it only if her parents wrote it in "Solids today".': 'Das ist neu für sie. Gib es nur, wenn ihre Eltern es bei „Essen heute“ eingetragen haben.',
     'Watch her during the meal and afterward. Hives, vomiting, or swelling: call her parents. Trouble breathing: call 911.': 'Beobachte sie beim Essen und danach. Quaddeln, Erbrechen oder Schwellungen: Ruf ihre Eltern an. Atemnot: Ruf 911 an.',
+    '{0} is finished. {1}': '{0} ist geschafft. {1}', 'Thank you!': 'Danke!', 'That helps us a lot.': 'Das hilft uns sehr.', 'We appreciate it.': 'Das wissen wir zu schätzen.',
+    'Thank you for today. {0} is lucky to have you.': 'Danke für heute. {0} hat Glück, dich zu haben.', 'That makes us happy. Thank you!': 'Das freut uns. Danke!',
+    'Thank you. Tell us if anything would make tomorrow better.': 'Danke. Sag uns, wenn etwas den morgigen Tag besser machen würde.',
+    'Hard days happen. Thank you for telling us. We will talk about it.': 'Schwere Tage gibt es. Danke, dass du es uns sagst. Wir sprechen darüber.',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -302,11 +308,16 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (todo.length && todo.every(i => skipped.has(i))) skipped.clear();
     const i = whyRow !== null ? whyRow : todo.find(i => !skipped.has(i));
     const undo = lastRow !== null && rows[lastRow].status() ? [act('Undo last step', 'ask', () => { const r = rows[lastRow]; lastRow = whyRow = null; r.answer(''); })] : [];
-    const key = [whyRow, i, todo.length, undo.length].join();
+    // A thank-you when the last answer finished a part of the day.
+    const THANKS = ['Thank you!', 'That helps us a lot.', 'We appreciate it.', 'Danke dir!'];
+    const closed = lastRow !== null && rows[lastRow].status() === 'Done' && whyRow === null &&
+      !rows.some(r => r.sec === rows[lastRow].sec && !r.optional && !r.status()) ? rows[lastRow].sec : -1;
+    const thanks = closed < 0 ? [] : [el('p', F('{0} is finished. {1}', secs[closed].name, T(THANKS[closed % THANKS.length])), 'thanks')];
+    const key = [whyRow, i, todo.length, undo.length, closed].join();
     if (key === stepKey) return;
     stepKey = key;
     if (i === undefined) {
-      box.replaceChildren(el('h2', 'All jobs are done.'), el('p', 'Tick the all-day habits below, then tell us how today went.'), ...undo);
+      box.replaceChildren(el('h2', 'All jobs are done.'), el('p', F('Thank you for today. {0} is lucky to have you.', day.baby), 'thanks'), el('p', 'Tick the all-day habits below, then tell us how today went.'), ...undo);
       return;
     }
     const r = rows[i], acts = el('div', '', 'acts'), extra = [];
@@ -323,7 +334,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const no = status => () => { whyRow = lastRow = i; r.answer(status); };
     acts.append(act('Done', 'go', () => { lastRow = i; r.answer('Done'); }), act('Not done', '', no('Not done')),
       act('Could not do', '', no('Could not do')), act('Later', '', () => { skipped.add(i); renderStep(); }));
-    box.replaceChildren(el('p', F(todo.length === 1 ? '{0}. 1 job left today' : '{0}. {1} jobs left today', secs[r.sec].name, todo.length), 'hint'), el('h2', r.text), ...extra, acts, ...undo);
+    box.replaceChildren(...thanks, el('p', F(todo.length === 1 ? '{0}. 1 job left today' : '{0}. {1} jobs left today', secs[r.sec].name, todo.length), 'hint'), el('h2', r.text), ...extra, acts, ...undo);
   }
 
   function progress() {
@@ -441,7 +452,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     });
     return b;
   });
-  const setMood = v => moods.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  const MOODS = { Great: 'That makes us happy. Thank you!', Okay: 'Thank you. Tell us if anything would make tomorrow better.', Hard: 'Hard days happen. Thank you for telling us. We will talk about it.' };
+  const setMood = v => { moods.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); $('moodmsg').textContent = T(MOODS[v] || ''); };
   $('moods').append(...moods);
 
   function show(d) {
