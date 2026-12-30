@@ -57,7 +57,7 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .top{text-align:right;margin-bottom:-6px}#lang{background:var(--field);border-color:var(--ink);font-weight:700}
 #errand h2{margin-bottom:2px}#errand .hint{margin-bottom:14px}#errand .moods{margin-bottom:14px}
 #errand input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
-#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
+#ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -120,7 +120,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="moods" id="kinds"></div>
   <div class="brief">
     <div><label class="note" for="where">Where are you going?</label><input id="where" maxlength="80" placeholder="Grocery store, park, library" disabled></div>
-    <div><label class="note" for="purpose">What is the purpose?</label><input id="purpose" maxlength="160" placeholder="What will she see, hear, or learn?" disabled></div>
+    <div><label class="note" for="purpose">What is the purpose?</label><input id="purpose" maxlength="160" placeholder="What will she see, hear, or learn?" disabled><div class="chips" id="ideas"></div></div>
   </div>
   <p id="outingmsg" role="status"></p>
   <button type="button" class="go" id="addouting" disabled>Add outing</button>
@@ -369,7 +369,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const b = act(label, '', () => { kind = kind === v ? '' : v; drawKinds(); });
     b.dataset.v = v; b.dataset.t = label; b.disabled = true; return b;
   });
-  const drawKinds = () => kindButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === kind));
+  // Purpose ideas show only for a development outing. A tap fills in the purpose box.
+  const drawKinds = () => {
+    kindButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === kind));
+    $('ideas').replaceChildren(...(kind === 'Development' && day ? day.ideas : []).map(t => act(t, '', () => { $('purpose').value = t; })));
+  };
   $('kinds').append(...kindButtons); drawKinds();
   function drawOutings() {
     $('outings').replaceChildren(...outings.map((o, i) => {
@@ -420,7 +424,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
     drawServe();
-    outings = d.notes['note:outings'].split('; ').filter(Boolean); drawOutings();
+    outings = d.notes['note:outings'].split('; ').filter(Boolean); drawOutings(); drawKinds();
     for (const e of [...kindButtons, $('where'), $('purpose'), $('addouting')]) e.disabled = false;
     $('food').disabled = $('addfood').disabled = false;
     foods = d.notes['note:foods'].split(',').map(f => f.trim()).filter(Boolean); drawFoods();

@@ -194,9 +194,29 @@ const DEFAULTS = {
   Log: [['Date', 'Item', 'Status', 'Reason', 'Time']],
   Archive: [['Date', 'Day', 'Type', 'Section', 'Task', 'Status', 'Reason or note', 'Time']],
   Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked', 'How it went']],
+  // Purposes offered under "Running an errand?" when an outing is for her development.
+  Ideas: [
+    ['Purpose idea'],
+    ['Name fruits and vegetables in German'],
+    ['Let her touch and smell one new food'],
+    ['Count things together in German'],
+    ['Name the colors she sees'],
+    ['Watch people and animals, and say what they are doing'],
+    ['Listen for new sounds and name them'],
+    ['Let her hold one safe item and put it in the cart'],
+    ['Practice waving and saying hello'],
+  ],
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['Name fruits and vegetables in German', 'Obst und Gemüse auf Deutsch benennen'],
+    ['Let her touch and smell one new food', 'Sie ein neues Lebensmittel anfassen und riechen lassen'],
+    ['Count things together in German', 'Zusammen auf Deutsch zählen'],
+    ['Name the colors she sees', 'Die Farben benennen, die sie sieht'],
+    ['Watch people and animals, and say what they are doing', 'Menschen und Tiere beobachten und sagen, was sie tun'],
+    ['Listen for new sounds and name them', 'Auf neue Geräusche hören und sie benennen'],
+    ['Let her hold one safe item and put it in the cart', 'Sie einen sicheren Gegenstand halten und in den Wagen legen lassen'],
+    ['Practice waving and saying hello', 'Winken und Hallo sagen üben'],
     ['Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Signale, auf die du achten kannst: plötzliche Unruhe, ganz still werden, Brummen oder Pressen, aus der Trage herauswollen, an die Windel greifen oder Richtung Töpfchen krabbeln.'],
     ['Use the same cues every time: "pss" means pee, a lip raspberry means poop. Make the potty sign too.', 'Benutze immer dieselben Zeichen: „pss“ heißt Pipi, ein Lippenprusten heißt Kacka. Mach auch das Töpfchen-Zeichen.'],
     ['Offer the potty calmly and with confidence. Use few words.', 'Biete das Töpfchen ruhig und sicher an. Sag nur wenige Worte.'],
@@ -557,7 +577,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Translations', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -723,6 +743,7 @@ function buildDay(tables, date, lang) {
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '', foods: settings['Solid Starts food pages'] || '' },
     lesson: lesson ? { topic: tr(lesson[1].trim()), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
+    ideas: tables.Ideas.slice(1).map(function (r) { return tr(r[0].trim()); }).filter(String),
     working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
     notes: notes,
