@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, with a large card suggesting the next one, and are ticked off, or marked not done with a reason, and start fresh each day. Bright colors (sunny yellow, sky blue, pink and mint bands) with rounded lettering, and a stacking toy that gains a ring as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. Bright colors (sunny yellow, sky blue, pink and mint bands) with rounded lettering, and a stacking toy in the bar that stays on screen, which gains a ring as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
@@ -55,7 +55,7 @@ button.go{background:var(--accent);color:var(--bg);border-color:var(--accent);fo
 .rules a,#step .rules a{display:inline;padding:0;color:var(--accent);font-weight:700}
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 .top{text-align:right;margin-bottom:-6px}#lang,#help{background:var(--field);border-color:var(--ink);font-weight:700}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:96px}
 li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{padding-block:0}#foodhome #foodbox{padding-top:24px}
 #cautions p{background:var(--box);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--warn)}
 #ask h2{margin-bottom:2px}#ask .hint{margin-bottom:14px}#ask details{border-bottom:1px solid var(--line)}#ask summary{font-weight:700;padding:6px 0}
@@ -68,7 +68,7 @@ li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{pa
 .more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--accent)}
 #guide{padding-bottom:0}#guide:empty{display:none}#guide summary h2{font-size:22px}#guide .rules{list-style:decimal;font-weight:700;font-size:18px}
 #plan{margin:18px 0 -6px}#plan button{background:var(--field);border-color:var(--ink)}#plan button[aria-pressed=true]{background:var(--ink)}.fb{font-size:15px;margin-top:6px}.fb:empty{display:none}
-.title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}#stack{flex:none;width:clamp(76px,22vw,112px);height:auto;margin-bottom:10px}
+.tally{display:flex;align-items:center;gap:16px}.tally>div{flex:1}#stack{flex:none;width:62px;height:auto}.bar .wrap{padding-block:8px}
 textarea,input,#step{border-radius:14px}li input{border-radius:50%}
 #errand,#ask{box-shadow:0 0 0 100vmax var(--pink);clip-path:inset(0 -100vmax);background:var(--pink)}#ask{box-shadow:0 0 0 100vmax var(--sky);background:var(--sky)}
 #ask details{border-color:light-dark(#b9d3f5,#33477a)}
@@ -106,13 +106,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <body>
 <header><div class="wrap">
   <div class="top"><button type="button" id="help">Help</button> <button type="button" id="lang">Deutsch</button></div>
-  <div class="title"><div><h1 id="day">Today</h1>
-  <p class="date" id="date">Loading today's list…</p></div>
-  <svg id="stack" viewBox="0 0 112 104" role="img"></svg></div>
+  <h1 id="day">Today</h1>
+  <p class="date" id="date">Loading today's list…</p>
   <p id="cheer"></p>
   <div id="messages"></div>
   <div id="reminders"></div>
-  <div id="step" aria-live="polite" hidden></div>
   <div class="brief">
     <div><h3>German today</h3><p id="german"></p><p id="songs"></p></div>
     <div id="lesson"></div>
@@ -126,9 +124,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="apps" id="apps"></div>
 </div></header>
 <div class="bar"><div class="wrap">
-  <p id="count" aria-live="polite"></p>
+  <div class="tally"><div><p id="count" aria-live="polite"></p>
   <div class="track"><div id="fill"></div></div>
-  <p id="status" role="status"></p>
+  <p id="status" role="status"></p></div>
+  <svg id="stack" viewBox="0 0 112 104" role="img"></svg></div>
 </div></div>
 <div class="wrap" id="guide"></div>
 <main class="wrap" id="list"></main>
@@ -314,48 +313,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     return li;
   }
 
-  // A large card suggests the next job. The full list below is always open, so tasks can be done in any order.
-  let stepKey = '', whyRow = null, lastRow = null;
-  const skipped = new Set();
   const act = (text, cls, fn) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
-
-  function renderStep() {
-    const box = $('step');
-    box.hidden = !rows.length;
-    if (box.hidden) return;
-    const todo = rows.map((r, i) => i).filter(i => !rows[i].optional && !secs[rows[i].sec].always && !rows[i].status());
-    if (todo.length && todo.every(i => skipped.has(i))) skipped.clear();
-    const i = whyRow !== null ? whyRow : todo.find(i => !skipped.has(i));
-    const undo = lastRow !== null && rows[lastRow].status() ? [act('Undo last step', 'ask', () => { const r = rows[lastRow]; lastRow = whyRow = null; r.answer(''); })] : [];
-    // A thank-you when the last answer finished a part of the day.
-    const THANKS = ['Thank you!', 'That helps us a lot.', 'We appreciate it.', 'Danke dir!'];
-    const closed = lastRow !== null && rows[lastRow].status() === 'Done' && whyRow === null &&
-      !rows.some(r => r.sec === rows[lastRow].sec && !r.optional && !r.status()) ? rows[lastRow].sec : -1;
-    const thanks = closed < 0 ? [] : [el('p', F('{0} is finished. {1}', secs[closed].name, T(THANKS[closed % THANKS.length])), 'thanks')];
-    const key = [whyRow, i, todo.length, undo.length, closed].join();
-    if (key === stepKey) return;
-    stepKey = key;
-    if (i === undefined) {
-      box.replaceChildren(el('h2', 'All jobs are done.'), el('p', F('Thank you for today. {0} is lucky to have you.', day.baby), 'thanks'), el('p', 'Tick the all-day habits below, then tell us how today went.'), ...undo);
-      return;
-    }
-    const r = rows[i], acts = el('div', '', 'acts'), extra = [];
-    const a = link(r.link, 'Open guide'); if (a) extra.push(a);
-    { const more = moreBox(r.more); if (more) extra.push(more); }
-    if (r.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', r.rules.length)), ruleList(r.rules)); extra.push(more); }
-    if (whyRow !== null) {
-      const why = el('textarea'), label = el('label', F('{0}. What happened?', T(r.status())), 'note');
-      why.id = 'stepwhy'; why.maxLength = 500; label.htmlFor = why.id;
-      acts.append(act('Save and go on', 'go', () => { r.why(why.value); whyRow = null; stepKey = ''; renderStep(); }));
-      box.replaceChildren(el('p', secs[r.sec].name, 'hint'), el('h2', r.text), label, why, acts);
-      why.focus();
-      return;
-    }
-    const no = status => () => { whyRow = lastRow = i; r.answer(status); };
-    acts.append(act('Done', 'go', () => { lastRow = i; r.answer('Done'); }), act('Not done', '', no('Not done')),
-      act('Could not do', '', no('Could not do')), act('Later', '', () => { skipped.add(i); renderStep(); }));
-    box.replaceChildren(...thanks, el('p', F(todo.length === 1 ? '{0}. 1 job left today' : '{0}. {1} jobs left today', secs[r.sec].name, todo.length), 'hint'), el('h2', r.text), ...extra, acts, ...undo);
-  }
 
   // A wooden stacking toy in the header: one ring for each part of the day, filled in when that part is finished.
   const RINGS = ['#ff5a5f', '#ffb000', '#22b573', '#2f80ed', '#9b51e0', '#ff6fb1'];
@@ -388,7 +346,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (up === null && open && !s.always) up = i;
     });
     drawStack();
-    renderStep();
   }
 
   // The longer part of a lesson: one short paragraph each for why, how, and what to watch for.
@@ -557,7 +514,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
     const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules, t.more])]), d.guide, d.answers]);
     if (next !== shape) {
-      shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
+      shape = next; rows = []; secs = []; current = null; let n = 0;
       $('foodhome').append($('foodbox'));
       $('list').replaceChildren(...d.sections.map((s, i) => {
         const sec = el('section'), box = el('details'), head = el('summary'), count = el('span'), ul = el('ul');
