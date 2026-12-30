@@ -25,20 +25,21 @@ const DEFAULTS = {
     ['All day', 'Mark every solid food in Huckleberry AND in Solid Starts', 'Every day', ''],
     ['All day', 'Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Every day', ''],
     ['All day', 'German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
-    ['All day', 'Tidy as you go: {baby} needs an orderly space to choose and focus. Put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Every day', ''],
+    ['All day', 'Tidy as you go: {baby} needs an orderly space to choose and focus. Put each toy back in its place once she has moved on, and put baby items away after each meal, bottle, and diaper change. Clean the potty after each use', 'Every day', ''],
     ['Morning', 'Start here. Today\'s lesson: {lesson}', 'Every day', ''],
     ['Morning', 'Empty the bottle washer', 'Every day', ''],
+    ['Morning', 'Refill the water distiller', 'Every day', ''],
     ['Morning', 'Take her for a walk around the neighborhood if the weather is good', 'Every day', ''],
-    ['Morning', 'Do today\'s German idea with her', 'Every day', ''],
+    ['Morning', 'German today: {german}', 'Every day', ''],
     ['Morning', 'Wash {baby}\'s clothes', 'Mon, Wed, Fri', ''],
     ['Midday', 'Follow her lead for 10 minutes: sit on the floor, let her choose, and only say what you see', 'Every day', ''],
     ['Midday', 'Check the changing table. Refill the diapers if they are getting low', 'Every day', ''],
     ['Midday', 'Fold and put away her clean clothes. Put a new laundry bag in place', 'Mon, Wed, Fri', ''],
     ['End of day', 'Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Every day', ''],
-    ['End of day', 'Clean up the nursery: put away toys, clothes, bottles, and other baby items', 'Every day', ''],
-    ['End of day', 'Check the diaper trash. If it is full or nearly full, empty it and put in a new bag', 'Mon, Wed, Thu, Fri, Sat, Sun', ''],
-    ['End of day', 'Take out {baby}\'s trash, even if it is not full, and put in a new bag', 'Tue', ''],
-    ['As needed', 'Restock diapers and changing supplies before they run out', 'As needed', ''],
+    ['End of day', 'Refill the water distiller again', 'Every day', ''],
+    ['End of day', 'Last tidy of the nursery: toys, clothes, and bottles back in their places. You tidy as you go all day, so this should be quick', 'Every day', ''],
+    ['End of day', 'Take out {baby}\'s trash, even if it is not full, and put in a new bag', 'Tue, Fri', ''],
+    ['As needed', 'Restock diapers and changing supplies before they run out. Tell Mama or Papa when diapers or wipes are running low', 'As needed', ''],
     ['As needed', 'Put away baby items that pile up in shared areas', 'As needed', ''],
   ],
   // A task that starts with a topic and a colon, such as "Meals: ...", shows that topic's rules under it.
@@ -470,21 +471,23 @@ const DEFAULTS = {
     ['Mark every solid food in Huckleberry AND in Solid Starts', 'Trag jedes feste Lebensmittel in Huckleberry UND in Solid Starts ein'],
     ['Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Spielen: {baby} wählt und führt. Lass sie frei auf dem Boden spielen und biete kleine Wahlmöglichkeiten an'],
     ['German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Deutsch und Zeichen: {baby} hört den ganzen Tag Deutsch und sieht die Zeichen: essen, mehr, fertig, Milch und Töpfchen'],
-    ['Tidy as you go: {baby} needs an orderly space to choose and focus. Put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Zwischendurch aufräumen: {baby} braucht Ordnung, um wählen und sich konzentrieren zu können. Räum Babysachen nach jeder Mahlzeit, jedem Fläschchen, jedem Spiel und jedem Windelwechsel weg. Mach das Töpfchen nach jedem Benutzen sauber'],
+    ['Tidy as you go: {baby} needs an orderly space to choose and focus. Put each toy back in its place once she has moved on, and put baby items away after each meal, bottle, and diaper change. Clean the potty after each use', 'Zwischendurch aufräumen: {baby} braucht Ordnung, um wählen und sich konzentrieren zu können. Leg jedes Spielzeug an seinen Platz zurück, sobald sie weitergezogen ist, und räum Babysachen nach jeder Mahlzeit, jedem Fläschchen und jedem Windelwechsel weg. Mach das Töpfchen nach jedem Benutzen sauber'],
     ['Morning', 'Vormittag'],
     ['Empty the bottle washer', 'Räum den Flaschenspüler aus'],
     ['Take her for a walk around the neighborhood if the weather is good', 'Geh mit ihr in der Nachbarschaft spazieren, wenn das Wetter gut ist'],
-    ['Do today\'s German idea with her', 'Mach die Deutsch-Idee von heute mit ihr'],
+    ['German today: {german}', 'Deutsch heute: {german}'],
+    ['Refill the water distiller', 'Füll das Wasserdestilliergerät auf'],
+    ['Refill the water distiller again', 'Füll das Wasserdestilliergerät noch einmal auf'],
     ['Wash {baby}\'s clothes', 'Wasch {baby}s Wäsche'],
     ['Midday', 'Mittag'],
     ['Check the changing table. Refill the diapers if they are getting low', 'Schau nach dem Wickeltisch. Füll die Windeln auf, wenn sie knapp werden'],
     ['Fold and put away her clean clothes. Put a new laundry bag in place', 'Leg ihre saubere Wäsche zusammen und räum sie weg. Häng einen neuen Wäschesack ein'],
     ['End of day', 'Tagesende'],
     ['Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Räum den Flaschenspüler ein und starte ihn. Prüfe, ob alle Pumpenteile sauber und einsatzbereit sind'],
-    ['Clean up the nursery: put away toys, clothes, bottles, and other baby items', 'Räum das Kinderzimmer auf: Spielzeug, Kleidung, Fläschchen und andere Babysachen wegräumen'],
+    ['Last tidy of the nursery: toys, clothes, and bottles back in their places. You tidy as you go all day, so this should be quick', 'Letztes Aufräumen im Kinderzimmer: Spielzeug, Kleidung und Fläschchen zurück an ihren Platz. Du räumst den ganzen Tag zwischendurch auf, deshalb sollte das schnell gehen'],
     ['Check the diaper trash. If it is full or nearly full, empty it and put in a new bag', 'Schau nach dem Windeleimer. Wenn er voll oder fast voll ist, leere ihn und leg einen neuen Beutel ein'],
     ['As needed', 'Bei Bedarf'],
-    ['Restock diapers and changing supplies before they run out', 'Füll Windeln und Wickelsachen auf, bevor sie ausgehen'],
+    ['Restock diapers and changing supplies before they run out. Tell Mama or Papa when diapers or wipes are running low', 'Füll Windeln und Wickelsachen auf, bevor sie ausgehen. Sag Mama oder Papa Bescheid, wenn Windeln oder Feuchttücher knapp werden'],
     ['Put away baby items that pile up in shared areas', 'Räum Babysachen weg, die sich in den gemeinsamen Räumen ansammeln'],
     ['Please do {baby}\'s laundry today so she is ready for the weekend.', 'Bitte wasch heute {baby}s Wäsche, damit sie fürs Wochenende bereit ist.'],
     ['Neujahr. Wish everyone "Frohes neues Jahr!"', 'Neujahr. Wünsch allen ein „Frohes neues Jahr!“'],
@@ -924,6 +927,8 @@ function buildDay(tables, date, lang) {
   });
 
   const lesson = pick_(tables.Lessons.slice(1).filter(function (r) { return r[2].trim(); }), date);
+  const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
+  const germanText = idea ? fill(idea[1]) : '';
   const lessonText = lesson ? fill(lesson[2]) : '';
   const lessonMore = lesson && lesson[5] ? fill(lesson[5].trim()) : '';
   const sections = [];
@@ -938,14 +943,13 @@ function buildDay(tables, date, lang) {
     const topic = item.split(':')[0].trim();
     if (rules[topic]) used[topic] = true;
     section.tasks.push({
-      item: item, text: fill(item).split('{lesson}').join(lessonText), link: r[3].trim(),
-      label: fill(item).replace(/:? ?\{lesson\}/, ''), more: item.indexOf('{lesson}') >= 0 ? lessonMore : '',
+      item: item, text: fill(item).split('{lesson}').join(lessonText).split('{german}').join(germanText), link: r[3].trim(),
+      label: fill(item).replace(/:? ?\{(lesson|german)\}/, ''), more: item.indexOf('{lesson}') >= 0 ? lessonMore : '',
       optional: /^(as needed|reminder)$/i.test(r[2].trim()), remind: /^reminder$/i.test(r[2].trim()), rules: rules[topic] || [],
       status: s.status, reason: s.reason, time: s.status ? s.time : '',
     });
   });
 
-  const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
   const observe = pick_(tables.Observe.slice(1).filter(function (r) { return r[1].trim(); }), date);
   const cheer = pick_(tables.Encourage.slice(1).filter(function (r) { return r[1].trim(); }), date);
   // Parents often write in the evening, so their last message is shown again on the next days.
@@ -963,7 +967,7 @@ function buildDay(tables, date, lang) {
     brief: tables.Brief.slice(1)
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
       .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date, tr)),
-    german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '', observe: observe ? fill(observe[1]) : '',
+    german: germanText, cheer: cheer ? fill(cheer[1]) : '', observe: observe ? fill(observe[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '', foods: settings['Solid Starts food pages'] || '' },
     lesson: lesson ? { topic: tr(lesson[1].trim()), text: lessonText, more: lessonMore, source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
