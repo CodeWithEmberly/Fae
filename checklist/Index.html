@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea and notes; tasks below are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -18,10 +18,11 @@ h2{font-size:26px}h3{font-size:20px}p{margin:0}
 header{background:var(--gold)}
 .date{margin-bottom:20px}
 .brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-#reminders{font-size:20px;font-weight:700;line-height:1.35}
+#reminders{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.35}
 #reminders p+p{margin-top:8px}
 label.note{display:block;font-weight:700;margin-bottom:4px}
 textarea{width:100%;min-height:58px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px;resize:vertical;field-sizing:content}
+textarea::placeholder{color:var(--soft);opacity:1}
 .apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .apps a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:#241d17;color:#fff;text-decoration:none;font-weight:700}
 .bar{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -49,6 +50,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .rules{margin:8px 0 6px;padding:12px 16px 12px 34px;list-style:disc;background:light-dark(#fff3c4,#372c10);border-radius:10px}
 .rules li{border:0;padding:3px 0}
 #songs a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
+.rules small{display:inline;font-size:14px;font-weight:700;color:var(--ink)}
+#feedback{background:var(--gold)}#feedback h2{margin-bottom:12px}
+#feedback .brief+h2{margin-top:32px}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#feedback button{border-color:var(--ink);background:var(--field)}#feedback button[aria-pressed=true]{background:var(--ink)}
+#messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
+#lesson a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
+[hidden]{display:none!important}
 .tip{border-top:1px solid var(--line);color:var(--soft)}
 .tip h2{color:var(--ink);margin-bottom:6px}.tip p{max-width:65ch}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -59,9 +67,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <header><div class="wrap">
   <h1 id="day">Today</h1>
   <p class="date" id="date">Loading today's list…</p>
+  <div id="messages"></div>
+  <div id="reminders"></div>
   <div class="brief">
-    <div id="reminders"></div>
     <div><h3>German today</h3><p id="german"></p><p id="songs"></p></div>
+    <div id="lesson"></div>
+  </div>
+  <div class="brief" style="margin-top:18px">
     <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the exact foods and any allergen for today" disabled></textarea></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
@@ -73,6 +85,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <p id="status" role="status"></p>
 </div></div>
 <main class="wrap" id="list"></main>
+<div id="feedback"><div class="wrap">
+  <h2>How was today?</h2>
+  <div class="moods" id="moods"></div>
+  <div class="brief">
+    <div><label class="note" for="fromcarer" id="carerlabel">From the caregiver</label><textarea id="fromcarer" data-note="note:caregiver" maxlength="500" placeholder="What went well? What was hard? What do you need?" disabled></textarea></div>
+    <div><label class="note" for="fromparents">From the parents</label><textarea id="fromparents" data-note="note:parents" maxlength="500" placeholder="A thank you, and one thing for tomorrow" disabled></textarea></div>
+  </div>
+  <h2 class="weekly" hidden>Weekly check-in</h2>
+  <div class="brief weekly" hidden>
+    <div><label class="note" for="weekcarer" id="weeklabel">From the caregiver</label><textarea id="weekcarer" data-note="note:weekcaregiver" maxlength="500" placeholder="Best part of the week? What should change? Anything new she learned?" disabled></textarea></div>
+    <div><label class="note" for="weekparents">From the parents</label><textarea id="weekparents" data-note="note:weekparents" maxlength="500" placeholder="What we appreciated, and one goal for next week" disabled></textarea></div>
+  </div>
+</div></div>
 <div class="tip"><div class="wrap" id="guide"></div></div>
 <!--PREVIEW-->
 <script>
@@ -160,7 +185,20 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('fill').style.width = (need.length ? done / need.length * 100 : 0) + '%';
   }
 
-  const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => el('li', x))); return ul; };
+  const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
+    const li = el('li', x.text + ' '); if (x.source) li.append(el('small', `(${x.source})`)); return li;
+  })); return ul; };
+
+  const moods = ['Great', 'Okay', 'Hard'].map(name => {
+    const b = el('button', name); b.type = 'button'; b.disabled = true;
+    b.addEventListener('click', () => {
+      const next = b.getAttribute('aria-pressed') === 'true' ? '' : name;
+      setMood(next); send('note:mood', 'Note', next);
+    });
+    return b;
+  });
+  const setMood = v => moods.forEach(b => b.setAttribute('aria-pressed', b.textContent === v));
+  $('moods').append(...moods);
 
   function show(d) {
     if (day && day.date !== d.date) dirty.clear();
@@ -174,6 +212,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('german').textContent = d.german;
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
+    $('lesson').replaceChildren(...(d.lesson ? [el('h3', `Lesson today: ${d.lesson.topic}`), el('p', d.lesson.text), link(d.lesson.link, 'Read more')] : []).filter(Boolean));
+    $('messages').replaceChildren(...d.messages.map(m => {
+      const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+      p.append(el('b', `From ${d.baby}'s parents on ${when}`), m.text); return p;
+    }));
+    if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = `From ${d.caregiver}`;
+    document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
+    moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
     for (const n of notes) {
       n.disabled = false;
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
@@ -186,7 +232,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         const sec = el('section'), ul = el('ul'); ul.append(...s.tasks.map(t => row(t, n++)));
         sec.append(el('h2', s.name), ...(s.rules.length ? [ruleList(s.rules)] : []), ul); return sec;
       }));
-      $('guide').replaceChildren(...d.guide.flatMap(g => [el('h2', g.name), ...g.rules.map(r => el('p', r))]));
+      $('guide').replaceChildren(...d.guide.flatMap(g => [el('h2', g.name), ...g.rules.map(r => el('p', r.text))]));
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
     progress();

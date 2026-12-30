@@ -10,6 +10,7 @@ const DEFAULTS = {
     ['Huckleberry link', 'https://apps.apple.com/us/app/huckleberry-baby-child/id1169136078'],
     ['Solid Starts link', 'https://apps.apple.com/us/app/solid-starts/id1564189151'],
     ['German songs link', 'https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/traditionelle_deutsche_kinderlieder'],
+    ['Weekly check-in day', 'Fri'],
   ],
   // Days: "Every day", "As needed", or a list such as "Mon, Wed, Fri". Link is optional.
   Tasks: [
@@ -42,18 +43,44 @@ const DEFAULTS = {
   ],
   // Rules show under the task section with the same name, or at the bottom of the page.
   Guide: [
-    ['Section', 'Rule'],
-    ['Meals', 'One type of nut at a time. Never mix different nuts together.'],
-    ['Meals', 'Thin peanut butter and every other nut butter with water, breast milk, or formula until it is smooth and runny. Never serve it thick or by the spoonful.'],
-    ['Meals', 'No whole or chopped nuts.'],
-    ['Meals', 'No honey, and no food made with honey, before age 1.'],
-    ['Meals', 'Give a new allergen only if her parents wrote it in "Solids today".'],
-    ['Meals', 'Hives, vomiting, or swelling: stop feeding and call her parents right away. Trouble breathing, swollen lips or tongue, repeated vomiting, or limp: call 911 first.'],
-    ['Potty and diapers', 'Follow the Elimination Communication Guide. Watch for her signals and never force her to sit.'],
-    ['Play and learning', 'We follow Montessori. Let her try first, and help only when she needs it.'],
-    ['Play and learning', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.'],
-    ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.'],
-    ['If she is fussy', 'Then try a change of activity or place.'],
+    ['Section', 'Rule', 'Source'],
+    ['Meals', 'If Solid Starts and these rules ever differ, follow these rules and ask her parents.', 'Family rule'],
+    ['Meals', 'Give one new food at a time. Wait 3 to 5 days before the next new food. This includes allergens such as egg, wheat, shellfish, and each kind of nut.', 'CDC'],
+    ['Meals', 'Give a new food only if her parents wrote it in "Solids today".', 'Family rule'],
+    ['Meals', 'Use one type of nut at a time. Never mix different nuts together.', 'Family rule'],
+    ['Meals', 'Thin peanut butter and every other nut butter with water, breast milk, or formula until it is smooth and runny.', 'Family rule'],
+    ['Meals', 'Never give whole or chopped nuts, or chunks or spoonfuls of nut butter. Never give popcorn, whole grapes, or cheese cubes.', 'CDC'],
+    ['Meals', 'Sit her upright. Mash food or cut it into small, soft pieces. Watch her the whole time she eats.', 'CDC'],
+    ['Meals', 'Before age 1: no honey in anything, no juice, and no cow\'s milk to drink. Plain yogurt is fine.', 'CDC'],
+    ['Meals', 'No added sugar, no very salty food, and nothing unpasteurized.', 'CDC'],
+    ['Meals', 'Hives, vomiting, or swelling: stop feeding and call her parents right away. Trouble breathing, swollen lips or tongue, repeated vomiting, or limp: call 911 first.', ''],
+    ['Bottles and naps', 'Put her down on her back for every nap, in her own crib with a firm, flat mattress and only a fitted sheet.', 'CDC'],
+    ['Bottles and naps', 'No blankets, pillows, bumpers, or soft toys in the crib. If she falls asleep in a car seat, stroller, or swing, move her to her crib as soon as you can.', 'CDC'],
+    ['Potty and diapers', 'Follow the Elimination Communication Guide. Watch for her signals and never force her to sit.', 'Family rule'],
+    ['Play and learning', 'We follow Montessori. Let her try first, and help only when she needs it.', 'Family rule'],
+    ['Play and learning', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Family rule'],
+    ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.', ''],
+    ['If she is fussy', 'Then try a change of activity or place.', ''],
+  ],
+  // Works like German: an empty When rotates, and a date wins.
+  Lessons: [
+    ['When', 'Topic', 'Lesson', 'Link'],
+    ['', 'Montessori', 'Put a basket of balls next to low, steady furniture. Let her pull up and move along it by herself while you stay close.', 'https://themontessorinotebook.com/montessori-activities-for-9-to-12-months'],
+    ['', 'Elimination communication', 'Use the same cue sound every time she uses the potty, such as "psss". With practice she links the sound to the potty.', 'https://www.blueberrypediatrics.com/health-tips/elimination-communication-a-pediatricians-guide'],
+    ['', 'Play and language', 'Put a favorite toy a little out of reach. Let her work out how to get to it by crawling, scooting, or rolling.', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
+    ['', 'Food and development', 'Let her feed herself with her fingers, even if it is messy. Offer a little water in a cup and help her hold it.', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
+    ['', 'Montessori', 'When she is focused on something, wait. Do not talk to her, help her, or move her until she looks up.', ''],
+    ['', 'Elimination communication', 'If she arches, cries, or pushes away, take her off the potty and try again later. The potty should always feel calm.', 'https://www.blueberrypediatrics.com/health-tips/elimination-communication-a-pediatricians-guide'],
+    ['', 'Play and language', 'Play peekaboo, then wait for her to start the next round. In German: "Kuckuck! Da bin ich!"', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
+    ['', 'Food and development', 'Watch for signs she is full: she closes her mouth, turns her head away, or pushes food away. Stop there, even if food is left.', 'https://www.cdc.gov/infant-toddler-nutrition/mealtime/index.html'],
+    ['', 'Montessori', 'Give her a box with a big hole and a ball to drop in. Let her repeat it as often as she likes. Use only things too big to fit in her mouth.', 'https://montessoriacademy.com.au/montessori-at-home/getting-started/diy-montessori-shelves/infants/'],
+    ['', 'Elimination communication', 'Offer the potty soon after she wakes up. Many babies need to go then.', ''],
+    ['', 'Play and language', 'Show her how to dump blocks out of a container and put them back in. Then let her take over.', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
+    ['', 'Food and development', 'New foods go one at a time, 3 to 5 days apart. If she reacts, you know which food it was.', 'https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html'],
+    ['', 'Montessori', 'Tell her before you touch or lift her: "I am going to pick you up now." Hold out your hands and give her a moment to respond.', ''],
+    ['', 'Elimination communication', 'A miss is not a mistake. Change her calmly, then look in Huckleberry for a pattern in her times.', ''],
+    ['', 'Play and language', 'When she babbles, answer her and then pause so she can "speak" again. Do it in German.', ''],
+    ['', 'Food and development', 'A car seat or stroller is not a place for a long sleep. Move her to her flat crib as soon as you can.', 'https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html'],
   ],
   // When: a weekday (Tue), a yearly date (12-06), one exact date (2027-01-15), or "Every day".
   Brief: [
@@ -98,14 +125,18 @@ const DEFAULTS = {
     ['12-24', 'Heiligabend. Sing "O Tannenbaum" or "Stille Nacht" together.'],
     ['12-31', 'Silvester. Wish everyone "Guten Rutsch!" and tell the family about "Dinner for One".'],
   ],
-  // Log holds today. Each night it moves to Archive, and Daily and Trends are worked out again.
+  // Log holds the last few days. Each night the day is copied to Archive, and Daily and Trends are worked out again.
   Log: [['Date', 'Item', 'Status', 'Reason', 'Time']],
   Archive: [['Date', 'Day', 'Type', 'Section', 'Task', 'Status', 'Reason or note', 'Time']],
-  Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked']],
+  Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked', 'How it went']],
   Trends: [['Task', 'Done, last 7 days', 'Done, last 30 days', 'Not done (30 days)', 'Could not do (30 days)', 'Not marked (30 days)', 'Latest reason']],
 };
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const NOTES = { 'note:solids': 'Solids today', 'note:today': 'Note for today' };
+const NOTES = {
+  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went',
+  'note:caregiver': 'Daily feedback from caregiver', 'note:parents': 'Daily feedback from parents',
+  'note:weekcaregiver': 'Weekly feedback from caregiver', 'note:weekparents': 'Weekly feedback from parents',
+};
 const STATUSES = ['Done', 'Not done', 'Could not do', ''];
 
 /* ---------- Page and one-time setup ---------- */
@@ -132,7 +163,7 @@ function setup() {
     if (name === 'Daily') {
       sheet.getRange(1, 2, sheet.getMaxRows(), 1).setNumberFormat('0%');
       sheet.insertChart(sheet.newChart().setChartType(Charts.ChartType.LINE)
-        .addRange(sheet.getRange('A1:B1000')).setPosition(2, 9, 0, 0)
+        .addRange(sheet.getRange('A1:B1000')).setPosition(2, 10, 0, 0)
         .setNumHeaders(1).setOption('title', 'Tasks done each day').build());
     }
   });
@@ -181,8 +212,8 @@ function archiveDays() {
     const added = [].concat.apply([], dates.map(function (d) { return archiveRows(tables, d); }));
     put_(archive, old.length + 1, added);
     SpreadsheetApp.flush();
-    // Only now is it safe to drop the archived days from the log.
-    const left = tables.Log.slice(1).filter(function (r) { return r[0] >= today; });
+    // A week stays in the log so the page can show the parents' latest messages.
+    const left = tables.Log.slice(1).filter(function (r) { return r[0] >= daysBefore(today, 7); });
     replace_(sheet_('Log'), left);
     const result = buildTrends(old.slice(1).concat(added), today);
     replace_(sheet_('Daily'), result.daily);
@@ -218,9 +249,7 @@ function archiveRows(tables, date) {
 /** Percentages count only days when someone used the list. */
 function buildTrends(archive, today) {
   const tasks = archive.filter(function (r) { return r[2] === 'Task'; });
-  const since = function (days) {
-    return new Date(new Date(today + 'T00:00:00Z').getTime() - days * 864e5).toISOString().slice(0, 10);
-  };
+  const since = function (days) { return daysBefore(today, days); };
   const count = function (rows, status) { return rows.filter(function (r) { return r[5] === status; }).length; };
   const rate = function (rows) { return rows.length ? count(rows, 'Done') / rows.length : ''; };
   const group = function (rows, col) {
@@ -231,10 +260,12 @@ function buildTrends(archive, today) {
   const byDay = group(tasks, 0);
   const month = tasks.filter(function (r) { return r[0] >= since(30); });
   const byTask = group(month, 4);
+  const mood = {};
+  archive.forEach(function (r) { if (r[2] === 'Note' && r[4] === NOTES['note:mood']) mood[r[0]] = r[6]; });
   return {
     daily: Object.keys(byDay).sort().map(function (d) {
       const r = byDay[d];
-      return [d, rate(r), r[0][1], count(r, 'Done'), count(r, 'Not done'), count(r, 'Could not do'), count(r, 'Not marked')];
+      return [d, rate(r), r[0][1], count(r, 'Done'), count(r, 'Not done'), count(r, 'Could not do'), count(r, 'Not marked'), mood[d] || ''];
     }),
     tasks: Object.keys(byTask).map(function (t) {
       const r = byTask[t];
@@ -249,7 +280,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Brief', 'German', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Brief', 'German', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -275,6 +306,17 @@ function put_(sheet, at, rows) {
 function replace_(sheet, rows) {
   sheet.getRange(2, 1, sheet.getMaxRows() - 1, sheet.getLastColumn()).clearContent();
   put_(sheet, 2, rows);
+}
+
+function daysBefore(date, days) {
+  return new Date(new Date(date + 'T00:00:00Z').getTime() - days * 864e5).toISOString().slice(0, 10);
+}
+
+/** Today's row from a tab: a dated row if one matches, or the next in the rotation. */
+function pick_(rows, date) {
+  const dated = rows.find(function (r) { return r[0].trim() && applies(r[0], date, weekday_(date)); });
+  const rotation = rows.filter(function (r) { return !r[0].trim(); });
+  return dated || rotation[Math.round(new Date(date + 'T00:00:00Z').getTime() / 864e5) % rotation.length];
 }
 
 function weekday_(date) {
@@ -309,7 +351,6 @@ function applies(when, date, weekday) {
 
 /** Turns the tabs into what the page shows. No Google calls, so it can be tested anywhere. */
 function buildDay(tables, date) {
-  const utc = new Date(date + 'T00:00:00Z');
   const weekday = weekday_(date);
   const settings = {};
   tables.Settings.slice(1).forEach(function (r) { settings[r[0].trim()] = r[1].trim(); });
@@ -323,7 +364,7 @@ function buildDay(tables, date) {
   const rules = {};
   tables.Guide.slice(1).forEach(function (r) {
     const name = r[0].trim();
-    if (r[1].trim()) (rules[name] = rules[name] || []).push(fill(r[1].trim()));
+    if (r[1].trim()) (rules[name] = rules[name] || []).push({ text: fill(r[1].trim()), source: r[2].trim() });
   });
 
   const sections = [];
@@ -341,11 +382,17 @@ function buildDay(tables, date) {
     });
   });
 
-  const ideas = tables.German.slice(1).filter(function (r) { return r[1].trim(); });
-  const rotation = ideas.filter(function (r) { return !r[0].trim(); });
-  const dated = ideas.find(function (r) { return r[0].trim() && applies(r[0], date, weekday); });
-  const idea = dated || rotation[Math.floor(utc.getTime() / 864e5) % rotation.length];
-  const note = function (k) { return saved[k] ? saved[k].reason : ''; };
+  const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
+  const lesson = pick_(tables.Lessons.slice(1).filter(function (r) { return r[2].trim(); }), date);
+  // Parents often write in the evening, so their last message is shown again on the next days.
+  const last = function (key, days) {
+    const r = tables.Log.slice(1).filter(function (x) {
+      return x[1] === key && x[0] < date && x[0] >= daysBefore(date, days) && x[3];
+    }).sort(function (a, b) { return a[0] < b[0] ? 1 : -1; })[0];
+    return r ? { day: r[0], text: r[3] } : null;
+  };
+  const notes = {};
+  Object.keys(NOTES).forEach(function (k) { notes[k] = saved[k] ? saved[k].reason : ''; });
 
   return {
     date: date, baby: baby, caregiver: settings['Caregiver name'] || '',
@@ -354,7 +401,10 @@ function buildDay(tables, date) {
       .map(function (r) { return fill(r[1]); }),
     german: idea ? fill(idea[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '' },
-    notes: { 'note:solids': note('note:solids'), 'note:today': note('note:today') },
+    lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), link: lesson[3].trim() } : null,
+    messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
+    weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
+    notes: notes,
     sections: sections,
     guide: Object.keys(rules).filter(function (n) {
       return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; });

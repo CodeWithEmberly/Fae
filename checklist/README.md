@@ -13,18 +13,23 @@ A shared checklist that anyone with the link can tick off, with no sign-in. It r
 
 Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
 
+Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
+
+The food, sleep and milk rules are for a baby under 12 months. Review the Guide and Lessons tabs at her first birthday.
+
 ## Change the list
 
 Edit the Sheet, from a phone if you like. Open pages pick up changes within about 30 seconds.
 
 | Tab | What it does |
 | --- | --- |
-| Settings | Names and the app and song links |
+| Settings | Names, app and song links, and the weekly check-in day |
 | Tasks | `Days` is `Every day`, `As needed`, or a list such as `Mon, Wed, Fri`. `Link` is optional |
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
+| Lessons | One short lesson a day. Works like German: empty `When` rotates |
 | Guide | Rules shown under the matching task section, or at the bottom of the page |
-| Log | Today's answers. Leave it alone |
+| Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |
 | Daily | Share of tasks done each day, with a chart |
 | Trends | Each task over the last 7 and 30 days, most often missed first |
