@@ -34,8 +34,9 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |
 | Daily | Share of tasks done each day, with a chart |
 | Translations | German for every text, for the English/Deutsch switch on the page. New texts are machine translated and added here; correct them as you like |
+| Answers | Questions and short answers for the Help box. Add your own rows |
 | Ideas | Purposes offered when an outing is for her development |
-| Allergens | Words that mark an allergen in "Foods she ate today". A logged allergen is asked for again on the next two days |
+| Allergens | Words that mark an allergen, and the caution shown as soon as that food is typed. A logged allergen is asked for again on the next two days. Write Yes under `Eaten before` once she has had it safely |
 | Foods | How many days each food was eaten in the last 30 days |
 | Trends | Each task over the last 7 and 30 days, most often missed first |
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -54,9 +54,14 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .add{display:flex;gap:8px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 .rules a,#step .rules a{display:inline;padding:0;color:var(--red);font-weight:700}
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
-.top{text-align:right;margin-bottom:-6px}#lang{background:var(--field);border-color:var(--ink);font-weight:700}
+.top{text-align:right;margin-bottom:-6px}#lang,#help{background:var(--field);border-color:var(--ink);font-weight:700}
+html{scroll-padding-top:84px}
+#cautions p{background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--red)}
+#ask h2{margin-bottom:2px}#ask .hint{margin-bottom:14px}#ask details{border-bottom:1px solid var(--line)}#ask summary{font-weight:700;padding:6px 0}
+#ask details p{padding:0 0 6px 30px;max-width:65ch}#ask details small{display:block;padding:0 0 14px 30px;color:var(--soft);font-size:14px}#ask details small:empty{display:none}
+#ask input{margin-bottom:8px}#noanswer{color:var(--soft);padding:10px 0}
 #errand h2{margin-bottom:2px}#errand .hint{margin-bottom:14px}#errand .moods{margin-bottom:14px}
-#errand input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
+#errand input,#ask input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 #ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
@@ -88,7 +93,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </head>
 <body>
 <header><div class="wrap">
-  <div class="top"><button type="button" id="lang">Deutsch</button></div>
+  <div class="top"><button type="button" id="help">Help</button> <button type="button" id="lang">Deutsch</button></div>
   <h1 id="day">Today</h1>
   <p class="date" id="date">Loading today's list…</p>
   <p id="cheer"></p>
@@ -101,7 +106,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   </div>
   <div class="brief" style="margin-top:18px">
     <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned for today, with commas between them" disabled></textarea><p class="serve" id="serve"></p></div>
-    <div><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div></div>
+    <div><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><div id="cautions" role="status"></div></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
   <div class="apps" id="apps"></div>
@@ -124,6 +129,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   </div>
   <p id="outingmsg" role="status"></p>
   <button type="button" class="go" id="addouting" disabled>Add outing</button>
+</div>
+<div class="wrap" id="ask">
+  <h2>Help</h2>
+  <p class="hint">Short answers from the family's parenting books. Search, or open a question.</p>
+  <input id="q" type="search" maxlength="60" placeholder="Search: potty, crying, choice, food">
+  <div id="answers"></div>
+  <p id="noanswer" hidden>No question matches. Please ask her parents.</p>
 </div>
 <div id="feedback"><div class="wrap">
   <h2>How was today?</h2>
@@ -164,6 +176,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Grocery store, park, library': 'Supermarkt, Park, Bücherei', 'What will she see, hear, or learn?': 'Was wird sie sehen, hören oder lernen?',
     'Personal': 'Privat', 'Asked by her parents': 'Auftrag der Eltern', 'For her development': 'Für ihre Entwicklung',
     'Choose a type and fill in both boxes.': 'Wähle eine Art und fülle beide Felder aus.',
+    'Help': 'Hilfe', 'Short answers from the family\'s parenting books. Search, or open a question.': 'Kurze Antworten aus den Erziehungsbüchern der Familie. Suche oder öffne eine Frage.',
+    'Search: potty, crying, choice, food': 'Suche: Töpfchen, Weinen, Wahl, Essen', 'No question matches. Please ask her parents.': 'Keine passende Frage. Bitte frag ihre Eltern.',
+    'Allergen: {0}.': 'Allergen: {0}.', 'This is new for her. Give it only if her parents wrote it in "Solids today".': 'Das ist neu für sie. Gib es nur, wenn ihre Eltern es bei „Essen heute“ eingetragen haben.',
+    'Watch her during the meal and afterward. Hives, vomiting, or swelling: call her parents. Trouble breathing: call 911.': 'Beobachte sie beim Essen und danach. Quaddeln, Erbrechen oder Schwellungen: Ruf ihre Eltern an. Atemnot: Ruf 911 an.',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -340,7 +356,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 
   // Foods she ate: one chip per food, saved together as one note.
   let foods = [];
+  // A caution appears as soon as a planned or eaten food names an allergen.
+  function drawCautions() {
+    const words = [$('solids').value, $('food').value, foods.join(' ')].join(' ').toLowerCase().split(/[^a-zäöüß]+/).filter(Boolean);
+    const hits = (day ? day.allergens : []).filter(a => words.some(w => a.words.some(k => w === k || (k.length > 3 && w.startsWith(k)))));
+    $('cautions').replaceChildren(...hits.map(a => {
+      const p = el('p');
+      p.append(el('b', F('Allergen: {0}.', a.name)), ` ${a.caution}` + (a.known ? '' : ' ' + T('This is new for her. Give it only if her parents wrote it in "Solids today".')));
+      return p;
+    }), ...(hits.length ? [el('p', 'Watch her during the meal and afterward. Hives, vomiting, or swelling: call her parents. Trouble breathing: call 911.')] : []));
+  }
+  for (const id of ['solids', 'food']) $(id).addEventListener('input', drawCautions);
   function drawFoods() {
+    drawCautions();
     $('foods').replaceChildren(...foods.map((f, i) => {
       const b = act(f + ' ×', '', () => { foods.splice(i, 1); drawFoods(); send('note:foods', 'Note', foods.join(', ')); });
       b.setAttribute('aria-label', F('Remove {0}', f)); return b;
@@ -391,6 +419,20 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     send('note:outings', 'Note', outings.join('; '));
   });
 
+  // Help box: every search word must appear in the question or its answer.
+  function findAnswers() {
+    const want = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const box of $('answers').children) {
+      const text = box.textContent.toLowerCase();
+      box.hidden = !want.every(w => text.includes(w));
+      if (!box.hidden) shown++;
+    }
+    $('noanswer').hidden = shown > 0 || !$('answers').children.length;
+  }
+  $('q').addEventListener('input', findAnswers);
+  $('help').addEventListener('click', () => { $('ask').scrollIntoView(); $('q').focus(); });
+
   const moods = ['Great', 'Okay', 'Hard'].map(name => {
     const b = el('button', name); b.type = 'button'; b.disabled = true; b.dataset.v = name;
     b.addEventListener('click', () => {
@@ -433,7 +475,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
     }
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide]);
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide, d.answers]);
     if (next !== shape) {
       shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
       $('list').replaceChildren(...d.sections.map((s, i) => {
@@ -445,6 +487,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         box.open = always; secs.push({ box, count, always, name: s.title });
         sec.append(box); return sec;
       }));
+      $('answers').replaceChildren(...d.answers.map(x => {
+        const box = el('details'); box.append(el('summary', x.q), el('p', x.a), el('small', x.source ? F('From {0}', x.source) : '')); return box;
+      }));
+      findAnswers();
       $('guide').replaceChildren(...d.guide.map(g => {
         const box = el('details'); box.append(el('summary', g.title), ruleList(g.rules)); return box;
       }));
@@ -489,7 +535,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     ['#addfood', 'textContent'], ['#solids', 'placeholder'], ['#food', 'placeholder'], ['#today', 'placeholder'], ['#fromcarer', 'placeholder'],
     ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder'],
     ['#errand h2', 'textContent'], ['#errand .hint', 'textContent'], ['label[for=where]', 'textContent'], ['label[for=purpose]', 'textContent'],
-    ['#addouting', 'textContent'], ['#where', 'placeholder'], ['#purpose', 'placeholder']]
+    ['#addouting', 'textContent'], ['#where', 'placeholder'], ['#purpose', 'placeholder'],
+    ['#help', 'textContent'], ['#ask h2', 'textContent'], ['#ask .hint', 'textContent'], ['#q', 'placeholder'], ['#noanswer', 'textContent']]
     .map(([q, prop]) => { const e = document.querySelector(q); return [e, prop, e[prop]]; });
   function setLang() {
     document.documentElement.lang = lang;
