@@ -65,7 +65,7 @@ li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{pa
 #errand input,#ask input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 #ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--warn);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 .thanks{font-weight:700;color:var(--accent);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
-.more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--accent)}
+.more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary{color:var(--accent)}.rules .more{padding:0;font-weight:400;font-size:16px}
 #guide{padding-bottom:0}#guide:empty{display:none}#guide summary h2{font-size:22px}#guide .rules{list-style:decimal;font-weight:700;font-size:18px}
 #plan{margin:18px 0 -6px}#plan button{background:var(--field);border-color:var(--ink)}#plan button[aria-pressed=true]{background:var(--ink)}.fb{font-size:15px;margin-top:6px}.fb:empty{display:none}
 .tally{display:flex;align-items:center;gap:16px}.tally>div{flex:1}#stack{flex:none;width:62px;height:auto}.bar .wrap{padding-block:8px}
@@ -204,7 +204,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Watch for today': 'Darauf achten wir heute', 'What did {0} show you today?': 'Was hat {0} dir heute gezeigt?', 'What did she show you today?': 'Was hat sie dir heute gezeigt?',
     'Write what you saw. Small things count.': 'Schreib auf, was du gesehen hast. Auch Kleines zählt.', 'How was the day for you?': 'Wie war der Tag für dich?',
     '. {1}\'s day, with {0}': '. {1}s Tag, mit {0}',
-    'Why and how': 'Warum und wie',
+    'Learn more': 'Mehr erfahren',
     'Today': 'Heute', 'Tomorrow': 'Morgen', 'Solids tomorrow': 'Essen morgen', 'Note for tomorrow': 'Notiz für morgen',
     'Good': 'Gut', 'Very hard': 'Sehr schwer', 'Good to hear. Thank you!': 'Schön zu hören. Danke!',
     'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.': 'Es tut uns leid, dass es so schwer war. Bitte schreib uns, was passiert ist, oder komm heute Abend zu uns.',
@@ -351,10 +351,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   // The longer part of a lesson: one short paragraph each for why, how, and what to watch for.
   const moreBox = text => {
     if (!text) return null;
-    const box = el('details', '', 'more'); box.append(el('summary', 'Why and how'), ...text.split('\n').filter(Boolean).map(p => el('p', p))); return box;
+    const box = el('details', '', 'more'); box.append(el('summary', 'Learn more'), ...text.split('\n').filter(Boolean).map(p => el('p', p))); return box;
   };
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
-    const li = el('li', x.text + ' '), a = link(x.source, 'Show me'); if (a) li.append(a); return li;
+    const li = el('li', x.text + ' '), a = link(x.source, 'Show me'), more = moreBox(x.more); if (a) li.append(a); if (more) li.append(more); return li;
   })); return ul; };
 
   // Foods she ate: one chip per food, saved together as one note.

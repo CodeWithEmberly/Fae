@@ -285,9 +285,21 @@ const DEFAULTS = {
     ['Should I give her a pacifier?', 'The Montessori view is to use one only when she is very unsettled or falling asleep, and not during the day to keep her quiet. Ask her parents what they want.', 'The Montessori Baby'],
     ['How can I help her learn to talk?', 'Talk to her with real words, name what she points at, and pause so she can answer. Play peekaboo. At this age she understands many words before she can say them.', 'The Montessori Baby'],
   ],
+  // A longer text that opens under a rule with the same wording: one line each for why, how, and what to watch for.
+  More: [
+    ['Rule', 'Learn more'],
+    ['{baby} leads. You follow.', 'Why: A baby learns most from what she chooses herself. When the adult picks the activity, she follows instead of exploring.\nHow: Sit near her, wait, and join only what she starts. Offer two things and let her pick.\nWatch for: What she chooses when nobody suggests anything.'],
+    ['Say what you see, not what she should do.', 'Why: Describing what she does shows her that you are paying attention, without taking over. Directions and questions turn her play into your play.\nHow: Say short, plain sentences: "You are shaking the rattle." "You found the ball." Then be quiet again.\nWatch for: Whether she keeps going with her own idea after you speak.'],
+    ['Every feeling is allowed. Stay calm and name it.', 'Why: She cannot yet tell you how she feels. When you name the feeling calmly, she learns that feelings are safe and have words.\nHow: Say what you see: "You are angry. You wanted that spoon." Keep your face and voice calm. A limit can still stand.\nWatch for: Whether she calms faster when you name the feeling before you fix anything.'],
+    ['Watch first. Help only when she needs it.', 'Why: Help she does not need gets in the way of her learning. Effort is how she builds skill and trust in herself.\nHow: When she makes effort sounds, wait and watch her face. Help only a little, and only if she is truly upset.\nWatch for: The difference between effort and real frustration, and her face when she does it alone.'],
+    ['Do not interrupt her when she is focused.', 'Why: Concentration is fragile at this age. Each time it is broken, even by kind words, she is less likely to try for it again.\nHow: When she is busy, stop talking and move back a little. Wait until she looks up before you speak or change her diaper.\nWatch for: What holds her attention, and for how long. Tell her parents.'],
+  ],
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['Why: A baby learns most from what she chooses herself. When the adult picks the activity, she follows instead of exploring.\nHow: Sit near her, wait, and join only what she starts. Offer two things and let her pick.\nWatch for: What she chooses when nobody suggests anything.', 'Warum: Ein Baby lernt am meisten von dem, was es selbst wählt. Wenn der Erwachsene die Beschäftigung aussucht, folgt sie nur, statt zu entdecken.\nWie: Setz dich in ihre Nähe, warte und mach nur bei dem mit, was sie beginnt. Biete zwei Dinge an und lass sie wählen.\nAchte auf: Was sie wählt, wenn niemand etwas vorschlägt.'],
+    ['Why: Describing what she does shows her that you are paying attention, without taking over. Directions and questions turn her play into your play.\nHow: Say short, plain sentences: "You are shaking the rattle." "You found the ball." Then be quiet again.\nWatch for: Whether she keeps going with her own idea after you speak.', 'Warum: Wenn du beschreibst, was sie tut, zeigst du ihr, dass du aufmerksam bist, ohne zu übernehmen. Anweisungen und Fragen machen aus ihrem Spiel dein Spiel.\nWie: Sag kurze, einfache Sätze: „Du schüttelst die Rassel.“ „Du hast den Ball gefunden.“ Sei dann wieder still.\nAchte auf: Ob sie nach deinen Worten mit ihrer eigenen Idee weitermacht.'],
+    ['Why: She cannot yet tell you how she feels. When you name the feeling calmly, she learns that feelings are safe and have words.\nHow: Say what you see: "You are angry. You wanted that spoon." Keep your face and voice calm. A limit can still stand.\nWatch for: Whether she calms faster when you name the feeling before you fix anything.', 'Warum: Sie kann dir noch nicht sagen, wie sie sich fühlt. Wenn du das Gefühl ruhig benennst, lernt sie, dass Gefühle sicher sind und Namen haben.\nWie: Sag, was du siehst: „Du bist wütend. Du wolltest den Löffel.“ Bleib mit Gesicht und Stimme ruhig. Eine Grenze darf trotzdem bleiben.\nAchte auf: Ob sie schneller ruhig wird, wenn du das Gefühl benennst, bevor du etwas löst.'],
     ['She will not stop crying. When do I call her parents?', 'Sie hört nicht auf zu weinen. Wann rufe ich ihre Eltern an?'],
     ['Call or text right away if she seems sick or hurt, if her cry sounds different from usual, or if you feel overwhelmed. Otherwise check potty, diaper, hunger, tiredness, temperature, and pain. If she is still crying hard after 15 minutes, call or text her parents. It is always okay to ask for help. If you feel your patience going, lay her safely in her bed and step out for a few minutes.', 'Ruf sofort an oder schreib, wenn sie krank oder verletzt wirkt, wenn ihr Weinen anders klingt als sonst oder wenn es dir zu viel wird. Prüfe sonst Töpfchen, Windel, Hunger, Müdigkeit, Temperatur und Schmerzen. Wenn sie nach 15 Minuten immer noch heftig weint, ruf ihre Eltern an oder schreib ihnen. Du darfst immer um Hilfe bitten. Wenn du merkst, dass deine Geduld nachlässt, leg sie sicher in ihr Bett und geh für ein paar Minuten aus dem Zimmer.'],
     ['She cries when her parents leave. What do I do?', 'Sie weint, wenn ihre Eltern gehen. Was mache ich?'],
@@ -800,7 +812,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'Translations', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'More', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -920,10 +932,12 @@ function buildDay(tables, date, lang) {
     if (r[0] === date) saved[r[1]] = { status: r[2], reason: r[3], time: r[4] };
   });
 
+  const longer = {};
+  tables.More.slice(1).forEach(function (r) { if (r[0].trim() && r[1].trim()) longer[r[0].trim()] = r[1].trim(); });
   const rules = {};
   tables.Guide.slice(1).forEach(function (r) {
     const name = r[0].trim();
-    if (r[1].trim()) (rules[name] = rules[name] || []).push({ text: fill(r[1].trim()), source: r[2].trim() });
+    if (r[1].trim()) (rules[name] = rules[name] || []).push({ text: fill(r[1].trim()), source: r[2].trim(), more: longer[r[1].trim()] ? fill(longer[r[1].trim()]) : '' });
   });
 
   const lesson = pick_(tables.Lessons.slice(1).filter(function (r) { return r[2].trim(); }), date);
