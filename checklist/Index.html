@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below are grouped by time of day, open one part at a time, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -16,7 +16,7 @@ h1{font-size:clamp(44px,12vw,64px);font-weight:800}
 h2{font-size:26px}h3{font-size:20px}p{margin:0}
 .wrap{max-width:1000px;margin:auto;padding:24px max(16px,4vw)}
 header{background:var(--gold)}
-.date{margin-bottom:20px}
+.date{margin-bottom:14px}
 .brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #reminders{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.35}
 #reminders p+p{margin-top:8px}
@@ -36,6 +36,15 @@ section{break-inside:avoid;margin-bottom:28px}
 ul{list-style:none;margin:6px 0 0;padding:0}
 li{border-bottom:1px solid var(--line)}
 li label{display:flex;gap:14px;padding:12px 0;min-height:52px;cursor:pointer}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:10px;height:10px;margin:0 4px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+summary h2{flex:1}summary span{font-weight:700;color:var(--soft)}
+.hint{color:var(--soft);font-size:15px}
+li details{padding:0 0 8px 42px}li summary{color:var(--red);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
+#guide details{border-bottom:1px solid var(--line)}#guide summary{color:var(--ink);font-weight:700}
+#cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
 li input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat}
@@ -67,6 +76,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <header><div class="wrap">
   <h1 id="day">Today</h1>
   <p class="date" id="date">Loading today's list…</p>
+  <p id="cheer"></p>
   <div id="messages"></div>
   <div id="reminders"></div>
   <div class="brief">
@@ -108,7 +118,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
   const notes = [...document.querySelectorAll('[data-note]')];
   const dirty = new Set();
-  let rows = [], day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
+  let rows = [], secs = [], current = null, day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
 
   function link(url, text) {
     if (!/^https:\/\//.test(url)) return null;
@@ -128,7 +138,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     box.addEventListener('blur', flush);
   }
 
-  function row(t, n) {
+  function row(t, n, sec) {
     const li = el('li'), top = el('div', '', 'row'), label = el('label'), box = el('input'), text = el('span'), time = el('small');
     const ask = el('button', 'Not done?', 'ask'), why = el('div', '', 'why'), picks = el('div'), reason = el('textarea');
     let status = '';
@@ -165,7 +175,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     text.append(el('b', t.text), time); label.append(box, text); top.append(label, ask); li.append(top);
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
     li.append(why);
-    rows.push({ optional: t.optional, status: () => status, set(x) {
+    if (t.rules.length) {
+      const more = el('details'); more.append(el('summary', `Rules (${t.rules.length})`), ruleList(t.rules)); li.append(more);
+    }
+    rows.push({ sec, optional: t.optional, status: () => status, set(x) {
       if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
       status = x.status;
       if (reason !== document.activeElement || !status) reason.value = x.reason;
@@ -183,6 +196,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('count').textContent = need.length && done === need.length ? 'Geschafft! Everything is done.'
       : `${done} of ${need.length} done` + (no ? `, ${no} not done` : '') + (left ? '' : '. Every task has an answer.');
     $('fill').style.width = (need.length ? done / need.length * 100 : 0) + '%';
+    // Each part of the day shows its own count. The first unfinished part opens by itself.
+    let up = null;
+    secs.forEach((s, i) => {
+      const mine = need.filter(r => r.sec === i), open = mine.filter(r => !r.status()).length;
+      s.count.textContent = !mine.length ? '' : open ? `${mine.length - open} of ${mine.length}` : 'Done';
+      if (up === null && open && !s.always) up = i;
+    });
+    if (up !== current) {
+      // A part with a "not done" answer stays open, so the reason can still be typed.
+      if (secs[current] && !rows.some(r => r.sec === current && r.status() && r.status() !== 'Done')) secs[current].box.open = false;
+      if (secs[up]) secs[up].box.open = true;
+      current = up;
+    }
   }
 
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
@@ -209,7 +235,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('date').textContent = `${f('de-DE', { weekday: 'long' })}, ${f('en-US', { month: 'long', day: 'numeric' })}` +
       (d.caregiver && d.working ? `. ${d.caregiver}'s day with ${d.baby}` : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
-    $('german').textContent = d.german;
+    $('german').textContent = d.german; $('cheer').textContent = d.cheer;
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
     $('lesson').replaceChildren(...(d.lesson ? [el('h3', `Lesson today: ${d.lesson.topic}`), el('p', d.lesson.text), link(d.lesson.link, `Read more${d.lesson.source ? ' at ' + d.lesson.source : ''}`) || (d.lesson.source && el('small', `From ${d.lesson.source}`))] : []).filter(Boolean));
@@ -225,14 +251,21 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
     }
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional])]), d.guide]);
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.rules])]), d.guide]);
     if (next !== shape) {
-      shape = next; rows = []; let n = 0;
-      $('list').replaceChildren(...d.sections.map(s => {
-        const sec = el('section'), ul = el('ul'); ul.append(...s.tasks.map(t => row(t, n++)));
-        sec.append(el('h2', s.name), ...(s.rules.length ? [ruleList(s.rules)] : []), ul); return sec;
+      shape = next; rows = []; secs = []; current = null; let n = 0;
+      $('list').replaceChildren(...d.sections.map((s, i) => {
+        const sec = el('section'), box = el('details'), head = el('summary'), count = el('span'), ul = el('ul');
+        const always = /^all day/i.test(s.name);
+        ul.append(...s.tasks.map(t => row(t, n++, i)));
+        head.append(el('h2', s.name), count);
+        box.append(head, ...(always ? [el('p', 'These go on all day. Tick each one before you leave.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
+        box.open = always; secs.push({ box, count, always });
+        sec.append(box); return sec;
       }));
-      $('guide').replaceChildren(...d.guide.flatMap(g => [el('h2', g.name), ...g.rules.map(r => el('p', r.text))]));
+      $('guide').replaceChildren(...d.guide.map(g => {
+        const box = el('details'); box.append(el('summary', g.name), ruleList(g.rules)); return box;
+      }));
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
     progress();

@@ -24,11 +24,12 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Tab | What it does |
 | --- | --- |
 | Settings | Names, app and song links, the weekly check-in day, and the caregiver's work days. Days off do not count in Trends |
-| Tasks | `Days` is `Every day`, `As needed`, or a list such as `Mon, Wed, Fri`. `Link` is optional |
+| Tasks | `Section` is the part of the day, and the page opens the first unfinished part. A section named `All day` always stays open. `Days` is `Every day`, `As needed`, or a list such as `Mon, Wed, Fri`. `Link` is optional |
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
 | Lessons | One short lesson a day. Works like German: empty `When` rotates |
-| Guide | Rules shown under the matching task section, or at the bottom of the page |
+| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. Other topics show at the bottom |
+| Encourage | One short message a day at the top of the page |
 | Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |
 | Daily | Share of tasks done each day, with a chart |

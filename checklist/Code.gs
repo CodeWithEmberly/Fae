@@ -16,38 +16,36 @@ const DEFAULTS = {
   // Days: "Every day", "As needed", or a list such as "Mon, Wed, Fri". Link is optional.
   Tasks: [
     ['Section', 'Task', 'Days', 'Link'],
-    ['Potty and diapers', 'Give {baby} a potty opportunity at least every 2 hours', 'Every day', ''],
-    ['Potty and diapers', 'Also offer the potty when she wakes up, at every diaper change, and after the high chair, carrier, or car seat', 'Every day', ''],
-    ['Potty and diapers', 'Mark every potty opportunity, potty success, and diaper in Huckleberry as it happens', 'Every day', ''],
-    ['Potty and diapers', 'Clean the potty after each use', 'Every day', ''],
-    ['Potty and diapers', 'Check the changing table. Refill the diapers if they are getting low', 'Every day', ''],
-    ['Meals', 'Serve the foods written in "Solids today"', 'Every day', ''],
-    ['Meals', 'Look up each food in Solid Starts. Prepare it the way Solid Starts shows for her age', 'Every day', ''],
-    ['Meals', 'Sit with her and watch her for the whole meal', 'Every day', ''],
-    ['Meals', 'Let her touch, squash, and explore her food. Do not rush her', 'Every day', ''],
-    ['Meals', 'Mark every solid food in Huckleberry AND in Solid Starts', 'Every day', ''],
-    ['Bottles and naps', 'Follow her usual bottle and nap routine', 'Every day', ''],
-    ['Bottles and naps', 'Mark every bottle and nap in Huckleberry as it happens', 'Every day', ''],
-    ['Bottles and naps', 'Empty the bottle washer', 'Every day', ''],
-    ['Bottles and naps', 'Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Every day', ''],
-    ['Play and learning', 'Give her free play time on the floor. Let her choose the toy and follow her lead', 'Every day', ''],
-    ['Play and learning', 'Take her for a walk around the neighborhood if the weather is good. Her parents may do this before 8 AM. Whoever goes ticks it', 'Every day', ''],
-    ['Play and learning', 'Use the same simple signs all day, and say the word each time: eat, more, all done, milk, potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
-    ['Play and learning', 'Offer small choices: hold up two toys, foods, or shirts and let her pick one', 'Every day', ''],
-    ['Play and learning', 'Do today\'s German idea with her', 'Every day', ''],
-    ['Clean up', 'Put baby items away after each meal, bottle, play time, and diaper change', 'Every day', ''],
-    ['Clean up', 'Clean up the nursery before you finish at 4 PM: put away toys, clothes, bottles, and other baby items', 'Every day', ''],
-    ['Clean up', 'Check the diaper trash before you finish at 4 PM. If it is full or nearly full, empty it and put in a new bag', 'Mon, Wed, Thu, Fri, Sat, Sun', ''],
-    ['Clean up', 'Take out {baby}\'s trash before you finish at 4 PM, even if it is not full, and put in a new bag', 'Tue', ''],
-    ['Laundry', 'Wash {baby}\'s clothes', 'Mon, Wed, Fri', ''],
-    ['Laundry', 'Fold and put away all clean baby clothes', 'Mon, Wed, Fri', ''],
-    ['Laundry', 'Put a new laundry bag in place after you take the full one', 'Mon, Wed, Fri', ''],
+    ['All day', 'Potty: offer it at least every 2 hours, and also when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. Mark each one in Huckleberry', 'Every day', ''],
+    ['All day', 'Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Every day', ''],
+    ['All day', 'Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Every day', ''],
+    ['All day', 'Mark every solid food in Huckleberry AND in Solid Starts', 'Every day', ''],
+    ['All day', 'Play: give her free play on the floor. Follow her lead and offer small choices', 'Every day', ''],
+    ['All day', 'German and signs: speak German with her, and use the signs for eat, more, all done, milk, and potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
+    ['All day', 'Tidy as you go: put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Every day', ''],
+    ['Morning', 'Empty the bottle washer', 'Every day', ''],
+    ['Morning', 'Take her for a walk around the neighborhood if the weather is good', 'Every day', ''],
+    ['Morning', 'Do today\'s German idea with her', 'Every day', ''],
+    ['Morning', 'Wash {baby}\'s clothes', 'Mon, Wed, Fri', ''],
+    ['Midday', 'Try today\'s lesson with her', 'Every day', ''],
+    ['Midday', 'Check the changing table. Refill the diapers if they are getting low', 'Every day', ''],
+    ['Midday', 'Fold and put away her clean clothes. Put a new laundry bag in place', 'Mon, Wed, Fri', ''],
+    ['End of day', 'Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Every day', ''],
+    ['End of day', 'Clean up the nursery: put away toys, clothes, bottles, and other baby items', 'Every day', ''],
+    ['End of day', 'Check the diaper trash. If it is full or nearly full, empty it and put in a new bag', 'Mon, Wed, Thu, Fri, Sat, Sun', ''],
+    ['End of day', 'Take out {baby}\'s trash, even if it is not full, and put in a new bag', 'Tue', ''],
     ['As needed', 'Restock diapers and changing supplies before they run out', 'As needed', ''],
     ['As needed', 'Put away baby items that pile up in shared areas', 'As needed', ''],
   ],
-  // Rules show under the task section with the same name, or at the bottom of the page.
+  // A task that starts with a topic and a colon, such as "Meals: ...", shows that topic's rules under it.
+  // Other topics show at the bottom of the page.
   Guide: [
-    ['Section', 'Rule', 'Source'],
+    ['Topic', 'Rule', 'Source'],
+    ['Potty', 'Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Go Diaper Free'],
+    ['Potty', 'Use the same cues every time: "pss" means pee, a lip raspberry means poop. Make the potty sign too.', 'Family rule'],
+    ['Potty', 'Offer the potty calmly and with confidence. Use few words.', 'Go Diaper Free'],
+    ['Potty', 'She can sit as long as she is happy. Sing or make faces while you wait. Sign "all done?" before you take her off.', 'Fewer Diapers'],
+    ['Potty', 'Never force her to sit. If she resists, stop and try again later.', 'Family rule'],
     ['Meals', 'If Solid Starts and these rules ever differ, follow these rules and ask her parents.', 'Family rule'],
     ['Meals', 'Give one new food at a time. Wait 3 to 5 days before the next new food. This includes allergens such as egg, wheat, shellfish, and each kind of nut.', 'CDC'],
     ['Meals', 'Give a new food only if her parents wrote it in "Solids today".', 'Family rule'],
@@ -60,16 +58,12 @@ const DEFAULTS = {
     ['Meals', 'Hives, vomiting, or swelling: stop feeding and call her parents right away. Trouble breathing, swollen lips or tongue, repeated vomiting, or limp: call 911 first.', ''],
     ['Bottles and naps', 'Put her down on her back for every nap, in her own crib with a firm, flat mattress and only a fitted sheet.', 'CDC'],
     ['Bottles and naps', 'No blankets, pillows, bumpers, or soft toys in the crib. If she falls asleep in a car seat, stroller, or swing, move her to her crib as soon as you can.', 'CDC'],
-    ['Potty and diapers', 'Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Go Diaper Free'],
-    ['Potty and diapers', 'Use the same cues every time: "pss" means pee, a lip raspberry means poop. Make the potty sign too.', 'Family rule'],
-    ['Potty and diapers', 'She can sit as long as she is happy. Sing or make faces while you wait. Sign "all done?" before you take her off.', 'Fewer Diapers'],
-    ['Potty and diapers', 'Offer the potty calmly and with confidence. Use few words.', 'Go Diaper Free'],
-    ['Potty and diapers', 'Never force her to sit. If she resists, stop and try again later.', 'Family rule'],
-    ['Play and learning', 'We follow Montessori. Let her try first, and help only when she needs it.', 'Family rule'],
-    ['Play and learning', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Family rule'],
-    ['Play and learning', 'Eat: tap your bunched fingertips to your lips. More: bunch the fingertips of both hands and tap them together.', 'Signs'],
-    ['Play and learning', 'All done: hold up both hands and turn the palms out. Milk: open and close your fist, like milking a cow.', 'Signs'],
-    ['Play and learning', 'Potty: make a fist with your thumb between your first two fingers, and shake it. Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'Signs'],
+    ['Play', 'We follow Montessori. Let her try first, and help only when she needs it.', 'Family rule'],
+    ['Play', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Family rule'],
+    ['German and signs', 'Say the word every time you make the sign.', ''],
+    ['German and signs', 'Eat: tap your bunched fingertips to your lips. More: bunch the fingertips of both hands and tap them together.', 'Signs'],
+    ['German and signs', 'All done: hold up both hands and turn the palms out. Milk: open and close your fist, like milking a cow.', 'Signs'],
+    ['German and signs', 'Potty: make a fist with your thumb between your first two fingers, and shake it. Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'Signs'],
     ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.', ''],
     ['If she is fussy', 'Then try a change of activity or place.', ''],
   ],
@@ -119,9 +113,27 @@ const DEFAULTS = {
   Brief: [
     ['When', 'Message'],
     ['Mon', 'Laundry day.'],
-    ['Tue', 'Trash day is tomorrow. Please take out {baby}\'s trash before you finish at 4 PM.'],
+    ['Tue', 'Trash day is tomorrow. Please take out {baby}\'s trash before you finish.'],
     ['Wed', 'Trash day, and laundry day.'],
     ['Fri', 'Please do {baby}\'s laundry today so she is ready for the weekend.'],
+  ],
+  // Works like German: an empty When rotates, and a date wins.
+  Encourage: [
+    ['When', 'Message'],
+    ['', 'Guten Morgen! Thank you for taking such good care of {baby}.'],
+    ['', 'You do not have to be perfect. Calm and kind is enough.'],
+    ['', '{baby} learns from watching you. You are a good example.'],
+    ['', 'Hard moments pass. Take a breath, then try again.'],
+    ['', 'Du machst das toll. Thank you for everything you do.'],
+    ['', 'Small things matter: a song, a smile, a calm voice.'],
+    ['', 'It is okay to ask us anything. We are glad when you ask.'],
+    ['', '{baby} is happy to see you every morning. So are we.'],
+    ['', 'If a task does not happen today, write why. That is fine.'],
+    ['', 'Thank you for speaking German with {baby}. It is a gift.'],
+    ['', 'Slow is fine. {baby} sets the speed.'],
+    ['', 'Schön, dass du da bist. We are glad you are here.'],
+    ['', 'You notice things about {baby} that we miss. Please tell us.'],
+    ['', 'Remember to eat and drink water yourself, too.'],
   ],
   // Leave When empty to put an idea in the rotation. A date wins over the rotation.
   German: [
@@ -315,7 +327,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Brief', 'German', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Brief', 'German', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -403,6 +415,7 @@ function buildDay(tables, date) {
   });
 
   const sections = [];
+  const used = {};
   tables.Tasks.slice(1).forEach(function (r) {
     const item = r[1].trim();
     if (!item || !applies(r[2], date, weekday)) return;
@@ -410,14 +423,17 @@ function buildDay(tables, date) {
     let section = sections.find(function (s) { return s.name === name; });
     if (!section) sections.push(section = { name: name, rules: rules[name] || [], tasks: [] });
     const s = saved[item] || { status: '', reason: '', time: '' };
+    const topic = item.split(':')[0].trim();
+    if (rules[topic]) used[topic] = true;
     section.tasks.push({
       item: item, text: fill(item), link: r[3].trim(),
-      optional: r[2].trim().toLowerCase() === 'as needed',
+      optional: r[2].trim().toLowerCase() === 'as needed', rules: rules[topic] || [],
       status: s.status, reason: s.reason, time: s.status ? s.time : '',
     });
   });
 
   const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
+  const cheer = pick_(tables.Encourage.slice(1).filter(function (r) { return r[1].trim(); }), date);
   const lesson = pick_(tables.Lessons.slice(1).filter(function (r) { return r[2].trim(); }), date);
   // Parents often write in the evening, so their last message is shown again on the next days.
   const last = function (key, days) {
@@ -434,7 +450,7 @@ function buildDay(tables, date) {
     brief: tables.Brief.slice(1)
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
       .map(function (r) { return fill(r[1]); }),
-    german: idea ? fill(idea[1]) : '',
+    german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '' },
     lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
@@ -443,7 +459,7 @@ function buildDay(tables, date) {
     notes: notes,
     sections: sections,
     guide: Object.keys(rules).filter(function (n) {
-      return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; });
+      return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
     }).map(function (n) { return { name: n, rules: rules[n] }; }),
   };
 }
