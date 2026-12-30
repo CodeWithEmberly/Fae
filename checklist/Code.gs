@@ -13,7 +13,7 @@ const DEFAULTS = {
     ['Weekly check-in day', 'Fri'],
     ['Caregiver days', 'Mon, Tue, Wed, Thu, Fri'],
   ],
-  // Days: "Every day", "As needed", or a list such as "Mon, Wed, Fri". Link is optional.
+  // Days: "Every day", "As needed", "Reminder" (shown without a tick box), or a list such as "Mon, Wed, Fri".
   Tasks: [
     ['Section', 'Task', 'Days', 'Link'],
     ['All day', 'Potty: offer it at least every 2 hours, and also when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. Mark each one in Huckleberry', 'Every day', ''],
@@ -277,7 +277,7 @@ function archiveRows(tables, date) {
   day.sections.forEach(function (s) {
     s.tasks.forEach(function (t) {
       listed[t.item] = true;
-      if (t.optional && !t.status) return;
+      if (t.remind || (t.optional && !t.status)) return;
       rows.push([date, weekday, t.optional ? 'As needed' : kind, s.name, t.text, t.status || 'Not marked', t.reason, t.time]);
     });
   });
@@ -388,7 +388,7 @@ function now_() {
 /** Does a Days/When cell apply to this date? */
 function applies(when, date, weekday) {
   const w = when.trim().toLowerCase();
-  if (w === '' || w === 'every day' || w === 'as needed') return true;
+  if (w === '' || w === 'every day' || w === 'as needed' || w === 'reminder') return true;
   if (/^\d{4}-/.test(w)) return w === date;
   if (/^\d\d-\d\d$/.test(w)) return w === date.slice(5);
   return w.split(/[\s,]+/).some(function (d) {
@@ -427,7 +427,7 @@ function buildDay(tables, date) {
     if (rules[topic]) used[topic] = true;
     section.tasks.push({
       item: item, text: fill(item), link: r[3].trim(),
-      optional: r[2].trim().toLowerCase() === 'as needed', rules: rules[topic] || [],
+      optional: /^(as needed|reminder)$/i.test(r[2].trim()), remind: /^reminder$/i.test(r[2].trim()), rules: rules[topic] || [],
       status: s.status, reason: s.reason, time: s.status ? s.time : '',
     });
   });

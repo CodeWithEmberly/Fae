@@ -42,7 +42,7 @@ summary::before{content:"";flex:none;width:10px;height:10px;margin:0 4px;border-
 details[open]>summary::before{transform:rotate(45deg)}
 summary h2{flex:1}summary span{font-weight:700;color:var(--soft)}
 .hint{color:var(--soft);font-size:15px}
-li details{padding:0 0 8px 42px}li summary{color:var(--red);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
+li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--red);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
 #guide details{border-bottom:1px solid var(--line)}#guide summary{color:var(--ink);font-weight:700}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
@@ -139,6 +139,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   }
 
   function row(t, n, sec) {
+    if (t.remind) { // A habit to keep in mind: no tick box.
+      const li = el('li', '', 'remind'), a = link(t.link, 'Open guide');
+      li.append(el('p', t.text)); if (a) li.append(a);
+      if (t.rules.length) { const more = el('details'); more.append(el('summary', `Rules (${t.rules.length})`), ruleList(t.rules)); li.append(more); }
+      rows.push({ sec, optional: true, status: () => '', set() {} });
+      return li;
+    }
     const li = el('li'), top = el('div', '', 'row'), label = el('label'), box = el('input'), text = el('span'), time = el('small');
     const ask = el('button', 'Not done?', 'ask'), why = el('div', '', 'why'), picks = el('div'), reason = el('textarea');
     let status = '';
@@ -251,7 +258,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
     }
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.rules])]), d.guide]);
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide]);
     if (next !== shape) {
       shape = next; rows = []; secs = []; current = null; let n = 0;
       $('list').replaceChildren(...d.sections.map((s, i) => {
@@ -259,7 +266,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         const always = /^all day/i.test(s.name);
         ul.append(...s.tasks.map(t => row(t, n++, i)));
         head.append(el('h2', s.name), count);
-        box.append(head, ...(always ? [el('p', 'These go on all day. Tick each one before you leave.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
+        box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these going all day. We talk about them at the weekly check-in.' : 'These go on all day. Tick each one before you leave.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
         box.open = always; secs.push({ box, count, always });
         sec.append(box); return sec;
       }));
