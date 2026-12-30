@@ -13,7 +13,7 @@ A shared checklist that anyone with the link can tick off, with no sign-in. It r
 
 Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
 
-Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
+The page opens one step at a time, with the full list one tap away. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
 
 The food, sleep and milk rules are for a baby under 12 months. Review the Guide and Lessons tabs at her first birthday.
 
@@ -33,6 +33,8 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |
 | Daily | Share of tasks done each day, with a chart |
+| Allergens | Words that mark an allergen in "Foods she ate today". A logged allergen is asked for again on the next two days |
+| Foods | How many days each food was eaten in the last 30 days |
 | Trends | Each task over the last 7 and 30 days, most often missed first |
 
 Archive, Daily and Trends update each night at about 1 a.m. Days when nobody used the list are skipped. "Not marked" means nobody answered that task.

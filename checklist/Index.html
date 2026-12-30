@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below are grouped by time of day, open one part at a time, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -44,6 +44,14 @@ summary h2{flex:1}summary span{font-weight:700;color:var(--soft)}
 .hint{color:var(--soft);font-size:15px}
 li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--red);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
 #guide details{border-bottom:1px solid var(--line)}#guide summary{color:var(--ink);font-weight:700}
+#step{background:var(--bg);border-radius:16px;padding:20px;margin-bottom:22px}#step h2{font-size:26px;margin:6px 0 4px}#step .hint{font-weight:700}
+#step a{display:inline-block;padding:8px 0;color:var(--red)}#step details{padding:0}#step summary{color:var(--red);font-size:15px;gap:6px}#step summary::before{width:7px;height:7px;border-width:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-weight:700;font-size:18px;min-height:52px;padding:8px 28px}
+#viewall{padding-left:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips:empty{display:none}
+.chips button,.add button{background:var(--field);border-color:var(--ink)}
+.add{display:flex;gap:8px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -79,12 +87,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <p id="cheer"></p>
   <div id="messages"></div>
   <div id="reminders"></div>
+  <div id="step" aria-live="polite" hidden></div>
   <div class="brief">
     <div><h3>German today</h3><p id="german"></p><p id="songs"></p></div>
     <div id="lesson"></div>
   </div>
   <div class="brief" style="margin-top:18px">
     <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the exact foods and any allergen for today" disabled></textarea></div>
+    <div><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
   <div class="apps" id="apps"></div>
@@ -94,6 +104,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="track"><div id="fill"></div></div>
   <p id="status" role="status"></p>
 </div></div>
+<div class="wrap" style="padding-bottom:0"><button type="button" class="ask" id="viewall"></button></div>
 <main class="wrap" id="list"></main>
 <div id="feedback"><div class="wrap">
   <h2>How was today?</h2>
@@ -185,7 +196,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (t.rules.length) {
       const more = el('details'); more.append(el('summary', `Rules (${t.rules.length})`), ruleList(t.rules)); li.append(more);
     }
-    rows.push({ sec, optional: t.optional, status: () => status, set(x) {
+    rows.push({ sec, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, answer,
+      why(v) { reason.value = v; send(t.item, status, v); }, set(x) {
       if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
       status = x.status;
       if (reason !== document.activeElement || !status) reason.value = x.reason;
@@ -193,6 +205,51 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       paint();
     } });
     return li;
+  }
+
+  // One step at a time: a large card for the next job. The full list is one tap away.
+  let stepKey = '', whyRow = null, lastRow = null, showAll = false;
+  const skipped = new Set();
+  try { showAll = localStorage.getItem('checklist-view') === 'all'; } catch (e) {}
+  $('viewall').addEventListener('click', () => {
+    showAll = !showAll; stepKey = '';
+    try { localStorage.setItem('checklist-view', showAll ? 'all' : 'step'); } catch (e) {}
+    renderStep();
+  });
+  const act = (text, cls, fn) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
+
+  function renderStep() {
+    const box = $('step');
+    document.querySelectorAll('#list>section').forEach((s, i) => s.hidden = !showAll && !secs[i].always);
+    $('viewall').textContent = showAll ? 'Show one step at a time' : 'Show all tasks';
+    box.hidden = showAll || !rows.length;
+    if (box.hidden) return;
+    const todo = rows.map((r, i) => i).filter(i => !rows[i].optional && !secs[rows[i].sec].always && !rows[i].status());
+    if (todo.length && todo.every(i => skipped.has(i))) skipped.clear();
+    const i = whyRow !== null ? whyRow : todo.find(i => !skipped.has(i));
+    const undo = lastRow !== null && rows[lastRow].status() ? [act('Undo last step', 'ask', () => { const r = rows[lastRow]; lastRow = whyRow = null; r.answer(''); })] : [];
+    const key = [whyRow, i, todo.length, undo.length].join();
+    if (key === stepKey) return;
+    stepKey = key;
+    if (i === undefined) {
+      box.replaceChildren(el('h2', 'All jobs are done.'), el('p', 'Tick the all-day habits below, then tell us how today went.'), ...undo);
+      return;
+    }
+    const r = rows[i], acts = el('div', '', 'acts'), extra = [];
+    const a = link(r.link, 'Open guide'); if (a) extra.push(a);
+    if (r.rules.length) { const more = el('details'); more.append(el('summary', `Rules (${r.rules.length})`), ruleList(r.rules)); extra.push(more); }
+    if (whyRow !== null) {
+      const why = el('textarea'), label = el('label', `${r.status()}. What happened?`, 'note');
+      why.id = 'stepwhy'; why.maxLength = 500; label.htmlFor = why.id;
+      acts.append(act('Save and go on', 'go', () => { r.why(why.value); whyRow = null; stepKey = ''; renderStep(); }));
+      box.replaceChildren(el('p', secs[r.sec].name, 'hint'), el('h2', r.text), label, why, acts);
+      why.focus();
+      return;
+    }
+    const no = status => () => { whyRow = lastRow = i; r.answer(status); };
+    acts.append(act('Done', 'go', () => { lastRow = i; r.answer('Done'); }), act('Not done', '', no('Not done')),
+      act('Could not do', '', no('Could not do')), act('Later', '', () => { skipped.add(i); renderStep(); }));
+    box.replaceChildren(el('p', `${secs[r.sec].name}. ${todo.length} ${todo.length === 1 ? 'job' : 'jobs'} left today`, 'hint'), el('h2', r.text), ...extra, acts, ...undo);
   }
 
   function progress() {
@@ -216,11 +273,28 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (secs[up]) secs[up].box.open = true;
       current = up;
     }
+    renderStep();
   }
 
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
-    const li = el('li', x.text + ' '); if (x.source) li.append(el('small', `(${x.source})`)); return li;
+    return el('li', x.text);
   })); return ul; };
+
+  // Foods she ate: one chip per food, saved together as one note.
+  let foods = [];
+  function drawFoods() {
+    $('foods').replaceChildren(...foods.map((f, i) => {
+      const b = act(f + ' ×', '', () => { foods.splice(i, 1); drawFoods(); send('note:foods', 'Note', foods.join(', ')); });
+      b.setAttribute('aria-label', `Remove ${f}`); return b;
+    }));
+  }
+  function addFood() {
+    const f = $('food').value.replace(/[,;]/g, ' ').trim();
+    if (!f) return;
+    foods.push(f); $('food').value = ''; drawFoods(); send('note:foods', 'Note', foods.join(', '));
+  }
+  $('addfood').addEventListener('click', addFood);
+  $('food').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addFood(); } });
 
   const moods = ['Great', 'Okay', 'Hard'].map(name => {
     const b = el('button', name); b.type = 'button'; b.disabled = true;
@@ -253,6 +327,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = `From ${d.caregiver}`;
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
+    $('food').disabled = $('addfood').disabled = false;
+    foods = d.notes['note:foods'].split(',').map(f => f.trim()).filter(Boolean); drawFoods();
     for (const n of notes) {
       n.disabled = false;
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
@@ -260,14 +336,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
     const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide]);
     if (next !== shape) {
-      shape = next; rows = []; secs = []; current = null; let n = 0;
+      shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
       $('list').replaceChildren(...d.sections.map((s, i) => {
         const sec = el('section'), box = el('details'), head = el('summary'), count = el('span'), ul = el('ul');
         const always = /^all day/i.test(s.name);
         ul.append(...s.tasks.map(t => row(t, n++, i)));
         head.append(el('h2', s.name), count);
         box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these going all day. We talk about them at the weekly check-in.' : 'These go on all day. Tick each one before you leave.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
-        box.open = always; secs.push({ box, count, always });
+        box.open = always; secs.push({ box, count, always, name: s.name });
         sec.append(box); return sec;
       }));
       $('guide').replaceChildren(...d.guide.map(g => {

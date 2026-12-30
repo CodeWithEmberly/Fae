@@ -135,6 +135,22 @@ const DEFAULTS = {
     ['', 'You notice things about {baby} that we miss. Please tell us.'],
     ['', 'Remember to eat and drink water yourself, too.'],
   ],
+  // An allergen logged in "Foods she ate today" is asked for again on the next two days.
+  Allergens: [
+    ['Allergen', 'Words to look for'],
+    ['Peanut', 'peanut, peanuts, erdnuss'],
+    ['Egg', 'egg, eggs, ei, eier'],
+    ['Almond', 'almond, mandel'],
+    ['Cashew', 'cashew'],
+    ['Walnut', 'walnut, walnuss'],
+    ['Pistachio', 'pistachio, pistazie'],
+    ['Pecan', 'pecan'],
+    ['Hazelnut', 'hazelnut, haselnuss'],
+    ['Sesame', 'sesame, sesam, tahini'],
+    ['Soy', 'soy, soja, tofu, edamame'],
+    ['Fish', 'fish, fisch, salmon, lachs, tuna'],
+    ['Shellfish', 'shrimp, crab, lobster, garnele'],
+  ],
   // Leave When empty to put an idea in the rotation. A date wins over the rotation.
   German: [
     ['When', 'Idea'],
@@ -174,11 +190,13 @@ const DEFAULTS = {
   Log: [['Date', 'Item', 'Status', 'Reason', 'Time']],
   Archive: [['Date', 'Day', 'Type', 'Section', 'Task', 'Status', 'Reason or note', 'Time']],
   Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked', 'How it went']],
+  Foods: [['Food', 'Days eaten (last 30 days)', 'First day', 'Last day']],
   Trends: [['Task', 'Done, last 7 days', 'Done, last 30 days', 'Not done (30 days)', 'Could not do (30 days)', 'Not marked (30 days)', 'Latest reason']],
 };
+const DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const NOTES = {
-  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went',
+  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went', 'note:foods': 'Foods eaten',
   'note:caregiver': 'Daily feedback from caregiver', 'note:parents': 'Daily feedback from parents',
   'note:weekcaregiver': 'Weekly feedback from caregiver', 'note:weekparents': 'Weekly feedback from parents',
 };
@@ -263,6 +281,7 @@ function archiveDays() {
     const result = buildTrends(old.slice(1).concat(added), today);
     replace_(sheet_('Daily'), result.daily);
     replace_(sheet_('Trends'), result.tasks);
+    replace_(sheet_('Foods'), result.foods);
   });
 }
 
@@ -309,7 +328,19 @@ function buildTrends(archive, today) {
   const byTask = group(month, 4);
   const mood = {};
   archive.forEach(function (r) { if (r[2] === 'Note' && r[4] === NOTES['note:mood']) mood[r[0]] = r[6]; });
+  const foods = {};
+  archive.forEach(function (r) {
+    if (r[2] !== 'Note' || r[4] !== NOTES['note:foods'] || r[0] < since(30)) return;
+    r[6].toLowerCase().split(/[,;\n]+/).forEach(function (f) {
+      f = f.trim();
+      if (!f) return;
+      const x = foods[f] = foods[f] || [f, 0, r[0], r[0]];
+      x[1]++;
+      if (r[0] > x[3]) x[3] = r[0];
+    });
+  });
   return {
+    foods: Object.keys(foods).map(function (k) { return foods[k]; }).sort(function (a, b) { return b[1] - a[1]; }),
     daily: Object.keys(byDay).sort().map(function (d) {
       const r = byDay[d];
       return [d, rate(r), r[0][1], count(r, 'Done'), count(r, 'Not done'), count(r, 'Could not do'), count(r, 'Not marked'), mood[d] || ''];
@@ -327,7 +358,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Brief', 'German', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -364,6 +395,36 @@ function pick_(rows, date) {
   const dated = rows.find(function (r) { return r[0].trim() && applies(r[0], date, weekday_(date)); });
   const rotation = rows.filter(function (r) { return !r[0].trim(); });
   return dated || rotation[Math.round(new Date(date + 'T00:00:00Z').getTime() / 864e5) % rotation.length];
+}
+
+function words_(text) {
+  return String(text).toLowerCase().split(/[^a-zäöüß]+/).filter(String);
+}
+
+/** Allergens to serve again today: each one is repeated on the two days after it was given. */
+function repeats_(tables, date) {
+  const eaten = {};
+  tables.Log.slice(1).forEach(function (r) { if (r[1] === 'note:foods') eaten[r[0]] = words_(r[3]); });
+  const out = [];
+  tables.Allergens.slice(1).forEach(function (a) {
+    const keys = words_(a[1]);
+    const has = function (d) {
+      return (eaten[d] || []).some(function (w) {
+        return keys.some(function (k) { return w === k || (k.length > 3 && w.indexOf(k) === 0); });
+      });
+    };
+    let start = '';
+    for (let n = 6; n >= 1; n--) {
+      const d = daysBefore(date, n);
+      if (start && d > daysBefore(start, -2)) start = '';
+      if (!start && has(d)) start = d;
+    }
+    if (a[0].trim() && start && date <= daysBefore(start, -2) && !has(date)) {
+      out.push(a[0].trim() + ' was given on ' + DAYNAMES[new Date(start + 'T00:00:00Z').getUTCDay()] +
+        '. Please give it again today, and add it to "Foods she ate today".');
+    }
+  });
+  return out;
 }
 
 function weekday_(date) {
@@ -449,7 +510,7 @@ function buildDay(tables, date) {
     date: date, baby: baby, caregiver: settings['Caregiver name'] || '',
     brief: tables.Brief.slice(1)
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
-      .map(function (r) { return fill(r[1]); }),
+      .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date)),
     german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '' },
     lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
