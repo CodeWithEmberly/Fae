@@ -56,7 +56,8 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 .top{text-align:right;margin-bottom:-6px}#lang,#help{background:var(--field);border-color:var(--ink);font-weight:700}
 html{scroll-padding-top:84px}
-#cautions p{background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--red)}
+li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{padding-block:0}#foodhome #foodbox{padding-top:24px}
+#cautions p{background:light-dark(#fff3c4,#372c10);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--red)}
 #ask h2{margin-bottom:2px}#ask .hint{margin-bottom:14px}#ask details{border-bottom:1px solid var(--line)}#ask summary{font-weight:700;padding:6px 0}
 #ask details p{padding:0 0 6px 30px;max-width:65ch}#ask details small{display:block;padding:0 0 14px 30px;color:var(--soft);font-size:14px}#ask details small:empty{display:none}
 #ask input{margin-bottom:8px}#noanswer{color:var(--soft);padding:10px 0}
@@ -108,7 +109,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   </div>
   <div class="brief" style="margin-top:18px">
     <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned for today, with commas between them" disabled></textarea><p class="serve" id="serve"></p></div>
-    <div><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><div id="cautions" role="status"></div></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
   <div class="apps" id="apps"></div>
@@ -120,6 +120,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </div></div>
 <div class="wrap" style="padding-bottom:0"><button type="button" class="ask" id="viewall"></button></div>
 <main class="wrap" id="list"></main>
+<div class="wrap" id="foodhome"><div id="foodbox"><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><div id="cautions" role="status"></div></div></div>
 <div class="wrap" id="errand">
   <h2>Running an errand?</h2>
   <p class="hint">Every outing needs a purpose. Add it here before you go.</p>
@@ -239,6 +240,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   function row(t, n, sec) {
     if (t.remind) { // A habit to keep in mind: no tick box.
       const li = el('li', '', 'remind'), a = link(t.link, 'Open guide');
+      if (/^Meals:/.test(t.item)) li.dataset.meals = '';
       li.append(el('p', t.text)); if (a) li.append(a);
       if (t.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more); }
       rows.push({ sec, optional: true, status: () => '', set() {} });
@@ -280,6 +282,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     text.append(el('b', t.text), time); label.append(box, text); top.append(label, ask); li.append(top);
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
     li.append(why);
+    if (/^Meals:/.test(t.item)) li.dataset.meals = '';
     if (t.rules.length) {
       const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more);
     }
@@ -499,6 +502,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide, d.answers]);
     if (next !== shape) {
       shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
+      $('foodhome').append($('foodbox'));
       $('list').replaceChildren(...d.sections.map((s, i) => {
         const sec = el('section'), box = el('details'), head = el('summary'), count = el('span'), ul = el('ul');
         const always = s.always;
@@ -508,6 +512,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         box.open = always; secs.push({ box, count, always, name: s.title });
         sec.append(box); return sec;
       }));
+      { const meals = document.querySelector('#list li[data-meals]'); if (meals) meals.append($('foodbox')); }
       $('answers').replaceChildren(...d.answers.map(x => {
         const box = el('details'); box.append(el('summary', x.q), el('p', x.a), el('small', x.source ? F('From {0}', x.source) : '')); return box;
       }));
