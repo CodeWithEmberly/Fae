@@ -10,15 +10,17 @@ mock = """
 %s
 {
   DEFAULTS.Settings[1][1] = %s; DEFAULTS.Settings[2][1] = %s;
-  let log = [['Date','Item','Value','Time']];
+  let log = [['Date','Item','Status','Reason','Time']];
   try { log = JSON.parse(localStorage.getItem('checklist-log')) || log; } catch (e) {}
+  // Rows saved by the first preview had four columns.
+  log = log.map(r => r.length > 4 ? r : r[1].startsWith('note:') ? [r[0], r[1], 'Note', r[2], r[3]] : [r[0], r[1], r[2] ? 'Done' : '', '', r[3]]);
   const today = () => new Date().toLocaleDateString('en-CA');
   const api = {
     getDay: () => buildDay({ ...DEFAULTS, Log: log }, today()),
-    save(date, item, value) {
+    save(date, item, status, reason) {
       if (date !== today()) return { ...api.getDay(), stale: true };
       log = log.filter(r => r[0] !== date || r[1] !== item);
-      log.push([date, item, value === true ? 'done' : value || '', new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]);
+      log.push([date, item, status, reason || '', new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]);
       try { localStorage.setItem('checklist-log', JSON.stringify(log)); } catch (e) {}
       return api.getDay();
     } };

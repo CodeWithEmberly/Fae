@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea and notes; tasks below are ticked off and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea and notes; tasks below are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -35,14 +35,22 @@ section{break-inside:avoid;margin-bottom:28px}
 ul{list-style:none;margin:6px 0 0;padding:0}
 li{border-bottom:1px solid var(--line)}
 li label{display:flex;gap:14px;padding:12px 0;min-height:52px;cursor:pointer}
+li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
 li input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/20px no-repeat}
 li input:checked+span b{color:var(--soft);text-decoration:line-through}
 li b{font-weight:400}
 li small{display:block;font-size:14px;color:var(--soft)}small:empty{display:none}
 li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
+button{font:inherit;font-size:15px;min-height:44px;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:22px;padding:4px 16px;cursor:pointer}
+button.ask{flex:none;margin-top:4px;border:0;padding:4px 0 4px 8px;color:var(--soft);text-decoration:underline}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{padding:0 0 14px 42px}.why[hidden]{display:none}.why div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.rules{margin:8px 0 6px;padding:12px 16px 12px 34px;list-style:disc;background:light-dark(#fff3c4,#372c10);border-radius:10px}
+.rules li{border:0;padding:3px 0}
+#songs a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 .tip{border-top:1px solid var(--line);color:var(--soft)}
-.tip h2{color:var(--ink);margin-bottom:6px}
+.tip h2{color:var(--ink);margin-bottom:6px}.tip p{max-width:65ch}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -53,8 +61,8 @@ li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
   <p class="date" id="date">Loading today's list…</p>
   <div class="brief">
     <div id="reminders"></div>
-    <div><h3>German today</h3><p id="german"></p></div>
-    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the foods planned in Solid Starts" disabled></textarea></div>
+    <div><h3>German today</h3><p id="german"></p><p id="songs"></p></div>
+    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the exact foods and any allergen for today" disabled></textarea></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
   <div class="apps" id="apps"></div>
@@ -65,8 +73,7 @@ li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
   <p id="status" role="status"></p>
 </div></div>
 <main class="wrap" id="list"></main>
-<div class="tip"><div class="wrap"><h2>If she is fussy</h2>
-<p>Check potty, diaper, hunger, tiredness, temperature, and discomfort. Then try a change of activity or place.</p></div></div>
+<div class="tip"><div class="wrap" id="guide"></div></div>
 <!--PREVIEW-->
 <script>
 {
@@ -76,30 +83,84 @@ li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
     google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
   const notes = [...document.querySelectorAll('[data-note]')];
   const dirty = new Set();
-  let day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
+  let rows = [], day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
 
   function link(url, text) {
     if (!/^https:\/\//.test(url)) return null;
     const a = el('a', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
   }
 
-  function row(t) {
-    const li = el('li'), label = el('label'), box = el('input'), text = el('span');
-    box.type = 'checkbox'; box.dataset.item = t.item;
-    box.addEventListener('change', () => { progress(); send(t.item, box.checked); });
-    text.append(el('b', t.text), el('small'));
-    label.append(box, text); li.append(label);
+  // Saves typing after a pause, or on leaving the box. Unsaved text is never overwritten.
+  function autosave(box, store) {
+    let timer;
+    const flush = async () => {
+      clearTimeout(timer);
+      if (!dirty.has(box)) return;
+      const sent = box.value;
+      if (await store(sent) && box.value === sent) dirty.delete(box);
+    };
+    box.addEventListener('input', () => { dirty.add(box); clearTimeout(timer); timer = setTimeout(flush, 1200); });
+    box.addEventListener('blur', flush);
+  }
+
+  function row(t, n) {
+    const li = el('li'), top = el('div', '', 'row'), label = el('label'), box = el('input'), text = el('span'), time = el('small');
+    const ask = el('button', 'Not done?', 'ask'), why = el('div', '', 'why'), picks = el('div'), reason = el('textarea');
+    let status = '';
+    box.type = 'checkbox'; box.id = 'task' + n; ask.type = 'button';
+    reason.id = 'why' + n; reason.maxLength = 500; reason.placeholder = 'What happened?';
+    const whyLabel = el('label', 'Why?', 'note'); whyLabel.htmlFor = reason.id;
+    whyLabel.style = 'min-height:0;padding:0';
+    const buttons = ['Not done', 'Could not do'].map(name => {
+      const b = el('button', name); b.type = 'button';
+      b.addEventListener('click', () => { answer(status === name ? '' : name); if (status) reason.focus(); });
+      return b;
+    });
+    function paint() {
+      box.checked = status === 'Done';
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === status));
+      const no = !!status && status !== 'Done';
+      if (no) why.hidden = false;
+      if (status === 'Done') why.hidden = true;
+      ask.hidden = no || status === 'Done';
+      whyLabel.hidden = reason.hidden = !no;
+      ask.setAttribute('aria-expanded', !why.hidden);
+    }
+    function answer(next) {
+      status = next;
+      if (!next || next === 'Done') { reason.value = ''; dirty.delete(reason); }
+      paint(); progress();
+      send(t.item, status, reason.value);
+    }
+    box.addEventListener('change', () => answer(box.checked ? 'Done' : ''));
+    ask.addEventListener('click', () => { why.hidden = !why.hidden; paint(); });
+    autosave(reason, v => status ? send(t.item, status, v) : Promise.resolve(true));
+    why.hidden = true;
+    picks.append(...buttons); why.append(picks, whyLabel, reason);
+    text.append(el('b', t.text), time); label.append(box, text); top.append(label, ask); li.append(top);
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
+    li.append(why);
+    rows.push({ optional: t.optional, status: () => status, set(x) {
+      if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
+      status = x.status;
+      if (reason !== document.activeElement || !status) reason.value = x.reason;
+      time.textContent = x.time ? `${x.status} at ${x.time}` : '';
+      paint();
+    } });
     return li;
   }
 
   function progress() {
-    const need = [...document.querySelectorAll('li input:not([data-optional])')];
-    const done = need.filter(b => b.checked).length;
-    $('count').textContent = need.length && done === need.length
-      ? 'Geschafft! Everything is done.' : `${done} of ${need.length} done`;
+    const need = rows.filter(r => !r.optional);
+    const done = need.filter(r => r.status() === 'Done').length;
+    const no = need.filter(r => r.status() && r.status() !== 'Done').length;
+    const left = need.length - done - no;
+    $('count').textContent = need.length && done === need.length ? 'Geschafft! Everything is done.'
+      : `${done} of ${need.length} done` + (no ? `, ${no} not done` : '') + (left ? '' : '. Every task has an answer.');
     $('fill').style.width = (need.length ? done / need.length * 100 : 0) + '%';
   }
+
+  const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => el('li', x))); return ul; };
 
   function show(d) {
     if (day && day.date !== d.date) dirty.clear();
@@ -111,33 +172,30 @@ li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
       (d.caregiver ? `. ${d.caregiver}'s day with ${d.baby}` : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
     $('german').textContent = d.german;
+    $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
     for (const n of notes) {
       n.disabled = false;
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
     }
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.tasks.map(t => [t.item, t.text, t.link, t.optional])])]);
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional])]), d.guide]);
     if (next !== shape) {
-      shape = next;
+      shape = next; rows = []; let n = 0;
       $('list').replaceChildren(...d.sections.map(s => {
-        const sec = el('section'), ul = el('ul'); ul.append(...s.tasks.map(row));
-        sec.append(el('h2', s.name), ul); return sec;
+        const sec = el('section'), ul = el('ul'); ul.append(...s.tasks.map(t => row(t, n++)));
+        sec.append(el('h2', s.name), ...(s.rules.length ? [ruleList(s.rules)] : []), ul); return sec;
       }));
+      $('guide').replaceChildren(...d.guide.flatMap(g => [el('h2', g.name), ...g.rules.map(r => el('p', r))]));
     }
-    const boxes = [...document.querySelectorAll('li input')];
-    d.sections.flatMap(s => s.tasks).forEach((t, i) => {
-      const b = boxes[i]; b.checked = t.done;
-      if (t.optional) b.dataset.optional = '';
-      b.nextElementSibling.lastChild.textContent = t.time ? `Done at ${t.time}` : '';
-    });
+    d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
     progress();
   }
 
   // Saves run one at a time. The screen follows the server once the last one lands.
-  function send(item, value) {
+  function send(item, status, reason) {
     const date = day.date; pending++; writes++;
-    return queue = queue.then(() => call('save', date, item, value)).then(d => {
+    return queue = queue.then(() => call('save', date, item, status, reason)).then(d => {
       pending--;
       $('status').textContent = d.stale ? 'A new day has started. Here is today\'s list.' : '';
       if (!pending || d.stale) show(d);
@@ -163,17 +221,7 @@ li a{display:inline-block;padding:0 0 12px 42px;color:var(--red)}
     }
   }
 
-  for (const n of notes) {
-    let timer;
-    const flush = async () => {
-      clearTimeout(timer);
-      if (!dirty.has(n)) return;
-      const sent = n.value;
-      if (await send(n.dataset.note, sent) && n.value === sent) dirty.delete(n);
-    };
-    n.addEventListener('input', () => { dirty.add(n); clearTimeout(timer); timer = setTimeout(flush, 1200); });
-    n.addEventListener('blur', flush);
-  }
+  for (const n of notes) autosave(n, v => send(n.dataset.note, 'Note', v));
   document.addEventListener('visibilitychange', refresh);
   setInterval(refresh, 30000);
   refresh();
