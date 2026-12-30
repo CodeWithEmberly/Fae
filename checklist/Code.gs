@@ -10,7 +10,7 @@ const DEFAULTS = {
     ['Huckleberry link', 'https://apps.apple.com/us/app/huckleberry-baby-child/id1169136078'],
     ['Solid Starts link', 'https://apps.apple.com/us/app/solid-starts/id1564189151'],
     ['Solid Starts food pages', 'https://solidstarts.com/foods/'],
-    ['German songs link', 'https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/traditionelle_deutsche_kinderlieder'],
+    ['German songs link', 'https://www.liederprojekt.org/'],
     ['Weekly check-in day', 'Fri'],
     ['Solids when empty', 'Nothing is planned yet. Serve foods she has eaten many times before. No new foods and no new allergens today.'],
     ['Note when empty', 'No special notes today. Follow her usual routine.'],
