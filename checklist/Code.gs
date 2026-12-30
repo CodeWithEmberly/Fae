@@ -17,7 +17,7 @@ const DEFAULTS = {
   // Days: "Every day", "As needed", "Reminder" (shown without a tick box), or a list such as "Mon, Wed, Fri".
   Tasks: [
     ['Section', 'Task', 'Days', 'Link'],
-    ['All day', 'Potty: offer it at least every 2 hours, and also when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. Mark each one in Huckleberry', 'Every day', ''],
+    ['All day', 'Potty: watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Every day', ''],
     ['All day', 'Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Every day', ''],
     ['All day', 'Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Every day', ''],
     ['All day', 'Mark every solid food in Huckleberry AND in Solid Starts', 'Every day', ''],
@@ -383,7 +383,7 @@ const DEFAULTS = {
     ['Check potty, diaper, hunger, tiredness, temperature, and discomfort.', 'Prüfe Töpfchen, Windel, Hunger, Müdigkeit, Temperatur und ob ihr etwas wehtut.'],
     ['Then try a change of activity or place.', 'Probier dann eine andere Beschäftigung oder einen anderen Ort.'],
     ['All day', 'Den ganzen Tag'],
-    ['Potty: offer it at least every 2 hours, and also when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. Mark each one in Huckleberry', 'Töpfchen: Biete es mindestens alle 2 Stunden an, außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz. Trag jedes Mal in Huckleberry ein'],
+    ['Potty: watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Töpfchen: Achte auf ihre Signale und biete es sofort an. Biete es außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz an. Zur Sicherheit: Lass nie mehr als 2 Stunden ohne Angebot vergehen. Trag jedes Mal in Huckleberry ein'],
     ['Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Fläschchen und Schlaf: Halte dich an ihren gewohnten Ablauf. Trag alles in Huckleberry ein'],
     ['Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Mahlzeiten: Gib ihr das Essen, das bei „Essen heute“ steht, so zubereitet, wie Solid Starts es für ihr Alter zeigt. Setz dich zu ihr und lass sie ihr Essen erkunden'],
     ['Mark every solid food in Huckleberry AND in Solid Starts', 'Trag jedes feste Lebensmittel in Huckleberry UND in Solid Starts ein'],
