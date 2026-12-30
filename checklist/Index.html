@@ -207,7 +207,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const f = (lang, o) => at.toLocaleDateString(lang, o);
     $('day').textContent = f('en-US', { weekday: 'long' });
     $('date').textContent = `${f('de-DE', { weekday: 'long' })}, ${f('en-US', { month: 'long', day: 'numeric' })}` +
-      (d.caregiver ? `. ${d.caregiver}'s day with ${d.baby}` : '');
+      (d.caregiver && d.working ? `. ${d.caregiver}'s day with ${d.baby}` : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
     $('german').textContent = d.german;
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));

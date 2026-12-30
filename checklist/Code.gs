@@ -11,6 +11,7 @@ const DEFAULTS = {
     ['Solid Starts link', 'https://apps.apple.com/us/app/solid-starts/id1564189151'],
     ['German songs link', 'https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/traditionelle_deutsche_kinderlieder'],
     ['Weekly check-in day', 'Fri'],
+    ['Caregiver days', 'Mon, Tue, Wed, Thu, Fri'],
   ],
   // Days: "Every day", "As needed", or a list such as "Mon, Wed, Fri". Link is optional.
   Tasks: [
@@ -30,12 +31,14 @@ const DEFAULTS = {
     ['Bottles and naps', 'Empty the bottle washer', 'Every day', ''],
     ['Bottles and naps', 'Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Every day', ''],
     ['Play and learning', 'Give her free play time on the floor. Let her choose the toy and follow her lead', 'Every day', ''],
+    ['Play and learning', 'Take her for a walk around the neighborhood if the weather is good. Her parents may do this before 8 AM. Whoever goes ticks it', 'Every day', ''],
+    ['Play and learning', 'Use the same simple signs all day, and say the word each time: eat, more, all done, milk, potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
     ['Play and learning', 'Offer small choices: hold up two toys, foods, or shirts and let her pick one', 'Every day', ''],
     ['Play and learning', 'Do today\'s German idea with her', 'Every day', ''],
     ['Clean up', 'Put baby items away after each meal, bottle, play time, and diaper change', 'Every day', ''],
-    ['Clean up', 'Clean up the nursery at the end of the day: put away toys, clothes, bottles, and other baby items', 'Every day', ''],
-    ['Clean up', 'Check the diaper trash at the end of the day. If it is full or nearly full, empty it and put in a new bag', 'Mon, Wed, Thu, Fri, Sat, Sun', ''],
-    ['Clean up', 'Take out {baby}\'s trash tonight, even if it is not full, and put in a new bag', 'Tue', ''],
+    ['Clean up', 'Clean up the nursery before you finish at 4 PM: put away toys, clothes, bottles, and other baby items', 'Every day', ''],
+    ['Clean up', 'Check the diaper trash before you finish at 4 PM. If it is full or nearly full, empty it and put in a new bag', 'Mon, Wed, Thu, Fri, Sat, Sun', ''],
+    ['Clean up', 'Take out {baby}\'s trash before you finish at 4 PM, even if it is not full, and put in a new bag', 'Tue', ''],
     ['Laundry', 'Wash {baby}\'s clothes', 'Mon, Wed, Fri', ''],
     ['Laundry', 'Fold and put away all clean baby clothes', 'Mon, Wed, Fri', ''],
     ['Laundry', 'Put a new laundry bag in place after you take the full one', 'Mon, Wed, Fri', ''],
@@ -58,11 +61,14 @@ const DEFAULTS = {
     ['Bottles and naps', 'Put her down on her back for every nap, in her own crib with a firm, flat mattress and only a fitted sheet.', 'CDC'],
     ['Bottles and naps', 'No blankets, pillows, bumpers, or soft toys in the crib. If she falls asleep in a car seat, stroller, or swing, move her to her crib as soon as you can.', 'CDC'],
     ['Potty and diapers', 'Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Go Diaper Free'],
-    ['Potty and diapers', 'Use the same sounds every time: "pss" for pee and "mm-mm" for poop.', 'Go Diaper Free'],
+    ['Potty and diapers', 'Use the same cues every time: say "pss", blow a raspberry, and make the potty sign.', 'Family rule'],
     ['Potty and diapers', 'Offer the potty calmly and with confidence. Use few words.', 'Go Diaper Free'],
     ['Potty and diapers', 'Never force her to sit. If she resists, stop and try again later.', 'Family rule'],
     ['Play and learning', 'We follow Montessori. Let her try first, and help only when she needs it.', 'Family rule'],
     ['Play and learning', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Family rule'],
+    ['Play and learning', 'Eat: tap your bunched fingertips to your lips. More: bunch the fingertips of both hands and tap them together.', 'Signs'],
+    ['Play and learning', 'All done: hold up both hands and turn the palms out. Milk: open and close your fist, like milking a cow.', 'Signs'],
+    ['Play and learning', 'Potty: make a fist with your thumb between your first two fingers, and shake it.', 'Signs'],
     ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.', ''],
     ['If she is fussy', 'Then try a change of activity or place.', ''],
   ],
@@ -71,7 +77,7 @@ const DEFAULTS = {
     ['When', 'Topic', 'Lesson', 'Source', 'Link'],
     ['', 'Montessori', 'After you speak to her, count slowly to ten in your head. A baby needs about that long to take in your words and answer.', 'The Montessori Baby', ''],
     ['', 'Play therapy', 'She leads and you follow. For ten minutes, sit on the floor and do not suggest, teach, or show her anything.', 'Play Therapy, by Virginia Axline', ''],
-    ['', 'Elimination communication', 'Make the cue sound while she is going: "pss" for pee, "mm-mm" for poop. That is how she links the sound to the feeling.', 'Go Diaper Free', 'https://godiaperfree.com/'],
+    ['', 'Elimination communication', 'Make your cue sound while she is going: "pss" or a raspberry. That is how she links the sound to the feeling.', 'Go Diaper Free', 'https://godiaperfree.com/'],
     ['', 'Play and language', 'Give her a shaker or a small drum and sing a German song together. Let her make the rhythm.', 'montessorimethod.com', 'https://montessorimethod.com/toys/'],
     ['', 'Food and development', 'Let her feed herself with her fingers, even if it is messy.', 'CDC', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
     ['', 'Montessori', 'Try saying what she did instead of "Good job": "You put the ball in the hole." A quiet smile is enough too.', 'The Montessori Baby', ''],
@@ -109,7 +115,7 @@ const DEFAULTS = {
   Brief: [
     ['When', 'Message'],
     ['Mon', 'Laundry day.'],
-    ['Tue', 'Trash day is tomorrow. Please take out {baby}\'s trash tonight.'],
+    ['Tue', 'Trash day is tomorrow. Please take out {baby}\'s trash before you finish at 4 PM.'],
     ['Wed', 'Trash day, and laundry day.'],
     ['Fri', 'Please do {baby}\'s laundry today so she is ready for the weekend.'],
   ],
@@ -248,13 +254,15 @@ function archiveDays() {
 function archiveRows(tables, date) {
   const day = buildDay(tables, date);
   const weekday = weekday_(date);
+  // Days off are archived but do not count in the trends.
+  const kind = day.working ? 'Task' : 'Day off';
   const listed = {};
   const rows = [];
   day.sections.forEach(function (s) {
     s.tasks.forEach(function (t) {
       listed[t.item] = true;
       if (t.optional && !t.status) return;
-      rows.push([date, weekday, t.optional ? 'As needed' : 'Task', s.name, t.text, t.status || 'Not marked', t.reason, t.time]);
+      rows.push([date, weekday, t.optional ? 'As needed' : kind, s.name, t.text, t.status || 'Not marked', t.reason, t.time]);
     });
   });
   tables.Log.slice(1).forEach(function (r) {
@@ -426,6 +434,7 @@ function buildDay(tables, date) {
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '' },
     lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
+    working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
     notes: notes,
     sections: sections,
