@@ -65,6 +65,7 @@ li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{pa
 #errand input,#ask input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 #ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 .thanks{font-weight:700;color:var(--red);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
+.more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--red)}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -194,6 +195,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Watch for today': 'Darauf achten wir heute', 'What did {0} show you today?': 'Was hat {0} dir heute gezeigt?', 'What did she show you today?': 'Was hat sie dir heute gezeigt?',
     'Write what you saw. Small things count.': 'Schreib auf, was du gesehen hast. Auch Kleines zählt.', 'How was the day for you?': 'Wie war der Tag für dich?',
     '. {1}\'s day, with {0}': '. {1}s Tag, mit {0}',
+    'Why and how': 'Warum und wie',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -283,10 +285,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
     li.append(why);
     if (/^Meals:/.test(t.item)) li.dataset.meals = '';
+    { const more = moreBox(t.more); if (more) li.append(more); }
     if (t.rules.length) {
       const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more);
     }
-    rows.push({ sec, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, answer,
+    rows.push({ sec, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, more: t.more, answer,
       why(v) { reason.value = v; send(t.item, status, v); }, set(x) {
       if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
       status = x.status;
@@ -332,6 +335,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     }
     const r = rows[i], acts = el('div', '', 'acts'), extra = [];
     const a = link(r.link, 'Open guide'); if (a) extra.push(a);
+    { const more = moreBox(r.more); if (more) extra.push(more); }
     if (r.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', r.rules.length)), ruleList(r.rules)); extra.push(more); }
     if (whyRow !== null) {
       const why = el('textarea'), label = el('label', F('{0}. What happened?', T(r.status())), 'note');
@@ -371,6 +375,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     renderStep();
   }
 
+  // The longer part of a lesson: one short paragraph each for why, how, and what to watch for.
+  const moreBox = text => {
+    if (!text) return null;
+    const box = el('details', '', 'more'); box.append(el('summary', 'Why and how'), ...text.split('\n').filter(Boolean).map(p => el('p', p))); return box;
+  };
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
     const li = el('li', x.text + ' '), a = link(x.source, 'Show me'); if (a) li.append(a); return li;
   })); return ul; };
@@ -481,7 +490,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('obsh').textContent = F('What did {0} show you today?', d.baby);
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
-    $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
+    $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), moreBox(d.lesson.more), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
     $('messages').replaceChildren(...d.messages.map(m => {
       const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString(here, { weekday: 'long' });
       p.append(el('b', F('From {0}\'s parents on {1}', d.baby, when)), m.text); return p;
@@ -499,7 +508,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
     }
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules])]), d.guide, d.answers]);
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules, t.more])]), d.guide, d.answers]);
     if (next !== shape) {
       shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
       $('foodhome').append($('foodbox'));
