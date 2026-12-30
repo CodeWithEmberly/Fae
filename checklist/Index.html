@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -80,7 +80,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .rules li{border:0;padding:3px 0}
 #songs a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 .rules small{display:inline;font-size:14px;font-weight:700;color:var(--ink)}
-#feedback{background:var(--gold)}#feedback h2{margin-bottom:12px}
+#feedback{background:var(--gold)}#feedback h2{margin-bottom:12px}#observe2{font-weight:700;margin:-6px 0 10px}#observed{margin-bottom:30px}
 #feedback .brief+h2{margin-top:32px}
 .moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#feedback button{border-color:var(--ink);background:var(--field)}#feedback button[aria-pressed=true]{background:var(--ink)}
 #messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
@@ -104,6 +104,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="brief">
     <div><h3>German today</h3><p id="german"></p><p id="songs"></p></div>
     <div id="lesson"></div>
+    <div id="watch"><h3>Watch for today</h3><p id="observe"></p></div>
   </div>
   <div class="brief" style="margin-top:18px">
     <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned for today, with commas between them" disabled></textarea><p class="serve" id="serve"></p></div>
@@ -139,7 +140,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <p id="noanswer" hidden>No question matches. Please ask her parents.</p>
 </div>
 <div id="feedback"><div class="wrap">
-  <h2>How was today?</h2>
+  <h2 id="obsh">What did she show you today?</h2>
+  <p id="observe2"></p>
+  <textarea id="observed" data-note="note:observed" maxlength="500" placeholder="Write what you saw. Small things count." disabled></textarea>
+  <h2 id="moodh">How was the day for you?</h2>
   <div class="moods" id="moods"></div>
   <p id="moodmsg" role="status"></p>
   <div class="brief">
@@ -186,6 +190,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Thank you for today. {0} is lucky to have you.': 'Danke für heute. {0} hat Glück, dich zu haben.', 'That makes us happy. Thank you!': 'Das freut uns. Danke!',
     'Thank you. Tell us if anything would make tomorrow better.': 'Danke. Sag uns, wenn etwas den morgigen Tag besser machen würde.',
     'Hard days happen. Thank you for telling us. We will talk about it.': 'Schwere Tage gibt es. Danke, dass du es uns sagst. Wir sprechen darüber.',
+    'Watch for today': 'Darauf achten wir heute', 'What did {0} show you today?': 'Was hat {0} dir heute gezeigt?', 'What did she show you today?': 'Was hat sie dir heute gezeigt?',
+    'Write what you saw. Small things count.': 'Schreib auf, was du gesehen hast. Auch Kleines zählt.', 'How was the day for you?': 'Wie war der Tag für dich?',
+    '. {1}\'s day, with {0}': '. {1}s Tag, mit {0}',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -464,9 +471,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const here = lang === 'de' ? 'de-DE' : 'en-US';
     $('day').textContent = f(here, { weekday: 'long' });
     $('date').textContent = (lang === 'de' ? '' : f('de-DE', { weekday: 'long' }) + ', ') + f(here, { month: 'long', day: 'numeric' }) +
-      (d.caregiver && d.working ? F('. {0}\'s day with {1}', d.caregiver, d.baby) : '');
+      (d.caregiver && d.working ? F('. {1}\'s day, with {0}', d.caregiver, d.baby) : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
     $('german').textContent = d.german; $('cheer').textContent = d.cheer;
+    $('observe').textContent = $('observe2').textContent = d.observe; $('watch').hidden = !d.observe;
+    $('obsh').textContent = F('What did {0} show you today?', d.baby);
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
     $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
@@ -543,7 +552,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   for (const n of notes) autosave(n, v => send(n.dataset.note, 'Note', v));
   // English / Deutsch switch. Fixed words on the page are swapped here; the list is fetched again in the new language.
   const fixed = [['header h3', 'textContent'], ['label[for=solids]', 'textContent'], ['label[for=food]', 'textContent'], ['label[for=today]', 'textContent'],
-    ['#feedback h2:not(.weekly)', 'textContent'], ['#feedback h2.weekly', 'textContent'], ['label[for=fromparents]', 'textContent'], ['label[for=weekparents]', 'textContent'],
+    ['#moodh', 'textContent'], ['#watch h3', 'textContent'], ['#observed', 'placeholder'], ['#feedback h2.weekly', 'textContent'], ['label[for=fromparents]', 'textContent'], ['label[for=weekparents]', 'textContent'],
     ['#addfood', 'textContent'], ['#solids', 'placeholder'], ['#food', 'placeholder'], ['#today', 'placeholder'], ['#fromcarer', 'placeholder'],
     ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder'],
     ['#errand h2', 'textContent'], ['#errand .hint', 'textContent'], ['label[for=where]', 'textContent'], ['label[for=purpose]', 'textContent'],

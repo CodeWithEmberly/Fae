@@ -17,13 +17,13 @@ const DEFAULTS = {
   // Days: "Every day", "As needed", "Reminder" (shown without a tick box), or a list such as "Mon, Wed, Fri".
   Tasks: [
     ['Section', 'Task', 'Days', 'Link'],
-    ['All day', 'Potty: watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Every day', ''],
-    ['All day', 'Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Every day', ''],
-    ['All day', 'Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Every day', ''],
+    ['All day', 'Potty: {baby} shows you when she needs to go. Watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Every day', ''],
+    ['All day', 'Bottles and naps: {baby} has her own rhythm. Follow her usual routine and mark each one in Huckleberry', 'Every day', ''],
+    ['All day', 'Meals: {baby} explores her food at her own speed. Serve the foods written in "Solids today" the way Solid Starts shows for her age, and sit with her', 'Every day', ''],
     ['All day', 'Mark every solid food in Huckleberry AND in Solid Starts', 'Every day', ''],
-    ['All day', 'Play: give her free play on the floor. Follow her lead and offer small choices', 'Every day', ''],
-    ['All day', 'German and signs: speak German with her, and use the signs for eat, more, all done, milk, and potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
-    ['All day', 'Tidy as you go: put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Every day', ''],
+    ['All day', 'Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Every day', ''],
+    ['All day', 'German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Every day', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
+    ['All day', 'Tidy as you go: {baby} needs an orderly space to choose and focus. Put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Every day', ''],
     ['Morning', 'Start here. Today\'s lesson: {lesson}', 'Every day', ''],
     ['Morning', 'Empty the bottle washer', 'Every day', ''],
     ['Morning', 'Take her for a walk around the neighborhood if the weather is good', 'Every day', ''],
@@ -212,6 +212,24 @@ const DEFAULTS = {
   Log: [['Date', 'Item', 'Status', 'Reason', 'Time']],
   Archive: [['Date', 'Day', 'Type', 'Section', 'Task', 'Status', 'Reason or note', 'Time']],
   Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked', 'How it went']],
+  // One question a day about what the baby did. Works like German: an empty When rotates, and a date wins.
+  Observe: [
+    ['When', 'Question'],
+    ['', 'How did she move around today: crawling, moving along furniture, or standing?'],
+    ['', 'What did she choose to play with by herself, and for how long?'],
+    ['', 'How does she pick up small things? What is her thumb doing?'],
+    ['', 'What did she do when something was hard for her?'],
+    ['', 'Which sounds or "words" did she make today, and when?'],
+    ['', 'What did she point at, or look at for a long time?'],
+    ['', 'How did she show you that she needed the potty, was hungry, or was tired?'],
+    ['', 'How did she react when she fell or bumped herself?'],
+    ['', 'What did she do with her food today? Which food did she go back to?'],
+    ['', 'When was she most focused today? What was she doing?'],
+    ['', 'How did she get down from standing: dropping, or lowering herself slowly?'],
+    ['', 'Did she carry or hold things while she moved? With one hand or two?'],
+    ['', 'What made her laugh or light up today?'],
+    ['', 'What did she do when you left the room and came back?'],
+  ],
   // Purposes offered under "Running an errand?" when an outing is for her development.
   Ideas: [
     ['Purpose idea'],
@@ -261,6 +279,20 @@ const DEFAULTS = {
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['How did she move around today: crawling, moving along furniture, or standing?', 'Wie hat sie sich heute fortbewegt: krabbeln, an Möbeln entlanggehen oder stehen?'],
+    ['What did she choose to play with by herself, and for how long?', 'Womit hat sie von sich aus gespielt, und wie lange?'],
+    ['How does she pick up small things? What is her thumb doing?', 'Wie hebt sie kleine Dinge auf? Was macht ihr Daumen dabei?'],
+    ['What did she do when something was hard for her?', 'Was hat sie gemacht, als etwas schwer für sie war?'],
+    ['Which sounds or "words" did she make today, and when?', 'Welche Laute oder „Wörter“ hat sie heute gemacht, und wann?'],
+    ['What did she point at, or look at for a long time?', 'Worauf hat sie gezeigt, oder was hat sie lange angeschaut?'],
+    ['How did she show you that she needed the potty, was hungry, or was tired?', 'Wie hat sie dir gezeigt, dass sie aufs Töpfchen musste, Hunger hatte oder müde war?'],
+    ['How did she react when she fell or bumped herself?', 'Wie hat sie reagiert, als sie hingefallen ist oder sich gestoßen hat?'],
+    ['What did she do with her food today? Which food did she go back to?', 'Was hat sie heute mit ihrem Essen gemacht? Zu welchem Essen ist sie zurückgekehrt?'],
+    ['When was she most focused today? What was she doing?', 'Wann war sie heute am konzentriertesten? Was hat sie dabei gemacht?'],
+    ['How did she get down from standing: dropping, or lowering herself slowly?', 'Wie ist sie aus dem Stehen heruntergekommen: fallen lassen oder langsam absenken?'],
+    ['Did she carry or hold things while she moved? With one hand or two?', 'Hat sie beim Bewegen Dinge getragen oder gehalten? Mit einer Hand oder mit zwei?'],
+    ['What made her laugh or light up today?', 'Was hat sie heute zum Lachen oder Strahlen gebracht?'],
+    ['What did she do when you left the room and came back?', 'Was hat sie gemacht, als du aus dem Zimmer gegangen und zurückgekommen bist?'],
     ['Start here. Today\'s lesson: {lesson}', 'Fang hier an. Die Lektion von heute: {lesson}'],
     ['Before you pick her up, tell her: "I am going to pick you up now." Hold out your hands and wait a moment for her answer.', 'Sag ihr, bevor du sie hochnimmst: „Ich nehme dich jetzt hoch.“ Streck die Hände aus und warte einen Moment auf ihre Antwort.'],
     ['Offer two shirts or two books and watch which one she looks at or reaches for. Then use that one.', 'Biete zwei Shirts oder zwei Bücher an und schau, welches sie ansieht oder wonach sie greift. Nimm dann dieses.'],
@@ -383,13 +415,13 @@ const DEFAULTS = {
     ['Check potty, diaper, hunger, tiredness, temperature, and discomfort.', 'Prüfe Töpfchen, Windel, Hunger, Müdigkeit, Temperatur und ob ihr etwas wehtut.'],
     ['Then try a change of activity or place.', 'Probier dann eine andere Beschäftigung oder einen anderen Ort.'],
     ['All day', 'Den ganzen Tag'],
-    ['Potty: watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Töpfchen: Achte auf ihre Signale und biete es sofort an. Biete es außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz an. Zur Sicherheit: Lass nie mehr als 2 Stunden ohne Angebot vergehen. Trag jedes Mal in Huckleberry ein'],
-    ['Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Fläschchen und Schlaf: Halte dich an ihren gewohnten Ablauf. Trag alles in Huckleberry ein'],
-    ['Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Mahlzeiten: Gib ihr das Essen, das bei „Essen heute“ steht, so zubereitet, wie Solid Starts es für ihr Alter zeigt. Setz dich zu ihr und lass sie ihr Essen erkunden'],
+    ['Potty: {baby} shows you when she needs to go. Watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Töpfchen: {baby} zeigt dir, wann sie muss. Achte auf ihre Signale und biete es sofort an. Biete es außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz an. Zur Sicherheit: Lass nie mehr als 2 Stunden ohne Angebot vergehen. Trag jedes Mal in Huckleberry ein'],
+    ['Bottles and naps: {baby} has her own rhythm. Follow her usual routine and mark each one in Huckleberry', 'Fläschchen und Schlaf: {baby} hat ihren eigenen Rhythmus. Halte dich an ihren gewohnten Ablauf und trag alles in Huckleberry ein'],
+    ['Meals: {baby} explores her food at her own speed. Serve the foods written in "Solids today" the way Solid Starts shows for her age, and sit with her', 'Mahlzeiten: {baby} erkundet ihr Essen in ihrem eigenen Tempo. Gib ihr das Essen, das bei „Essen heute“ steht, so wie Solid Starts es für ihr Alter zeigt, und setz dich zu ihr'],
     ['Mark every solid food in Huckleberry AND in Solid Starts', 'Trag jedes feste Lebensmittel in Huckleberry UND in Solid Starts ein'],
-    ['Play: give her free play on the floor. Follow her lead and offer small choices', 'Spielen: Lass sie frei auf dem Boden spielen. Folge ihr und biete kleine Wahlmöglichkeiten an'],
-    ['German and signs: speak German with her, and use the signs for eat, more, all done, milk, and potty', 'Deutsch und Zeichen: Sprich Deutsch mit ihr und benutze die Zeichen für essen, mehr, fertig, Milch und Töpfchen'],
-    ['Tidy as you go: put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Zwischendurch aufräumen: Räum Babysachen nach jeder Mahlzeit, jedem Fläschchen, jedem Spiel und jedem Windelwechsel weg. Mach das Töpfchen nach jedem Benutzen sauber'],
+    ['Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Spielen: {baby} wählt und führt. Lass sie frei auf dem Boden spielen und biete kleine Wahlmöglichkeiten an'],
+    ['German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Deutsch und Zeichen: {baby} hört den ganzen Tag Deutsch und sieht die Zeichen: essen, mehr, fertig, Milch und Töpfchen'],
+    ['Tidy as you go: {baby} needs an orderly space to choose and focus. Put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Zwischendurch aufräumen: {baby} braucht Ordnung, um wählen und sich konzentrieren zu können. Räum Babysachen nach jeder Mahlzeit, jedem Fläschchen, jedem Spiel und jedem Windelwechsel weg. Mach das Töpfchen nach jedem Benutzen sauber'],
     ['Morning', 'Vormittag'],
     ['Empty the bottle washer', 'Räum den Flaschenspüler aus'],
     ['Take her for a walk around the neighborhood if the weather is good', 'Geh mit ihr in der Nachbarschaft spazieren, wenn das Wetter gut ist'],
@@ -526,7 +558,7 @@ const DEFAULTS = {
 const DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const NOTES = {
-  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went', 'note:foods': 'Foods eaten', 'note:outings': 'Outings',
+  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went', 'note:foods': 'Foods eaten', 'note:outings': 'Outings', 'note:observed': 'Observed today',
   'note:caregiver': 'Daily feedback from caregiver', 'note:parents': 'Daily feedback from parents',
   'note:weekcaregiver': 'Weekly feedback from caregiver', 'note:weekparents': 'Weekly feedback from parents',
 };
@@ -713,7 +745,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Translations', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -861,6 +893,7 @@ function buildDay(tables, date, lang) {
   });
 
   const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
+  const observe = pick_(tables.Observe.slice(1).filter(function (r) { return r[1].trim(); }), date);
   const cheer = pick_(tables.Encourage.slice(1).filter(function (r) { return r[1].trim(); }), date);
   // Parents often write in the evening, so their last message is shown again on the next days.
   const last = function (key, days) {
@@ -877,7 +910,7 @@ function buildDay(tables, date, lang) {
     brief: tables.Brief.slice(1)
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
       .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date, tr)),
-    german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '',
+    german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '', observe: observe ? fill(observe[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '', foods: settings['Solid Starts food pages'] || '' },
     lesson: lesson ? { topic: tr(lesson[1].trim()), text: lessonText, source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
