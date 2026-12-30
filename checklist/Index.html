@@ -212,7 +212,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('german').textContent = d.german;
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
-    $('lesson').replaceChildren(...(d.lesson ? [el('h3', `Lesson today: ${d.lesson.topic}`), el('p', d.lesson.text), link(d.lesson.link, 'Read more')] : []).filter(Boolean));
+    $('lesson').replaceChildren(...(d.lesson ? [el('h3', `Lesson today: ${d.lesson.topic}`), el('p', d.lesson.text), link(d.lesson.link, `Read more${d.lesson.source ? ' at ' + d.lesson.source : ''}`) || (d.lesson.source && el('small', `From ${d.lesson.source}`))] : []).filter(Boolean));
     $('messages').replaceChildren(...d.messages.map(m => {
       const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
       p.append(el('b', `From ${d.baby}'s parents on ${when}`), m.text); return p;
