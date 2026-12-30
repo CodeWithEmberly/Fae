@@ -194,6 +194,176 @@ const DEFAULTS = {
   Log: [['Date', 'Item', 'Status', 'Reason', 'Time']],
   Archive: [['Date', 'Day', 'Type', 'Section', 'Task', 'Status', 'Reason or note', 'Time']],
   Daily: [['Date', 'Done %', 'Day', 'Done', 'Not done', 'Could not do', 'Not marked', 'How it went']],
+  // English on the left, German on the right. Correct any German here. New texts are added by themselves.
+  Translations: [
+    ['English', 'German'],
+    ['Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Signale, auf die du achten kannst: plötzliche Unruhe, ganz still werden, Brummen oder Pressen, aus der Trage herauswollen, an die Windel greifen oder Richtung Töpfchen krabbeln.'],
+    ['Use the same cues every time: "pss" means pee, a lip raspberry means poop. Make the potty sign too.', 'Benutze immer dieselben Zeichen: „pss“ heißt Pipi, ein Lippenprusten heißt Kacka. Mach auch das Töpfchen-Zeichen.'],
+    ['Offer the potty calmly and with confidence. Use few words.', 'Biete das Töpfchen ruhig und sicher an. Sag nur wenige Worte.'],
+    ['She can sit as long as she is happy. Sing or make faces while you wait. Sign "all done?" before you take her off.', 'Sie darf so lange sitzen, wie sie zufrieden ist. Sing oder mach Grimassen, während du wartest. Mach das Zeichen „fertig?“, bevor du sie herunternimmst.'],
+    ['Never force her to sit. If she resists, stop and try again later.', 'Zwing sie nie zum Sitzen. Wenn sie sich wehrt, hör auf und versuch es später noch einmal.'],
+    ['If Solid Starts and these rules ever differ, follow these rules and ask her parents.', 'Wenn Solid Starts und diese Regeln sich unterscheiden, gelten diese Regeln. Frag dann ihre Eltern.'],
+    ['Give one new food at a time. Wait 3 to 5 days before the next new food. This includes allergens such as egg, wheat, shellfish, and each kind of nut.', 'Gib immer nur ein neues Lebensmittel. Warte 3 bis 5 Tage bis zum nächsten neuen Lebensmittel. Das gilt auch für Allergene wie Ei, Weizen, Schalentiere und jede Nussart.'],
+    ['Give a new food only if her parents wrote it in "Solids today".', 'Gib ein neues Lebensmittel nur, wenn ihre Eltern es bei „Essen heute“ eingetragen haben.'],
+    ['Use one type of nut at a time. Never mix different nuts together.', 'Gib immer nur eine Nussart. Mische nie verschiedene Nüsse.'],
+    ['Thin peanut butter and every other nut butter with water, breast milk, or formula until it is smooth and runny.', 'Verdünne Erdnussmus und jedes andere Nussmus mit Wasser, Muttermilch oder Säuglingsmilch, bis es glatt und flüssig ist.'],
+    ['Never give whole or chopped nuts, or chunks or spoonfuls of nut butter. Never give popcorn, whole grapes, or cheese cubes.', 'Gib nie ganze oder gehackte Nüsse und nie Stücke oder Löffel voll Nussmus. Gib nie Popcorn, ganze Weintrauben oder Käsewürfel.'],
+    ['Sit her upright. Mash food or cut it into small, soft pieces. Watch her the whole time she eats.', 'Setz sie aufrecht hin. Zerdrücke das Essen oder schneide es in kleine, weiche Stücke. Bleib die ganze Zeit bei ihr, während sie isst.'],
+    ['Before age 1: no honey in anything, no juice, and no cow\'s milk to drink. Plain yogurt is fine.', 'Vor dem 1. Geburtstag: kein Honig, auch nicht in anderen Speisen, kein Saft und keine Kuhmilch zum Trinken. Naturjoghurt ist in Ordnung.'],
+    ['No added sugar, no very salty food, and nothing unpasteurized.', 'Kein zugesetzter Zucker, nichts sehr Salziges und nichts Unpasteurisiertes.'],
+    ['Hives, vomiting, or swelling: stop feeding and call her parents right away. Trouble breathing, swollen lips or tongue, repeated vomiting, or limp: call 911 first.', 'Quaddeln, Erbrechen oder Schwellungen: Hör auf zu füttern und ruf sofort ihre Eltern an. Atemnot, geschwollene Lippen oder Zunge, wiederholtes Erbrechen oder schlaff: Ruf zuerst 911 an.'],
+    ['Put her down on her back for every nap, in her own crib with a firm, flat mattress and only a fitted sheet.', 'Leg sie für jeden Schlaf auf den Rücken, in ihr eigenes Bettchen mit fester, flacher Matratze und nur einem Spannbettlaken.'],
+    ['No blankets, pillows, bumpers, or soft toys in the crib. If she falls asleep in a car seat, stroller, or swing, move her to her crib as soon as you can.', 'Keine Decken, Kissen, Nestchen oder Kuscheltiere im Bettchen. Wenn sie im Autositz, Kinderwagen oder in der Wippe einschläft, leg sie so bald wie möglich in ihr Bettchen.'],
+    ['We follow Montessori. Let her try first, and help only when she needs it.', 'Wir folgen Montessori. Lass sie es zuerst selbst versuchen und hilf nur, wenn sie es braucht.'],
+    ['Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Sprich wie in der Spieltherapie: Sag, was du siehst, zum Beispiel „Du schüttelst die Rassel.“ Lenke ihr Spiel nicht.'],
+    ['Say the word every time you make the sign.', 'Sag jedes Mal das Wort, wenn du das Zeichen machst.'],
+    ['Eat: tap your bunched fingertips to your lips.', 'Essen: Tippe mit zusammengelegten Fingerspitzen an deine Lippen.'],
+    ['More: bunch the fingertips of both hands and tap them together.', 'Mehr: Leg die Fingerspitzen beider Hände zusammen und tippe sie aneinander.'],
+    ['All done: hold up both hands and turn the palms out.', 'Fertig: Halte beide Hände hoch und dreh die Handflächen nach außen.'],
+    ['Milk: open and close your fist, like milking a cow.', 'Milch: Öffne und schließe deine Faust, wie beim Melken einer Kuh.'],
+    ['Potty: make a fist with your thumb between your first two fingers, and shake it.', 'Töpfchen: Mach eine Faust mit dem Daumen zwischen Zeige- und Mittelfinger und schüttle sie.'],
+    ['Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'Kacka: Umfasse mit einer Hand den Daumen der anderen Hand und zieh den Daumen dann heraus.'],
+    ['Check potty, diaper, hunger, tiredness, temperature, and discomfort.', 'Prüfe Töpfchen, Windel, Hunger, Müdigkeit, Temperatur und ob ihr etwas wehtut.'],
+    ['Then try a change of activity or place.', 'Probier dann eine andere Beschäftigung oder einen anderen Ort.'],
+    ['All day', 'Den ganzen Tag'],
+    ['Potty: offer it at least every 2 hours, and also when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. Mark each one in Huckleberry', 'Töpfchen: Biete es mindestens alle 2 Stunden an, außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz. Trag jedes Mal in Huckleberry ein'],
+    ['Bottles and naps: follow her usual routine. Mark each one in Huckleberry', 'Fläschchen und Schlaf: Halte dich an ihren gewohnten Ablauf. Trag alles in Huckleberry ein'],
+    ['Meals: serve the foods written in "Solids today", prepared the way Solid Starts shows for her age. Sit with her and let her explore her food', 'Mahlzeiten: Gib ihr das Essen, das bei „Essen heute“ steht, so zubereitet, wie Solid Starts es für ihr Alter zeigt. Setz dich zu ihr und lass sie ihr Essen erkunden'],
+    ['Mark every solid food in Huckleberry AND in Solid Starts', 'Trag jedes feste Lebensmittel in Huckleberry UND in Solid Starts ein'],
+    ['Play: give her free play on the floor. Follow her lead and offer small choices', 'Spielen: Lass sie frei auf dem Boden spielen. Folge ihr und biete kleine Wahlmöglichkeiten an'],
+    ['German and signs: speak German with her, and use the signs for eat, more, all done, milk, and potty', 'Deutsch und Zeichen: Sprich Deutsch mit ihr und benutze die Zeichen für essen, mehr, fertig, Milch und Töpfchen'],
+    ['Tidy as you go: put baby items away after each meal, bottle, play time, and diaper change. Clean the potty after each use', 'Zwischendurch aufräumen: Räum Babysachen nach jeder Mahlzeit, jedem Fläschchen, jedem Spiel und jedem Windelwechsel weg. Mach das Töpfchen nach jedem Benutzen sauber'],
+    ['Morning', 'Vormittag'],
+    ['Empty the bottle washer', 'Räum den Flaschenspüler aus'],
+    ['Take her for a walk around the neighborhood if the weather is good', 'Geh mit ihr in der Nachbarschaft spazieren, wenn das Wetter gut ist'],
+    ['Do today\'s German idea with her', 'Mach die Deutsch-Idee von heute mit ihr'],
+    ['Wash {baby}\'s clothes', 'Wasch {baby}s Wäsche'],
+    ['Midday', 'Mittag'],
+    ['Try today\'s lesson with her', 'Probier die Lektion von heute mit ihr aus'],
+    ['Check the changing table. Refill the diapers if they are getting low', 'Schau nach dem Wickeltisch. Füll die Windeln auf, wenn sie knapp werden'],
+    ['Fold and put away her clean clothes. Put a new laundry bag in place', 'Leg ihre saubere Wäsche zusammen und räum sie weg. Häng einen neuen Wäschesack ein'],
+    ['End of day', 'Tagesende'],
+    ['Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Räum den Flaschenspüler ein und starte ihn. Prüfe, ob alle Pumpenteile sauber und einsatzbereit sind'],
+    ['Clean up the nursery: put away toys, clothes, bottles, and other baby items', 'Räum das Kinderzimmer auf: Spielzeug, Kleidung, Fläschchen und andere Babysachen wegräumen'],
+    ['Check the diaper trash. If it is full or nearly full, empty it and put in a new bag', 'Schau nach dem Windeleimer. Wenn er voll oder fast voll ist, leere ihn und leg einen neuen Beutel ein'],
+    ['As needed', 'Bei Bedarf'],
+    ['Restock diapers and changing supplies before they run out', 'Füll Windeln und Wickelsachen auf, bevor sie ausgehen'],
+    ['Put away baby items that pile up in shared areas', 'Räum Babysachen weg, die sich in den gemeinsamen Räumen ansammeln'],
+    ['Please do {baby}\'s laundry today so she is ready for the weekend.', 'Bitte wasch heute {baby}s Wäsche, damit sie fürs Wochenende bereit ist.'],
+    ['Neujahr. Wish everyone "Frohes neues Jahr!"', 'Neujahr. Wünsch allen ein „Frohes neues Jahr!“'],
+    ['You do not have to be perfect. Calm and kind is enough.', 'Du musst nicht perfekt sein. Ruhig und freundlich reicht.'],
+    ['Montessori', 'Montessori'],
+    ['Give her a box with a hole and a ball to drop in. Let her repeat it as often as she likes. Use only things too big to fit in her mouth.', 'Gib ihr eine Schachtel mit Loch und einen Ball zum Hineinwerfen. Lass sie es so oft wiederholen, wie sie möchte. Nimm nur Dinge, die zu groß für ihren Mund sind.'],
+    ['If she is fussy', 'Wenn sie quengelig ist'],
+    ['{food} was given on {day}. Please give it again today, and add it to "Foods she ate today".', '{food} gab es am {day}. Bitte gib es heute noch einmal und trag es bei „Das hat sie heute gegessen“ ein.'],
+    ['Peanut', 'Erdnuss'],
+    ['Friday', 'Freitag'],
+    ['Egg', 'Ei'],
+    ['Almond', 'Mandel'],
+    ['Cashew', 'Cashew'],
+    ['Walnut', 'Walnuss'],
+    ['Pistachio', 'Pistazie'],
+    ['Pecan', 'Pekannuss'],
+    ['Hazelnut', 'Haselnuss'],
+    ['Sesame', 'Sesam'],
+    ['Soy', 'Soja'],
+    ['Fish', 'Fisch'],
+    ['Play "Das ist der Daumen" on her fingers.', 'Spiel „Das ist der Daumen“ an ihren Fingern.'],
+    ['{baby} learns from watching you. You are a good example.', '{baby} lernt, indem sie dir zusieht. Du bist ein gutes Vorbild.'],
+    ['Slow down. Let her do one small part of a job herself, such as dropping a sock into the laundry basket.', 'Mach langsam. Lass sie einen kleinen Teil einer Aufgabe selbst machen, zum Beispiel eine Socke in den Wäschekorb werfen.'],
+    ['Sing "Alle meine Entchen" with a toy duck or any toy animal.', 'Sing „Alle meine Entchen“ mit einer Spielzeugente oder einem anderen Spieltier.'],
+    ['Hard moments pass. Take a breath, then try again.', 'Schwere Momente gehen vorbei. Atme durch und versuch es dann noch einmal.'],
+    ['Elimination communication', 'Windelfrei'],
+    ['If she does not like one position, try another: on the mini potty, held over the toilet or sink, or a supported squat.', 'Wenn sie eine Haltung nicht mag, probier eine andere: auf dem Mini-Töpfchen, über Toilette oder Waschbecken gehalten oder in der gestützten Hocke.'],
+    ['Laundry day.', 'Waschtag.'],
+    ['Count to ten in German with blocks or on her toes.', 'Zählt auf Deutsch bis zehn, mit Bauklötzen oder an ihren Zehen.'],
+    ['Du machst das toll. Thank you for everything you do.', 'Du machst das toll. Danke für alles, was du tust.'],
+    ['Show her slowly how one ring goes on a stacker, then hand it over. Taking the rings off counts too.', 'Zeig ihr langsam, wie ein Ring auf den Stapelturm kommt, und gib ihn ihr dann. Ringe abnehmen zählt auch.'],
+    ['Take out {baby}\'s trash, even if it is not full, and put in a new bag', 'Bring {baby}s Müll raus, auch wenn der Eimer nicht voll ist, und leg einen neuen Beutel ein'],
+    ['Trash day is tomorrow. Please take out {baby}\'s trash before you finish.', 'Morgen kommt die Müllabfuhr. Bitte bring {baby}s Müll raus, bevor du Feierabend machst.'],
+    ['Monday', 'Montag'],
+    ['Teach her parents one German phrase you used with her today.', 'Bring ihren Eltern einen deutschen Satz bei, den du heute mit ihr benutzt hast.'],
+    ['Small things matter: a song, a smile, a calm voice.', 'Kleine Dinge zählen: ein Lied, ein Lächeln, eine ruhige Stimme.'],
+    ['Say the same short sentence each time, such as "Do you need to go potty?" Use the sign with it. Say it in German too: "Musst du aufs Töpfchen?"', 'Sag jedes Mal denselben kurzen Satz, zum Beispiel „Musst du aufs Töpfchen?“ Mach das Zeichen dazu. Sag ihn auch auf Englisch: „Do you need to go potty?“'],
+    ['Trash day, and laundry day.', 'Müllabfuhr und Waschtag.'],
+    ['Heilige Drei Könige. Tell her about the Sternsinger who go from house to house.', 'Heilige Drei Könige. Erzähl ihr von den Sternsingern, die von Haus zu Haus gehen.'],
+    ['It is okay to ask us anything. We are glad when you ask.', 'Du darfst uns alles fragen. Wir freuen uns, wenn du fragst.'],
+    ['After you speak to her, count slowly to ten in your head. A baby needs about that long to take in your words and answer.', 'Wenn du mit ihr gesprochen hast, zähl im Kopf langsam bis zehn. So lange braucht ein Baby ungefähr, um deine Worte aufzunehmen und zu antworten.'],
+    ['Tell her about your hometown. Show her a photo of your family or a favorite place.', 'Erzähl ihr von deiner Heimatstadt. Zeig ihr ein Foto von deiner Familie oder einem Lieblingsort.'],
+    ['{baby} is happy to see you every morning. So are we.', '{baby} freut sich jeden Morgen, dich zu sehen. Wir auch.'],
+    ['Play therapy', 'Spieltherapie'],
+    ['She leads and you follow. For ten minutes, sit on the floor and do not suggest, teach, or show her anything.', 'Sie führt, du folgst. Setz dich zehn Minuten auf den Boden und schlag nichts vor, erkläre nichts und zeig ihr nichts.'],
+    ['Thursday', 'Donnerstag'],
+    ['Name the colors of her toys: rot, blau, gelb, grün.', 'Benenne die Farben ihrer Spielsachen: rot, blau, gelb, grün.'],
+    ['If a task does not happen today, write why. That is fine.', 'Wenn eine Aufgabe heute nicht klappt, schreib auf, warum. Das ist in Ordnung.'],
+    ['Make the cue sound while she is going: "pss" for pee, a lip raspberry for poop. That is how she links the sound to the feeling.', 'Mach das Geräusch, während sie macht: „pss“ für Pipi, ein Lippenprusten für Kacka. So verbindet sie das Geräusch mit dem Gefühl.'],
+    ['Sing "Bruder Jakob", then sing it in English too.', 'Sing „Bruder Jakob“ und danach auch auf Englisch.'],
+    ['Thank you for speaking German with {baby}. It is a gift.', 'Danke, dass du mit {baby} Deutsch sprichst. Das ist ein Geschenk.'],
+    ['Play and language', 'Spielen und Sprache'],
+    ['Give her a shaker or a small drum and sing a German song together. Let her make the rhythm.', 'Gib ihr eine Rassel oder eine kleine Trommel und singt zusammen ein deutsches Lied. Lass sie den Rhythmus machen.'],
+    ['Make animal sounds the German way: Wauwau, Miau, Muh, Kikeriki.', 'Mach Tiergeräusche auf Deutsch: Wauwau, Miau, Muh, Kikeriki.'],
+    ['Slow is fine. {baby} sets the speed.', 'Langsam ist in Ordnung. {baby} bestimmt das Tempo.'],
+    ['Food and development', 'Essen und Entwicklung'],
+    ['Let her feed herself with her fingers, even if it is messy.', 'Lass sie mit den Fingern selbst essen, auch wenn es kleckert.'],
+    ['Sunday', 'Sonntag'],
+    ['Play German children\'s music and dance together.', 'Mach deutsche Kindermusik an und tanzt zusammen.'],
+    ['Schön, dass du da bist. We are glad you are here.', 'Schön, dass du da bist. Wir sind froh, dass du bei uns bist.'],
+    ['Try saying what she did instead of "Good job": "You put the ball in the hole." A quiet smile is enough too.', 'Sag statt „Gut gemacht“ lieber, was sie getan hat: „Du hast den Ball ins Loch gesteckt.“ Ein stilles Lächeln reicht auch.'],
+    ['Use opposites as you play: groß und klein, auf und zu, oben und unten.', 'Benutze beim Spielen Gegensätze: groß und klein, auf und zu, oben und unten.'],
+    ['You notice things about {baby} that we miss. Please tell us.', 'Dir fallen Dinge an {baby} auf, die wir übersehen. Bitte erzähl sie uns.'],
+    ['Put her feeling into words: "You are angry. You wanted that spoon." Say it before you try to fix anything.', 'Fass ihr Gefühl in Worte: „Du bist wütend. Du wolltest den Löffel.“ Sag das, bevor du versuchst, etwas zu lösen.'],
+    ['Tell her a short fairy tale from memory, such as Rotkäppchen or Frau Holle.', 'Erzähl ihr aus dem Kopf ein kurzes Märchen, zum Beispiel Rotkäppchen oder Frau Holle.'],
+    ['Remember to eat and drink water yourself, too.', 'Denk daran, auch selbst zu essen und Wasser zu trinken.'],
+    ['Talk about pee and poop with a normal face and voice. Use the correct words, and never say "yucky" or "stinky".', 'Sprich über Pipi und Kacka mit normalem Gesicht und normaler Stimme. Benutze die richtigen Wörter und sag nie „igitt“ oder „stinkig“.'],
+    ['Wednesday', 'Mittwoch'],
+    ['Sing "Häschen in der Grube" and hop with her.', 'Sing „Häschen in der Grube“ und hüpf mit ihr.'],
+    ['Guten Morgen! Thank you for taking such good care of {baby}.', 'Guten Morgen! Danke, dass du dich so gut um {baby} kümmerst.'],
+    ['Put a favorite toy a little out of reach. Let her work out how to get to it by crawling, scooting, or rolling.', 'Leg ein Lieblingsspielzeug knapp außer Reichweite. Lass sie selbst herausfinden, wie sie hinkommt: krabbeln, rutschen oder rollen.'],
+    ['Tell her parents about one tradition your family has at this time of year.', 'Erzähl ihren Eltern von einer Tradition, die deine Familie zu dieser Jahreszeit hat.'],
+    ['Offer a few sips of water in a tiny open cup at meals. Hold it with her. Most of it will run down her chin at first.', 'Biete ihr beim Essen ein paar Schlucke Wasser in einem winzigen offenen Becher an. Halte ihn mit ihr zusammen. Am Anfang läuft das meiste am Kinn herunter.'],
+    ['Sing "Backe, backe Kuchen" and clap along together.', 'Sing „Backe, backe Kuchen“ und klatscht zusammen dazu.'],
+    ['When she is deep in play, do not help, praise, or correct her. Watch from a distance until she looks up.', 'Wenn sie ins Spiel vertieft ist, hilf nicht, lob nicht und verbessere nicht. Schau aus der Entfernung zu, bis sie aufblickt.'],
+    ['Saturday', 'Samstag'],
+    ['Speak only German during one whole diaper change. Name each step as you do it.', 'Sprich einen ganzen Windelwechsel lang nur Deutsch. Benenne jeden Schritt, während du ihn machst.'],
+    ['Every feeling is allowed. Keep your face and voice calm when she cries or screams, so she feels accepted.', 'Jedes Gefühl ist erlaubt. Bleib mit Gesicht und Stimme ruhig, wenn sie weint oder schreit, damit sie sich angenommen fühlt.'],
+    ['Read one picture book in German. Point to each picture and name it.', 'Lies ein Bilderbuch auf Deutsch vor. Zeig auf jedes Bild und benenne es.'],
+    ['If she arches, cries, or pushes away, take her off the potty and try again later. The potty should always feel calm.', 'Wenn sie sich durchdrückt, weint oder sich wegschiebt, nimm sie vom Töpfchen und versuch es später noch einmal. Das Töpfchen soll sich immer ruhig anfühlen.'],
+    ['Play "Hoppe, hoppe Reiter" on your knees, with good head and back support.', 'Spiel „Hoppe, hoppe Reiter“ auf deinen Knien und stütze Kopf und Rücken gut.'],
+    ['When she points at something or looks at it for a while, name it in German. Wait, and let her look again.', 'Wenn sie auf etwas zeigt oder es länger anschaut, benenne es auf Deutsch. Warte und lass sie noch einmal schauen.'],
+    ['Tuesday', 'Dienstag'],
+    ['Name her body parts at bath or dressing time: Nase, Mund, Ohren, Hände, Füße.', 'Benenne beim Baden oder Anziehen ihre Körperteile: Nase, Mund, Ohren, Hände, Füße.'],
+    ['Watch for signs she is full: she closes her mouth, turns her head away, or pushes food away. Stop there, even if food is left.', 'Achte auf Zeichen, dass sie satt ist: Sie macht den Mund zu, dreht den Kopf weg oder schiebt das Essen weg. Hör dann auf, auch wenn noch Essen übrig ist.'],
+    ['Go for a walk and name what you see: Baum, Hund, Auto, Vogel, Himmel.', 'Geht spazieren und benenne, was ihr seht: Baum, Hund, Auto, Vogel, Himmel.'],
+    ['Tell her what to do instead of what not to do: "The water stays in the cup" works better than "Don\'t pour."', 'Sag ihr, was sie tun soll, statt was sie nicht tun soll: „Das Wasser bleibt im Becher“ wirkt besser als „Nicht schütten.“'],
+    ['Sing "Schlaf, Kindlein, schlaf" or "Guten Abend, gut\' Nacht" before a nap.', 'Sing vor dem Schlafen „Schlaf, Kindlein, schlaf“ oder „Guten Abend, gut\' Nacht“.'],
+    ['Keep limits few and calm. Name the feeling, say the limit once, and show what she can do: "You want to throw. Blocks stay down. You can throw this ball."', 'Setz wenige Grenzen und bleib ruhig. Benenne das Gefühl, sag die Grenze einmal und zeig, was sie tun darf: „Du möchtest werfen. Die Klötze bleiben unten. Diesen Ball darfst du werfen.“'],
+    ['Name every food at mealtime in German, and say "Guten Appetit!" before she starts.', 'Benenne beim Essen jedes Lebensmittel auf Deutsch und sag „Guten Appetit!“, bevor sie anfängt.'],
+    ['The easiest catches: when she wakes up, at a diaper change, when she poops, and after the high chair, carrier, or car seat.', 'Die leichtesten Momente: nach dem Aufwachen, beim Windelwechsel, wenn sie Kacka macht und nach Hochstuhl, Trage oder Autositz.'],
+    ['Play peekaboo, then wait for her to start the next round. In German: "Kuckuck! Da bin ich!"', 'Spielt Guck-guck und warte dann, bis sie die nächste Runde beginnt: „Kuckuck! Da bin ich!“'],
+    ['When food or water spills, wipe it up slowly where she can see. She learns by watching your hands.', 'Wenn Essen oder Wasser verschüttet wird, wisch es langsam auf, wo sie zusehen kann. Sie lernt, indem sie deine Hände beobachtet.'],
+    ['Let her pull up and move along low, steady furniture. When she wants to walk, offer one finger and let her lead. Do not hold both hands above her head.', 'Lass sie sich an niedrigen, stabilen Möbeln hochziehen und entlanggehen. Wenn sie laufen möchte, biete einen Finger an und lass sie führen. Halte nicht beide Hände über ihren Kopf.'],
+    ['Do not hurry her. Let her finish, stop, or change her mind at her own speed.', 'Dräng sie nicht. Lass sie in ihrem eigenen Tempo fertig werden, aufhören oder es sich anders überlegen.'],
+    ['Play peekaboo in German: "Kuckuck! Da bin ich!"', 'Spielt Guck-guck: „Kuckuck! Da bin ich!“'],
+    ['A miss is not a mistake. Change her calmly, then look in Huckleberry for a pattern in her times.', 'Ein Malheur ist kein Fehler. Wickle sie ruhig und schau dann in Huckleberry, ob du ein Muster in ihren Zeiten erkennst.'],
+    ['Hide nearby and clap or shake a rattle. Let her turn or crawl to find the sound.', 'Versteck dich in der Nähe und klatsche oder schüttle eine Rassel. Lass sie sich drehen oder krabbeln, um das Geräusch zu finden.'],
+    ['New foods go one at a time, 3 to 5 days apart. If she reacts, you know which food it was.', 'Neue Lebensmittel gibt es einzeln, im Abstand von 3 bis 5 Tagen. Wenn sie reagiert, weißt du, welches es war.'],
+    ['Choose simple toys with no lights, sounds, or batteries. She should do the work, not the toy.', 'Wähle einfaches Spielzeug ohne Licht, Geräusche oder Batterien. Sie soll die Arbeit machen, nicht das Spielzeug.'],
+    ['If you have a hunch that she needs to go, try it. A dry potty is fine too.', 'Wenn du das Gefühl hast, dass sie muss, probier es aus. Ein trockenes Töpfchen ist auch in Ordnung.'],
+    ['Show her how to dump blocks out of a container and put them back in. Then let her take over.', 'Zeig ihr, wie man Klötze aus einem Behälter kippt und wieder hineinlegt. Lass sie dann übernehmen.'],
+    ['Get her whole meal ready before she sits down. Then you can give her all of your attention.', 'Bereite ihre ganze Mahlzeit vor, bevor sie sich hinsetzt. Dann kannst du ihr deine volle Aufmerksamkeit geben.'],
+    ['If she fights lying down for a diaper change, let her stand and hold something steady while you sit low and change her.', 'Wenn sie sich beim Wickeln gegen das Hinlegen wehrt, lass sie stehen und sich an etwas Stabilem festhalten, während du tief sitzt und sie wickelst.'],
+    ['If she is crying and nothing else is wrong, offer the potty.', 'Wenn sie weint und sonst alles in Ordnung ist, biete das Töpfchen an.'],
+    ['Give her some diaper-free time on a floor that is easy to clean. Notice how long after waking and eating she pees or poops, and mark it in Huckleberry.', 'Lass sie eine Weile ohne Windel auf einem Boden, der sich leicht wischen lässt. Achte darauf, wie lange nach dem Aufwachen und Essen sie Pipi oder Kacka macht, und trag es in Huckleberry ein.'],
+    ['A car seat or stroller is not a place for a long sleep. Move her to her flat crib as soon as you can.', 'Autositz oder Kinderwagen sind kein Platz für einen langen Schlaf. Leg sie so bald wie möglich in ihr flaches Bettchen.'],
+    ['Erster Mai. Show her a picture of a Maibaum and tell her how it is put up.', 'Erster Mai. Zeig ihr ein Bild von einem Maibaum und erzähl, wie er aufgestellt wird.'],
+    ['Tag der Deutschen Einheit. Tell the family what the day means in Germany.', 'Tag der Deutschen Einheit. Erzähl der Familie, was der Tag in Deutschland bedeutet.'],
+    ['Sankt Martin. Sing "Ich geh mit meiner Laterne" and walk with a paper lantern (no real candle).', 'Sankt Martin. Sing „Ich geh mit meiner Laterne“ und geh mit einer Papierlaterne spazieren (ohne echte Kerze).'],
+    ['Nikolausabend. Put her shoe by the door tonight.', 'Nikolausabend. Stell heute Abend ihren Schuh vor die Tür.'],
+    ['Nikolaustag. Look in her shoe together and sing "Lasst uns froh und munter sein".', 'Nikolaustag. Schaut zusammen in ihren Schuh und sing „Lasst uns froh und munter sein“.'],
+    ['Heiligabend. Sing "O Tannenbaum" or "Stille Nacht" together.', 'Heiligabend. Singt zusammen „O Tannenbaum“ oder „Stille Nacht“.'],
+    ['Silvester. Wish everyone "Guten Rutsch!" and tell the family about "Dinner for One".', 'Silvester. Wünsch allen einen „Guten Rutsch!“ und erzähl der Familie von „Dinner for One“.'],
+    ['Shellfish', 'Schalentiere'],
+  ],
   Foods: [['Food', 'Days eaten (last 30 days)', 'First day', 'Last day']],
   Trends: [['Task', 'Done, last 7 days', 'Done, last 30 days', 'Not done (30 days)', 'Could not do (30 days)', 'Not marked (30 days)', 'Latest reason']],
 };
@@ -240,15 +410,38 @@ function setup() {
 
 /* ---------- Called by the page ---------- */
 
-function getDay() {
-  return buildDay(tables_(), now_().date);
+function getDay(lang) {
+  let day = buildDay(tables_(), now_().date, lang);
+  if (day.missing.length) {
+    learn_(day.missing);
+    day = buildDay(tables_(), now_().date, lang);
+  }
+  delete day.missing;
+  return day;
+}
+
+/** Texts with no German yet are machine translated once and kept in the Translations tab, where they can be corrected. */
+function learn_(texts) {
+  try {
+    locked_(function () {
+      const sheet = sheet_('Translations');
+      const have = {};
+      sheet.getDataRange().getDisplayValues().forEach(function (r) { have[r[0]] = true; });
+      const rows = texts.filter(function (t) { return !have[t]; }).slice(0, 40)
+        .map(function (t) { return [t, LanguageApp.translate(t, 'en', 'de')]; });
+      put_(sheet, sheet.getLastRow() + 1, rows);
+      SpreadsheetApp.flush();
+    });
+  } catch (e) {
+    // No translation service: the page shows English for those texts.
+  }
 }
 
 /** Saves an answer or a note. A page left open overnight cannot write to the new day. */
-function save(date, item, status, reason) {
-  return locked_(function () {
+function save(date, item, status, reason, lang) {
+  const stale = locked_(function () {
     const now = now_();
-    if (date !== now.date) return Object.assign(getDay(), { stale: true });
+    if (date !== now.date) return true;
     const isNote = item in NOTES;
     if (!isNote && STATUSES.indexOf(status) < 0) throw new Error('Unknown answer.');
     const known = isNote || sheet_('Tasks').getDataRange().getDisplayValues().slice(1)
@@ -260,8 +453,10 @@ function save(date, item, status, reason) {
     const at = rows.findIndex(function (r, i) { return i > 0 && r[0] === date && r[1] === item; });
     put_(log, at > 0 ? at + 1 : rows.length + 1, [row]);
     SpreadsheetApp.flush();
-    return getDay();
+    return false;
   });
+  // Built outside the lock, because a first German view may need to save new translations.
+  return stale ? Object.assign(getDay(lang), { stale: true }) : getDay(lang);
 }
 
 /* ---------- Archive and trends: runs every night ---------- */
@@ -362,7 +557,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -406,7 +601,7 @@ function words_(text) {
 }
 
 /** Allergens to serve again today: each one is repeated on the two days after it was given. */
-function repeats_(tables, date) {
+function repeats_(tables, date, tr) {
   const eaten = {};
   tables.Log.slice(1).forEach(function (r) { if (r[1] === 'note:foods') eaten[r[0]] = words_(r[3]); });
   const out = [];
@@ -424,8 +619,8 @@ function repeats_(tables, date) {
       if (!start && has(d)) start = d;
     }
     if (a[0].trim() && start && date <= daysBefore(start, -2) && !has(date)) {
-      out.push(a[0].trim() + ' was given on ' + DAYNAMES[new Date(start + 'T00:00:00Z').getUTCDay()] +
-        '. Please give it again today, and add it to "Foods she ate today".');
+      out.push(tr('{food} was given on {day}. Please give it again today, and add it to "Foods she ate today".')
+        .replace('{food}', tr(a[0].trim())).replace('{day}', tr(DAYNAMES[new Date(start + 'T00:00:00Z').getUTCDay()])));
     }
   });
   return out;
@@ -462,12 +657,21 @@ function applies(when, date, weekday) {
 }
 
 /** Turns the tabs into what the page shows. No Google calls, so it can be tested anywhere. */
-function buildDay(tables, date) {
+function buildDay(tables, date, lang) {
   const weekday = weekday_(date);
   const settings = {};
   tables.Settings.slice(1).forEach(function (r) { settings[r[0].trim()] = r[1].trim(); });
   const baby = settings['Baby name'] || 'Baby';
-  const fill = function (s) { return s.split('{baby}').join(baby); };
+  // German comes from the Translations tab. Texts that are not there yet are collected in `missing`.
+  const dict = {};
+  const missing = [];
+  if (lang === 'de') tables.Translations.slice(1).forEach(function (r) { if (r[0] && r[1]) dict[r[0]] = r[1]; });
+  const tr = function (s) {
+    if (lang !== 'de' || !s || dict[s]) return dict[s] || s;
+    if (missing.indexOf(s) < 0) missing.push(s);
+    return s;
+  };
+  const fill = function (s) { return tr(s).split('{baby}').join(baby); };
   const saved = {};
   tables.Log.slice(1).forEach(function (r) {
     if (r[0] === date) saved[r[1]] = { status: r[2], reason: r[3], time: r[4] };
@@ -486,7 +690,7 @@ function buildDay(tables, date) {
     if (!item || !applies(r[2], date, weekday)) return;
     const name = r[0].trim() || 'Tasks';
     let section = sections.find(function (s) { return s.name === name; });
-    if (!section) sections.push(section = { name: name, rules: rules[name] || [], tasks: [] });
+    if (!section) sections.push(section = { name: name, title: tr(name), always: /^all day/i.test(name), rules: rules[name] || [], tasks: [] });
     const s = saved[item] || { status: '', reason: '', time: '' };
     const topic = item.split(':')[0].trim();
     if (rules[topic]) used[topic] = true;
@@ -514,10 +718,10 @@ function buildDay(tables, date) {
     date: date, baby: baby, caregiver: settings['Caregiver name'] || '',
     brief: tables.Brief.slice(1)
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
-      .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date)),
+      .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date, tr)),
     german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '',
     links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '', foods: settings['Solid Starts food pages'] || '' },
-    lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
+    lesson: lesson ? { topic: tr(lesson[1].trim()), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
     working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
@@ -525,6 +729,7 @@ function buildDay(tables, date) {
     sections: sections,
     guide: Object.keys(rules).filter(function (n) {
       return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
-    }).map(function (n) { return { name: n, rules: rules[n] }; }),
+    }).map(function (n) { return { name: n, title: tr(n), rules: rules[n] }; }),
+    missing: missing,
   };
 }

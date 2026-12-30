@@ -16,16 +16,16 @@ mock = """
   log = log.map(r => r.length > 4 ? r : r[1].startsWith('note:') ? [r[0], r[1], 'Note', r[2], r[3]] : [r[0], r[1], r[2] ? 'Done' : '', '', r[3]]);
   const today = () => new Date().toLocaleDateString('en-CA');
   const api = {
-    getDay: () => buildDay({ ...DEFAULTS, Log: log }, today()),
-    save(date, item, status, reason) {
-      if (date !== today()) return { ...api.getDay(), stale: true };
+    getDay: lang => { const d = buildDay({ ...DEFAULTS, Log: log }, today(), lang); delete d.missing; return d; },
+    save(date, item, status, reason, lang) {
+      if (date !== today()) return { ...api.getDay(lang), stale: true };
       log = log.filter(r => r[0] !== date || r[1] !== item);
       log.push([date, item, status, reason || '', new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]);
       try { localStorage.setItem('checklist-log', JSON.stringify(log)); } catch (e) {}
-      return api.getDay();
+      return api.getDay(lang);
     } };
   window.google = { script: { run: { withSuccessHandler: ok => ({ withFailureHandler: no => ({
-    getDay: () => setTimeout(() => ok(api.getDay())),
+    getDay: lang => setTimeout(() => ok(api.getDay(lang))),
     save: (...a) => setTimeout(() => ok(api.save(...a))) }) }) } } };
 }
 </script>""" % ((here / "Code.gs").read_text(), json.dumps(baby), json.dumps(carer))

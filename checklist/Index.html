@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -54,6 +54,7 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .add{display:flex;gap:8px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
 .rules a,#step .rules a{display:inline;padding:0;color:var(--red);font-weight:700}
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
+.top{text-align:right;margin-bottom:-6px}#lang{background:var(--field);border-color:var(--ink);font-weight:700}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -84,6 +85,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </head>
 <body>
 <header><div class="wrap">
+  <div class="top"><button type="button" id="lang">Deutsch</button></div>
   <h1 id="day">Today</h1>
   <p class="date" id="date">Loading today's list…</p>
   <p id="cheer"></p>
@@ -126,7 +128,41 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <script>
 {
   const $ = id => document.getElementById(id);
-  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  // The page's own words in German. Tasks, rules and lessons are translated by the server.
+  const DE = {
+    'Done': 'Erledigt', 'Not done': 'Nicht erledigt', 'Could not do': 'Ging nicht', 'Later': 'Später', 'Not done?': 'Nicht erledigt?',
+    'Why?': 'Warum?', 'What happened?': 'Was ist passiert?', '{0}. What happened?': '{0}. Was ist passiert?', 'Save and go on': 'Speichern und weiter',
+    'Undo last step': 'Letzten Schritt zurücknehmen', 'Show all tasks': 'Alle Aufgaben zeigen', 'Show one step at a time': 'Nur einen Schritt zeigen',
+    'Open guide': 'Anleitung öffnen', 'Rules ({0})': 'Regeln ({0})', 'Show me': 'Zeig es mir', 'How to serve {0}': 'So servierst du: {0}',
+    'Listen to German children\'s songs': 'Deutsche Kinderlieder anhören', 'Open Huckleberry': 'Huckleberry öffnen', 'Open Solid Starts': 'Solid Starts öffnen',
+    'Lesson today: {0}': 'Lektion heute: {0}', 'Read more': 'Mehr lesen', 'Read more at {0}': 'Mehr lesen bei {0}', 'From {0}': 'Von {0}',
+    'No special reminders today.': 'Heute gibt es keine besonderen Hinweise.', 'From {0}\'s parents on {1}': 'Von {0}s Eltern am {1}',
+    '{0} of {1} done': '{0} von {1} erledigt', ', {0} not done': ', {0} nicht erledigt', '. Every task has an answer.': '. Jede Aufgabe hat eine Antwort.',
+    'Geschafft! Everything is done.': 'Geschafft! Alles ist erledigt.', '{0} of {1}': '{0} von {1}', '{0} at {1}': '{0} um {1}',
+    'All jobs are done.': 'Alle Aufgaben sind erledigt.',
+    'Tick the all-day habits below, then tell us how today went.': 'Hake unten die Gewohnheiten für den ganzen Tag ab und erzähl uns dann, wie der Tag war.',
+    '{0}. 1 job left today': '{0}. Heute noch 1 Aufgabe', '{0}. {1} jobs left today': '{0}. Heute noch {1} Aufgaben',
+    'These go on all day. Tick each one before you finish for the day.': 'Das gilt den ganzen Tag. Hake alles ab, bevor du Feierabend machst.',
+    'Keep these going all day. We talk about them at the weekly check-in.': 'Das gilt den ganzen Tag. Wir sprechen beim Wochengespräch darüber.',
+    'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
+    'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
+    'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
+    'The list could not load. Trying again shortly.': 'Die Liste konnte nicht geladen werden. Gleich neuer Versuch.',
+    'No connection. Trying again shortly.': 'Keine Verbindung. Gleich neuer Versuch.',
+    '. {0}\'s day with {1}': '. {0}s Tag mit {1}', 'German today': 'Deutsch heute', 'Solids today': 'Essen heute', 'Foods she ate today': 'Das hat sie heute gegessen',
+    'Note for today': 'Notiz für heute', 'How was today?': 'Wie war der Tag?', 'Weekly check-in': 'Wochengespräch', 'From the parents': 'Von den Eltern',
+    'Foods planned for today, with commas between them': 'Geplantes Essen für heute, mit Kommas getrennt', 'Type one food, then tap Add': 'Ein Lebensmittel eintippen, dann Hinzufügen',
+    'Anything the family or caregiver should know': 'Alles, was die Familie oder du wissen sollten',
+    'What went well? What was hard? What do you need?': 'Was lief gut? Was war schwer? Was brauchst du?',
+    'A thank you, and one thing for tomorrow': 'Ein Dankeschön und eine Sache für morgen',
+    'Best part of the week? What should change? Anything new she learned?': 'Das Schönste der Woche? Was soll sich ändern? Hat sie etwas Neues gelernt?',
+    'What we appreciated, and one goal for next week': 'Was uns gefreut hat, und ein Ziel für nächste Woche',
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('checklist-lang') === 'de' ? 'de' : 'en'; } catch (e) {}
+  const T = s => (lang === 'de' && DE[s]) || s;
+  const F = (s, ...v) => T(s).replace(/\{(\d)\}/g, (m, i) => v[i]);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = T(text); if (cls) e.className = cls; return e; };
   const call = (fn, ...args) => new Promise((ok, no) =>
     google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
   const notes = [...document.querySelectorAll('[data-note]')];
@@ -155,7 +191,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (t.remind) { // A habit to keep in mind: no tick box.
       const li = el('li', '', 'remind'), a = link(t.link, 'Open guide');
       li.append(el('p', t.text)); if (a) li.append(a);
-      if (t.rules.length) { const more = el('details'); more.append(el('summary', `Rules (${t.rules.length})`), ruleList(t.rules)); li.append(more); }
+      if (t.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more); }
       rows.push({ sec, optional: true, status: () => '', set() {} });
       return li;
     }
@@ -163,17 +199,17 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const ask = el('button', 'Not done?', 'ask'), why = el('div', '', 'why'), picks = el('div'), reason = el('textarea');
     let status = '';
     box.type = 'checkbox'; box.id = 'task' + n; ask.type = 'button';
-    reason.id = 'why' + n; reason.maxLength = 500; reason.placeholder = 'What happened?';
+    reason.id = 'why' + n; reason.maxLength = 500; reason.placeholder = T('What happened?');
     const whyLabel = el('label', 'Why?', 'note'); whyLabel.htmlFor = reason.id;
     whyLabel.style = 'min-height:0;padding:0';
     const buttons = ['Not done', 'Could not do'].map(name => {
-      const b = el('button', name); b.type = 'button';
+      const b = el('button', name); b.type = 'button'; b.dataset.v = name;
       b.addEventListener('click', () => { answer(status === name ? '' : name); if (status) reason.focus(); });
       return b;
     });
     function paint() {
       box.checked = status === 'Done';
-      buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === status));
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === status));
       const no = !!status && status !== 'Done';
       if (no) why.hidden = false;
       if (status === 'Done') why.hidden = true;
@@ -196,14 +232,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
     li.append(why);
     if (t.rules.length) {
-      const more = el('details'); more.append(el('summary', `Rules (${t.rules.length})`), ruleList(t.rules)); li.append(more);
+      const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more);
     }
     rows.push({ sec, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, answer,
       why(v) { reason.value = v; send(t.item, status, v); }, set(x) {
       if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
       status = x.status;
       if (reason !== document.activeElement || !status) reason.value = x.reason;
-      time.textContent = x.time ? `${x.status} at ${x.time}` : '';
+      time.textContent = x.time ? F('{0} at {1}', T(x.status), x.time) : '';
       paint();
     } });
     return li;
@@ -223,7 +259,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   function renderStep() {
     const box = $('step');
     document.querySelectorAll('#list>section').forEach((s, i) => s.hidden = !showAll && !secs[i].always);
-    $('viewall').textContent = showAll ? 'Show one step at a time' : 'Show all tasks';
+    $('viewall').textContent = T(showAll ? 'Show one step at a time' : 'Show all tasks');
     box.hidden = showAll || !rows.length;
     if (box.hidden) return;
     const todo = rows.map((r, i) => i).filter(i => !rows[i].optional && !secs[rows[i].sec].always && !rows[i].status());
@@ -239,9 +275,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     }
     const r = rows[i], acts = el('div', '', 'acts'), extra = [];
     const a = link(r.link, 'Open guide'); if (a) extra.push(a);
-    if (r.rules.length) { const more = el('details'); more.append(el('summary', `Rules (${r.rules.length})`), ruleList(r.rules)); extra.push(more); }
+    if (r.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', r.rules.length)), ruleList(r.rules)); extra.push(more); }
     if (whyRow !== null) {
-      const why = el('textarea'), label = el('label', `${r.status()}. What happened?`, 'note');
+      const why = el('textarea'), label = el('label', F('{0}. What happened?', T(r.status())), 'note');
       why.id = 'stepwhy'; why.maxLength = 500; label.htmlFor = why.id;
       acts.append(act('Save and go on', 'go', () => { r.why(why.value); whyRow = null; stepKey = ''; renderStep(); }));
       box.replaceChildren(el('p', secs[r.sec].name, 'hint'), el('h2', r.text), label, why, acts);
@@ -251,7 +287,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const no = status => () => { whyRow = lastRow = i; r.answer(status); };
     acts.append(act('Done', 'go', () => { lastRow = i; r.answer('Done'); }), act('Not done', '', no('Not done')),
       act('Could not do', '', no('Could not do')), act('Later', '', () => { skipped.add(i); renderStep(); }));
-    box.replaceChildren(el('p', `${secs[r.sec].name}. ${todo.length} ${todo.length === 1 ? 'job' : 'jobs'} left today`, 'hint'), el('h2', r.text), ...extra, acts, ...undo);
+    box.replaceChildren(el('p', F(todo.length === 1 ? '{0}. 1 job left today' : '{0}. {1} jobs left today', secs[r.sec].name, todo.length), 'hint'), el('h2', r.text), ...extra, acts, ...undo);
   }
 
   function progress() {
@@ -259,14 +295,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const done = need.filter(r => r.status() === 'Done').length;
     const no = need.filter(r => r.status() && r.status() !== 'Done').length;
     const left = need.length - done - no;
-    $('count').textContent = need.length && done === need.length ? 'Geschafft! Everything is done.'
-      : `${done} of ${need.length} done` + (no ? `, ${no} not done` : '') + (left ? '' : '. Every task has an answer.');
+    $('count').textContent = need.length && done === need.length ? T('Geschafft! Everything is done.')
+      : F('{0} of {1} done', done, need.length) + (no ? F(', {0} not done', no) : '') + (left ? '' : T('. Every task has an answer.'));
     $('fill').style.width = (need.length ? done / need.length * 100 : 0) + '%';
     // Each part of the day shows its own count. The first unfinished part opens by itself.
     let up = null;
     secs.forEach((s, i) => {
       const mine = need.filter(r => r.sec === i), open = mine.filter(r => !r.status()).length;
-      s.count.textContent = !mine.length ? '' : open ? `${mine.length - open} of ${mine.length}` : 'Done';
+      s.count.textContent = !mine.length ? '' : open ? F('{0} of {1}', mine.length - open, mine.length) : T('Done');
       if (up === null && open && !s.always) up = i;
     });
     if (up !== current) {
@@ -287,7 +323,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   function drawFoods() {
     $('foods').replaceChildren(...foods.map((f, i) => {
       const b = act(f + ' ×', '', () => { foods.splice(i, 1); drawFoods(); send('note:foods', 'Note', foods.join(', ')); });
-      b.setAttribute('aria-label', `Remove ${f}`); return b;
+      b.setAttribute('aria-label', F('Remove {0}', f)); return b;
     }));
   }
   function addFood() {
@@ -302,19 +338,19 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   function drawServe() {
     const base = day ? day.links.foods : '';
     const names = $('solids').value.split(/[,;\n]+/).map(f => f.trim()).filter(f => /[a-z0-9]/i.test(f)).slice(0, 12);
-    $('serve').replaceChildren(...names.map(f => link(base && base + f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/', `How to serve ${f}`)).filter(Boolean));
+    $('serve').replaceChildren(...names.map(f => link(base && base + f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/', F('How to serve {0}', f))).filter(Boolean));
   }
   $('solids').addEventListener('input', drawServe);
 
   const moods = ['Great', 'Okay', 'Hard'].map(name => {
-    const b = el('button', name); b.type = 'button'; b.disabled = true;
+    const b = el('button', name); b.type = 'button'; b.disabled = true; b.dataset.v = name;
     b.addEventListener('click', () => {
       const next = b.getAttribute('aria-pressed') === 'true' ? '' : name;
       setMood(next); send('note:mood', 'Note', next);
     });
     return b;
   });
-  const setMood = v => moods.forEach(b => b.setAttribute('aria-pressed', b.textContent === v));
+  const setMood = v => moods.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   $('moods').append(...moods);
 
   function show(d) {
@@ -322,19 +358,20 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     day = d;
     const at = new Date(d.date + 'T12:00:00');
     const f = (lang, o) => at.toLocaleDateString(lang, o);
-    $('day').textContent = f('en-US', { weekday: 'long' });
-    $('date').textContent = `${f('de-DE', { weekday: 'long' })}, ${f('en-US', { month: 'long', day: 'numeric' })}` +
-      (d.caregiver && d.working ? `. ${d.caregiver}'s day with ${d.baby}` : '');
+    const here = lang === 'de' ? 'de-DE' : 'en-US';
+    $('day').textContent = f(here, { weekday: 'long' });
+    $('date').textContent = (lang === 'de' ? '' : f('de-DE', { weekday: 'long' }) + ', ') + f(here, { month: 'long', day: 'numeric' }) +
+      (d.caregiver && d.working ? F('. {0}\'s day with {1}', d.caregiver, d.baby) : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));
     $('german').textContent = d.german; $('cheer').textContent = d.cheer;
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
-    $('lesson').replaceChildren(...(d.lesson ? [el('h3', `Lesson today: ${d.lesson.topic}`), el('p', d.lesson.text), link(d.lesson.link, `Read more${d.lesson.source ? ' at ' + d.lesson.source : ''}`) || (d.lesson.source && el('small', `From ${d.lesson.source}`))] : []).filter(Boolean));
+    $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
     $('messages').replaceChildren(...d.messages.map(m => {
-      const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
-      p.append(el('b', `From ${d.baby}'s parents on ${when}`), m.text); return p;
+      const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString(here, { weekday: 'long' });
+      p.append(el('b', F('From {0}\'s parents on {1}', d.baby, when)), m.text); return p;
     }));
-    if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = `From ${d.caregiver}`;
+    if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = F('From {0}', d.caregiver);
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
     drawServe();
@@ -350,15 +387,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       shape = next; rows = []; secs = []; current = null; stepKey = ''; whyRow = lastRow = null; skipped.clear(); let n = 0;
       $('list').replaceChildren(...d.sections.map((s, i) => {
         const sec = el('section'), box = el('details'), head = el('summary'), count = el('span'), ul = el('ul');
-        const always = /^all day/i.test(s.name);
+        const always = s.always;
         ul.append(...s.tasks.map(t => row(t, n++, i)));
-        head.append(el('h2', s.name), count);
-        box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these going all day. We talk about them at the weekly check-in.' : 'These go on all day. Tick each one before you leave.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
-        box.open = always; secs.push({ box, count, always, name: s.name });
+        head.append(el('h2', s.title), count);
+        box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these going all day. We talk about them at the weekly check-in.' : 'These go on all day. Tick each one before you finish for the day.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
+        box.open = always; secs.push({ box, count, always, name: s.title });
         sec.append(box); return sec;
       }));
       $('guide').replaceChildren(...d.guide.map(g => {
-        const box = el('details'); box.append(el('summary', g.name), ruleList(g.rules)); return box;
+        const box = el('details'); box.append(el('summary', g.title), ruleList(g.rules)); return box;
       }));
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
@@ -368,14 +405,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   // Saves run one at a time. The screen follows the server once the last one lands.
   function send(item, status, reason) {
     const date = day.date; pending++; writes++;
-    return queue = queue.then(() => call('save', date, item, status, reason)).then(d => {
+    return queue = queue.then(() => call('save', date, item, status, reason, lang)).then(d => {
       pending--;
-      $('status').textContent = d.stale ? 'A new day has started. Here is today\'s list.' : '';
+      $('status').textContent = d.stale ? T('A new day has started. Here is today\'s list.') : '';
       if (!pending || d.stale) show(d);
       return true;
     }).catch(() => {
       pending--;
-      $('status').textContent = 'That did not save. Check the connection and try again.';
+      $('status').textContent = T('That did not save. Check the connection and try again.');
       if (!pending) show(day);
       return false;
     });
@@ -385,16 +422,34 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (pending || document.hidden) return;
     const seen = writes;
     try {
-      const d = await call('getDay');
+      const d = await call('getDay', lang);
       if (seen !== writes) return;
       $('status').textContent = ''; show(d);
     } catch (e) {
-      if (!day) $('date').textContent = 'The list could not load. Trying again shortly.';
-      $('status').textContent = 'No connection. Trying again shortly.';
+      if (!day) $('date').textContent = T('The list could not load. Trying again shortly.');
+      $('status').textContent = T('No connection. Trying again shortly.');
     }
   }
 
   for (const n of notes) autosave(n, v => send(n.dataset.note, 'Note', v));
+  // English / Deutsch switch. Fixed words on the page are swapped here; the list is fetched again in the new language.
+  const fixed = [['header h3', 'textContent'], ['label[for=solids]', 'textContent'], ['label[for=food]', 'textContent'], ['label[for=today]', 'textContent'],
+    ['#feedback h2:not(.weekly)', 'textContent'], ['#feedback h2.weekly', 'textContent'], ['label[for=fromparents]', 'textContent'], ['label[for=weekparents]', 'textContent'],
+    ['#addfood', 'textContent'], ['#solids', 'placeholder'], ['#food', 'placeholder'], ['#today', 'placeholder'], ['#fromcarer', 'placeholder'],
+    ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder']]
+    .map(([q, prop]) => { const e = document.querySelector(q); return [e, prop, e[prop]]; });
+  function setLang() {
+    document.documentElement.lang = lang;
+    $('lang').textContent = lang === 'de' ? 'English' : 'Deutsch';
+    for (const [e, prop, english] of fixed) e[prop] = T(english);
+    moods.forEach(b => b.textContent = T(b.dataset.v));
+  }
+  $('lang').addEventListener('click', () => {
+    lang = lang === 'de' ? 'en' : 'de';
+    try { localStorage.setItem('checklist-lang', lang); } catch (e) {}
+    setLang(); shape = ''; if (day) show(day); refresh();
+  });
+  setLang();
   document.addEventListener('visibilitychange', refresh);
   setInterval(refresh, 30000);
   refresh();
