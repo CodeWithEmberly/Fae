@@ -13,7 +13,7 @@ A shared checklist that anyone with the link can tick off, with no sign-in. It r
 
 Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
 
-The page opens one step at a time, with the full list one tap away. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
+The page opens one step at a time, with the full list one tap away. Outings are logged under "Running an errand?" with a type and a purpose, and are saved in the Archive. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
 
 The food, sleep and milk rules are for a baby under 12 months. Review the Guide and Lessons tabs at her first birthday.
 

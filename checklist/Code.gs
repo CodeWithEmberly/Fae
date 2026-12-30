@@ -370,7 +370,7 @@ const DEFAULTS = {
 const DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const NOTES = {
-  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went', 'note:foods': 'Foods eaten',
+  'note:solids': 'Solids today', 'note:today': 'Note for today', 'note:mood': 'How it went', 'note:foods': 'Foods eaten', 'note:outings': 'Outings',
   'note:caregiver': 'Daily feedback from caregiver', 'note:parents': 'Daily feedback from parents',
   'note:weekcaregiver': 'Weekly feedback from caregiver', 'note:weekparents': 'Weekly feedback from parents',
 };

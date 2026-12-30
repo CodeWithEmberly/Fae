@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a feedback area closes the day; tasks below appear one step at a time as a large card, or as a full list grouped by time of day, and are ticked off, or marked not done with a reason, and start fresh each day. Gold header with large rounded lettering. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
@@ -55,6 +55,9 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .rules a,#step .rules a{display:inline;padding:0;color:var(--red);font-weight:700}
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 .top{text-align:right;margin-bottom:-6px}#lang{background:var(--field);border-color:var(--ink);font-weight:700}
+#errand h2{margin-bottom:2px}#errand .hint{margin-bottom:14px}#errand .moods{margin-bottom:14px}
+#errand input{width:100%;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
+#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -110,6 +113,18 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </div></div>
 <div class="wrap" style="padding-bottom:0"><button type="button" class="ask" id="viewall"></button></div>
 <main class="wrap" id="list"></main>
+<div class="wrap" id="errand">
+  <h2>Running an errand?</h2>
+  <p class="hint">Every outing needs a purpose. Add it here before you go.</p>
+  <div class="chips" id="outings"></div>
+  <div class="moods" id="kinds"></div>
+  <div class="brief">
+    <div><label class="note" for="where">Where are you going?</label><input id="where" maxlength="80" placeholder="Grocery store, park, library" disabled></div>
+    <div><label class="note" for="purpose">What is the purpose?</label><input id="purpose" maxlength="160" placeholder="What will she see, hear, or learn?" disabled></div>
+  </div>
+  <p id="outingmsg" role="status"></p>
+  <button type="button" class="go" id="addouting" disabled>Add outing</button>
+</div>
 <div id="feedback"><div class="wrap">
   <h2>How was today?</h2>
   <div class="moods" id="moods"></div>
@@ -144,6 +159,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     '{0}. 1 job left today': '{0}. Heute noch 1 Aufgabe', '{0}. {1} jobs left today': '{0}. Heute noch {1} Aufgaben',
     'These go on all day. Tick each one before you finish for the day.': 'Das gilt den ganzen Tag. Hake alles ab, bevor du Feierabend machst.',
     'Keep these going all day. We talk about them at the weekly check-in.': 'Das gilt den ganzen Tag. Wir sprechen beim Wochengespräch darüber.',
+    'Running an errand?': 'Machst du eine Besorgung?', 'Every outing needs a purpose. Add it here before you go.': 'Jeder Ausflug braucht einen Zweck. Trag ihn hier ein, bevor du gehst.',
+    'Where are you going?': 'Wohin gehst du?', 'What is the purpose?': 'Was ist der Zweck?', 'Add outing': 'Ausflug hinzufügen',
+    'Grocery store, park, library': 'Supermarkt, Park, Bücherei', 'What will she see, hear, or learn?': 'Was wird sie sehen, hören oder lernen?',
+    'Personal': 'Privat', 'Asked by her parents': 'Auftrag der Eltern', 'For her development': 'Für ihre Entwicklung',
+    'Choose a type and fill in both boxes.': 'Wähle eine Art und fülle beide Felder aus.',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -342,6 +362,31 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   }
   $('solids').addEventListener('input', drawServe);
 
+  // Outings: each one is saved as "Type: place (purpose)".
+  const KINDS = [['Personal', 'Personal'], ['Asked', 'Asked by her parents'], ['Development', 'For her development']];
+  let outings = [], kind = '';
+  const kindButtons = KINDS.map(([v, label]) => {
+    const b = act(label, '', () => { kind = kind === v ? '' : v; drawKinds(); });
+    b.dataset.v = v; b.dataset.t = label; b.disabled = true; return b;
+  });
+  const drawKinds = () => kindButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === kind));
+  $('kinds').append(...kindButtons); drawKinds();
+  function drawOutings() {
+    $('outings').replaceChildren(...outings.map((o, i) => {
+      const k = KINDS.find(x => o.startsWith(x[0] + ': ')), text = k ? T(k[1]) + o.slice(k[0].length) : o;
+      const b = act(text + ' ×', '', () => { outings.splice(i, 1); drawOutings(); send('note:outings', 'Note', outings.join('; ')); });
+      b.setAttribute('aria-label', F('Remove {0}', text)); return b;
+    }));
+  }
+  $('addouting').addEventListener('click', () => {
+    const clean = id => $(id).value.replace(/[;()]/g, ' ').trim(), where = clean('where'), purpose = clean('purpose');
+    $('outingmsg').textContent = kind && where && purpose ? '' : T('Choose a type and fill in both boxes.');
+    if (!kind || !where || !purpose) return;
+    outings.push(`${kind}: ${where} (${purpose})`);
+    $('where').value = $('purpose').value = ''; kind = ''; drawKinds(); drawOutings();
+    send('note:outings', 'Note', outings.join('; '));
+  });
+
   const moods = ['Great', 'Okay', 'Hard'].map(name => {
     const b = el('button', name); b.type = 'button'; b.disabled = true; b.dataset.v = name;
     b.addEventListener('click', () => {
@@ -375,6 +420,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
     drawServe();
+    outings = d.notes['note:outings'].split('; ').filter(Boolean); drawOutings();
+    for (const e of [...kindButtons, $('where'), $('purpose'), $('addouting')]) e.disabled = false;
     $('food').disabled = $('addfood').disabled = false;
     foods = d.notes['note:foods'].split(',').map(f => f.trim()).filter(Boolean); drawFoods();
     for (const n of notes) {
@@ -436,13 +483,16 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   const fixed = [['header h3', 'textContent'], ['label[for=solids]', 'textContent'], ['label[for=food]', 'textContent'], ['label[for=today]', 'textContent'],
     ['#feedback h2:not(.weekly)', 'textContent'], ['#feedback h2.weekly', 'textContent'], ['label[for=fromparents]', 'textContent'], ['label[for=weekparents]', 'textContent'],
     ['#addfood', 'textContent'], ['#solids', 'placeholder'], ['#food', 'placeholder'], ['#today', 'placeholder'], ['#fromcarer', 'placeholder'],
-    ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder']]
+    ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder'],
+    ['#errand h2', 'textContent'], ['#errand .hint', 'textContent'], ['label[for=where]', 'textContent'], ['label[for=purpose]', 'textContent'],
+    ['#addouting', 'textContent'], ['#where', 'placeholder'], ['#purpose', 'placeholder']]
     .map(([q, prop]) => { const e = document.querySelector(q); return [e, prop, e[prop]]; });
   function setLang() {
     document.documentElement.lang = lang;
     $('lang').textContent = lang === 'de' ? 'English' : 'Deutsch';
     for (const [e, prop, english] of fixed) e[prop] = T(english);
     moods.forEach(b => b.textContent = T(b.dataset.v));
+    kindButtons.forEach(b => b.textContent = T(b.dataset.t)); drawOutings(); $('outingmsg').textContent = '';
   }
   $('lang').addEventListener('click', () => {
     lang = lang === 'de' ? 'en' : 'de';
