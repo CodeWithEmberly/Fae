@@ -66,6 +66,8 @@ li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{pa
 #ideas{margin:8px 0 0}#errand .chips button{text-align:start;border-color:var(--ink)}#outingmsg{color:var(--red);font-weight:700;margin:10px 0}#outingmsg:empty{display:none}#addouting{margin-top:14px}
 .thanks{font-weight:700;color:var(--red);margin-bottom:6px}#moodmsg{font-weight:700;margin:-8px 0 18px}#moodmsg:empty{display:none}
 .more p{padding:0 0 8px;max-width:65ch}.more summary{font-weight:700;font-size:15px;min-height:44px;gap:6px}.more summary::before{width:7px;height:7px;border-width:2px}li .more{padding:0 0 8px 42px}li .more summary,#step .more summary{color:var(--red)}
+#guide{padding-bottom:0}#guide:empty{display:none}#guide summary h2{font-size:22px}#guide .rules{list-style:decimal;font-weight:700;font-size:18px}
+#plan{margin:18px 0 -6px}#plan button{background:var(--field);border-color:var(--ink)}#plan button[aria-pressed=true]{background:var(--ink)}.fb{font-size:15px;margin-top:6px}.fb:empty{display:none}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -108,9 +110,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div id="lesson"></div>
     <div id="watch"><h3>Watch for today</h3><p id="observe"></p></div>
   </div>
+  <div class="moods" id="plan"></div>
   <div class="brief" style="margin-top:18px">
-    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned for today, with commas between them" disabled></textarea><p class="serve" id="serve"></p></div>
-    <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
+    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned, with commas between them" disabled></textarea><p class="fb" id="fb-solids"></p><p class="serve" id="serve"></p></div>
+    <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea><p class="fb" id="fb-today"></p></div>
   </div>
   <div class="apps" id="apps"></div>
 </div></header>
@@ -119,6 +122,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="track"><div id="fill"></div></div>
   <p id="status" role="status"></p>
 </div></div>
+<div class="wrap" id="guide"></div>
 <div class="wrap" style="padding-bottom:0"><button type="button" class="ask" id="viewall"></button></div>
 <main class="wrap" id="list"></main>
 <div class="wrap" id="foodhome"><div id="foodbox"><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><div id="cautions" role="status"></div></div></div>
@@ -158,7 +162,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div><label class="note" for="weekparents">From the parents</label><textarea id="weekparents" data-note="note:weekparents" maxlength="500" placeholder="What we appreciated, and one goal for next week" disabled></textarea></div>
   </div>
 </div></div>
-<div class="tip"><div class="wrap" id="guide"></div></div>
 <!--PREVIEW-->
 <script>
 {
@@ -196,6 +199,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Write what you saw. Small things count.': 'Schreib auf, was du gesehen hast. Auch Kleines zählt.', 'How was the day for you?': 'Wie war der Tag für dich?',
     '. {1}\'s day, with {0}': '. {1}s Tag, mit {0}',
     'Why and how': 'Warum und wie',
+    'Today': 'Heute', 'Tomorrow': 'Morgen', 'Solids tomorrow': 'Essen morgen', 'Note for tomorrow': 'Notiz für morgen',
+    'Good': 'Gut', 'Very hard': 'Sehr schwer', 'Good to hear. Thank you!': 'Schön zu hören. Danke!',
+    'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.': 'Es tut uns leid, dass es so schwer war. Bitte schreib uns, was passiert ist, oder komm heute Abend zu uns.',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -203,7 +209,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'No connection. Trying again shortly.': 'Keine Verbindung. Gleich neuer Versuch.',
     '. {0}\'s day with {1}': '. {0}s Tag mit {1}', 'German today': 'Deutsch heute', 'Solids today': 'Essen heute', 'Foods she ate today': 'Das hat sie heute gegessen',
     'Note for today': 'Notiz für heute', 'How was today?': 'Wie war der Tag?', 'Weekly check-in': 'Wochengespräch', 'From the parents': 'Von den Eltern',
-    'Foods planned for today, with commas between them': 'Geplantes Essen für heute, mit Kommas getrennt', 'Type one food, then tap Add': 'Ein Lebensmittel eintippen, dann Hinzufügen',
+    'Foods planned, with commas between them': 'Geplantes Essen, mit Kommas getrennt', 'Type one food, then tap Add': 'Ein Lebensmittel eintippen, dann Hinzufügen',
     'Anything the family or caregiver should know': 'Alles, was die Familie oder du wissen sollten',
     'What went well? What was hard? What do you need?': 'Was lief gut? Was war schwer? Was brauchst du?',
     'A thank you, and one thing for tomorrow': 'Ein Dankeschön und eine Sache für morgen',
@@ -449,6 +455,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     send('note:outings', 'Note', outings.join('; '));
   });
 
+  // The family's approach is open on the first visit and folded after that.
+  let firstVisit = false;
+  try { firstVisit = !localStorage.getItem('checklist-seen'); localStorage.setItem('checklist-seen', '1'); } catch (e) {}
+
   // Help box: every search word must appear in the question or its answer.
   function findAnswers() {
     const want = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -463,15 +473,41 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   $('q').addEventListener('input', findAnswers);
   $('help').addEventListener('click', () => { $('ask').scrollIntoView(); $('q').focus(); });
 
-  const moods = ['Great', 'Okay', 'Hard'].map(name => {
-    const b = el('button', name); b.type = 'button'; b.disabled = true; b.dataset.v = name;
+  const FACES = { Great: '😄', Good: '🙂', Okay: '😐', Hard: '😓', 'Very hard': '😢' };
+  // The plan boxes (solids and note) can be filled in for today or, the evening before, for tomorrow.
+  const PLANKEYS = ['note:solids', 'note:today'];
+  let planDay = 'today';
+  const planned = (d, key) => PLANKEYS.includes(key) && planDay === 'tomorrow' ? d.tomorrow.notes[key] : d.notes[key];
+  const planButtons = ['Today', 'Tomorrow'].map(name => {
+    const b = act(name, '', () => {
+      planDay = name.toLowerCase();
+      for (const n of notes) if (PLANKEYS.includes(n.dataset.note)) { dirty.delete(n); if (day) n.value = planned(day, n.dataset.note); }
+      drawPlan(); drawServe(); drawCautions();
+    });
+    b.dataset.t = name; return b;
+  });
+  $('plan').append(...planButtons);
+  function drawPlan() {
+    const ahead = planDay === 'tomorrow';
+    planButtons.forEach(b => { b.textContent = T(b.dataset.t); b.setAttribute('aria-pressed', b.dataset.t.toLowerCase() === planDay); });
+    document.querySelector('label[for=solids]').textContent = T(ahead ? 'Solids tomorrow' : 'Solids today');
+    document.querySelector('label[for=today]').textContent = T(ahead ? 'Note for tomorrow' : 'Note for today');
+    // When the parents left a box empty, a standing instruction shows in its place.
+    $('fb-solids').textContent = day && !ahead && !$('solids').value.trim() ? day.fallback['note:solids'] : '';
+    $('fb-today').textContent = day && !ahead && !$('today').value.trim() ? day.fallback['note:today'] : '';
+  }
+  for (const id of ['solids', 'today']) $(id).addEventListener('input', drawPlan);
+
+  const moods = Object.keys(FACES).map(name => {
+    const b = el('button', `${FACES[name]} ${T(name)}`); b.type = 'button'; b.disabled = true; b.dataset.v = name;
     b.addEventListener('click', () => {
       const next = b.getAttribute('aria-pressed') === 'true' ? '' : name;
       setMood(next); send('note:mood', 'Note', next);
     });
     return b;
   });
-  const MOODS = { Great: 'That makes us happy. Thank you!', Okay: 'Thank you. Tell us if anything would make tomorrow better.', Hard: 'Hard days happen. Thank you for telling us. We will talk about it.' };
+  const MOODS = { Great: 'That makes us happy. Thank you!', Okay: 'Thank you. Tell us if anything would make tomorrow better.', Hard: 'Hard days happen. Thank you for telling us. We will talk about it.',
+    Good: 'Good to hear. Thank you!', 'Very hard': 'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.' };
   const setMood = v => { moods.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); $('moodmsg').textContent = T(MOODS[v] || ''); };
   $('moods').append(...moods);
 
@@ -505,8 +541,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     foods = d.notes['note:foods'].split(',').map(f => f.trim()).filter(Boolean); drawFoods();
     for (const n of notes) {
       n.disabled = false;
-      if (n !== document.activeElement && !dirty.has(n)) n.value = d.notes[n.dataset.note];
+      if (n !== document.activeElement && !dirty.has(n)) n.value = planned(d, n.dataset.note);
     }
+    drawPlan();
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
     const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules, t.more])]), d.guide, d.answers]);
     if (next !== shape) {
@@ -527,7 +564,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       }));
       findAnswers();
       $('guide').replaceChildren(...d.guide.map(g => {
-        const box = el('details'); box.append(el('summary', g.title), ruleList(g.rules)); return box;
+        const box = el('details'), head = el('summary'); head.append(el('h2', g.title)); box.append(head, ruleList(g.rules)); box.open = firstVisit; return box;
       }));
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
@@ -535,8 +572,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   }
 
   // Saves run one at a time. The screen follows the server once the last one lands.
-  function send(item, status, reason) {
-    const date = day.date; pending++; writes++;
+  function send(item, status, reason, on) {
+    const date = on || day.date; pending++; writes++;
     return queue = queue.then(() => call('save', date, item, status, reason, lang)).then(d => {
       pending--;
       $('status').textContent = d.stale ? T('A new day has started. Here is today\'s list.') : '';
@@ -563,9 +600,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     }
   }
 
-  for (const n of notes) autosave(n, v => send(n.dataset.note, 'Note', v));
+  for (const n of notes) autosave(n, v => send(n.dataset.note, 'Note', v, PLANKEYS.includes(n.dataset.note) && planDay === 'tomorrow' ? day.tomorrow.date : day.date));
   // English / Deutsch switch. Fixed words on the page are swapped here; the list is fetched again in the new language.
-  const fixed = [['header h3', 'textContent'], ['label[for=solids]', 'textContent'], ['label[for=food]', 'textContent'], ['label[for=today]', 'textContent'],
+  const fixed = [['header h3', 'textContent'], ['label[for=food]', 'textContent'],
     ['#moodh', 'textContent'], ['#watch h3', 'textContent'], ['#observed', 'placeholder'], ['#feedback h2.weekly', 'textContent'], ['label[for=fromparents]', 'textContent'], ['label[for=weekparents]', 'textContent'],
     ['#addfood', 'textContent'], ['#solids', 'placeholder'], ['#food', 'placeholder'], ['#today', 'placeholder'], ['#fromcarer', 'placeholder'],
     ['#fromparents', 'placeholder'], ['#weekcarer', 'placeholder'], ['#weekparents', 'placeholder'],
@@ -577,7 +614,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     document.documentElement.lang = lang;
     $('lang').textContent = lang === 'de' ? 'English' : 'Deutsch';
     for (const [e, prop, english] of fixed) e[prop] = T(english);
-    moods.forEach(b => b.textContent = T(b.dataset.v));
+    moods.forEach(b => b.textContent = `${FACES[b.dataset.v]} ${T(b.dataset.v)}`);
+    drawPlan();
     kindButtons.forEach(b => b.textContent = T(b.dataset.t)); drawOutings(); $('outingmsg').textContent = '';
   }
   $('lang').addEventListener('click', () => {

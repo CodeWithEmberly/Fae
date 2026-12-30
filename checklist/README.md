@@ -13,7 +13,7 @@ A shared checklist that anyone with the link can tick off, with no sign-in. It r
 
 Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
 
-The page opens one step at a time, with the full list one tap away. Outings are logged under "Running an errand?" with a type and a purpose, and are saved in the Archive. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
+The page opens one step at a time, with the full list one tap away. Outings are logged under "Running an errand?" with a type and a purpose, and are saved in the Archive. "Solids today" and "Note for today" can also be filled in the evening before, with the Tomorrow button. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
 
 The food, sleep and milk rules are for a baby under 12 months. Review the Guide and Lessons tabs at her first birthday.
 
@@ -23,12 +23,12 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 
 | Tab | What it does |
 | --- | --- |
-| Settings | Names, app and song links, the Solid Starts food page address, the weekly check-in day, and the caregiver's work days. Days off do not count in Trends |
+| Settings | Names, app and song links, what to show when the solids or note box is left empty, the Solid Starts food page address, the weekly check-in day, and the caregiver's work days. Days off do not count in Trends |
 | Tasks | `Section` is the part of the day, and the page opens the first unfinished part. A section named `All day` always stays open. `Days` is `Every day`, `As needed`, `Reminder` (shown without a tick box, for habits), or a list such as `Mon, Wed, Fri`. `Link` is optional |
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
 | Lessons | One short lesson a day. Works like German: empty `When` rotates. `Why and how` is the longer text that opens under the lesson |
-| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. Other topics show at the bottom |
+| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. Other topics, such as the family's approach, show above the task list |
 | Encourage | One short message a day at the top of the page |
 | Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |

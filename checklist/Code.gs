@@ -12,6 +12,8 @@ const DEFAULTS = {
     ['Solid Starts food pages', 'https://solidstarts.com/foods/'],
     ['German songs link', 'https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/traditionelle_deutsche_kinderlieder'],
     ['Weekly check-in day', 'Fri'],
+    ['Solids when empty', 'Nothing is planned yet. Serve foods she has eaten many times before. No new foods and no new allergens today.'],
+    ['Note when empty', 'No special notes today. Follow her usual routine.'],
     ['Caregiver days', 'Mon, Tue, Wed, Thu, Fri'],
   ],
   // Days: "Every day", "As needed", "Reminder" (shown without a tick box), or a list such as "Mon, Wed, Fri".
@@ -29,6 +31,7 @@ const DEFAULTS = {
     ['Morning', 'Take her for a walk around the neighborhood if the weather is good', 'Every day', ''],
     ['Morning', 'Do today\'s German idea with her', 'Every day', ''],
     ['Morning', 'Wash {baby}\'s clothes', 'Mon, Wed, Fri', ''],
+    ['Midday', 'Follow her lead for 10 minutes: sit on the floor, let her choose, and only say what you see', 'Every day', ''],
     ['Midday', 'Check the changing table. Refill the diapers if they are getting low', 'Every day', ''],
     ['Midday', 'Fold and put away her clean clothes. Put a new laundry bag in place', 'Mon, Wed, Fri', ''],
     ['End of day', 'Load and start the bottle washer. Check that all pump parts are clean and ready to use', 'Every day', ''],
@@ -68,8 +71,11 @@ const DEFAULTS = {
     ['German and signs', 'Milk: open and close your fist, like milking a cow.', 'https://babysignlanguage.com/dictionary/milk/'],
     ['German and signs', 'Potty: make a fist with your thumb between your first two fingers, and shake it.', 'https://babysignlanguage.com/dictionary/potty/'],
     ['German and signs', 'Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'https://babysignlanguage.com/dictionary/poop/'],
-    ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.', ''],
-    ['If she is fussy', 'Then try a change of activity or place.', ''],
+    ['How we care for {baby}', '{baby} leads. You follow.', ''],
+    ['How we care for {baby}', 'Watch first. Help only when she needs it.', ''],
+    ['How we care for {baby}', 'Do not interrupt her when she is focused.', ''],
+    ['How we care for {baby}', 'Say what you see, not what she should do.', ''],
+    ['How we care for {baby}', 'Every feeling is allowed. Stay calm and name it.', ''],
   ],
   // Works like German: an empty When rotates, and a date wins. "Why and how" opens under the lesson: one line each for why, how, and what to watch for.
   Lessons: [
@@ -279,6 +285,15 @@ const DEFAULTS = {
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['{baby} leads. You follow.', '{baby} führt. Du folgst.'],
+    ['Watch first. Help only when she needs it.', 'Schau zuerst zu. Hilf nur, wenn sie es braucht.'],
+    ['Do not interrupt her when she is focused.', 'Unterbrich sie nicht, wenn sie konzentriert ist.'],
+    ['Say what you see, not what she should do.', 'Sag, was du siehst, nicht, was sie tun soll.'],
+    ['Every feeling is allowed. Stay calm and name it.', 'Jedes Gefühl ist erlaubt. Bleib ruhig und benenne es.'],
+    ['Follow her lead for 10 minutes: sit on the floor, let her choose, and only say what you see', 'Folge ihr 10 Minuten lang: Setz dich auf den Boden, lass sie wählen und sag nur, was du siehst'],
+    ['Nothing is planned yet. Serve foods she has eaten many times before. No new foods and no new allergens today.', 'Es ist noch nichts geplant. Gib ihr Essen, das sie schon oft gegessen hat. Heute keine neuen Lebensmittel und keine neuen Allergene.'],
+    ['No special notes today. Follow her usual routine.', 'Heute keine besonderen Hinweise. Halte dich an ihren gewohnten Ablauf.'],
+    ['How we care for {baby}', 'So begleiten wir {baby}'],
     ['Why: A baby takes in words much more slowly than an adult. If you repeat yourself or act right away, she never gets the chance to respond.\nHow: Say one short thing, such as "Time for a new diaper." Then stay quiet and count to ten in your head.\nWatch for: A look, a sound, a reach, or her body relaxing. That is her answer.', 'Warum: Ein Baby nimmt Worte viel langsamer auf als ein Erwachsener. Wenn du dich wiederholst oder sofort handelst, kann sie gar nicht reagieren.\nWie: Sag einen kurzen Satz, zum Beispiel „Zeit für eine neue Windel.“ Sei dann still und zähl im Kopf bis zehn.\nAchte auf: Einen Blick, einen Laut, ein Greifen oder dass ihr Körper sich entspannt. Das ist ihre Antwort.'],
     ['Why: Constant praise teaches a child to look at the adult to know how to feel. Describing what she did keeps the joy with her.\nHow: Say what you saw, or name her effort: "You worked on that for a long time." You can also just smile.\nWatch for: Whether she looks at you for a reaction, or stays with what she is doing.', 'Warum: Ständiges Lob bringt ein Kind dazu, beim Erwachsenen nachzuschauen, wie es sich fühlen soll. Wenn du beschreibst, was sie getan hat, bleibt die Freude bei ihr.\nWie: Sag, was du gesehen hast, oder benenne ihre Mühe: „Daran hast du lange gearbeitet.“ Du kannst auch einfach lächeln.\nAchte auf: Ob sie zu dir schaut und eine Reaktion erwartet oder bei ihrer Sache bleibt.'],
     ['Why: She learns how to feel about her body from your face and words. Calm, correct words mean no shame later.\nHow: Say plainly what happened: "You peed. Let\'s get a dry diaper." Keep your face relaxed.\nWatch for: How she reacts to a wet or dirty diaper. Noticing it is the first step toward the potty.', 'Warum: An deinem Gesicht und deinen Worten lernt sie, wie sie ihren Körper sehen soll. Ruhige, richtige Wörter bedeuten später keine Scham.\nWie: Sag einfach, was passiert ist: „Du hast Pipi gemacht. Wir holen eine trockene Windel.“ Bleib im Gesicht entspannt.\nAchte auf: Wie sie auf eine nasse oder volle Windel reagiert. Es zu bemerken ist der erste Schritt zum Töpfchen.'],
@@ -590,6 +605,8 @@ const NOTES = {
   'note:caregiver': 'Daily feedback from caregiver', 'note:parents': 'Daily feedback from parents',
   'note:weekcaregiver': 'Weekly feedback from caregiver', 'note:weekparents': 'Weekly feedback from parents',
 };
+// Notes the parents can also write the evening before, for the next day.
+const PLAN = ['note:solids', 'note:today'];
 const STATUSES = ['Done', 'Not done', 'Could not do', ''];
 
 /* ---------- Page and one-time setup ---------- */
@@ -657,13 +674,14 @@ function learn_(texts) {
 function save(date, item, status, reason, lang) {
   const stale = locked_(function () {
     const now = now_();
-    if (date !== now.date) return true;
+    const ahead = PLAN.indexOf(item) >= 0 && date === daysBefore(now.date, -1);
+    if (date !== now.date && !ahead) return true;
     const isNote = item in NOTES;
     if (!isNote && STATUSES.indexOf(status) < 0) throw new Error('Unknown answer.');
     const known = isNote || sheet_('Tasks').getDataRange().getDisplayValues().slice(1)
       .some(function (r) { return r[1].trim() === item; });
     if (!known) throw new Error('This item is no longer on the list.');
-    const row = [now.date, item, isNote ? 'Note' : status, String(reason || '').slice(0, 500), now.time];
+    const row = [date, item, isNote ? 'Note' : status, String(reason || '').slice(0, 500), now.time];
     const log = sheet_('Log');
     const rows = log.getDataRange().getDisplayValues();
     const at = rows.findIndex(function (r, i) { return i > 0 && r[0] === date && r[1] === item; });
@@ -949,6 +967,13 @@ function buildDay(tables, date, lang) {
     answers: tables.Answers.slice(1).filter(function (r) { return r[0].trim() && r[1].trim(); }).map(function (r) {
       return { q: tr(r[0].trim()), a: fill(r[1].trim()), source: r[2].trim() };
     }),
+    tomorrow: (function () {
+      const day = { date: daysBefore(date, -1), notes: {} };
+      PLAN.forEach(function (k) { day.notes[k] = ''; });
+      tables.Log.slice(1).forEach(function (r) { if (r[0] === day.date && PLAN.indexOf(r[1]) >= 0) day.notes[r[1]] = r[3]; });
+      return day;
+    })(),
+    fallback: { 'note:solids': tr(settings['Solids when empty'] || ''), 'note:today': tr(settings['Note when empty'] || '') },
     ideas: tables.Ideas.slice(1).map(function (r) { return tr(r[0].trim()); }).filter(String),
     working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
@@ -956,7 +981,7 @@ function buildDay(tables, date, lang) {
     sections: sections,
     guide: Object.keys(rules).filter(function (n) {
       return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
-    }).map(function (n) { return { name: n, title: tr(n), rules: rules[n] }; }),
+    }).map(function (n) { return { name: n, title: fill(n), rules: rules[n] }; }),
     missing: missing,
   };
 }

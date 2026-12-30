@@ -18,7 +18,7 @@ mock = """
   const api = {
     getDay: lang => { const d = buildDay({ ...DEFAULTS, Log: log }, today(), lang); delete d.missing; return d; },
     save(date, item, status, reason, lang) {
-      if (date !== today()) return { ...api.getDay(lang), stale: true };
+      if (date !== today() && !(PLAN.includes(item) && date === daysBefore(today(), -1))) return { ...api.getDay(lang), stale: true };
       log = log.filter(r => r[0] !== date || r[1] !== item);
       log.push([date, item, status, reason || '', new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]);
       try { localStorage.setItem('checklist-log', JSON.stringify(log)); } catch (e) {}
