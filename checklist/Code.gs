@@ -9,6 +9,7 @@ const DEFAULTS = {
     ['Caregiver name', 'Caregiver'],
     ['Huckleberry link', 'https://apps.apple.com/us/app/huckleberry-baby-child/id1169136078'],
     ['Solid Starts link', 'https://apps.apple.com/us/app/solid-starts/id1564189151'],
+    ['Solid Starts food pages', 'https://solidstarts.com/foods/'],
     ['German songs link', 'https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/traditionelle_deutsche_kinderlieder'],
     ['Weekly check-in day', 'Fri'],
     ['Caregiver days', 'Mon, Tue, Wed, Thu, Fri'],
@@ -38,9 +39,9 @@ const DEFAULTS = {
     ['As needed', 'Put away baby items that pile up in shared areas', 'As needed', ''],
   ],
   // A task that starts with a topic and a colon, such as "Meals: ...", shows that topic's rules under it.
-  // Other topics show at the bottom of the page.
+  // Other topics show at the bottom of the page. A link in the third column shows as "Show me".
   Guide: [
-    ['Topic', 'Rule', 'Source'],
+    ['Topic', 'Rule', 'Source or link'],
     ['Potty', 'Signals to watch for: sudden fussiness, going very still, grunting or pushing, trying to get out of the carrier, grabbing her diaper, or moving toward the potty.', 'Go Diaper Free'],
     ['Potty', 'Use the same cues every time: "pss" means pee, a lip raspberry means poop. Make the potty sign too.', 'Family rule'],
     ['Potty', 'Offer the potty calmly and with confidence. Use few words.', 'Go Diaper Free'],
@@ -61,9 +62,12 @@ const DEFAULTS = {
     ['Play', 'We follow Montessori. Let her try first, and help only when she needs it.', 'Family rule'],
     ['Play', 'Use play therapy language: say what you see, such as "You are shaking the rattle." Do not direct her play.', 'Family rule'],
     ['German and signs', 'Say the word every time you make the sign.', ''],
-    ['German and signs', 'Eat: tap your bunched fingertips to your lips. More: bunch the fingertips of both hands and tap them together.', 'Signs'],
-    ['German and signs', 'All done: hold up both hands and turn the palms out. Milk: open and close your fist, like milking a cow.', 'Signs'],
-    ['German and signs', 'Potty: make a fist with your thumb between your first two fingers, and shake it. Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'Signs'],
+    ['German and signs', 'Eat: tap your bunched fingertips to your lips.', 'https://www.lifeprint.com/asl101/pages-signs/baby-sign-language.htm'],
+    ['German and signs', 'More: bunch the fingertips of both hands and tap them together.', 'https://babysignlanguage.com/dictionary/more/'],
+    ['German and signs', 'All done: hold up both hands and turn the palms out.', 'https://www.lifeprint.com/asl101/pages-signs/f/finish.htm'],
+    ['German and signs', 'Milk: open and close your fist, like milking a cow.', 'https://babysignlanguage.com/dictionary/milk/'],
+    ['German and signs', 'Potty: make a fist with your thumb between your first two fingers, and shake it.', 'https://babysignlanguage.com/dictionary/potty/'],
+    ['German and signs', 'Poop: wrap one hand around the thumb of the other hand, then pull the thumb out.', 'https://babysignlanguage.com/dictionary/poop/'],
     ['If she is fussy', 'Check potty, diaper, hunger, tiredness, temperature, and discomfort.', ''],
     ['If she is fussy', 'Then try a change of activity or place.', ''],
   ],
@@ -512,7 +516,7 @@ function buildDay(tables, date) {
       .filter(function (r) { return r[1].trim() && applies(r[0], date, weekday); })
       .map(function (r) { return fill(r[1]); }).concat(repeats_(tables, date)),
     german: idea ? fill(idea[1]) : '', cheer: cheer ? fill(cheer[1]) : '',
-    links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '' },
+    links: { huckleberry: settings['Huckleberry link'] || '', solidStarts: settings['Solid Starts link'] || '', songs: settings['German songs link'] || '', foods: settings['Solid Starts food pages'] || '' },
     lesson: lesson ? { topic: lesson[1].trim(), text: fill(lesson[2]), source: lesson[3].trim(), link: lesson[4].trim() } : null,
     messages: [last('note:parents', 3), last('note:weekparents', 7)].filter(Boolean),
     working: applies(settings['Caregiver days'] || 'Every day', date, weekday),

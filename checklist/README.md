@@ -23,7 +23,7 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 
 | Tab | What it does |
 | --- | --- |
-| Settings | Names, app and song links, the weekly check-in day, and the caregiver's work days. Days off do not count in Trends |
+| Settings | Names, app and song links, the Solid Starts food page address, the weekly check-in day, and the caregiver's work days. Days off do not count in Trends |
 | Tasks | `Section` is the part of the day, and the page opens the first unfinished part. A section named `All day` always stays open. `Days` is `Every day`, `As needed`, `Reminder` (shown without a tick box, for habits), or a list such as `Mon, Wed, Fri`. `Link` is optional |
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |

@@ -52,6 +52,8 @@ button.go{background:var(--red);color:var(--bg);border-color:var(--red);font-wei
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips:empty{display:none}
 .chips button,.add button{background:var(--field);border-color:var(--ink)}
 .add{display:flex;gap:8px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;color:var(--ink);background:var(--field);border:1px solid var(--soft);border-radius:10px;padding:8px 12px}
+.rules a,#step .rules a{display:inline;padding:0;color:var(--red);font-weight:700}
+.serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -93,7 +95,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div id="lesson"></div>
   </div>
   <div class="brief" style="margin-top:18px">
-    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Add the exact foods and any allergen for today" disabled></textarea></div>
+    <div><label class="note" for="solids">Solids today</label><textarea id="solids" data-note="note:solids" maxlength="500" placeholder="Foods planned for today, with commas between them" disabled></textarea><p class="serve" id="serve"></p></div>
     <div><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div></div>
     <div><label class="note" for="today">Note for today</label><textarea id="today" data-note="note:today" maxlength="500" placeholder="Anything the family or caregiver should know" disabled></textarea></div>
   </div>
@@ -277,7 +279,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   }
 
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
-    return el('li', x.text);
+    const li = el('li', x.text + ' '), a = link(x.source, 'Show me'); if (a) li.append(a); return li;
   })); return ul; };
 
   // Foods she ate: one chip per food, saved together as one note.
@@ -295,6 +297,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   }
   $('addfood').addEventListener('click', addFood);
   $('food').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addFood(); } });
+
+  // Each planned food links to its Solid Starts page, which shows how to cut and serve it by age.
+  function drawServe() {
+    const base = day ? day.links.foods : '';
+    const names = $('solids').value.split(/[,;\n]+/).map(f => f.trim()).filter(f => /[a-z0-9]/i.test(f)).slice(0, 12);
+    $('serve').replaceChildren(...names.map(f => link(base && base + f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/', `How to serve ${f}`)).filter(Boolean));
+  }
+  $('solids').addEventListener('input', drawServe);
 
   const moods = ['Great', 'Okay', 'Hard'].map(name => {
     const b = el('button', name); b.type = 'button'; b.disabled = true;
@@ -327,6 +337,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = `From ${d.caregiver}`;
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);
+    drawServe();
     $('food').disabled = $('addfood').disabled = false;
     foods = d.notes['note:foods'].split(',').map(f => f.trim()).filter(Boolean); drawFoods();
     for (const n of notes) {
