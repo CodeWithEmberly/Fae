@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. Bright colors (sunny yellow, sky blue, pink and mint bands) with rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. The background runs from a sunrise at the top through a blue daytime sky to a sunset at the bottom, with sections on soft white panels and rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
@@ -11,12 +11,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#15162b);--ink:light-dark(#23254a,#f3f1ff);--soft:light-dark(#55597a,#b4b6d6);--line:light-dark(#e6e8f2,#33355a);--wood:light-dark(#ffd84d,#5c4b00);--accent:light-dark(#2456d6,#9db9ff);--warn:light-dark(#c0261d,#ffb4ab);--box:light-dark(#fff1c2,#3b3312);--field:light-dark(#fff,#20223d);--pink:light-dark(#ffe1ec,#43213a);--sky:light-dark(#dcecff,#1c2c52);--mint:light-dark(#c8f3e2,#143c33);--c1:#ff5a5f;--c2:#ffb000;--c3:#22b573;--c4:#2f80ed;--c5:#9b51e0;--c6:#ff6fb1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,light-dark(#ffd96b,#5a3d1e) 0,light-dark(#ffc59a,#5c2f3a) 9%,light-dark(#ffe9c4,#3a2d4a) 20%,light-dark(#d9edff,#1c2c52) 40%,light-dark(#c4e0ff,#182a55) 58%,light-dark(#ffe0b8,#43305a) 76%,light-dark(#ffb59b,#5c2f45) 89%,light-dark(#c8a4e6,#2b1d4a) 100%) var(--bg);color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Quicksand,Andika,sans-serif;font-weight:700;margin:0;line-height:1.15}
 h1{font-size:clamp(40px,11vw,60px)}
 h2{font-size:26px}h3{font-size:20px}p{margin:0}
 .wrap{max-width:1000px;margin:auto;padding:24px max(16px,4vw)}
-header{background:var(--wood)}
+header{background:none}
 .date{margin-bottom:14px}
 .brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #reminders{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.35}
@@ -70,7 +70,8 @@ li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{pa
 #plan{margin:18px 0 -6px}#plan button{background:var(--field);border-color:var(--ink)}#plan button[aria-pressed=true]{background:var(--ink)}.fb{font-size:15px;margin-top:6px}.fb:empty{display:none}
 .tally{display:flex;align-items:center;gap:16px}.tally>div{flex:1}#stack{flex:none;width:62px;height:auto}.bar .wrap{padding-block:8px}
 textarea,input,#step{border-radius:14px}li input{border-radius:50%}
-#errand,#ask{box-shadow:0 0 0 100vmax var(--pink);clip-path:inset(0 -100vmax);background:var(--pink)}#ask{box-shadow:0 0 0 100vmax var(--sky);background:var(--sky)}
+/* Sections sit on soft white panels, so the sunrise-to-sunset background shows around them and text stays easy to read. */
+#list,#errand,#ask,#guide:not(:empty),#feedback>.wrap{background:light-dark(rgba(255,255,255,.8),rgba(21,22,43,.74));border-radius:22px;width:calc(100% - 20px);margin-top:14px}#feedback{padding-bottom:14px}
 #ask details{border-color:light-dark(#b9d3f5,#33477a)}
 #list>section summary h2::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;background:var(--c1)}
 #list>section:nth-child(6n+2) summary h2::before{background:var(--c2)}#list>section:nth-child(6n+3) summary h2::before{background:var(--c3)}#list>section:nth-child(6n+4) summary h2::before{background:var(--c4)}#list>section:nth-child(6n+5) summary h2::before{background:var(--c5)}#list>section:nth-child(6n) summary h2::before{background:var(--c6)}
@@ -91,7 +92,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .rules li{border:0;padding:3px 0}
 #songs a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 .rules small{display:inline;font-size:14px;font-weight:700;color:var(--ink)}
-#feedback{background:var(--mint)}#feedback h2{margin-bottom:12px}#observe2{font-weight:700;margin:-6px 0 10px}#observed{margin-bottom:30px}
+#feedback{background:none}#feedback h2{margin-bottom:12px}#observe2{font-weight:700;margin:-6px 0 10px}#observed{margin-bottom:30px}
 #feedback .brief+h2{margin-top:32px}
 .moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#feedback button{border-color:var(--ink);background:var(--field)}#feedback button[aria-pressed=true]{background:var(--ink)}
 #messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
