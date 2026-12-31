@@ -43,7 +43,7 @@ summary::before{content:"";flex:none;width:10px;height:10px;margin:0 4px;border-
 details[open]>summary::before{transform:rotate(45deg)}
 summary h2{flex:1}summary span{font-weight:700;color:var(--soft)}
 .hint{color:var(--soft);font-size:15px}
-li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--accent);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
+li details{padding:0 0 8px 42px}li.remind{padding-top:12px}li.remind b{font-weight:700}li.remind p{padding-bottom:10px}li.remind a,li.remind details{padding-left:0}li summary{color:var(--accent);font-size:15px;min-height:44px;gap:6px}li summary::before{width:7px;height:7px;border-width:2px}
 #guide details{border-bottom:1px solid var(--line)}#guide summary{color:var(--ink);font-weight:700}
 #step{background:var(--bg);border-radius:16px;padding:20px;margin-bottom:22px}#step h2{font-size:26px;margin:6px 0 4px}#step .hint{font-weight:700}
 #step a{display:inline-block;padding:8px 0;color:var(--accent)}#step details{padding:0}#step summary{color:var(--accent);font-size:15px;gap:6px}#step summary::before{width:7px;height:7px;border-width:2px}
@@ -197,7 +197,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Tick the all-day habits below, then tell us how today went.': 'Hake unten die Gewohnheiten für den ganzen Tag ab und erzähl uns dann, wie der Tag war.',
     '{0}. 1 job left today': '{0}. Heute noch 1 Aufgabe', '{0}. {1} jobs left today': '{0}. Heute noch {1} Aufgaben',
     'These go on all day. Tick each one before you finish for the day.': 'Das gilt den ganzen Tag. Hake alles ab, bevor du Feierabend machst.',
-    'Keep these going all day. We talk about them at the weekly check-in.': 'Das gilt den ganzen Tag. Wir sprechen beim Wochengespräch darüber.',
+    'Keep these in mind all day. There is nothing to tick here.': 'Behalte das den ganzen Tag im Kopf. Hier gibt es nichts abzuhaken.',
     'Running an errand?': 'Machst du eine Besorgung?', 'Every outing needs a purpose. Add it here before you go.': 'Jeder Ausflug braucht einen Zweck. Trag ihn hier ein, bevor du gehst.',
     'Where are you going?': 'Wohin gehst du?', 'What is the purpose?': 'Was ist der Zweck?', 'Add outing': 'Ausflug hinzufügen',
     'Grocery store, park, library': 'Supermarkt, Park, Bücherei', 'What will she see, hear, or learn?': 'Was wird sie sehen, hören oder lernen?',
@@ -267,7 +267,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (t.remind) { // A habit to keep in mind: no tick box.
       const li = el('li', '', 'remind'), a = link(t.link, 'Open guide');
       if (/^Meals:/.test(t.item)) li.dataset.meals = '';
-      li.append(el('p', t.text)); if (a) li.append(a);
+      // The topic before the colon is bold, so the reminders can be skimmed.
+      const cut = t.text.indexOf(':'), p = el('p', cut > 0 && cut < 40 ? '' : t.text);
+      if (!p.textContent) p.append(el('b', t.text.slice(0, cut + 1)), t.text.slice(cut + 1));
+      li.append(p); if (a) li.append(a);
       if (t.rules.length) { const more = rulesBox(t.rules); li.append(more); }
       rows.push({ sec, li, optional: true, status: () => '', set() {} });
       return li;
@@ -562,7 +565,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         const always = s.always;
         ul.append(...s.tasks.map(t => row(t, n++, i)));
         head.append(el('h2', s.title), count);
-        box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these going all day. We talk about them at the weekly check-in.' : 'These go on all day. Tick each one before you finish for the day.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
+        box.append(head, ...(always ? [el('p', s.tasks.every(t => t.remind) ? 'Keep these in mind all day. There is nothing to tick here.' : 'These go on all day. Tick each one before you finish for the day.', 'hint')] : []), ...(s.rules.length ? [ruleList(s.rules)] : []), ul);
         box.open = true; secs.push({ box, count, always, name: s.title });
         sec.append(box); return sec;
       }));
