@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. The background runs from a sunrise at the top through a blue daytime sky to a sunset at the bottom, with sections on soft white panels and rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; special days show a greeting and an emoji; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. The background runs from a sunrise at the top through a blue daytime sky to a sunset at the bottom, with sections on soft white panels and rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
@@ -76,6 +76,7 @@ textarea,input,#step{border-radius:14px}li input{border-radius:50%}
 #list>section summary h2::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;background:var(--c1)}
 #list>section:nth-child(6n+2) summary h2::before{background:var(--c2)}#list>section:nth-child(6n+3) summary h2::before{background:var(--c3)}#list>section:nth-child(6n+4) summary h2::before{background:var(--c4)}#list>section:nth-child(6n+5) summary h2::before{background:var(--c5)}#list>section:nth-child(6n) summary h2::before{background:var(--c6)}
 #step{border-bottom:6px solid var(--c4)}
+#holiday{font-family:Quicksand,Andika,sans-serif;font-weight:700;font-size:24px;line-height:1.25;margin-bottom:12px}#holiday:empty{display:none}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
 li input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:8px;cursor:pointer}
@@ -109,6 +110,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   <div class="top"><button type="button" id="help">Help</button> <button type="button" id="lang">Deutsch</button></div>
   <h1 id="day">Today</h1>
   <p class="date" id="date">Loading today's list…</p>
+  <p id="holiday"></p>
   <p id="cheer"></p>
   <div id="messages"></div>
   <div id="reminders"></div>
@@ -511,7 +513,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     const at = new Date(d.date + 'T12:00:00');
     const f = (lang, o) => at.toLocaleDateString(lang, o);
     const here = lang === 'de' ? 'de-DE' : 'en-US';
-    $('day').textContent = f(here, { weekday: 'long' });
+    $('day').textContent = f(here, { weekday: 'long' }) + (d.holiday ? ' ' + d.holiday.emoji : '');
+    $('holiday').textContent = d.holiday ? `${d.holiday.emoji} ${d.holiday.text} ${d.holiday.emoji}` : '';
     $('date').textContent = (lang === 'de' ? '' : f('de-DE', { weekday: 'long' }) + ', ') + f(here, { month: 'long', day: 'numeric' }) +
       (d.caregiver && d.working ? F('. {1}\'s day, with {0}', d.caregiver, d.baby) : '');
     $('reminders').replaceChildren(...(d.brief.length ? d.brief : ['No special reminders today.']).map(m => el('p', m)));

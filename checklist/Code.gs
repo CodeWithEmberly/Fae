@@ -295,9 +295,35 @@ const DEFAULTS = {
     ['Watch first. Help only when she needs it.', 'Why: Help she does not need gets in the way of her learning. Effort is how she builds skill and trust in herself.\nHow: When she makes effort sounds, wait and watch her face. Help only a little, and only if she is truly upset.\nWatch for: The difference between effort and real frustration, and her face when she does it alone.'],
     ['Do not interrupt her when she is focused.', 'Why: Concentration is fragile at this age. Each time it is broken, even by kind words, she is less likely to try for it again.\nHow: When she is busy, stop talking and move back a little. Wait until she looks up before you speak or change her diaper.\nWatch for: What holds her attention, and for how long. Tell her parents.'],
   ],
+  // A greeting and an emoji on special days. When: a yearly date (12-31) or one exact date (2027-03-28). Add birthdays here.
+  Holidays: [
+    ['When', 'Emoji', 'Greeting'],
+    ['12-31', '🎆', 'New Year\'s Eve! Guten Rutsch!'],
+    ['01-01', '🎉', 'Happy New Year! Frohes neues Jahr!'],
+    ['02-14', '💛', 'Happy Valentine\'s Day!'],
+    ['2027-03-28', '🐣', 'Happy Easter! Frohe Ostern!'],
+    ['07-04', '🎇', 'Happy Fourth of July!'],
+    ['10-31', '🎃', 'Happy Halloween!'],
+    ['11-11', '🏮', 'Sankt Martin: lantern day!'],
+    ['2027-11-25', '🦃', 'Happy Thanksgiving!'],
+    ['12-06', '🎅', 'Nikolaustag! Look in the shoe.'],
+    ['12-24', '🎄', 'Christmas Eve! Frohe Weihnachten!'],
+    ['12-25', '🎁', 'Merry Christmas!'],
+  ],
   // English on the left, German on the right. Correct any German here. New texts are added by themselves.
   Translations: [
     ['English', 'German'],
+    ['New Year\'s Eve! Guten Rutsch!', 'Silvester! Guten Rutsch!'],
+    ['Happy New Year! Frohes neues Jahr!', 'Frohes neues Jahr!'],
+    ['Happy Valentine\'s Day!', 'Alles Liebe zum Valentinstag!'],
+    ['Happy Easter! Frohe Ostern!', 'Frohe Ostern!'],
+    ['Happy Fourth of July!', 'Einen schönen 4. Juli!'],
+    ['Happy Halloween!', 'Fröhliches Halloween!'],
+    ['Sankt Martin: lantern day!', 'Sankt Martin: Laternentag!'],
+    ['Happy Thanksgiving!', 'Frohes Thanksgiving!'],
+    ['Nikolaustag! Look in the shoe.', 'Nikolaustag! Schau in den Schuh.'],
+    ['Christmas Eve! Frohe Weihnachten!', 'Heiligabend! Frohe Weihnachten!'],
+    ['Merry Christmas!', 'Frohe Weihnachten!'],
     ['Why: A baby learns most from what she chooses herself. When the adult picks the activity, she follows instead of exploring.\nHow: Sit near her, wait, and join only what she starts. Offer two things and let her pick.\nWatch for: What she chooses when nobody suggests anything.', 'Warum: Ein Baby lernt am meisten von dem, was es selbst wählt. Wenn der Erwachsene die Beschäftigung aussucht, folgt sie nur, statt zu entdecken.\nWie: Setz dich in ihre Nähe, warte und mach nur bei dem mit, was sie beginnt. Biete zwei Dinge an und lass sie wählen.\nAchte auf: Was sie wählt, wenn niemand etwas vorschlägt.'],
     ['Why: Describing what she does shows her that you are paying attention, without taking over. Directions and questions turn her play into your play.\nHow: Say short, plain sentences: "You are shaking the rattle." "You found the ball." Then be quiet again.\nWatch for: Whether she keeps going with her own idea after you speak.', 'Warum: Wenn du beschreibst, was sie tut, zeigst du ihr, dass du aufmerksam bist, ohne zu übernehmen. Anweisungen und Fragen machen aus ihrem Spiel dein Spiel.\nWie: Sag kurze, einfache Sätze: „Du schüttelst die Rassel.“ „Du hast den Ball gefunden.“ Sei dann wieder still.\nAchte auf: Ob sie nach deinen Worten mit ihrer eigenen Idee weitermacht.'],
     ['Why: She cannot yet tell you how she feels. When you name the feeling calmly, she learns that feelings are safe and have words.\nHow: Say what you see: "You are angry. You wanted that spoon." Keep your face and voice calm. A limit can still stand.\nWatch for: Whether she calms faster when you name the feeling before you fix anything.', 'Warum: Sie kann dir noch nicht sagen, wie sie sich fühlt. Wenn du das Gefühl ruhig benennst, lernt sie, dass Gefühle sicher sind und Namen haben.\nWie: Sag, was du siehst: „Du bist wütend. Du wolltest den Löffel.“ Bleib mit Gesicht und Stimme ruhig. Eine Grenze darf trotzdem bleiben.\nAchte auf: Ob sie schneller ruhig wird, wenn du das Gefühl benennst, bevor du etwas löst.'],
@@ -814,7 +840,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'More', 'Translations', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'More', 'Holidays', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -1000,6 +1026,10 @@ function buildDay(tables, date, lang) {
       return day;
     })(),
     fallback: { 'note:solids': tr(settings['Solids when empty'] || ''), 'note:today': tr(settings['Note when empty'] || '') },
+    holiday: (function () {
+      const r = tables.Holidays.slice(1).find(function (x) { return x[0].trim() && x[2].trim() && applies(x[0], date, weekday); });
+      return r ? { emoji: r[1].trim(), text: tr(r[2].trim()) } : null;
+    })(),
     ideas: tables.Ideas.slice(1).map(function (r) { return tr(r[0].trim()); }).filter(String),
     working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),

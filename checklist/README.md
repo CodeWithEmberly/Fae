@@ -37,6 +37,7 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Answers | Questions and short answers for the Help box. Add your own rows |
 | Observe | One question a day about what the baby did. The answer is saved in the Archive as "Observed today" |
 | More | A longer "Learn more" text for any rule, matched by the rule's exact wording |
+| Holidays | A greeting and an emoji shown on special days. Add your own dates, such as birthdays |
 | Ideas | Purposes offered when an outing is for her development |
 | Allergens | Words that mark an allergen, and the caution shown as soon as that food is typed. A logged allergen is asked for again on the next two days. Write Yes under `Eaten before` once she has had it safely |
 | Foods | How many days each food was eaten in the last 30 days |
