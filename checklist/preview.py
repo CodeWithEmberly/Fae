@@ -5,7 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 out, baby, carer = (sys.argv[1:] + ["Baby", "Caregiver"][len(sys.argv) - 2:])[:3]
 mock = """
-<p class="wrap" style="padding-block:12px;color:var(--soft)">Preview. Ticks and notes stay on this device and are not shared. <button type="button" id="pv" style="margin-left:8px">See tomorrow's page</button></p>
+<p class="wrap" style="padding-block:12px;color:var(--soft)">Preview. Ticks and notes stay on this device and are not shared. <button type="button" id="pv" style="position:fixed;right:12px;bottom:12px;z-index:5;background:var(--accent);color:var(--bg);border:0;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)">See tomorrow's page</button></p>
 <script>
 %s
 {
