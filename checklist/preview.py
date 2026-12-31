@@ -5,7 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 out, baby, carer = (sys.argv[1:] + ["Baby", "Caregiver"][len(sys.argv) - 2:])[:3]
 mock = """
-<p class="wrap" style="padding-block:12px;color:#fff;margin-top:-120px;position:relative">Preview. Ticks and notes stay on this device and are not shared. <button type="button" id="pv" style="position:fixed;right:12px;bottom:12px;z-index:5;background:var(--accent);color:var(--bg);border:0;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)">See tomorrow's page</button></p>
+<p class="wrap" style="padding-block:12px;color:#fff;margin-top:-120px;position:relative">Preview. Ticks and notes stay on this device and are not shared. <span style="position:fixed;right:12px;bottom:12px;z-index:5;display:flex;gap:8px"><button type="button" id="pv0" hidden style="background:var(--field);border-color:var(--ink);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)">Back to today</button><button type="button" id="pv" style="background:var(--accent);color:var(--bg);border:0;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)">See the next day</button></span></p>
 <script>
 %s
 {
@@ -16,10 +16,9 @@ mock = """
   log = log.map(r => r.length > 4 ? r : r[1].startsWith('note:') ? [r[0], r[1], 'Note', r[2], r[3]] : [r[0], r[1], r[2] ? 'Done' : '', '', r[3]]);
   let ahead = 0;
   const today = () => new Date(Date.now() + ahead * 864e5).toLocaleDateString('en-CA');
-  document.getElementById('pv').addEventListener('click', e => {
-    ahead = ahead ? 0 : 1; e.target.textContent = ahead ? 'Back to today' : "See tomorrow's page";
-    document.dispatchEvent(new Event('visibilitychange')); scrollTo(0, 0);
-  });
+  const step = n => { ahead = n; document.getElementById('pv0').hidden = !ahead; document.dispatchEvent(new Event('visibilitychange')); scrollTo(0, 0); };
+  document.getElementById('pv').addEventListener('click', () => step(ahead >= 7 ? 0 : ahead + 1));
+  document.getElementById('pv0').addEventListener('click', () => step(0));
   const api = {
     getDay: lang => { const d = buildDay({ ...DEFAULTS, Log: log }, today(), lang); delete d.missing; return d; },
     save(date, item, status, reason, lang) {

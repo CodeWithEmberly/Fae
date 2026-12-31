@@ -187,7 +187,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Done': 'Erledigt', 'Not done': 'Nicht erledigt', 'Could not do': 'Ging nicht', 'Later': 'Später', 'Not done?': 'Nicht erledigt?',
     'Why?': 'Warum?', 'What happened?': 'Was ist passiert?', '{0}. What happened?': '{0}. Was ist passiert?', 'Save and go on': 'Speichern und weiter',
     'Undo last step': 'Letzten Schritt zurücknehmen', 'Show all tasks': 'Alle Aufgaben zeigen', 'Show one step at a time': 'Nur einen Schritt zeigen',
-    'Open guide': 'Anleitung öffnen', 'Rules ({0})': 'Regeln ({0})', 'Show me': 'Zeig es mir', 'How to serve {0}': 'So servierst du: {0}',
+    'Open guide': 'Anleitung öffnen', 'Rules ({0})': 'Regeln ({0})', 'Show me how ({0})': 'Zeig mir, wie ({0})', 'Show me': 'Zeig es mir', 'How to serve {0}': 'So servierst du: {0}',
     'Listen to German children\'s songs': 'Deutsche Kinderlieder anhören', 'Open Huckleberry': 'Huckleberry öffnen', 'Open Solid Starts': 'Solid Starts öffnen',
     'Lesson today: {0}': 'Lektion heute: {0}', 'Read more': 'Mehr lesen', 'Read more at {0}': 'Mehr lesen bei {0}', 'From {0}': 'Von {0}',
     'No special reminders today.': 'Heute gibt es keine besonderen Hinweise.', 'From {0}\'s parents on {1}': 'Von {0}s Eltern am {1}',
@@ -268,7 +268,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       const li = el('li', '', 'remind'), a = link(t.link, 'Open guide');
       if (/^Meals:/.test(t.item)) li.dataset.meals = '';
       li.append(el('p', t.text)); if (a) li.append(a);
-      if (t.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more); }
+      if (t.rules.length) { const more = rulesBox(t.rules); li.append(more); }
       rows.push({ sec, li, optional: true, status: () => '', set() {} });
       return li;
     }
@@ -311,7 +311,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     if (/^Meals:/.test(t.item)) { li.dataset.meals = ''; li.append(act('Log her foods here', 'ask here', () => { li.append($('foodbox')); $('food').focus(); })); }
     { const more = moreBox(t.more); if (more) li.append(more); }
     if (t.rules.length) {
-      const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more);
+      const more = rulesBox(t.rules); li.append(more);
     }
     rows.push({ sec, li, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, more: t.more, answer,
       why(v) { reason.value = v; send(t.item, status, v); }, set(x) {
@@ -383,6 +383,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   const moreBox = text => {
     if (!text) return null;
     const box = el('details', '', 'more'); box.append(el('summary', 'Learn more'), ...text.split('\n').filter(Boolean).map(p => el('p', p))); return box;
+  };
+  const rulesBox = rules => {
+    const shown = rules.some(r => /^https:\/\//.test(r.source)), box = el('details');
+    box.append(el('summary', F(shown ? 'Show me how ({0})' : 'Rules ({0})', rules.length)), ruleList(rules)); box.open = shown; return box;
   };
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
     const li = el('li', x.text + ' '), a = link(x.source, 'Show me'), more = moreBox(x.more); if (a) li.append(a); if (more) li.append(more); return li;
