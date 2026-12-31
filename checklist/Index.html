@@ -56,7 +56,7 @@ button.go{background:var(--accent);color:var(--bg);border-color:var(--accent);fo
 .serve a{display:inline-block;color:inherit;font-weight:700;padding:10px 16px 2px 0}.serve:empty{display:none}
 .top{text-align:right;margin-bottom:-6px}#lang,#help{background:var(--field);border-color:var(--ink);font-weight:700}
 html{scroll-padding-top:96px}
-li #foodbox{padding:0 0 14px 42px}li.remind #foodbox{padding-left:0}#foodhome{padding-block:0}#foodhome #foodbox{padding-top:24px}
+li #foodbox{padding:0 0 14px 42px}li .here{display:block;margin:0 0 10px 42px;padding:0}li:has(#foodbox) .here{display:none}#serve2 a{color:var(--accent)}li.remind #foodbox{padding-left:0}#foodhome{padding-block:0}#foodhome #foodbox{padding-top:24px}
 #cautions p{background:var(--box);border-radius:10px;padding:10px 14px;margin-top:8px}#cautions b{color:var(--warn)}
 #ask h2{margin-bottom:2px}#ask .hint{margin-bottom:14px}#ask details{border-bottom:1px solid var(--line)}#ask summary{font-weight:700;padding:6px 0}
 #ask details p{padding:0 0 6px 30px;max-width:65ch}#ask details small{display:block;padding:0 0 14px 30px;color:var(--soft);font-size:14px}#ask details small:empty{display:none}
@@ -132,7 +132,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </div></div>
 <div class="wrap" id="guide"></div>
 <main class="wrap" id="list"></main>
-<div class="wrap" id="foodhome"><div id="foodbox"><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><div id="cautions" role="status"></div></div></div>
+<div class="wrap" id="foodhome"><div id="foodbox"><label class="note" for="food">Foods she ate today</label><div class="chips" id="foods"></div><div class="add"><input id="food" maxlength="60" placeholder="Type one food, then tap Add" disabled><button type="button" id="addfood" disabled>Add</button></div><p class="serve" id="serve2"></p><div id="cautions" role="status"></div></div></div>
 <div class="wrap" id="errand">
   <h2>Running an errand?</h2>
   <p class="hint">Every outing needs a purpose. Add it here before you go.</p>
@@ -210,6 +210,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Good': 'Gut', 'Very hard': 'Sehr schwer', 'Good to hear. Thank you!': 'Schön zu hören. Danke!',
     'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.': 'Es tut uns leid, dass es so schwer war. Bitte schreib uns, was passiert ist, oder komm heute Abend zu uns.',
     'Parts of the day finished: {0} of {1}': 'Geschaffte Tagesabschnitte: {0} von {1}',
+    'Log her foods here': 'Ihr Essen hier eintragen',
     'Great': 'Super', 'Okay': 'Okay', 'Hard': 'Schwer', 'Remove {0}': '{0} entfernen', 'Add': 'Hinzufügen',
     'A new day has started. Here is today\'s list.': 'Ein neuer Tag hat begonnen. Hier ist die Liste für heute.',
     'That did not save. Check the connection and try again.': 'Das wurde nicht gespeichert. Prüfe die Verbindung und versuch es noch einmal.',
@@ -233,7 +234,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
   const notes = [...document.querySelectorAll('[data-note]')];
   const dirty = new Set();
-  let rows = [], secs = [], current = null, day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
+  let placeFood = false, rows = [], secs = [], current = null, day = null, shape = '', pending = 0, writes = 0, queue = Promise.resolve();
 
   function link(url, text) {
     if (!/^https:\/\//.test(url)) return null;
@@ -259,7 +260,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       if (/^Meals:/.test(t.item)) li.dataset.meals = '';
       li.append(el('p', t.text)); if (a) li.append(a);
       if (t.rules.length) { const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more); }
-      rows.push({ sec, optional: true, status: () => '', set() {} });
+      rows.push({ sec, li, optional: true, status: () => '', set() {} });
       return li;
     }
     const li = el('li'), top = el('div', '', 'row'), label = el('label'), box = el('input'), text = el('span'), time = el('small');
@@ -298,12 +299,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     text.append(el('b', t.text), time); label.append(box, text); top.append(label, ask); li.append(top);
     const a = link(t.link, 'Open guide'); if (a) li.append(a);
     li.append(why);
-    if (/^Meals:/.test(t.item)) li.dataset.meals = '';
+    if (/^Meals:/.test(t.item)) { li.dataset.meals = ''; li.append(act('Log her foods here', 'ask here', () => { li.append($('foodbox')); $('food').focus(); })); }
     { const more = moreBox(t.more); if (more) li.append(more); }
     if (t.rules.length) {
       const more = el('details'); more.append(el('summary', F('Rules ({0})', t.rules.length)), ruleList(t.rules)); li.append(more);
     }
-    rows.push({ sec, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, more: t.more, answer,
+    rows.push({ sec, li, optional: t.optional, status: () => status, text: t.text, link: t.link, rules: t.rules, more: t.more, answer,
       why(v) { reason.value = v; send(t.item, status, v); }, set(x) {
       if (dirty.has(reason) && status && x.status === status) { time.textContent = ''; return; }
       status = x.status;
@@ -390,9 +391,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       return p;
     }), ...(hits.length ? [el('p', 'Watch her during the meal and afterward. Hives, vomiting, or swelling: call her parents. Trouble breathing: call 911.')] : []));
   }
-  for (const id of ['solids', 'food']) $(id).addEventListener('input', drawCautions);
+  for (const id of ['solids', 'food']) $(id).addEventListener('input', () => { drawCautions(); drawServe(); });
   function drawFoods() {
-    drawCautions();
+    drawCautions(); drawServe();
     $('foods').replaceChildren(...foods.map((f, i) => {
       const b = act(f + ' ×', '', () => { foods.splice(i, 1); drawFoods(); send('note:foods', 'Note', foods.join(', ')); });
       b.setAttribute('aria-label', F('Remove {0}', f)); return b;
@@ -409,8 +410,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
   // Each planned food links to its Solid Starts page, which shows how to cut and serve it by age.
   function drawServe() {
     const base = day ? day.links.foods : '';
-    const names = $('solids').value.split(/[,;\n]+/).map(f => f.trim()).filter(f => /[a-z0-9]/i.test(f)).slice(0, 12);
-    $('serve').replaceChildren(...names.map(f => link(base && base + f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/', F('How to serve {0}', f))).filter(Boolean));
+    const split = t => t.split(/[,;\n]+/).map(f => f.trim()).filter(f => /[a-z0-9]/i.test(f));
+    const serve = f => link(base && base + f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/', F('How to serve {0}', f));
+    const planned = split($('solids').value).slice(0, 12), seen = new Set();
+    $('serve').replaceChildren(...planned.map(serve).filter(Boolean));
+    // Beside the food log: the planned foods, what she has eaten, and whatever is being typed, so a change of plan needs no scrolling.
+    const here = [...planned, ...foods, ...split($('food').value)].filter(f => !seen.has(f.toLowerCase()) && seen.add(f.toLowerCase())).slice(0, 14);
+    $('serve2').replaceChildren(...here.map(serve).filter(Boolean));
   }
   $('solids').addEventListener('input', drawServe);
 
@@ -546,7 +552,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
         box.open = true; secs.push({ box, count, always, name: s.title });
         sec.append(box); return sec;
       }));
-      { const meals = document.querySelector('#list li[data-meals]'); if (meals) meals.append($('foodbox')); }
+      placeFood = true;
       $('answers').replaceChildren(...d.answers.map(x => {
         const box = el('details'); box.append(el('summary', x.q), el('p', x.a), el('small', x.source ? F('From {0}', x.source) : '')); return box;
       }));
@@ -556,6 +562,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       }));
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
+    if (placeFood) {
+      placeFood = false;
+      const meals = rows.filter(r => r.li.dataset.meals !== undefined), at = meals.find(r => !r.status()) || meals[meals.length - 1];
+      if (at) at.li.append($('foodbox'));
+    }
     progress();
   }
 
