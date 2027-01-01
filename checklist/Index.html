@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Daily checklist</title>
-<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; special days show a greeting and an emoji; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. The background runs from bright golden morning light at the top, slowly through clear sky blue, to a deep blue night sky with stars at the bottom, with sections on soft white panels and rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
+<meta name="claude:search" content="A phone-friendly daily baby care checklist for a caregiver. The top shows the day, reminders, a German language idea, a short baby care lesson and notes; outings are logged with a type and a purpose; a Help box searches short answers to common baby care questions; special days show a greeting and an emoji; the day closes with a question about what the baby did and a feedback area; tasks below are all listed by time of day, always open, and are ticked off, or marked not done with a reason, and start fresh each day. The background runs from a farm sunrise at the top, with sun rays fanning out over green hills and a red barn, slowly through clear sky blue, to a deep blue night sky with stars at the bottom, with sections on soft white panels and rounded lettering, and a small toy in the bar that stays on screen (a different one each weekday), which fills in piece by piece as each part of the day is finished. A switch at the top changes the page between English and German. Also a chore chart, nanny or au pair to-do list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Quicksand:wght@600;700&display=swap">
 <style>
 /* Bright and inviting: sunny yellow, sky blue, and the colors of Montessori bead bars. */
-:root{color-scheme:only light;--bg:light-dark(#fffdf8,#15162b);--ink:light-dark(#23254a,#f3f1ff);--soft:light-dark(#55597a,#b4b6d6);--line:light-dark(#e6e8f2,#33355a);--wood:light-dark(#ffd84d,#5c4b00);--accent:light-dark(#2456d6,#9db9ff);--warn:light-dark(#c0261d,#ffb4ab);--box:light-dark(#fff1c2,#3b3312);--field:light-dark(#fff,#20223d);--pink:light-dark(#ffe1ec,#43213a);--sky:light-dark(#dcecff,#1c2c52);--mint:light-dark(#c8f3e2,#143c33);--c1:#ff5a5f;--c2:#ffb000;--c3:#22b573;--c4:#2f80ed;--c5:#9b51e0;--c6:#ff6fb1}
+:root{color-scheme:only light!important;--bg:#fffdf8;--ink:#23254a;--soft:#55597a;--line:#e6e8f2;--wood:#ffd84d;--accent:#2456d6;--warn:#c0261d;--box:#fff1c2;--field:#fff;--pink:#ffe1ec;--sky:#dcecff;--mint:#c8f3e2;--c1:#ff5a5f;--c2:#ffb000;--c3:#22b573;--c4:#2f80ed;--c5:#9b51e0;--c6:#ff6fb1}
 /* One look in every theme: in dark mode the morning sky would turn brown. */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(180deg,#fff2b3 0,#ffe7a0 5%,#ffe3b8 11%,#ffe9da 17%,#f3f3f7 23%,#d8eeff 30%,#bfe0ff 42%,#96c0f5 54%,#6b8fdc 66%,#4659ab 77%,#293379 87%,#10133a 100%) no-repeat #10133a;color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
@@ -16,7 +16,7 @@ h1,h2,h3{font-family:Quicksand,Andika,sans-serif;font-weight:700;margin:0;line-h
 h1{font-size:clamp(40px,11vw,60px)}
 h2{font-size:26px}h3{font-size:20px}p{margin:0}
 .wrap{max-width:1000px;margin:auto;padding:24px max(16px,4vw)}
-header{background:none}
+
 .date{margin-bottom:14px}
 .brief{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #reminders{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.35}
@@ -73,18 +73,21 @@ textarea,input,#step{border-radius:14px}li input{border-radius:50%}
 /* Stars come out toward the bottom of the page. */
 body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:-1;pointer-events:none;background-image:radial-gradient(2.4px 2.4px at 22px 34px,#fff,transparent),radial-gradient(1.8px 1.8px at 96px 120px,#fff,transparent),radial-gradient(3px 3px at 160px 58px,#fff3b8,transparent),radial-gradient(1.8px 1.8px at 210px 176px,#fff,transparent),radial-gradient(2.4px 2.4px at 58px 204px,#fff,transparent),radial-gradient(1.6px 1.6px at 130px 228px,#fff,transparent),radial-gradient(2px 2px at 240px 18px,#fff,transparent),radial-gradient(1.6px 1.6px at 190px 96px,#dfe6ff,transparent),radial-gradient(2.6px 2.6px at 76px 70px,#fff3b8,transparent);background-size:260px 250px;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
 body{position:relative}
-/* Soft morning light at the top, with no drawn sun. */
-body::before{content:"";position:absolute;inset:0 0 auto;height:760px;z-index:-1;pointer-events:none;background:radial-gradient(70% 62% at 78% 0,rgba(255,255,255,.95),rgba(255,246,196,.7) 38%,transparent),radial-gradient(75% 60% at 0 30%,rgba(255,190,150,.45),transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+/* A farm at sunrise behind the top of the page: rays fan out from the horizon, with no drawn sun. */
+header{position:relative;isolation:isolate;overflow:hidden;padding-bottom:112px;background:linear-gradient(#fff4cf,#ffe7a3 45%,#ffd27d 80%,#ffbf73)}
+header::before,header::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+header::before{inset:0;background:radial-gradient(420px 260px at 64% calc(100% - 70px),rgba(255,255,255,.95),rgba(255,247,205,.6) 45%,transparent),repeating-conic-gradient(from 0deg at 64% calc(100% - 70px),rgba(255,255,255,0) 0deg,rgba(255,255,255,.62) 3.5deg,rgba(255,255,255,.62) 5.5deg,rgba(255,255,255,0) 9deg,rgba(255,255,255,0) 15deg)}
+header::after{inset:auto 0 0;height:124px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 90'%3E%3Cpath fill='%23d9dde3' d='M100 30h20v52h-20z'/%3E%3Cpath fill='%239aa3b2' d='M98 30a12 12 0 0 1 24 0z'/%3E%3Cpath fill='%23c8443a' d='M22 46l12-20 24-12 24 12 12 20v36H22z'/%3E%3Cpath fill='%237d2a26' d='M18 47l14-24 26-13 26 13 14 24-5 2-12-20-23-11-23 11-12 20z'/%3E%3Cpath fill='%23fff' d='M44 54h28v28H44zM52 28h12v11H52z'/%3E%3Cpath fill='%23c8443a' d='M47 57h10v22H47zM59 57h10v22H59z'/%3E%3C/svg%3E") no-repeat 12% 24px/116px 70px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23a9cf73' d='M0 62C150 20 300 24 470 54S800 78 1000 30V120H0z'/%3E%3Cpath fill='%2386b957' d='M0 88C200 58 360 66 560 84S860 92 1000 66V120H0z'/%3E%3Cpath fill='%236aa246' d='M0 108C240 90 520 96 1000 98V120H0z'/%3E%3C/svg%3E") no-repeat 0 100%/100% 120px}
 /* Sections sit on soft white panels, so the sunrise-to-sunset background shows around them and text stays easy to read. */
-#list,#errand,#ask,#guide:not(:empty),#feedback>.wrap{background:light-dark(rgba(255,255,255,.88),rgba(21,22,43,.8));border-radius:22px;width:calc(100% - 20px);margin-top:14px}#feedback{padding-bottom:300px}
-#ask details{border-color:light-dark(#b9d3f5,#33477a)}
+#list,#errand,#ask,#guide:not(:empty),#feedback>.wrap{background:rgba(255,255,255,.88);border-radius:22px;width:calc(100% - 20px);margin-top:14px}#feedback{padding-bottom:300px}
+#ask details{border-color:#b9d3f5}
 #list>section summary h2::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;background:var(--c1)}
 #list>section:nth-child(6n+2) summary h2::before{background:var(--c2)}#list>section:nth-child(6n+3) summary h2::before{background:var(--c3)}#list>section:nth-child(6n+4) summary h2::before{background:var(--c4)}#list>section:nth-child(6n+5) summary h2::before{background:var(--c5)}#list>section:nth-child(6n) summary h2::before{background:var(--c6)}
 #step{border-bottom:6px solid var(--c4)}
 #holiday{font-family:Quicksand,Andika,sans-serif;font-weight:700;font-size:24px;line-height:1.25;margin-bottom:12px}#holiday:empty{display:none}
 /* Thin lines and more room between the blocks at the top. */
-header #cheer,header #reminders,header #messages:not(:empty){border-top:1px solid light-dark(rgba(35,37,74,.22),rgba(243,241,255,.25));padding-top:16px;margin-bottom:20px}
-header .brief{gap:22px 40px}header .brief>div{border-top:1px solid light-dark(rgba(35,37,74,.22),rgba(243,241,255,.25));padding-top:18px}
+header #cheer,header #reminders,header #messages:not(:empty){border-top:1px solid rgba(35,37,74,.22);padding-top:16px;margin-bottom:20px}
+header .brief{gap:22px 40px}header .brief>div{border-top:1px solid rgba(35,37,74,.22);padding-top:18px}
 header #plan{margin-top:24px}
 #cheer{font-size:20px;font-weight:700;margin-bottom:14px}#cheer:empty{display:none}
 li .row{display:flex;align-items:flex-start;gap:8px}li .row label{flex:1}
