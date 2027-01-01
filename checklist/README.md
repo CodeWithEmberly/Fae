@@ -13,7 +13,7 @@ A shared checklist that anyone with the link can tick off, with no sign-in. It r
 
 Anyone who has the URL can see the list and change ticks and notes. Keep addresses, door codes and medical details out of it. Do not share the Sheet itself unless someone should edit the tasks.
 
-The page opens one step at a time, with the full list one tap away. Outings are logged under "Running an errand?" with a type and a purpose, and are saved in the Archive. "Solids today" and "Note for today" can also be filled in the evening before, with the Tomorrow button. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
+The page opens one step at a time, with the full list one tap away. Outings are logged under "Running an errand during your shift?" with a type and a purpose, and are saved in the Archive. "Solids today" and "Note for today" can also be filled in the evening before, with the Tomorrow button. Feedback is on the same page: daily for both sides, plus a weekly check-in. The parents' last message shows at the top of the page on the following days. Everyone with the link can read it.
 
 The food, sleep and milk rules are for a baby under 12 months. Review the Guide and Lessons tabs at her first birthday.
 
@@ -28,7 +28,7 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
 | Lessons | One short lesson a day. Works like German: empty `When` rotates. `Why and how` is the longer text that opens under the lesson |
-| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. The topic `Running an errand?` holds tips for the errand box: its third column lists the words, with commas, that make the tip show when they are typed as the place. Other topics, such as the family's approach, show above the task list |
+| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. The topic `Running an errand during your shift?` holds tips for the errand box: its third column lists the words, with commas, that make the tip show when they are typed as the place. Other topics, such as the family's approach, show above the task list |
 | Encourage | One short message a day at the top of the page |
 | Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |
