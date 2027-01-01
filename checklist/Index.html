@@ -111,6 +111,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
 #lesson a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 [hidden]{display:none!important}
+.rules li.fresh{list-style:none;margin:0 0 8px -18px;padding-bottom:10px;border-bottom:1px solid var(--line)}.rules .fresh b{font-weight:700}
 #errandtips:not(:empty){margin-top:10px;padding:10px 14px;background:var(--box);border-radius:10px;font-weight:700;white-space:pre-line}
 /* On a day off only the plan boxes, the food log and Help stay, for the parents. */
 .off .bar,.off #list,.off #errand,.off #feedback,.off header .brief:has(#german),.off #reminders:empty{display:none}.off #ask{margin-bottom:320px}.off #foodhome{background:rgba(246,234,211,.94);border-radius:22px;width:calc(100% - 20px);margin-top:14px;padding-bottom:24px}
@@ -223,7 +224,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     'Write what you saw. Small things count.': 'Schreib auf, was du gesehen hast. Auch Kleines zählt.', 'How was the day for you?': 'Wie war der Tag für dich?',
     '{0} is off today.': '{0} hat heute frei.', 'The list is back on {0}.': 'Die Liste ist am {0} wieder da.',
     '. {1}\'s day, with {0}': '. {1}s Tag, mit {0}',
-    'Learn more': 'Mehr erfahren',
+    'Learn more': 'Mehr erfahren', 'New sign this week': 'Neues Zeichen diese Woche',
     'Today': 'Heute', 'Tomorrow': 'Morgen', 'Solids tomorrow': 'Essen morgen', 'Note for tomorrow': 'Notiz für morgen',
     'Good': 'Gut', 'Very hard': 'Sehr schwer', 'Good to hear. Thank you!': 'Schön zu hören. Danke!',
     'We are sorry it was so hard. Please tell us what happened, or come and talk to us tonight.': 'Es tut uns leid, dass es so schwer war. Bitte schreib uns, was passiert ist, oder komm heute Abend zu uns.',
@@ -401,7 +402,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     box.append(el('summary', F(shown ? 'Show me how ({0})' : 'Rules ({0})', rules.length)), ruleList(rules)); box.open = shown; return box;
   };
   const ruleList = r => { const ul = el('ul', '', 'rules'); ul.append(...r.map(x => {
-    const li = el('li', x.text + ' '), a = link(x.source, 'Show me'), more = moreBox(x.more); if (a) li.append(a); if (more) li.append(more); return li;
+    const li = el('li', x.text + ' ', x.fresh ? 'fresh' : ''), a = link(x.source, 'Show me'), more = moreBox(x.more); if (x.fresh) li.prepend(el('b', 'New sign this week'), el('br')); if (a) li.append(a); if (more) li.append(more); return li;
   })); return ul; };
 
   // Foods she ate: one chip per food, saved together as one note.

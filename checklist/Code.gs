@@ -22,7 +22,7 @@ const DEFAULTS = {
     ['All day', 'Potty: {baby} shows you when she needs to go. Watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Reminder', ''],
     ['All day', 'Bottles and naps: {baby} has her own rhythm. Follow her usual routine and mark each one in Huckleberry', 'Reminder', ''],
     ['All day', 'Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Reminder', ''],
-    ['All day', 'German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Reminder', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
+    ['All day', 'German and signs: {german} Use these words again during the day, with the signs below', 'Reminder', 'https://www.thebump.com/a/how-to-teach-baby-sign-language'],
     ['All day', 'Tidy as you go: {baby} needs an orderly space to choose and focus. Put each toy back once she has moved on. Put baby items away after each meal, bottle, and diaper change, in the shared rooms too. Clean the potty after each use', 'Reminder', ''],
     ['Morning', 'Still asleep? Tick this if {baby} is sleeping when you start work. Do the jobs here that do not need her, then choose something from "Waiting for something to do?"', 'As needed', ''],
     ['Morning', 'Today\'s lesson. Read it, then try it once today: {lesson}', 'Every day', ''],
@@ -250,6 +250,22 @@ const DEFAULTS = {
     ['', 'What did she do when you left the room and came back?'],
   ],
   // Purposes offered under "Running an errand?" when an outing is for her development.
+  // One new baby sign a week, shown with the usual signs. An empty When rotates each Monday, and a date wins.
+  Signs: [
+    ['When', 'Sign', 'Link'],
+    ['', 'Book: put your palms together, then open them like a book, with your little fingers touching.', 'https://babysignlanguage.com/dictionary/book/'],
+    ['', 'Dog: pat the side of your hip with a flat hand, as if you are calling a dog.', 'https://babysignlanguage.com/dictionary/dog/'],
+    ['', 'Ball: hold your hands like a ball and tap the fingertips of both hands together.', 'https://babysignlanguage.com/dictionary/ball/'],
+    ['', 'Water: hold up your three middle fingers, like a W, and tap your index finger on your chin.', 'https://babysignlanguage.com/dictionary/water/'],
+    ['', 'Help: put your fist on your other open palm and lift both hands.', 'https://babysignlanguage.com/dictionary/help/'],
+    ['', 'Mama: spread your fingers and tap your thumb on your chin.', 'https://babysignlanguage.com/dictionary/mommy/'],
+    ['', 'Papa: spread your fingers and tap your thumb on your forehead.', 'https://babysignlanguage.com/dictionary/daddy/'],
+    ['', 'Sleep: move your open hand down over your face and close your fingers below your chin.', 'https://babysignlanguage.com/dictionary/sleep/'],
+    ['', 'Bath: make two fists with your thumbs out and move them up and down on your chest.', 'https://babysignlanguage.com/dictionary/bath/'],
+    ['', 'Bird: hold your thumb and index finger at your mouth, and open and close them like a beak.', 'https://babysignlanguage.com/dictionary/bird/'],
+    ['', 'Cat: pinch your thumbs and index fingers at your cheeks and pull them outward, like whiskers.', 'https://babysignlanguage.com/dictionary/cat/'],
+    ['', 'Thank you: touch your fingers to your chin, then move your hand forward.', 'https://babysignlanguage.com/dictionary/thank-you/'],
+  ],
   Ideas: [
     ['Purpose idea'],
     ['Name fruits and vegetables in German'],
@@ -529,13 +545,25 @@ const DEFAULTS = {
     ['First finish the jobs on today\'s list that do not need her. Then choose something here. You do not have to do them all.', 'Mach zuerst die Aufgaben von heute, für die du sie nicht brauchst. Dann such dir hier etwas aus. Du musst nicht alles machen.'],
     ['Is she awake and the day feels slow? Sit on the floor near her and watch what she does. Write what you saw under "What did {baby} show you today?"', 'Ist sie wach und der Tag fühlt sich lang an? Setz dich zu ihr auf den Boden und schau, was sie macht. Schreib unter „Was hat {baby} dir heute gezeigt?“ auf, was du gesehen hast.'],
     ['All day', 'Den ganzen Tag'],
+    ['Book: put your palms together, then open them like a book, with your little fingers touching.', 'Buch: Leg die Handflächen zusammen und öffne sie wie ein Buch. Die kleinen Finger bleiben zusammen.'],
+    ['Dog: pat the side of your hip with a flat hand, as if you are calling a dog.', 'Hund: Klopf mit der flachen Hand seitlich an deine Hüfte, als ob du einen Hund rufst.'],
+    ['Ball: hold your hands like a ball and tap the fingertips of both hands together.', 'Ball: Halte die Hände wie um einen Ball und tippe die Fingerspitzen beider Hände aneinander.'],
+    ['Water: hold up your three middle fingers, like a W, and tap your index finger on your chin.', 'Wasser: Streck die drei mittleren Finger hoch, wie ein W, und tippe mit dem Zeigefinger an dein Kinn.'],
+    ['Help: put your fist on your other open palm and lift both hands.', 'Hilfe: Stell deine Faust auf die andere, offene Handfläche und heb beide Hände hoch.'],
+    ['Mama: spread your fingers and tap your thumb on your chin.', 'Mama: Spreiz die Finger und tippe mit dem Daumen an dein Kinn.'],
+    ['Papa: spread your fingers and tap your thumb on your forehead.', 'Papa: Spreiz die Finger und tippe mit dem Daumen an deine Stirn.'],
+    ['Sleep: move your open hand down over your face and close your fingers below your chin.', 'Schlafen: Zieh deine offene Hand vor dem Gesicht nach unten und schließ die Finger unter dem Kinn.'],
+    ['Bath: make two fists with your thumbs out and move them up and down on your chest.', 'Baden: Mach zwei Fäuste mit abgespreizten Daumen und beweg sie auf deiner Brust auf und ab.'],
+    ['Bird: hold your thumb and index finger at your mouth, and open and close them like a beak.', 'Vogel: Halte Daumen und Zeigefinger an deinen Mund und öffne und schließ sie wie einen Schnabel.'],
+    ['Cat: pinch your thumbs and index fingers at your cheeks and pull them outward, like whiskers.', 'Katze: Leg an beiden Wangen Daumen und Zeigefinger zusammen und zieh sie nach außen, wie Schnurrhaare.'],
+    ['Thank you: touch your fingers to your chin, then move your hand forward.', 'Danke: Berühr mit den Fingern dein Kinn und beweg die Hand dann nach vorn.'],
     ['Potty: {baby} shows you when she needs to go. Watch for her signals and offer it right away. Also offer it when she wakes up, at every diaper change, and after the high chair, carrier, or car seat. As a backup, never go more than 2 hours without offering. Mark each one in Huckleberry', 'Töpfchen: {baby} zeigt dir, wann sie muss. Achte auf ihre Signale und biete es sofort an. Biete es außerdem nach dem Aufwachen, bei jedem Windelwechsel und nach Hochstuhl, Trage oder Autositz an. Zur Sicherheit: Lass nie mehr als 2 Stunden ohne Angebot vergehen. Trag jedes Mal in Huckleberry ein'],
     ['Bottles and naps: {baby} has her own rhythm. Follow her usual routine and mark each one in Huckleberry', 'Fläschchen und Schlaf: {baby} hat ihren eigenen Rhythmus. Halte dich an ihren gewohnten Ablauf und trag alles in Huckleberry ein'],
     ['Meals: breakfast. {baby} explores her food at her own speed. Serve the foods written in "Solids today" the way Solid Starts shows for her age, and sit with her', 'Mahlzeiten: Frühstück. {baby} erkundet ihr Essen in ihrem eigenen Tempo. Gib ihr das Essen, das bei „Essen heute“ steht, so wie Solid Starts es für ihr Alter zeigt, und setz dich zu ihr'],
     ['Meals: lunch. Serve the foods written in "Solids today" the way Solid Starts shows for her age, and sit with her', 'Mahlzeiten: Mittagessen. Gib ihr das Essen, das bei „Essen heute“ steht, so wie Solid Starts es für ihr Alter zeigt, und setz dich zu ihr'],
     ['Check that every solid food she ate today is marked in Huckleberry AND in Solid Starts', 'Schau nach, ob alles, was sie heute gegessen hat, in Huckleberry UND in Solid Starts eingetragen ist'],
     ['Play: {baby} chooses and leads. Give her free play on the floor and offer small choices', 'Spielen: {baby} wählt und führt. Lass sie frei auf dem Boden spielen und biete kleine Wahlmöglichkeiten an'],
-    ['German and signs: {baby} hears German and sees the signs all day: eat, more, all done, milk, and potty', 'Deutsch und Zeichen: {baby} hört den ganzen Tag Deutsch und sieht die Zeichen: essen, mehr, fertig, Milch und Töpfchen'],
+    ['German and signs: {german} Use these words again during the day, with the signs below', 'Deutsch und Zeichen: {german} Benutz diese Wörter tagsüber immer wieder, zusammen mit den Zeichen unten'],
     ['Tidy as you go: {baby} needs an orderly space to choose and focus. Put each toy back once she has moved on. Put baby items away after each meal, bottle, and diaper change, in the shared rooms too. Clean the potty after each use', 'Zwischendurch aufräumen: {baby} braucht Ordnung, um wählen und sich konzentrieren zu können. Leg jedes Spielzeug zurück, sobald sie weitergezogen ist. Räum Babysachen nach jeder Mahlzeit, jedem Fläschchen und jedem Windelwechsel weg, auch in den gemeinsamen Räumen. Mach das Töpfchen nach jedem Benutzen sauber'],
     ['Morning', 'Vormittag'],
     ['Empty the bottle washer', 'Räum den Flaschenspüler aus'],
@@ -863,7 +891,7 @@ function buildTrends(archive, today) {
 
 function tables_() {
   const tables = {};
-  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Answers', 'Observe', 'More', 'Holidays', 'Translations', 'Log'].forEach(function (name) {
+  ['Settings', 'Tasks', 'Guide', 'Lessons', 'Encourage', 'Allergens', 'Brief', 'German', 'Ideas', 'Signs', 'Answers', 'Observe', 'More', 'Holidays', 'Translations', 'Log'].forEach(function (name) {
     tables[name] = sheet_(name).getDataRange().getDisplayValues();
   });
   return tables;
@@ -990,6 +1018,13 @@ function buildDay(tables, date, lang) {
     const name = r[0].trim();
     if (r[1].trim()) (rules[name] = rules[name] || []).push({ text: fill(r[1].trim()), source: r[2].trim(), more: longer[r[1].trim()] ? fill(longer[r[1].trim()]) : '' });
   });
+
+  // The sign of the week joins the usual signs. It is the same from Monday to Sunday.
+  const signs = tables.Signs.slice(1).filter(function (r) { return r[1].trim(); });
+  const week = Math.floor((new Date(date + 'T00:00:00Z').getTime() / 864e5 + 3) / 7);
+  const turn = signs.filter(function (r) { return !r[0].trim(); });
+  const sign = signs.find(function (r) { return r[0].trim() && applies(r[0], date, weekday); }) || turn[week % turn.length];
+  if (sign) (rules['German and signs'] = rules['German and signs'] || []).unshift({ text: fill(sign[1].trim()), source: sign[2].trim(), more: '', fresh: true });
 
   const lesson = pick_(tables.Lessons.slice(1).filter(function (r) { return r[2].trim(); }), date);
   const idea = pick_(tables.German.slice(1).filter(function (r) { return r[1].trim(); }), date);
