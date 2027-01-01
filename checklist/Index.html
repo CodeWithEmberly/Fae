@@ -556,7 +556,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('obsh').textContent = F('What did {0} show you today?', d.baby);
     $('songs').replaceChildren(...[link(d.links.songs, 'Listen to German children\'s songs')].filter(Boolean));
     $('apps').replaceChildren(...[link(d.links.huckleberry, 'Open Huckleberry'), link(d.links.solidStarts, 'Open Solid Starts')].filter(Boolean));
-    $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), moreBox(d.lesson.more), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
+    // Redrawn only when the lesson changes, so "Learn more" stays open through the regular refresh.
+    const lessonKey = lang + JSON.stringify(d.lesson && [d.lesson.topic, d.lesson.text, d.lesson.more, d.lesson.source, d.lesson.link]);
+    if ($('lesson').dataset.key !== lessonKey) {
+      $('lesson').dataset.key = lessonKey;
+      $('lesson').replaceChildren(...(d.lesson ? [el('h3', F('Lesson today: {0}', d.lesson.topic)), el('p', d.lesson.text), moreBox(d.lesson.more), link(d.lesson.link, d.lesson.source ? F('Read more at {0}', d.lesson.source) : 'Read more') || (d.lesson.source && el('small', F('From {0}', d.lesson.source)))] : []).filter(Boolean));
+    }
     $('messages').replaceChildren(...d.messages.map(m => {
       const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString(here, { weekday: 'long' });
       p.append(el('b', F('From {0}\'s parents on {1}', d.baby, when)), m.text); return p;
@@ -575,8 +580,16 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     }
     drawPlan();
     // Rebuild rows only when the list itself changed, so taps and focus are never lost.
-    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules, s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules, t.more])]), d.guide, d.answers]);
+    // Google may send the same fields in a different order, so each one is listed by name.
+    const plain = r => [r.text, r.source, r.more, r.fresh];
+    const next = JSON.stringify([d.date, d.sections.map(s => [s.name, s.rules.map(plain), s.tasks.map(t => [t.item, t.text, t.link, t.optional, t.remind, t.rules.map(plain), t.more])]), d.guide.map(g => [g.title, g.rules.map(plain)]), d.answers.map(x => [x.q, x.a, x.source])]);
     if (next !== shape) {
+      // What is open stays open when the parents change the list while she is reading.
+      const boxes = () => [...document.querySelectorAll('#list details, #guide details, #answers details')].map(e => {
+        const li = e.closest('li'), head = e.firstChild;
+        return [[e.closest('[id]').id, li ? (li.querySelector('b') || li.firstChild).textContent : '', (head.querySelector('h2') || head).textContent].join('|'), e];
+      });
+      const were = new Map(boxes().map(([k, e]) => [k, e.open]));
       shape = next; rows = []; secs = []; current = null; let n = 0;
       $('foodhome').append($('foodbox'));
       $('list').replaceChildren(...d.sections.map((s, i) => {
@@ -596,6 +609,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       $('guide').replaceChildren(...d.guide.map(g => {
         const box = el('details'), head = el('summary'); head.append(el('h2', g.title)); box.append(head, ruleList(g.rules)); box.open = firstVisit; return box;
       }));
+      for (const [k, e] of boxes()) if (were.has(k)) e.open = were.get(k);
     }
     d.sections.flatMap(s => s.tasks).forEach((t, i) => rows[i].set(t));
     if (placeFood) {
