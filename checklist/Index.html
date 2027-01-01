@@ -111,6 +111,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #messages p{margin-bottom:16px;font-size:18px}#messages b{display:block}
 #lesson a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
 [hidden]{display:none!important}
+#errandtips:not(:empty){margin-top:10px;padding:10px 14px;background:var(--box);border-radius:10px;font-weight:700;white-space:pre-line}
 /* On a day off only the plan boxes, the food log and Help stay, for the parents. */
 .off .bar,.off #list,.off #errand,.off #feedback,.off header .brief:has(#german),.off #reminders:empty{display:none}.off #ask{margin-bottom:320px}.off #foodhome{background:rgba(246,234,211,.94);border-radius:22px;width:calc(100% - 20px);margin-top:14px;padding-bottom:24px}
 .tip{border-top:1px solid var(--line);color:var(--soft)}
@@ -152,11 +153,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <div class="wrap" id="errand">
   <h2>Running an errand?</h2>
   <p class="hint">Every outing needs a purpose. Add it here before you go.</p>
-  <div id="errandtips"></div>
   <div class="chips" id="outings"></div>
   <div class="moods" id="kinds"></div>
   <div class="brief">
-    <div><label class="note" for="where">Where are you going?</label><input id="where" maxlength="80" placeholder="Grocery store, park, library" disabled></div>
+    <div><label class="note" for="where">Where are you going?</label><input id="where" maxlength="80" placeholder="Grocery store, park, library" disabled><p id="errandtips" role="status"></p></div>
     <div><label class="note" for="purpose">What is the purpose?</label><input id="purpose" maxlength="160" placeholder="What will she see, hear, or learn?" disabled><div class="chips" id="ideas"></div></div>
   </div>
   <p id="outingmsg" role="status"></p>
@@ -458,7 +458,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     $('ideas').replaceChildren(...(kind === 'Development' && day ? day.ideas : []).map(t => act(t, '', () => { $('purpose').value = t; })));
   };
   $('kinds').append(...kindButtons); drawKinds();
+  // A tip shows when its words are typed as the place, and stays while an outing on the list matches.
+  function drawTips() {
+    const said = [$('where').value, ...outings].join(' ').toLowerCase();
+    const tips = (day ? day.errand : []).filter(t => !t.words.length || t.words.some(w => said.includes(w))).map(t => t.text).join('\n');
+    if ($('errandtips').textContent !== tips) $('errandtips').textContent = tips;
+  }
+  $('where').addEventListener('input', drawTips);
   function drawOutings() {
+    drawTips();
     $('outings').replaceChildren(...outings.map((o, i) => {
       const k = KINDS.find(x => o.startsWith(x[0] + ': ')), text = k ? T(k[1]) + o.slice(k[0].length) : o;
       const b = act(text + ' ×', '', () => { outings.splice(i, 1); drawOutings(); send('note:outings', 'Note', outings.join('; ')); });
@@ -552,7 +560,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString(here, { weekday: 'long' });
       p.append(el('b', F('From {0}\'s parents on {1}', d.baby, when)), m.text); return p;
     }));
-    $('errandtips').replaceChildren(...d.errand.map(t => el('p', t, 'hint')));
     if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = F('From {0}', d.caregiver);
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);

@@ -1062,7 +1062,9 @@ function buildDay(tables, date, lang) {
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
     notes: notes,
     sections: working ? sections : [], // no list on the caregiver's days off
-    errand: (rules['Running an errand?'] || []).map(function (x) { return x.text; }),
+    errand: (rules['Running an errand?'] || []).map(function (x) {
+      return { text: x.text, words: x.source.toLowerCase().split(',').map(function (w) { return w.trim(); }).filter(String) };
+    }),
     guide: Object.keys(rules).filter(function (n) {
       return n !== 'Running an errand?' && !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
     }).map(function (n) { return { name: n, title: fill(n), rules: rules[n] }; }),
