@@ -23,7 +23,7 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 
 | Tab | What it does |
 | --- | --- |
-| Settings | Names, app and song links, what to show when the solids or note box is left empty, the Solid Starts food page address, the weekly check-in day, and the caregiver's work days. On other days the page says the caregiver is off and shows no list, and the day does not count in Trends |
+| Settings | Names, app and song links, what to show when the solids or note box is left empty, the Solid Starts food page address, the weekly check-in day, and the caregiver's work days. On other days the page says the caregiver is off and shows no list, and the day does not count in Trends. `Evening email time` is when the parents get the day's summary (`7 PM`, or `off`), and `Evening email to` takes other addresses, with commas; empty means the Sheet's owner |
 | Tasks | `Section` is the part of the day, and the page opens the first unfinished part. A section named `All day` holds the habits that go on all day, set to `Reminder`. `Days` is `Every day`, `As needed`, `Reminder` (shown without a tick box, for habits), or a list such as `Mon, Wed, Fri`. `Link` is optional |
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
@@ -45,6 +45,8 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Trends | Each task over the last 7 and 30 days, most often missed first |
 
 Archive, Daily and Trends update each night at about 1 a.m. Days when nobody used the list are skipped. "Not marked" means nobody answered that task.
+
+The evening email goes out within the hour after the time in Settings, on the caregiver's work days. Run `testEmail` to see one now. When you add it to an older copy, paste the new `Code.gs`, run `setup` and allow the new permission before you deploy the new version.
 
 `{baby}` becomes the name in Settings. If you change the code later, use **Deploy > Manage deployments > Edit > New version** to keep the same URL.
 

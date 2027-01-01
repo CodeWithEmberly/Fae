@@ -15,6 +15,8 @@ const DEFAULTS = {
     ['Solids when empty', 'Nothing is planned yet. Serve foods she has eaten many times before. No new foods and no new allergens today.'],
     ['Note when empty', 'No special notes today. Follow her usual routine.'],
     ['Caregiver days', 'Mon, Tue, Wed, Thu, Fri'],
+    ['Evening email time', '7 PM'],
+    ['Evening email to', ''],
   ],
   // Days: "Every day", "As needed", "Reminder" (shown without a tick box), or a list such as "Mon, Wed, Fri".
   Tasks: [
@@ -712,6 +714,13 @@ const STATUSES = ['Done', 'Not done', 'Could not do', ''];
 /* ---------- Page and one-time setup ---------- */
 
 function doGet() {
+  // Remember this page's address, so the evening email can link to it.
+  try {
+    const url = ScriptApp.getService().getUrl();
+    if (/\/exec$/.test(url || '')) PropertiesService.getScriptProperties().setProperty('page', url);
+  } catch (e) {
+    // The page matters more than the link in the email.
+  }
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Daily checklist')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -737,8 +746,85 @@ function setup() {
         .setNumHeaders(1).setOption('title', 'Tasks done each day').build());
     }
   });
-  const has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'archiveDays'; });
-  if (!has) ScriptApp.newTrigger('archiveDays').timeBased().everyDays(1).atHour(1).create();
+  const on = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (on.indexOf('archiveDays') < 0) ScriptApp.newTrigger('archiveDays').timeBased().everyDays(1).atHour(1).create();
+  if (on.indexOf('eveningEmail') < 0) ScriptApp.newTrigger('eveningEmail').timeBased().everyHours(1).create();
+}
+
+/* ---------- Evening email to the parents ---------- */
+
+/** Runs every hour and sends once a day, from the hour set in Settings. */
+function eveningEmail() {
+  const tables = tables_();
+  const now = now_();
+  const hour = emailHour(setting_(tables, 'Evening email time', '7 PM'));
+  const store = PropertiesService.getScriptProperties();
+  if (hour < 0 || store.getProperty('mailed') === now.date) return;
+  if (Number(Utilities.formatDate(new Date(), SpreadsheetApp.getActive().getSpreadsheetTimeZone(), 'H')) < hour) return;
+  if (!emailDue(tables, now.date)) return;
+  sendEmail_(tables, now.date);
+  store.setProperty('mailed', now.date);
+}
+
+/** Run this by hand to see what the email looks like. */
+function testEmail() {
+  sendEmail_(tables_(), now_().date);
+}
+
+function sendEmail_(tables, date) {
+  const mail = emailText(tables, date, PropertiesService.getScriptProperties().getProperty('page') || '');
+  MailApp.sendEmail(setting_(tables, 'Evening email to', '') || Session.getEffectiveUser().getEmail(), mail.subject, mail.body);
+}
+
+function setting_(tables, name, other) {
+  const row = tables.Settings.slice(1).find(function (r) { return r[0].trim() === name; });
+  return row && row[1].trim() || other;
+}
+
+/** "7 PM", "7:30 pm" or "19" as an hour of the day. Anything else, such as "off", means no email. */
+function emailHour(text) {
+  const m = /^(\d{1,2})(?::\d\d)?\s*([ap])?\.?\s*(?:m\.?)?$/i.exec(text.trim());
+  if (!m || Number(m[1]) > 23) return -1;
+  return m[2] ? Number(m[1]) % 12 + (/p/i.test(m[2]) ? 12 : 0) : Number(m[1]);
+}
+
+/** Work days always get an email. A day off gets one only when something was written. */
+function emailDue(tables, date) {
+  return buildDay(tables, date).working || tables.Log.slice(1).some(function (r) {
+    return r[0] === date && r[3] && r[1] in NOTES && PLAN.indexOf(r[1]) < 0;
+  });
+}
+
+function emailText(tables, date, url) {
+  const day = buildDay(tables, date);
+  const who = day.caregiver || 'The caregiver';
+  const tasks = [].concat.apply([], day.sections.map(function (s) { return s.tasks; }))
+    .filter(function (t) { return !t.remind && !t.optional; });
+  const done = tasks.filter(function (t) { return t.status === 'Done'; }).length;
+  const lines = [];
+  const part = function (title, text) { if (text) lines.push(title, text, ''); };
+  const said = ['note:caregiver', 'note:weekcaregiver', 'note:mood', 'note:observed', 'note:foods', 'note:outings'];
+  part('From ' + who, day.notes['note:caregiver']);
+  part('Weekly check-in from ' + who, day.notes['note:weekcaregiver']);
+  part('How the day went', day.notes['note:mood']);
+  part('What ' + day.baby + ' showed today', day.notes['note:observed']);
+  part('Foods eaten', day.notes['note:foods']);
+  part('Outings', day.notes['note:outings']);
+  if (!said.some(function (k) { return day.notes[k]; })) lines.push(who + ' has not written anything yet today.', '');
+  const list = function (status) {
+    return tasks.filter(function (t) { return t.status === status; })
+      .map(function (t) { return '- ' + t.label.split('. ')[0] + (t.reason ? ' (' + t.reason + ')' : ''); }).join('\n');
+  };
+  part('Not done', list('Not done'));
+  part('Could not do', list('Could not do'));
+  const marked = tasks.some(function (t) { return t.status; });
+  part('Not marked', marked ? list('') : tasks.length ? 'No tasks were marked today.' : '');
+  if (day.working && !day.notes['note:parents']) lines.push('You have not left ' + who + ' a note today.', '');
+  if (url) lines.push('Open the page: ' + url);
+  return {
+    subject: day.baby + '\'s day' + (tasks.length ? ': ' + done + ' of ' + tasks.length + ' tasks done' : ''),
+    body: lines.join('\n'),
+  };
 }
 
 /* ---------- Called by the page ---------- */
