@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>The Long Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a plain daily page in the EV tradition, always dark, set in Times for easy reading on a phone at night. */
+:root{
+  --paper:#121417;
+  --ink:#e8e6e1;
+  --muted:#a3a7ae;
+  --rule:#2d3138;
+  --accent:#9cc2ee;
+  --accent-soft:#1b2430;
+  --stamp:#e3a56f;
+  --ok:#8fcf9d;
+  --font-head:"Times New Roman",Times,Georgia,serif;
+  --font-body:"Times New Roman",Times,Georgia,serif;
+  --font-data:Consolas,Menlo,"Courier New",monospace;
+  color-scheme:dark;
+}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:20px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.mast h1{font-family:var(--font-head);font-weight:700;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.mast .tag{font-family:var(--font-head);font-size:15px;color:var(--muted);margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--font-data);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.tally b{color:var(--ink);font-weight:600}
+.mockflag{font-family:var(--font-head);font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 12px;margin:14px 0 0;max-width:68ch;line-height:1.45}
+.mockflag strong{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+main{min-width:0;max-width:68ch}
+
+.dateline{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.toc{margin:0 0 30px;padding:0 0 18px;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--font-head);font-size:20px;margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.4em;font-family:var(--font-head);font-size:16.5px;line-height:1.5}
+
+article{margin:0 0 36px}
+article h3{font-family:var(--font-head);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+article h3 a{color:var(--accent);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+.kicker{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.kicker .tie{color:var(--accent)}
+article p{margin:0 0 14px}
+.by{font-family:var(--font-data);font-size:14px;color:var(--muted)}
+.qs{margin:0 0 14px;padding-left:1.2em}
+.qs li{margin-bottom:6px}
+sup a{font-family:var(--font-data);font-size:11px;text-decoration:none;padding:0 1px}
+
+.notes{margin:4px 0 0;padding:10px 0 0 1.6em;border-top:1px solid var(--rule);font-size:14px;line-height:1.5;color:var(--muted)}
+.notes li{margin-bottom:6px}
+.notes li:target{background:var(--accent-soft)}
+.chk,.tbc{font-family:var(--font-data);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-right:6px;white-space:nowrap}
+.chk{color:var(--ok)}
+.tbc{color:var(--stamp)}
+
+.archive{margin-top:8px;border-top:3px solid var(--ink);padding-top:10px}
+.archive summary{font-family:var(--font-head);font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.archive summary span{font-weight:500;color:var(--muted);font-size:15px}
+.archive[open] summary{margin-bottom:14px}
+
+aside{min-width:0;font-family:var(--font-head);font-size:15px}
+aside section{margin-bottom:28px}
+aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--font-data);font-size:12.5px;color:var(--muted);width:54px}
+.ledger td:last-child{text-align:right;font-family:var(--font-data);font-size:12px;width:64px}
+.st-done{color:var(--muted);text-decoration:line-through}
+.st-now{font-weight:700}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:11px;letter-spacing:.04em}
+.pill.now{color:var(--accent)}
+.pill.done{color:var(--muted)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+.count b{font-family:var(--font-data);font-size:20px}
+.fine{color:var(--muted);font-size:13.5px;line-height:1.45}
+.lineup{margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.5}
+
+.style{margin-top:30px;border-top:3px solid var(--ink);padding-top:18px}
+.style h2{font-family:var(--font-head);font-size:28px;margin:0 0 4px}
+.style .lede{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.rule h4{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
+.rule p{margin:0;font-size:15.5px;line-height:1.55}
+.vs{margin-top:28px;overflow-x:auto}
+.vs table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.vs th,.vs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.vs th{font-family:var(--font-head);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.vs th.h{color:var(--stamp)}
+.vs td:first-child{font-family:var(--font-head);font-weight:600;white-space:nowrap}
+.vs caption{caption-side:bottom;text-align:left;font-size:13.5px;color:var(--muted);padding-top:8px}
+/* Seminar block + Writing Lab */
+.block{margin:0 0 34px;padding:16px 16px 6px;border:1px solid var(--rule);border-top:4px solid var(--accent);background:var(--paper)}
+.block > h2{font-family:var(--font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.block article{margin-bottom:26px}
+.recall{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.recall details{border:1px solid var(--rule);padding:8px 10px;background:var(--accent-soft)}
+.recall summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px}
+.recall summary::marker{color:var(--accent)}
+.recall details p{margin:8px 0 2px;font-size:15.5px}
+.howto{font-size:14px;color:var(--muted);margin:-4px 0 12px;font-family:var(--font-head)}
+.lab{border-top-color:var(--stamp)}
+.lab > h2{color:var(--stamp)}
+.lab h3{font-family:var(--font-head);font-size:23px;margin:0 0 8px;line-height:1.2}
+.lab h4{font-family:var(--font-head);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ba{display:grid;gap:10px}
+.ba div{padding:10px 12px;border-left:3px solid var(--rule);font-size:15.5px;line-height:1.55}
+.ba .before{border-left-color:var(--stamp)}
+.ba .after{border-left-color:var(--ok)}
+.ba b{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ba .before b{color:var(--stamp)}
+.ba .after b{color:var(--ok)}
+.tag-p{font-family:var(--font-data);font-size:11px;color:var(--accent);white-space:nowrap}
+.protip{background:var(--accent-soft);padding:10px 12px;font-size:15.5px;margin:0 0 12px}
+.protip b{font-family:var(--font-head)}
+.mine label{font-family:var(--font-head);font-weight:600;display:block;margin-bottom:6px}
+.mine textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.mine textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mine small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.shelf{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.shelf li{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.shelf .t{font-family:var(--font-head);font-weight:700;font-size:17px}
+.shelf p{margin:4px 0;font-size:15.5px}
+/* Comps bank */
+.bank{border-top-color:var(--ok)}
+.bank > h2{color:var(--ok)}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:10px}
+.bank-head h3{font-family:var(--font-head);font-size:23px;margin:0}
+.progress{font-family:var(--font-data);font-size:13px;color:var(--muted)}
+.progress b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button{font-family:var(--font-head);font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qbank{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.qbank > li{border:1px solid var(--rule);padding:8px 10px}
+.qbank > li.got{border-left:4px solid var(--ok)}
+.qbank summary{cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:16px;line-height:1.35}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qmeta .lock{color:var(--stamp)}
+.qbank .ans{margin-top:8px;font-size:15.5px}
+.qbank .ans ul{margin:4px 0 8px;padding-left:1.2em}
+.qbank .ans li{margin-bottom:4px}
+.qbank .argue{font-style:italic;color:var(--muted);margin:0 0 6px}
+.qbank label.nail{display:inline-flex;gap:6px;align-items:center;font-family:var(--font-head);font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px}
+.pg{font-family:var(--font-data);font-size:12px;color:var(--accent);white-space:nowrap}
+/* Reading size: larger text throughout */
+.toc ol{font-size:20px}
+article h3,.lab h3,.bank-head h3{font-size:28px}
+.kicker,.dateline{font-size:15px}
+.rule p,.ba div,.protip,.shelf p,.recall details p,.qbank .ans,.mine textarea,.qs li{font-size:19px}
+.recall summary,.qbank summary{font-size:19px}
+.shelf .t{font-size:20px}
+.notes{font-size:16px}
+.fine,.howto{font-size:16.5px}
+aside{font-size:18px}
+.lineup{font-size:17px}
+.ledger td:first-child{font-size:14px}
+.tally{font-size:14px}
+.mast .tag{font-size:17px}
+/* Article layout: prose first, sources and Q&A at the end */
+main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.toc-after{margin:10px 0 0;font-size:16.5px;color:var(--muted)}
+.toc li.toc-sub{list-style:none;margin:10px 0 2px -1.4em;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.section-label{font-family:var(--font-head);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0 14px}
+.endmark{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 34px;font-size:18px}
+.copy-notes,.copy-map,.copy-outline{font-family:var(--font-head);font-size:15px;padding:8px 14px;margin:4px 0 12px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy-notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#mindmap-box{background:#fff;border-radius:8px;overflow-x:auto;margin:6px 0 10px}
+#mindmap-box svg{display:block;width:100%;height:auto;min-width:640px}
+.notes #notes-body h4{margin:14px 0 4px}
+.sources{margin:0 0 34px;padding-top:14px;border-top:3px solid var(--ink)}
+.sources h2{font-family:var(--font-head);font-size:26px;margin:0 0 6px}
+.sources h3{font-family:var(--font-head);font-size:19px;margin:18px 0 4px}
+.sources ul{margin:0;padding-left:1.2em;font-size:16.5px;line-height:1.5;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.qa{border-top-color:var(--ok)}
+.qa > h2{color:var(--ok)}
+.qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
+.qa .mine{margin-top:18px}
+/* Podcast player */
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
+.listen audio{width:100%;max-width:560px;display:block}
+.listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.listen .feed{font-family:var(--font-data);font-size:13px;word-break:break-all;user-select:all;color:var(--ink)}
+/* Sources stay, verification badges go */
+.chk{display:none}
+.tbc{border:none;padding:0;text-transform:none;letter-spacing:0;font-family:var(--font-body);font-style:italic;font-size:inherit}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<style>/* THEME: sunrise (morning edition). Keep this block; runs must not remove it. */
+:root{
+  --paper:#141a2e;      /* pre-dawn navy */
+  --ink:#f3ece0;        /* warm white */
+  --muted:#b6b2c6;
+  --rule:#2e3654;
+  --accent:#ffb36b;     /* sunrise gold-orange */
+  --accent-soft:#272540;/* violet dawn */
+  --stamp:#ff9a84;      /* rose */
+  --ok:#9fd8b0;
+}
+body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
+.mast{border-bottom-color:var(--accent)}
+.mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <h1>The Long Game</h1>
+    <p class="tag">Strategy, books, space, and politics. Updated daily, with no ads.</p>
+  </header>
+<p class="toc-after" style="margin:10px 0 0">Archived morning edition, 2027-01-01 · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">All editions</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/">Latest issue</a></p>
+
+  <div class="tally" aria-label="Running tallies">
+    <span>644 books: <b>0</b> of 10 read</span>
+    <span>Today: <b>read-ahead</b> · Kalyvas, introduction and chapter 1</span>
+    <span>First seminar <b>Mon 11 Jan</b> · 10 days · Oral exam <b>28 or 29 Jan</b></span>
+  </div>
+
+  <section class="listen" id="listen" aria-label="Today's episode">
+    <p class="listen-h">Today's episode · Denton with Kalyvas · about 5 minutes</p>
+    <audio controls preload="none" src="https://codewithemberly.github.io/Fae/newsletter/podcast/2027-01-01.mp3"></audio>
+    <p class="listen-links"><a href="https://codewithemberly.github.io/Fae/newsletter/podcast/2027-01-01.mp3" target="_blank" rel="noopener">Open the MP3</a> · Podcast feed for your phone's podcast app: <span class="feed">https://codewithemberly.github.io/Fae/newsletter/podcast/feed.xml</span></p>
+  </section>
+
+  <div class="cols">
+    <main>
+      <p class="dateline">Friday, January 1, 2027</p>
+      <nav class="toc" aria-label="Today's articles">
+        <h2>Today's Articles</h2>
+        <p class="toc-after">Read-ahead week for SAASS 644, Irregular Warfare · Course map: <a href="https://codewithemberly.github.io/Fae/newsletter/map/">every 628 book, one page</a> · <a href="https://codewithemberly.github.io/Fae/newsletter/archive/">Archive of every edition</a></p>
+        <ol>
+          <li><a href="#a0">The 90-Second Version</a></li>
+          <li class="toc-sub">The read-ahead</li>
+          <li><a href="#a1">Start With the Fat One</a></li>
+          <li><a href="#a2">Kalyvas: Saved by the Bell</a></li>
+          <li><a href="#a3">Cleveland and Egel: Undefeated, and Still Losing</a></li>
+          <li><a href="#a4">Simpson: The Bazaar Gets a Vote</a></li>
+          <li><a href="#a5">Lawrence: Ten Days in a Tent</a></li>
+          <li class="toc-sub">Putting it to work</li>
+          <li><a href="#a6">The Kalyvas Lab: A Football Pitch in Nyala</a></li>
+          <li><a href="#a7">Oral Exam Drill: When Does Hurting People Work?</a></li>
+          <li><a href="#a8">The Readings So Far: Schelling Goes to the Village</a></li>
+          <li><a href="#a9">Technical Writing: First Name First</a></li>
+          <li class="toc-sub">News × the books</li>
+          <li><a href="#a10">The Admiral Who Wouldn't Salute the Machine</a></li>
+          <li><a href="#a11">Space × Sci-Fi: An Army Marches on Its Asteroid</a></li>
+        </ol>
+        <p class="toc-after">After the articles: <a href="#sources">Sources</a> · <a href="#qa">Q&amp;A</a></p>
+      </nav>
+
+      <article id="a0">
+        <span class="kicker">The 90-Second Version · Friday</span>
+        <h3><a href="#a0">The 90-Second Version</a></h3>
+        <p>Happy New Year. SAASS 644, the course on irregular warfare (insurgents, militias, proxies, and the armies that chase them), starts in ten days, and the reading you should open today is the third book on the list, Stathis Kalyvas's <i>The Logic of Violence in Civil War</i>, because it is by far the longest and it's due just three days after the first seminar. His argument is that armed groups kill civilians for reasons we can work out, and that the main one is information: a group that knows who is helping the enemy kills those people, and a group that doesn't know kills whoever is nearby and usually makes more enemies. The sentence to carry around is his, from page 388: indiscriminate violence is "an informational shortcut that may backfire on those who use it." In the news, a drone attack on a city in Darfur that killed at least 43 civilians fits that sentence uncomfortably well. Ahead of you: the first seminar on Monday, January 11, and a 30-minute oral exam, worth 60 percent of the grade, on January 28 or 29. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">The Read-Ahead</p>
+
+      <article id="a1">
+        <span class="kicker">The plan · four readings, two weeks</span>
+        <h3><a href="#a1">Start With the Fat One</a></h3>
+        <p>The first week of 644 asks for about 870 pages in five days, which nobody is going to do in five days. The syllabus puts Cleveland and Egel on Monday the 11th (226 pages), Simpson on Tuesday the 12th (244), and Kalyvas on Thursday the 14th (392 before the appendices). Lawrence follows, most likely on Friday the 15th, though the syllabus prints "9 January," a day that is neither after Kalyvas nor a Friday, so confirm that one. Lawrence is a 14-page printout. (We like him already.)</p>
+        <p>Spread from today through the 13th, that's about 66 pages a day for the three books. We would read it out of order, like this:</p>
+        <ol class="qs">
+          <li><b>Today through Monday the 4th:</b> Kalyvas, the introduction through chapter 7, which is the whole theory. About 52 pages a day.</li>
+          <li><b>Tuesday the 5th through Thursday the 7th:</b> Simpson. About 81 pages a day, and it reads faster than Kalyvas.</li>
+          <li><b>Friday the 8th through Sunday the 10th:</b> Cleveland and Egel, so it's fresh for Monday. About 75 pages a day.</li>
+          <li><b>Monday the 11th through Wednesday the 13th:</b> the rest of Kalyvas, chapter 8 to the end. About 61 pages a day, and there's no seminar on Wednesday.</li>
+          <li><b>Thursday night, the 14th:</b> Lawrence, in one sitting.</li>
+        </ol>
+        <p>If the week falls apart, protect Kalyvas's chapters 5, 6 and 7 and skim chapter 9, where he tests the theory village by village in Greece. The first seminar also assigns an article by Christian Tripodi and the Defense Department's instruction on irregular warfare, and Lawrence comes with an article about him by Ian Oxnevad. We haven't read any of the three, so we have nothing to say about them yet, which puts us ahead of most people who have opinions about Defense Department instructions. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a2">
+        <span class="kicker">Read-ahead 1 of 4 · Kalyvas, The Logic of Violence in Civil War · due January 14</span>
+        <h3><a href="#a2">Kalyvas: Saved by the Bell</a></h3>
+        <p>In August 1944 there were two villages in southern Greece, a few miles from the ruins of Mycenae, that looked about as alike as two villages can. Manesi and Gerbesi worked the same kind of small farms, married each other's children, and shared family names. Both had backed the communist-led resistance, and both had been hit by German reprisals. Then the guerrillas came through to punish collaborators. In Gerbesi, they massacred five families, with neighbors and even relatives helping to plan it. In Manesi, nobody died.</p>
+        <p>Kalyvas spends most of a very long book working up to the reason. Gerbesi sat behind a hill, where the guerrillas felt safe enough to hold a mass rally and taunt the victims. Manesi was visible from the plain, and German patrols came by every day. When the guerrillas' squad turned up there with its list of names, the local resistance leaders rang the church bells, which was the signal that the Germans were coming, and the squad ran for it. Kalyvas's explanation is that the Germans were close enough to make those leaders pay for a massacre. He can't rule out that they were also decent men, but he says their decency "operated, if at all, along with the logic of control."</p>
+        <p>By control he means who can come and go safely, day and night. Where one side has all of it, nobody dares help the enemy, so there's little reason to kill. Where the two sides are evenly matched, everybody is helping everybody and nobody dares inform, because the victim's family can inform right back. The killing peaks in between, where one side is mostly in charge, still worried, and strong enough to protect the neighbor who whispers a name. Or more directly, the murders happen where an army wants information and a villager feels safe enough to sell it. The same reasoning produces the claim most likely to start an argument on the 14th. The front line of an irregular war, he predicts, "is likely to be nonviolent" for the people who live on it.</p>
+        <p>When an army has no names, it punishes a whole village in place of the guilty, and Kalyvas thinks this usually fails. Remember the sentence from the top of the page: it's an informational shortcut that may backfire. Our take is that he's right about the information and a little too tidy about the people. He leaves anger and community norms out of the theory on purpose, and when it guesses wrong about a village, he says they may be part of the reason. (He also found a man who denounced his cousin over a fight in a coffee shop. The Germans let everyone go, after collecting bribes that included cheese.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a3">
+        <span class="kicker">Read-ahead 2 of 4 · Cleveland with Egel, The American Way of Irregular War · due January 11</span>
+        <h3><a href="#a3">Cleveland and Egel: Undefeated, and Still Losing</a></h3>
+        <p>Charles Cleveland finished his first year at West Point just as Saigon fell, and his English professor, an infantry captain decorated for valor, broke down in class. Cleveland then spent 37 years in uniform, most of them in Special Forces, and retired as the head of Army special operations. Looking back, he says the United States "failed to achieve its strategic objectives in nearly every military campaign in which I was involved," and he says it about an Army that, by his count, never lost a tactical fight along the way.</p>
+        <p>His explanation is that nobody in Washington owns this kind of war. Irregular war, as he uses the term, is won by influencing a population rather than by taking ground, usually through local partners and over many years. America has superb teams for that and nothing above them: no headquarters that plans such campaigns, no agreed playbook (the military calls that doctrine), and no service that gets in trouble when they fail. Panama in 1989 is his best story. The invasion worked, and then the peace held, which he credits to Panamanians despising Noriega, to long ties between the two countries, and to the Americans leaving much of the local government and police standing. There was no real plan for the day after. Cleveland compares what followed an American invasion to a jam session where there should have been a symphony, and adds, "Special Forces teams do jazz."</p>
+        <p>His cure is a commission from Congress, a reorganized executive branch, and an independent center to study the subject. We think he's better at explaining the problem than at fixing it. By his own account, El Salvador went as well as it did partly because Washington capped the mission at 55 people and mostly left it alone, and he concedes in a footnote that a new headquarters could cost the small teams their flexibility. So the question to bring on the 11th is whether irregular war needs a bigger organization or a smaller audience. (We have never met a bureaucracy that voted for the smaller audience.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a4">
+        <span class="kicker">Read-ahead 3 of 4 · Simpson, War From the Ground Up · due January 12</span>
+        <h3><a href="#a4">Simpson: The Bazaar Gets a Vote</a></h3>
+        <p>Emile Simpson served three tours in Afghanistan as a British infantry officer, and he met a district governor there who didn't see most of the local insurgents as a problem. The governor came from the landowning class, and many of the insurgents were the sons of its tenants. He did worry about the fighters from outside the area, but he worried far more about a group of the local police, because one of his political rivals ran them. You can read Simpson's whole book as an attempt to fit that man onto a map with two colors.</p>
+        <p>He argues that we have been calling two different activities by one name. In war as most of us learned it from Clausewitz, armies fight, somebody wins, and the military result sets up the political one. In Afghanistan the fighting was politics from the start, because the people who would decide the outcome were mostly people nobody was shooting at: Afghan villagers, Pakistanis, even audiences in China. They never agreed to judge the war by who held the field. So he says a fight is usually better judged "by the chat at the bazaar the next day" than by the body count. In other words, you can win the firefight and lose the gossip, and the gossip is what gets counted.</p>
+        <p>Read him against Cleveland, since they're a day apart and the syllabus asks you to reconcile them. Both watched good units win fights that added up to very little. Cleveland blames the organization, and Simpson blames the idea, because an army that thinks it's in a two-sided war will keep looking for the other side. We lean toward Simpson. Build Cleveland his new headquarters, hand it the old idea of war, and you'll get the same mistake with better staff work. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a5">
+        <span class="kicker">Read-ahead 4 of 4 · Lawrence, "The Evolution of a Revolt" · due January 15, we think</span>
+        <h3><a href="#a5">Lawrence: Ten Days in a Tent</a></h3>
+        <p>Early in 1917, T. E. Lawrence was on his way to help capture Medina when he fell ill, and he spent ten days on his back in a tent with nothing to do but think about war. He had read his Clausewitz and knew that the aim was to destroy the enemy's army in battle. The trouble was that his Arab fighters weren't built for pitched battles and wouldn't accept the casualties. Then it dawned on him that they held 99 percent of the Hejaz, the region they were fighting for, already, so the war there was won, and the Turkish garrison in Medina could stay where it was, eating its own transport animals.</p>
+        <p>Lying there, he worked out a theory. An army is like a plant, rooted in place and fed through a long stem, while a rebellion can be more like a gas. So leave the soldiers alone and go for the railway, just enough to keep it barely running, because every Turk guarding track is a Turk doing nothing else. He worked out that holding the country would take the Turks 600,000 men, and they had 100,000. (At his own rate of twenty men for every four square miles, his first guess of 140,000 square miles comes to 700,000. He was sick, and we'll allow it.) Fighting a rebellion, he wrote, is "messy and slow, like eating soup with a knife."</p>
+        <p>His most quoted claim is that a rebellion can be made by 2 percent of the people actively fighting, so long as the other 98 percent sympathize enough not to give them away. Put that next to Kalyvas and you have your seminar. Lawrence treats the sympathy as something a rebel earns by spreading an idea. Kalyvas thinks it mostly follows whoever controls the road into town. We'd give this round to Kalyvas in a Greek village, where the Germans could drive up every day, and to Lawrence in the desert, where the Turks couldn't follow him and so couldn't punish anybody for waving as he rode past. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">Putting It to Work</p>
+
+      <article id="a6">
+        <span class="kicker">The Kalyvas Lab · Sudan · our analysis</span>
+        <h3><a href="#a6">The Kalyvas Lab: A Football Pitch in Nyala</a></h3>
+        <p>On Saturday, December 19, drones hit the city of Nyala, in Sudan's Darfur region, and Doctors Without Borders says at least 43 civilians died, ten of them children. A Sudanese rights group called Emergency Lawyers says one drone struck a football pitch in a camp for displaced people, and it blames Sudan's army. The army hadn't commented when Al Jazeera published its report. Nobody we read has independently settled who flew the drones, so treat the army's role as the rights group's claim. Everything below depends on that claim being right.</p>
+        <p>Here is who's fighting. Sudan's army and a paramilitary force called the Rapid Support Forces, or RSF, have been at war since April 2023. The RSF took Nyala that October and runs it as its capital in all but name. So for the army, Nyala is a place where the other side has full control, and Kalyvas has a specific prediction about places like that. The less control a side has, he writes, the more likely its violence, "if any, will be indiscriminate." The reason is the one we've been repeating all morning: nobody in Nyala can safely tell the army who's who, so the army has no names, and a side with drones and no names hits places.</p>
+        <p>He also predicts what comes next, with a condition attached. If the RSF can protect the people of Nyala, the strikes drive them toward the RSF. If it can't, terror can work, and frightened people may give in to whoever is hurting them because nobody else is keeping them alive. Kalyvas uses Darfur itself, two decades ago, as an example of government violence recruiting rebels, and then admits in a footnote that it might also be a case where the violence worked. (The footnote adds that the world's outcry made Darfur unusual.)</p>
+        <p>Two cautions. Kalyvas is explaining violence meant to make a population obey, and he says his argument doesn't cover violence meant to drive people out or wipe them out. He names Darfur as a place where the first kind turned into the second. And Al Jazeera's correspondent describes a months-long army air campaign against the RSF with Nyala as a main target, so the army may well have names for some buildings there. We think it has far fewer for the people standing near them.</p>
+        <p>Our prediction: through the end of March, drone strikes on RSF-held Nyala keep killing civilians in groups, because nothing has changed about what the army can know from the air. We'd be wrong if the strikes shifted to named commanders with few bystanders killed while the RSF still held the city, since that would mean the army had found people there willing to talk. Finding those people by drone alone would also mean that Kalyvas's rule needs an update for a weapon nobody was flying over Greece in 1944. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a7">
+        <span class="kicker">Oral exam drill 1 · our practice question, not the faculty's</span>
+        <h3><a href="#a7">Oral Exam Drill: When Does Hurting People Work?</a></h3>
+        <p>The practice question: "The syllabus describes irregular warfare as a way to coerce. Under what conditions does violence against civilians get a population to obey? Use Kalyvas and two authors from 633."</p>
+        <p>Schelling gets the first word. He says on page 2 that "the power to hurt is bargaining power," and on page 4 that coercion requires finding a bargain, which means the person you're hurting has to be able to buy safety by doing what you ask. Now put a Greek villager in that bargain. Kalyvas explains on page 171 that when an army shoots whoever is handy, "compliance is almost as unsafe as noncompliance." In other words, the villager can behave perfectly and still be shot on Tuesday, so he may as well go and find somebody with a rifle who will protect him. And Byman and Waxman warn on page 237 that an army can set how much pain it inflicts and has no say in how much the other side will put up with.</p>
+        <p>So the claim to defend is that people give in to violence when they can see that obeying will make it stop, and an army can offer them that deal only if it knows who has been obeying.</p>
+        <p>The examiner's best shot is Kerdilia, the name of two neighboring villages in northern Greece. In October 1941 partisans killed some German soldiers, and the Germans answered by shooting all 207 of the villages' men. The reprisal worked. Men from the villages nearby were allowed to form militias, and they used them to keep the partisans out. Concede the case at once, since Kalyvas tells the story himself on page 168, and then explain it: those partisans were too weak to protect anyone, so the Germans were the only people selling safety. By 1943 the resistance was strong, and the same policy helped fill its ranks.</p>
+        <p>Practice it out loud, in 90 seconds: your claim, Schelling's bargain, Kalyvas's villager, Kerdilia, and then the so-what, which is that a strategist should ask who will protect the people who get hit before asking how hard to hit them. Bring up Kerdilia before the examiner does. It's no fun springing a trap on somebody who is already standing in it. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a8">
+        <span class="kicker">The readings so far · 633 meets 644</span>
+        <h3><a href="#a8">The Readings So Far: Schelling Goes to the Village</a></h3>
+        <p>In 633 the people making threats were mostly presidents and generals, and the people receiving them were other presidents and generals. In 644 the person on the receiving end is often a farmer, and we think most of the 633 authors would recognize the farmer's problem. Remember that Pape went through decades of conventional bombing campaigns and found that punishing civilians rarely moved their government, while wrecking its military plan (he called that denial) sometimes did. Kalyvas interviewed Greek villagers and found something similar at ground level. Shooting people at random mostly drove the survivors to the other side, and what won them over was being protected.</p>
+        <p>Simpson tells a story from rural Kandahar in December 2007, when he caught up with a team of Afghan soldiers who were hunched over a phone they had taken from a peasant. They were debating its latest features, and it was a better phone than Simpson's. His point is that even a remote village now hears about the war from everywhere at once and makes up its own mind. Jervis told us that people "see what they expect to see," and Woods found in Saddam's own records that the enemy's version of events may look nothing like ours. Now give every village a phone and its own expectations, and multiply.</p>
+        <p>Our December 18 issue worried that North Korea could use cheap drones to threaten fixed targets near its border. The Nyala strikes show the same family of weapon falling on people in a displacement camp. Seoul has a government that can answer a threat like that. The families at a football pitch in Darfur do not, and we doubt anybody was waiting for their reply.</p>
+        <p>Long's small states got their way by paying attention while the big power was busy elsewhere, which also describes Lawrence pretty well. He had a tent, an illness, and ten days to think about one railway. The Turks had a world war to run. <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a9">
+        <span class="kicker">Technical writing · Friday · citations and Chicago style</span>
+        <h3><a href="#a9">Technical Writing: First Name First</a></h3>
+        <p>Every year somebody copies an entry out of a bibliography, pastes it into a footnote, and hopes nobody looks. Graders look. A Chicago note and a Chicago bibliography entry hold the same facts, and Booth and his coauthors, in <i>The Craft of Research</i>, give three ways to tell them apart. The note puts the author's first name first, because it's talking to you, and the bibliography puts the last name first, because it's alphabetizing. (Those reasons are ours. The rule is theirs.) The note runs on commas, and the bibliography stops at periods. And the note tucks the publisher, place and year inside parentheses.</p>
+        <p>Say you want to cite Cleveland's line about jazz, and you grab the bibliography entry. Before: "Cleveland, Charles T., with Daniel Egel. The American Way of Irregular War. Santa Monica, CA: RAND Corporation, 2020. p. 78." Every fact in it is right, and it still looks like somebody wearing a tuxedo to the gym. After: "Charles T. Cleveland with Daniel Egel, <i>The American Way of Irregular War: An Analytical Memoir</i> (Santa Monica, CA: RAND Corporation, 2020), 78." The page number ends the note, and it doesn't need a "p." to introduce it.</p>
+        <p>The pro tip is ours, and Cleveland is a good man to practice it on, because he quotes other people constantly. On page 5 he borrows the strategist Colin Gray's phrase "cultural, political, and military qualities," which Gray used for the things irregular warfare requires and Americans don't traditionally have much of. If you want that phrase, name Gray in your sentence. Then find Gray's article and check it, or admit in the note that you're quoting him from Cleveland. Otherwise you've given a general the credit for a professor's line, and the professors will hear about it. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="section-label">News × the Books</p>
+
+      <article id="a10">
+        <span class="kicker">Leadership × Cleveland · via War on the Rocks, January 1</span>
+        <h3><a href="#a10">The Admiral Who Wouldn't Salute the Machine</a></h3>
+        <p><i>War on the Rocks</i> opened the year by handing its technology page to 1969. Cogs of War, the site's defense technology section, this morning ran an excerpt from a speech Adm. Hyman Rickover gave that October to a convention of Mississippi manufacturers. Executive editor Jonathan Panter says the section ran at least 25 articles and podcasts about artificial intelligence last year, and that it's easy to lose the big picture, meaning who lives and who dies, while arguing over the details.</p>
+        <p>Rickover is remembered as the father of the nuclear Navy, so he wasn't afraid of a machine. His complaint was about people who say that technology "demands" a decision, as though nobody in the room had made one. He thought tools change what we're able to do and have no say in what we ought to do, and that the responsibility stays with the humans who pick them up.</p>
+        <p>Cleveland reaches the same place from a different direction. In his tenth chapter he says the Pentagon organizes itself around physical domains such as air, land, sea, space and cyber, and so it keeps buying things that work on physics. Then he writes the line we'd put on the wall: "Where physics controls land domain warfare, psychology dominates in the human domain." Remember his Panama story, too. Everybody had planned the invasion, which was the part with equipment. Hardly anybody had planned the week after, which was the part with people.</p>
+        <p>Our take: the leadership lesson is to watch for the sentence that has no person in it. "The system requires," "the data says," and "the technology demands" are all ways for somebody to make a choice and leave the building before it's questioned. Ask who decided. (If the answer is a slide, keep asking.) <span class="by">(S)</span></p>
+      </article>
+
+      <article id="a11">
+        <span class="kicker">Space × Sci-Fi × Lawrence · via Defense News, December 31</span>
+        <h3><a href="#a11">Space × Sci-Fi: An Army Marches on Its Asteroid</a></h3>
+        <p>DARPA, the Pentagon's home for long shots, wants to make rocket propellant out of asteroids. Daniel Terrill reports in <i>Defense News</i> that the agency is asking for ideas on turning material mined from near-Earth asteroids into fuel that can be stored, so a spacecraft doesn't have to haul all of it up from the ground. The goal is a cost under $10,000 a kilogram where it's needed. Program manager Hunter Martin says the inspiration was a NASA experiment that made oxygen out of Martian air. Responses are due January 11, for anyone who finds the first day of 644 too quiet.</p>
+        <p>Lawrence would have read that request twice. His whole campaign rested on supply, or on not needing any. Each of his men carried six weeks of flour on his own camel and drank at wells along the way, which gave a raiding party a range of more than a thousand miles with no supply line for the Turks to cut. "Range is more to strategy than force," he wrote, and he thought canned beef had changed land warfare more than gunpowder had. An asteroid with water in it is a well in the desert. Whoever can drink there gets to go farther than whoever can't.</p>
+        <p>The sci-fi parallel is <i>Leviathan Wakes</i>, the first book of <i>The Expanse</i> by James S. A. Corey. It opens with the <i>Canterbury</i>, a tired old ship that hauls ice from Saturn's rings to the people living in the asteroid belt. Somebody destroys it, and the solar system slides toward war over a water truck. Corey saw what Lawrence saw: once people depend on a supply line in empty country, it becomes the most tempting target around.</p>
+        <p>Our take: DARPA's pitch is about launch costs, and we think the bigger prize is Lawrence's, a force with no long supply line to cut. The catch is that a refueling stop is a fixed place, and fixed places need guards. The Turks could tell them how that goes. <span class="by">(S)</span></p>
+      </article>
+
+      <p class="endmark">End of today's articles.</p>
+
+      <section class="sources" id="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="fine">Keyed to the phrase each one supports. Books are cited by printed page. Kalyvas: Stathis N. Kalyvas, <i>The Logic of Violence in Civil War</i> (Cambridge University Press, 2006). Cleveland: Charles T. Cleveland with Daniel Egel, <i>The American Way of Irregular War: An Analytical Memoir</i> (RAND, 2020). Simpson: Emile Simpson, <i>War From the Ground Up</i> (Oxford University Press). Lawrence: T. E. Lawrence, "The Evolution of a Revolt" (<i>Army Quarterly</i>, October 1920; Combat Studies Institute web reprint, which has no printed page numbers, so we cite the passage). Syllabus: SAASS 644 AY27. <i>Opinion</i> needs no source.</p>
+
+        <h3>Today's episode</h3>
+        <ul>
+          <li>Manesi and Gerbesi: Kalyvas, 1, 299 to 302; twenty killed, 301; "along with the logic of control," 302. Identification problem and the American officer (quoted from a 2004 newspaper story): 89. Selective violence as a joint product: 12, 176. Civilians using political actors, and the "dark face of social capital": 14; the coffee-shop denunciation, 299. "The front line in irregular war is likely to be nonviolent": 174. Control and violence: 13, 203 to 204. "An informational shortcut that may backfire on those who use it": 388. "Compliance is almost as unsafe as noncompliance": 171. Kerdilia: 168. Norms and emotions, and the underpredicted villages: 302. "A sensible simplification": 208. Lower control, indiscriminate violence: 204. "May intimidate or provoke": Markwica, 268. Disclosure and closing advice: ours.</li>
+        </ul>
+
+        <h3>The 90-Second Version</h3>
+        <ul>
+          <li>First seminar January 11; Kalyvas January 14: syllabus, 6, 9. Oral exam, 30 minutes, 60 percent, January 28 or 29: syllabus, 4. "An informational shortcut that may backfire on those who use it": Kalyvas, 388. Nyala: see the Lab.</li>
+        </ul>
+
+        <h3>Start With the Fat One</h3>
+        <ul>
+          <li>Dates and readings: syllabus, 6 to 10 Oxnevad's article: 10 (seminar 4 is printed as "Friday, 9 January," which falls on a Saturday). Page counts: text of each book without notes or appendices; Kalyvas's conclusion ends on 392, Cleveland's on 226, Simpson's on 244. Chapter 9 as the village test: Kalyvas, 13, 246. Daily loads are our arithmetic.</li>
+        </ul>
+
+        <h3>Kalyvas: Saved by the Bell</h3>
+        <ul>
+          <li>The two villages, August 1944, five families, neighbors and relatives: Kalyvas, 1. Near Mycenae; intermarriage; shared names; German reprisals: 1. Support for the resistance in both: 300. Hill and plain: 299. Daily German visits to Manesi: 301. Rally and taunting in Gerbesi; church bells: 301 to 302. "Operated, if at all, along with the logic of control": 302.</li>
+          <li>Control, day and night: 88. Little violence under full control, none at parity, most under dominant but incomplete control; counterdenunciation: 13, 174, 203 to 204. Front line "is likely to be nonviolent": 174. Violence as a transaction between actors and individuals: 12. Indiscriminate violence and missing information: 148 to 149. Norms and emotions excluded, and their possible part in the missed predictions: 302. Coffee-shop denunciation (Merzes): 299.</li>
+        </ul>
+
+        <h3>Cleveland and Egel: Undefeated, and Still Losing</h3>
+        <ul>
+          <li>Saigon, West Point, the English professor: Cleveland, 1 to 2. Thirty-seven years: 3, 195. "Failed to achieve its strategic objectives in nearly every military campaign in which I was involved"; no tactical defeat: xiii. Closed his career commanding Army special operations: xvi. Population over territory; partners; long duration: 4 to 5. No headquarters, doctrine or proponent: 201 to 206. Panama, Noriega, institutions left in place, no transition plan: 76 to 78. Symphony and jam session; "Special Forces teams do jazz": 78. Recommendations: 215 to 222. El Salvador's 55-person limit and "benign neglect": 57 to 58. Loss of flexibility: 219, note 8.</li>
+        </ul>
+
+        <h3>Simpson: The Bazaar Gets a Vote</h3>
+        <ul>
+          <li>Three tours; the district governor, his tenants, the outside fighters and the police: Simpson, 2. Two uses of force: 1. Military outcome setting political conditions: 1, 4. Audiences beyond the enemy: 3 to 4. "By the chat at the bazaar the next day": 6. Two-sided war as a default: 3, 6. Reconciling Simpson with Cleveland: syllabus, 8.</li>
+        </ul>
+
+        <h3>Lawrence: Ten Days in a Tent</h3>
+        <ul>
+          <li>All from "The Evolution of a Revolt": the illness and the tent, 99 percent of the Hejaz, and Medina's garrison eating its transport animals (the passage that begins "However, we were not then aware that Wejh was our turning point"); plants and gas, 140,000 square miles, twenty-man posts every four square miles, 600,000 and 100,000 men, soup with a knife (the "algebraical" passage); keeping the railway just working (the passage on Medina and the railways); 2 percent and 98 percent (the closing thesis). The march began in January 1917. Control shaping collaboration: Kalyvas, 12, 111.</li>
+        </ul>
+
+        <h3>The Kalyvas Lab: A Football Pitch in Nyala</h3>
+        <ul>
+          <li>"Drone attack in Sudan kills at least 43 civilians, medical charity says," <a href="https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says">Al Jazeera, December 20, 2026</a>: toll of 43 including 10 children (Doctors Without Borders); football pitch and attribution to the army (Emergency Lawyers); no army comment; war since April 2023; RSF seizure of Nyala in October 2023 and its role as de facto capital. Attribution to the army is the rights group's claim.</li>
+          <li>Lower control, violence "if any, will be indiscriminate": Kalyvas, 204 (Hypothesis 3). Protection and its absence: 167 to 168. Darfur as a recruiting example: 152. Darfur as a possible case of effective violence: 168, note 37. Scope limited to violence aimed at compliance: 146, note 1, and 147; Darfur as a case that turned into near extermination: 147, note 2. Army air campaign: Al Jazeera's correspondent, same article. What the army knows about Nyala is our guess. Prediction ours, logged in our running-cases file.</li>
+        </ul>
+
+        <h3>Oral Exam Drill: When Does Hurting People Work?</h3>
+        <ul>
+          <li>Irregular warfare as coercion: syllabus, 2. "The power to hurt is bargaining power": Schelling, 2. Coercion and a bargain: Schelling, 4. "Compliance is almost as unsafe as noncompliance": Kalyvas, 171. Pain and the adversary's willingness to accept it: Byman and Waxman, 237. Kerdilia, October 1941, 207 men: Kalyvas, 168. The later contrast, 1943 to 1944: 152, 168.</li>
+        </ul>
+
+        <h3>The Readings So Far: Schelling Goes to the Village</h3>
+        <ul>
+          <li>Punishment and denial in conventional wars: Pape, 10, 20. Protection and random violence: Kalyvas, 167, 171. "See what they expect to see": Jervis, 117. No common understanding of events: Woods, 397. Kandahar phone story: Simpson, 6 to 7. Attention and small states: Long, 48, 77. North Korea's drones: The Long Game, <a href="https://codewithemberly.github.io/Fae/newsletter/archive/2026-12-18/">December 18, 2026</a>.</li>
+        </ul>
+
+        <h3>Technical Writing: First Name First</h3>
+        <ul>
+          <li>Note form and bibliography form: Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, and William T. FitzGerald, <i>The Craft of Research</i>, 4th ed. (Chicago: University of Chicago Press, 2016), 212. Gray's phrase, quoted by Cleveland: Cleveland, 5 and note 10.</li>
+        </ul>
+
+        <h3>The Admiral Who Wouldn't Salute the Machine</h3>
+        <ul>
+          <li>Cogs of War Staff, "Old Advice on Technology for a New Year," <a href="https://warontherocks.com/cogs-of-war/old-advice-on-technology-for-a-new-year/"><i>War on the Rocks</i>, January 1, 2027</a>: the 1969 speech, the audience, Panter's note, at least 25 AI pieces, Rickover's argument (paraphrased). Domains: Cleveland, 165. "Where physics controls land domain warfare, psychology dominates in the human domain": 166. Panama planning: 77. "Father of the nuclear Navy": Panter's note.</li>
+        </ul>
+
+        <h3>Space × Sci-Fi: An Army Marches on Its Asteroid</h3>
+        <ul>
+          <li>Daniel Terrill, "DARPA explores mining asteroids for rocket propellant," <a href="https://www.defensenews.com/space/2026/12/31/darpa-explores-mining-asteroids-for-rocket-propellant/"><i>Defense News</i>, December 31, 2026</a>: the request, the cost goal, Martin, the NASA experiment, the January 11 deadline. Six weeks of flour, wells, a thousand miles, "Range is more to strategy than force," canned ("bully") beef and gunpowder: Lawrence, the passages on tactics and supply. James S. A. Corey, <i>Leviathan Wakes</i> (2011): plot point from general knowledge, <i>not checked against the book today</i>.</li>
+        </ul>
+      </section>
+
+      <section class="block qa" id="qa" aria-label="Q&amp;A">
+        <h2>Q&amp;A · Test Yourself</h2>
+        <p class="howto">Answer from memory first, out loud, then open each question to check.</p>
+
+        <h3 class="qa-h">Today's practice · first name first</h3>
+        <p class="fine">The rule: a note runs first name first, with commas, and puts the publication facts in parentheses.</p>
+        <p class="protip">Turn this bibliography entry into a first footnote for page 388: Kalyvas, Stathis N. <i>The Logic of Violence in Civil War</i>. Cambridge: Cambridge University Press, 2006.</p>
+        <div class="mine">
+          <label for="mine-practice">Your version:</label>
+          <textarea id="mine-practice" placeholder="1. Stathis N. Kalyvas, …"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+        <ul class="recall">
+          <li><details><summary>Model answer</summary><p>1. Stathis N. Kalyvas, <i>The Logic of Violence in Civil War</i> (Cambridge: Cambridge University Press, 2006), 388.</p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Connect the dots</h3>
+        <ul class="recall">
+          <li><details><summary>Which two authors explain why killing a crowd in Nyala makes a poor threat?</summary><p>Kalyvas: with no information, the violence is indiscriminate, and then "compliance is almost as unsafe as noncompliance." <span class="pg">171</span> Schelling: coercion requires finding a bargain <span class="pg">4</span>, and a victim who can't buy safety has no bargain to take.</p></details></li>
+          <li><details><summary>What do DARPA's asteroid fuel and Cleveland's Panama have in common?</summary><p>Both are about what happens after the exciting part. Lawrence: "Range is more to strategy than force." Cleveland: no clear plan for what to do after the initial phase of the invasion. <span class="pg">77</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Read-ahead recall</h3>
+        <ul class="recall">
+          <li><details><summary>Kalyvas: where does selective violence peak, and why?</summary><p>Selective violence means choosing victims one by one. It peaks where one side is mostly in control but not completely: it still fears people helping the enemy, and informers feel safe enough to talk. <span class="pg">13, 174</span></p></details></li>
+          <li><details><summary>Kalyvas: why was Manesi spared?</summary><p>Control was contested there, so local leaders who feared German retaliation rang the church bells and scared off the guerrillas' own squad. <span class="pg">301–302</span></p></details></li>
+          <li><details><summary>Cleveland: what is missing above the tactical level?</summary><p>A headquarters, an agreed playbook (doctrine), and somebody in Washington whose job is irregular war. <span class="pg">201–206</span></p></details></li>
+          <li><details><summary>Simpson: what are the two uses of armed force?</summary><p>Setting military conditions for a political solution, and seeking political outcomes directly. <span class="pg">1</span></p></details></li>
+          <li><details><summary>Lawrence: what does a rebellion need?</summary><p>An unassailable base, an occupier with too few troops for the area, and a friendly population (2 percent active, 98 percent passively sympathetic), plus mobility, security, time and doctrine. <span class="pg">closing passage</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">The Shelf · 633</h3>
+        <ul class="recall">
+          <li><details><summary>Brodie: what doesn't deterrence depend on?</summary><p>"Deterrence per se does not depend on superiority." <span class="pg">274</span></p></details></li>
+          <li><details><summary>Schelling: what is the power to hurt?</summary><p>"Bargaining power." <span class="pg">2</span></p></details></li>
+          <li><details><summary>Pape: what works best in conventional coercion?</summary><p>Denial, meaning wrecking the enemy's military plan. <span class="pg">20</span></p></details></li>
+          <li><details><summary>Byman and Waxman: what can't the coercer control?</summary><p>"The adversary's willingness to accept that pain." <span class="pg">237</span></p></details></li>
+          <li><details><summary>Jervis and Woods: one line each.</summary><p>People "see what they expect to see" (Jervis, 117). "Do not assume a common understanding of events with your adversary" (Woods, 397).</p></details></li>
+          <li><details><summary>Price: what do norms do to costs and benefits?</summary><p>They set the stage on which costs and benefits mean anything. <span class="pg">111</span></p></details></li>
+          <li><details><summary>Markwica: what are the two things a threat may do?</summary><p>Threats "may intimidate or provoke." <span class="pg">268</span></p></details></li>
+          <li><details><summary>Long: what can outweigh capabilities?</summary><p>"Persistence and attention." <span class="pg">77</span></p></details></li>
+          <li><details><summary>Cunningham: what do information-age weapons revive?</summary><p>"The significance of threats that leave something to chance." <span class="pg">13, index-located</span></p></details></li>
+        </ul>
+
+        <h3 class="qa-h">Writing drills</h3>
+        <ul class="recall">
+          <li><details><summary>Fix it: "Indiscriminate violence was utilized in order to achieve the compliance of the population."</summary><p>The Germans shot villagers to make the rest obey.</p></details></li>
+          <li><details><summary>Fix it: "There was a lack of planning for the transition phase in Panama."</summary><p>American planners didn't plan for the week after the invasion of Panama.</p></details></li>
+        </ul>
+
+        <div class="mine">
+          <label for="mine-crane">Your turn: in two sentences, say whether the 98 percent in Lawrence's rebellion are sympathetic or just controlled, and name the page in Kalyvas that helps you.</label>
+          <textarea id="mine-crane" placeholder="Lawrence says… but Kalyvas, on page 12, …"></textarea>
+          <small>Saved only in this browser on this device.</small>
+        </div>
+      </section>
+
+
+    </main>
+
+    <aside>
+      <section>
+        <h2>Reading Log · SAASS 644</h2>
+        <table class="ledger">
+          <tbody>
+            <tr><td>11 Jan</td><td>Cleveland &amp; Egel, <i>The American Way of Irregular War</i></td><td><span class="pill now">NEXT</span></td></tr>
+            <tr><td>12 Jan</td><td>Simpson, <i>War From the Ground Up</i></td><td></td></tr>
+            <tr><td>14 Jan</td><td>Kalyvas, <i>The Logic of Violence in Civil War</i></td><td><span class="pill now">READING</span></td></tr>
+            <tr><td>15 Jan?</td><td>Lawrence, "The Evolution of a Revolt"</td><td></td></tr>
+            <tr><td>19 Jan</td><td>Mao, <i>On Protracted War</i>; Lovell, <i>Maoism</i></td><td></td></tr>
+            <tr><td>21 Jan</td><td>Peterson, <i>Revolutionary Warfare</i>; Galula, <i>Pacification in Algeria</i></td><td></td></tr>
+            <tr><td>22 Jan</td><td>Hazelton, <i>Bullets Not Ballots</i></td><td></td></tr>
+            <tr><td>25 Jan</td><td>Pearlman &amp; Atzili, <i>Triadic Coercion</i></td><td></td></tr>
+            <tr><td>26 Jan</td><td>Peek, <i>War Without Footprints</i></td><td></td></tr>
+            <tr><td>28 Jan</td><td>Kudelia, <i>Seize the City, Undo the State</i></td><td></td></tr>
+            <tr><td>28–29 Jan</td><td>Oral examination</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">SAASS 628 and 633 are complete, <span class="pill done">READ</span>. Dates are seminar dates from the 644 syllabus; 15 January is our reading of a misprint.</p>
+      </section>
+      <section>
+        <h2>Countdowns</h2>
+        <div class="count"><span>First 644 seminar (Jan 11)</span><b>10</b></div>
+        <div class="count"><span>Oral exam, earliest day (Jan 28)</span><b>27</b></div>
+      </section>
+      <section>
+        <h2>Daily Lineup</h2>
+        <ol class="lineup">
+          <li>Today's or tomorrow's reading</li>
+          <li>The readings so far</li>
+          <li>Technical writing</li>
+          <li>News × the books: one story, defense, leadership, or conflict (Fridays add Space × Sci-Fi; politics is on the afternoon page)</li>
+          <li>Sources, then Q&amp;A</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How This Page Teaches</h2>
+        <p class="fine"><b>Listen first, test after.</b> The articles read cleanly aloud with no footnote numbers. Sources and the Q&amp;A wait at the end, where answering from memory does the real work.</p>
+        <p class="fine"><b>Spacing.</b> Each book stays on The Shelf for weeks, so you meet it again on day 2, day 7, and day 30. That's the EV effect: a little, every day.</p>
+        <p class="fine"><b>Connections.</b> Every news item gets pinned to a book. Ideas tied to a story stick better than ideas alone.</p>
+        <p class="fine"><b>Write it yourself.</b> The "Your turn" box matters most. Producing the paragraph teaches more than reading mine.</p>
+        <p class="fine"><b>Built for comps.</b> Class is book and notebook only. This page is the testing ground: every book read stays here as recall questions, cumulative through the year.</p>
+        <p class="fine">Weekends: reader mail. News sources: Electoral-vote.com, Punchbowl News, <i>Military Times</i>, <i>War on the Rocks</i>, <i>Defense News</i>, <i>Breaking Defense</i>, <i>Air &amp; Space Forces Magazine</i>, SpaceNews, CSIS, and RAND.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="style" id="style">
+    <h2>House Style</h2>
+    <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
+    <div class="rules">
+      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+    </div>
+
+  </section>
+
+  <footer>
+    The views on this page are the author's own and do not represent the Department of the Air Force, the US Space Force, the Department of Defense, or Air University. All sources are public and unclassified.
+  </footer>
+</div>
+<script>
+['mine-crane','mine-practice'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var key='tlg-'+id;
+  try{ var v=localStorage.getItem(key); if(v) ta.value=v; }catch(e){}
+  ta.addEventListener('input',function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
+});
+/* Seminar notes: copy for OneNote (keeps headings, bullets, bold). Never remove. */
+document.querySelectorAll('.copy-notes').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-target')); if(!el) return;
+    var label=btn.textContent;
+    function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=label; },2500); }
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(el);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok){ s.removeAllRanges(); done('Copied. Paste into OneNote.'); }
+      else done('Selected. Press Ctrl+C (or tap Copy).');
+    }
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        var html='<div>'+el.innerHTML+'</div>', text=el.innerText;
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]).then(function(){ done('Copied. Paste into OneNote.'); },fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  });
+});
+/* Concept map: draws #mindmap-data (JSON) as concepts joined by labeled arrows, in OneNote's style, as a picture and as a native outline. Never remove. */
+(function(){
+  var dataEl=document.getElementById('mindmap-data'), box=document.getElementById('mindmap-box');
+  if(!dataEl||!box) return;
+  var d; try{ d=JSON.parse(dataEl.textContent); }catch(e){ return; }
+  var INK='#262626', GREY='#7f7f7f', BLUE='#2f5597', FONT="Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function wrap(s,max){ var w=String(s).split(/\s+/),out=[],cur=''; w.forEach(function(x){ if(cur && (cur+' '+x).length>max){ out.push(cur); cur=x; } else cur=cur?cur+' '+x:x; }); if(cur) out.push(cur); return out; }
+  function T(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.size||16)+'"'+(o.bold?' font-weight="700"':'')+(o.italic?' font-style="italic"':'')+' fill="'+(o.fill||INK)+'" text-anchor="'+(o.anchor||'start')+'">'+t+'</text>'; }
+  var W=1400, COLW=280, X0=140, ROWH=200, s='', edgesS='', labelsS='';
+  var nodes={}, maxRow=0;
+  /* header and focus question */
+  s+=T(40,48,esc(d.title||''),{size:26});
+  s+='<line x1="40" y1="60" x2="560" y2="60" stroke="#bfbfbf" stroke-width="1"/>';
+  if(d.subtitle) s+=T(40,84,esc(d.subtitle),{size:15,fill:GREY});
+  var y=118;
+  if(d.focus){ s+=T(40,y,'<tspan font-weight="700">Focus question: </tspan>'+esc(d.focus),{size:19,fill:BLUE}); y+=26; }
+  if(d.thesis){ wrap('Answer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Answer: </tspan>'+esc(t.replace(/^Answer: /,'')),{size:16}); y+=21; }); }
+  if(d.subtext){ wrap('Subtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''),150).forEach(function(t,i){ s+=T(40,y,i?esc(t):'<tspan font-weight="700">Subtext: </tspan>'+esc(t.replace(/^Subtext: /,'')),{size:16,fill:'#404040'}); y+=21; }); }
+  var TOP=y+70;
+  (d.concepts||[]).forEach(function(n){
+    var lines=wrap(n.label,22), sub=n.sub?wrap(n.sub,28):[];
+    var w=232, h=22+lines.length*21+sub.length*17+(n.ext?17:0)+8;
+    n.x=X0+n.col*COLW; n.y=TOP+n.row*ROWH; n.w=w; n.h=h; nodes[n.id]=n; maxRow=Math.max(maxRow,n.row);
+  });
+  function edgePoint(n,tx,ty){ var dx=tx-n.x, dy=ty-n.y; if(!dx&&!dy) return [n.x,n.y]; var t=Math.min((n.w/2+6)/Math.abs(dx||1e-9),(n.h/2+6)/Math.abs(dy||1e-9)); return [n.x+dx*t,n.y+dy*t]; }
+  s+='<defs><marker id="cm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#595959"/></marker></defs>';
+  (d.links||[]).forEach(function(l){
+    var a=nodes[l.from], b=nodes[l.to]; if(!a||!b) return;
+    var p=edgePoint(a,b.x,b.y), q=edgePoint(b,a.x,a.y);
+    edgesS+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#595959" stroke-width="1.8"'+(l.dashed?' stroke-dasharray="6 5"':'')+' marker-end="url(#cm-ar)"/>';
+    var at=(l.at==null?0.5:l.at), mx=p[0]+(q[0]-p[0])*at, my=p[1]+(q[1]-p[1])*at, txt=l.label+(l.page?' ('+l.page+')':''), ls=wrap(txt,26), lw=Math.max.apply(null,ls.map(function(t){ return t.length; }))*6.9+14, lh=ls.length*16+6;
+    labelsS+='<rect x="'+(mx-lw/2)+'" y="'+(my-lh/2)+'" width="'+lw+'" height="'+lh+'" rx="4" fill="#ffffff" stroke="#d9d9d9" stroke-width="0.8"/>';
+    ls.forEach(function(t,i){ labelsS+=T(mx,my-lh/2+15+i*16,esc(t),{size:13,italic:true,fill:'#404040',anchor:'middle'}); });
+  });
+  var nodesS='';
+  (d.concepts||[]).forEach(function(n){
+    var c=n.ext?GREY:(n.color||BLUE);
+    nodesS+='<rect x="'+(n.x-n.w/2)+'" y="'+(n.y-n.h/2)+'" width="'+n.w+'" height="'+n.h+'" rx="14" fill="'+(n.ext?'#f2f2f2':'#ffffff')+'" stroke="'+c+'" stroke-width="'+(n.ext?1.5:2.5)+'"'+(n.ext?' stroke-dasharray="5 4"':'')+'/>';
+    var yy=n.y-n.h/2+24;
+    if(n.ext){ nodesS+=T(n.x,yy-4,esc(n.ext),{size:12,fill:GREY,anchor:'middle',bold:true}); yy+=13; }
+    wrap(n.label,22).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:17,bold:true,fill:n.ext?'#404040':c,anchor:'middle'}); yy+=21; });
+    if(n.sub) wrap(n.sub,28).forEach(function(t){ nodesS+=T(n.x,yy,esc(t),{size:13,fill:GREY,anchor:'middle'}); yy+=17; });
+  });
+  s+=edgesS+nodesS+labelsS;
+  y=TOP+maxRow*ROWH+120;
+  s+=T(40,y-12,'Dashed gray boxes are ideas from earlier books. Read each arrow as a sentence: box, arrow label, box.',{size:13,fill:GREY,italic:true});
+  /* quotes to know */
+  var quotes=d.quotes||[];
+  if(quotes.length){ y+=24; s+=T(40,y,'Quotes to know',{size:18,bold:true}); y+=26;
+    quotes.forEach(function(q){ wrap('"'+q.text+'" ('+q.page+')',150).forEach(function(t,i){ s+=T(i?58:40,y,(i?'':'&#8226; ')+esc(t),{size:15}); y+=20; }); y+=4; }); }
+  /* tabs */
+  var tabs=d.tabs||[];
+  if(tabs.length){ y+=18; s+=T(40,y,'Tab these pages',{size:18,bold:true}); y+=14;
+    var tw=150, th=64, gap=14, per=Math.floor((W-80+gap)/(tw+gap)), tx=40;
+    tabs.forEach(function(t,i){ if(i&&i%per===0){ tx=40; y+=th+gap; }
+      s+='<rect x="'+tx+'" y="'+y+'" width="'+tw+'" height="'+th+'" rx="6" fill="#fff2cc" stroke="#bf9000" stroke-width="1.2"/>';
+      s+=T(tx+12,y+24,'p. '+esc(t.page),{size:17,bold:true,fill:'#7f6000'});
+      wrap(t.label,19).slice(0,2).forEach(function(l,k){ s+=T(tx+12,y+43+k*16,esc(l),{size:13}); });
+      tx+=tw+gap; });
+    y+=th; }
+  var H=y+30;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+FONT.replace(/"/g,"'")+'"><rect width="100%" height="100%" fill="#ffffff"/>'+s+'</svg>';
+  box.innerHTML=svg;
+  /* native outline: each arrow becomes a sentence */
+  function nm(id){ var n=nodes[id]; return n?n.label+(n.ext?' ['+n.ext+']':''):id; }
+  var props=(d.links||[]).map(function(l){ return nm(l.from)+' → '+l.label+' → '+nm(l.to)+(l.page?' ('+l.page+')':''); });
+  var outline='<div style="font-family:Calibri,sans-serif;font-size:11pt"><p style="font-size:16pt;margin:0"><b>'+esc(d.title||'')+'</b></p>'+
+    (d.focus?'<p style="margin:0"><b>Focus question:</b> '+esc(d.focus)+'</p>':'')+(d.thesis?'<p style="margin:0"><b>Answer:</b> '+esc(d.thesis)+(d.thesisCite?' <i>('+esc(d.thesisCite)+')</i>':'')+'</p>':'')+(d.subtext?'<p style="margin:0"><b>Subtext:</b> '+esc(d.subtext)+(d.subtextCite?' <i>('+esc(d.subtextCite)+')</i>':'')+'</p>':'')+
+    '<p style="margin:6px 0 0"><b>How the ideas connect</b></p><ul>'+props.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>'+
+    (quotes.length?'<p style="margin:6px 0 0"><b>Quotes to know</b></p><ul>'+quotes.map(function(q){ return '<li>"'+esc(q.text)+'" ('+esc(q.page)+')</li>'; }).join('')+'</ul>':'')+
+    (tabs.length?'<p style="margin:6px 0 0"><b>Tab these pages</b></p><ul>'+tabs.map(function(t){ return '<li>p. '+esc(t.page)+': '+esc(t.label)+'</li>'; }).join('')+'</ul>':'')+'</div>';
+  var outlineText=(d.title||'')+(d.focus?'\nFocus question: '+d.focus:'')+(d.thesis?'\nAnswer: '+d.thesis+(d.thesisCite?' ('+d.thesisCite+')':''):'')+(d.subtext?'\nSubtext: '+d.subtext+(d.subtextCite?' ('+d.subtextCite+')':''):'')+'\nHow the ideas connect\n'+props.map(function(p){ return '- '+p; }).join('\n')+(quotes.length?'\nQuotes to know\n'+quotes.map(function(q){ return '- "'+q.text+'" ('+q.page+')'; }).join('\n'):'')+(tabs.length?'\nTab these pages\n'+tabs.map(function(t){ return '- p. '+t.page+': '+t.label; }).join('\n'):'');
+  var png=null, url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), img=new Image();
+  img.onload=function(){
+    try{ var c=document.createElement('canvas'); c.width=W*1.5; c.height=H*1.5; var x=c.getContext('2d'); x.scale(1.5,1.5); x.drawImage(img,0,0);
+      var out=new Image(); out.src=c.toDataURL('image/png'); out.alt='Concept map: '+(d.title||''); out.style.width='100%'; out.style.height='auto'; out.style.display='block';
+      box.innerHTML=''; box.appendChild(out); c.toBlob(function(b){ png=b; },'image/png'); }catch(e){}
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+  function flash(btn,m){ var l=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',l); btn.textContent=m; setTimeout(function(){ btn.textContent=l; },3500); }
+  function selectCopy(node){ var r=document.createRange(); r.selectNode(node); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} sel.removeAllRanges(); return ok; }
+  var bPic=document.querySelector('.copy-map'), bOut=document.querySelector('.copy-outline');
+  if(bPic) bPic.addEventListener('click',function(){
+    var hint='Right-click the map and choose Copy image (on a phone, press and hold).';
+    function fb(){ var im=box.querySelector('img'); flash(bPic, im&&selectCopy(im)?'Copied. Paste into OneNote.':hint); }
+    try{ if(png && navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(function(){ flash(bPic,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+  if(bOut) bOut.addEventListener('click',function(){
+    function fb(){ var tmp=document.createElement('div'); tmp.innerHTML=outline; tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); var ok=selectCopy(tmp.firstChild); document.body.removeChild(tmp); flash(bOut, ok?'Copied. Paste into OneNote.':'Copy failed; use the seminar notes below.'); }
+    try{ if(navigator.clipboard && window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([outline],{type:'text/html'}),'text/plain':new Blob([outlineText],{type:'text/plain'})})]).then(function(){ flash(bOut,'Copied. Paste into OneNote.'); },fb); else fb(); }catch(e){ fb(); }
+  });
+})();
+</script>
+
+</body>
+</html>
