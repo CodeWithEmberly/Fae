@@ -293,7 +293,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       const no = !!status && status !== 'Done';
       if (no) why.hidden = false;
       if (status === 'Done') why.hidden = true;
-      ask.hidden = no || status === 'Done';
+      ask.hidden = no || status === 'Done' || t.optional; // An optional job needs no reason when it is left.
       whyLabel.hidden = reason.hidden = !no;
       ask.setAttribute('aria-expanded', !why.hidden);
     }
