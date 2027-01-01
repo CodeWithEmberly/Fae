@@ -1026,6 +1026,10 @@ function buildDay(tables, date, lang) {
     }).sort(function (a, b) { return a[0] < b[0] ? 1 : -1; })[0];
     return r ? { day: r[0], text: r[3] } : null;
   };
+  const onDuty = function (d) { return applies(settings['Caregiver days'] || 'Every day', d, weekday_(d)); };
+  const working = onDuty(date);
+  let back = ''; // the next day with a list, shown on a day off
+  for (let n = 1; n <= 7 && !working && !back; n++) if (onDuty(daysBefore(date, -n))) back = daysBefore(date, -n);
   const notes = {};
   Object.keys(NOTES).forEach(function (k) { notes[k] = saved[k] ? saved[k].reason : ''; });
 
@@ -1050,16 +1054,16 @@ function buildDay(tables, date, lang) {
       tables.Log.slice(1).forEach(function (r) { if (r[0] === day.date && PLAN.indexOf(r[1]) >= 0) day.notes[r[1]] = r[3]; });
       return day;
     })(),
-    fallback: { 'note:solids': tr(settings['Solids when empty'] || ''), 'note:today': tr(settings['Note when empty'] || '') },
+    fallback: working ? { 'note:solids': tr(settings['Solids when empty'] || ''), 'note:today': tr(settings['Note when empty'] || '') } : { 'note:solids': '', 'note:today': '' },
     holiday: (function () {
       const r = tables.Holidays.slice(1).find(function (x) { return x[0].trim() && x[2].trim() && applies(x[0], date, weekday); });
       return r ? { emoji: r[1].trim(), text: tr(r[2].trim()) } : null;
     })(),
     ideas: tables.Ideas.slice(1).map(function (r) { return tr(r[0].trim()); }).filter(String),
-    working: applies(settings['Caregiver days'] || 'Every day', date, weekday),
+    working: working, back: back,
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
     notes: notes,
-    sections: sections,
+    sections: working ? sections : [], // no list on the caregiver's days off
     guide: Object.keys(rules).filter(function (n) {
       return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
     }).map(function (n) { return { name: n, title: fill(n), rules: rules[n] }; }),
