@@ -28,7 +28,7 @@ Edit the Sheet, from a phone if you like. Open pages pick up changes within abou
 | Brief | Reminders at the top, by weekday (`Tue`), yearly date (`12-06`) or exact date (`2027-01-15`) |
 | German | Ideas with an empty `When` rotate daily. A date there wins over the rotation |
 | Lessons | One short lesson a day. Works like German: empty `When` rotates. `Why and how` is the longer text that opens under the lesson |
-| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. Other topics, such as the family's approach, show above the task list |
+| Guide | Rules by topic. A task that starts with the topic and a colon, such as `Meals: ...`, shows them under it. The topic `Running an errand?` shows in the errand box. Other topics, such as the family's approach, show above the task list |
 | Encourage | One short message a day at the top of the page |
 | Log | Answers from the last week. Leave it alone |
 | Archive | Every past day: each task, its status, the reason and the time. Filter it to look back |

@@ -152,6 +152,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <div class="wrap" id="errand">
   <h2>Running an errand?</h2>
   <p class="hint">Every outing needs a purpose. Add it here before you go.</p>
+  <div id="errandtips"></div>
   <div class="chips" id="outings"></div>
   <div class="moods" id="kinds"></div>
   <div class="brief">
@@ -551,6 +552,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
       const p = el('p'), when = new Date(m.day + 'T12:00:00').toLocaleDateString(here, { weekday: 'long' });
       p.append(el('b', F('From {0}\'s parents on {1}', d.baby, when)), m.text); return p;
     }));
+    $('errandtips').replaceChildren(...d.errand.map(t => el('p', t, 'hint')));
     if (d.caregiver) $('carerlabel').textContent = $('weeklabel').textContent = F('From {0}', d.caregiver);
     document.querySelectorAll('.weekly').forEach(e => e.hidden = !d.weekly);
     moods.forEach(b => b.disabled = false); setMood(d.notes['note:mood']);

@@ -1062,8 +1062,9 @@ function buildDay(tables, date, lang) {
     weekly: applies(settings['Weekly check-in day'] || 'Fri', date, weekday),
     notes: notes,
     sections: working ? sections : [], // no list on the caregiver's days off
+    errand: (rules['Running an errand?'] || []).map(function (x) { return x.text; }),
     guide: Object.keys(rules).filter(function (n) {
-      return !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
+      return n !== 'Running an errand?' && !tables.Tasks.slice(1).some(function (r) { return r[0].trim() === n; }) && !used[n];
     }).map(function (n) { return { name: n, title: fill(n), rules: rules[n] }; }),
     missing: missing,
   };
