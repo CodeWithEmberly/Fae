@@ -190,7 +190,7 @@ main > article{padding-bottom:26px;border-bottom:1px solid var(--rule)}
 .qa-h{font-family:var(--font-head);font-size:20px;margin:16px 0 8px}
 .qa .mine{margin-top:18px}
 /* Podcast player */
-.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);background:var(--accent-soft)}
+.listen{margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);background:var(--accent-soft)}
 .listen-h{margin:0 0 8px;font-family:var(--font-head);font-weight:600;font-size:17px}
 .listen audio{width:100%;max-width:560px;display:block}
 .listen-links{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
@@ -216,6 +216,42 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);font-si
 body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no-repeat,var(--paper)}
 .mast{border-bottom-color:var(--accent)}
 .mast h1::after{content:" \2600";color:var(--accent);font-size:.6em;vertical-align:middle}
+</style>
+<style>/* PHONE READING LAYOUT. Keep this block and the PHONE READING LAYOUT script near the end of the page; runs must not remove them. */
+.mast{display:block;border-bottom:0;padding-bottom:0}
+.mast .tag{margin-top:6px}
+.dateline{margin:12px 0 0;padding-top:10px;border-top:3px solid var(--accent);font-size:18px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.tally{font-family:var(--font-body);font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums;border:0;padding:4px 0 8px;gap:2px 22px}
+.listen{border:0;border-radius:10px;padding:14px 16px}
+.listen-h{line-height:1.35;font-size:18px}
+.listen a{display:inline-block;padding:8px 0}
+.listen-links{margin:4px 0 0;font-size:16px}
+.copy-listen{display:block;width:100%;max-width:360px;min-height:48px;margin:12px 0 0;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--paper);font:700 17px/1.3 var(--font-body);cursor:pointer}
+.copy-listen:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.copy-listen-note{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--muted)}
+.listen-text{width:100%;height:140px;margin-top:8px;font-size:16px}
+.past summary,.feedbox summary{cursor:pointer;color:var(--muted);font-size:16px;padding:9px 0;min-height:26px}
+.past{margin:-18px 0 18px}.past a{display:inline-block;padding:6px 0}
+.toc{border-bottom:0;margin-bottom:12px;scroll-margin-top:12px}
+.toc h2{font-size:26px}
+.toc ol{list-style:none;padding:0;margin-top:14px;counter-reset:art}
+.toc ol li:not(.toc-sub){counter-increment:art;display:grid;grid-template-columns:1.7em 1fr;border-top:1px solid var(--rule);line-height:1.3}
+.toc ol li:not(.toc-sub)::before{content:counter(art);color:var(--muted);padding:11px 0;font-variant-numeric:tabular-nums}
+.toc ol a{color:var(--ink);text-decoration:none;padding:11px 0}
+.toc ol a:hover{color:var(--accent);text-decoration:underline}
+.toc li.toc-sub{margin:22px 0 6px;font-size:18px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--accent)}
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:22px;background:var(--paper);border-bottom:1px solid var(--rule);margin-bottom:28px;font-size:16px}
+.jump a{padding:10px 0;text-decoration:none}
+article,.sources,.qa{scroll-margin-top:60px}
+article h3{margin-bottom:4px}
+.kicker{font-weight:400;font-size:17px;line-height:1.4;letter-spacing:0;text-transform:none;margin:0 0 14px}
+.section-label{font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:44px 0 18px}
+.ba div{border-left:0;background:var(--accent-soft);border-radius:8px}
+.qbank > li.got{border-left-width:1px;border-color:var(--ok)}
+.style .rule h3{font-size:18px;margin:0 0 4px}
+.recall summary{min-height:28px}
+::selection{background:var(--accent);color:var(--paper)}
+@media (max-width:860px){.cols{margin-top:26px}}
 </style>
 </head>
 <body>
@@ -564,16 +600,16 @@ body{background:linear-gradient(180deg,#3a2a4c 0,#24233f 140px,#141a2e 360px) no
     <h2>House Style</h2>
     <p class="lede">What electoral-vote.com does on the page, turned into rules for this site. These come from reading the site's front page in late October 2026. They describe its habits without copying its text.</p>
     <div class="rules">
-      <div class="rule"><h4>1. One page, numbered items, linked list on top</h4><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
-      <div class="rule"><h4>2. Headlines carry the joke or the claim</h4><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
-      <div class="rule"><h4>3. Open on a hook, close on a line</h4><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
-      <div class="rule"><h4>4. Every news item ties to a book</h4><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
-      <div class="rule"><h4>5. Rhythm: short, short, long-with-a-turn</h4><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
-      <div class="rule"><h4>6. Show your sources</h4><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
-      <div class="rule"><h4>7. State uncertainty out loud</h4><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
-      <div class="rule"><h4>8. Initials as bylines</h4><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
-      <div class="rule"><h4>9. A fixed daily lineup</h4><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
-      <div class="rule"><h4>10. Running jokes that carry over</h4><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
+      <div class="rule"><h3>1. One page, numbered items, linked list on top</h3><p>Each day is a list of headlined items, with links at the top so readers can skip. Weight decides length. A big item runs four to seven paragraphs and a small one runs two.</p></div>
+      <div class="rule"><h3>2. Headlines carry the joke or the claim</h3><p>EV headlines are title case, often a pun, sometimes a two-part setup across consecutive items. A headline should make a claim or land a joke. It should never just name a topic.</p></div>
+      <div class="rule"><h3>3. Open on a hook, close on a line</h3><p>Openings are an aside, a generalization, or a joke. Closings are a dry one-liner, a deadpan sentence, or "here's what to watch next."</p></div>
+      <div class="rule"><h3>4. Every news item ties to a book</h3><p>EV's signature habit is translating news into what it means for the race. Here, every news item gets pinned to something on the shelf, with a page number.</p></div>
+      <div class="rule"><h3>5. Rhythm: short, short, long-with-a-turn</h3><p>Alternate plain declarative sentences with a longer one that turns sardonic at the end. Parentheticals carry the asides.</p></div>
+      <div class="rule"><h3>6. Show your sources</h3><p>Every factual claim gets a footnote, and opinion is labeled as opinion. Readers should always be able to tell which is which.</p></div>
+      <div class="rule"><h3>7. State uncertainty out loud</h3><p>Use conditional chains ("if X holds, then Y") and say so when a source contradicts itself. Confident and hedged at once is the house tone.</p></div>
+      <div class="rule"><h3>8. Initials as bylines</h3><p>Sign each item (S). If a co-writer joins, add their initial, the way EV uses (V) and (Z).</p></div>
+      <div class="rule"><h3>9. A fixed daily lineup</h3><p>Politics × books, defense news × books, leadership, writing, and the nightstand. Readers learn where to look, the same way EV readers know where the Senate table is.</p></div>
+      <div class="rule"><h3>10. Running jokes that carry over</h3><p>Callbacks to earlier items (Kennan's "X" article, the empty poll column) reward daily readers and connect the issues.</p></div>
     </div>
 
   </section>
@@ -709,5 +745,61 @@ document.querySelectorAll('.copy-notes').forEach(function(btn){
 })();
 </script>
 
+<script>
+/* PHONE READING LAYOUT. Never remove. Works from the daily markup, so each new issue needs no extra HTML. */
+(function(){
+  var $=function(q,r){ return (r||document).querySelector(q); };
+  function fold(cls,label,el){ var d=document.createElement('details'), s=document.createElement('summary'); d.className=cls; s.textContent=label; d.append(s); if(el) d.append(el); return d; }
+  var toc=$('.toc'), mast=$('.mast'), listen=$('.listen');
+  var date=$('.dateline'); if(date&&mast) mast.append(date);
+  if(toc){
+    toc.id=toc.id||'contents';
+    var jump=document.createElement('nav'); jump.className='jump'; jump.setAttribute('aria-label','On this page');
+    [[toc.id,'Contents'],['sources','Sources'],['qa','Q&A']].forEach(function(x){ if(!document.getElementById(x[0])) return; var a=document.createElement('a'); a.href='#'+x[0]; a.textContent=x[1]; jump.append(a); });
+    toc.after(jump);
+    /* past editions fold away under the contents list */
+    var past=[].find.call(document.querySelectorAll('.toc-after'),function(p){ return /^\s*Past editions:/.test(p.textContent); });
+    if(past){ past.firstChild.nodeValue=past.firstChild.nodeValue.replace(/^\s*Past editions:\s*/,''); toc.after(fold('past','Past editions',past)); }
+  }
+  /* the line above each headline moves below it */
+  document.querySelectorAll('article > .kicker').forEach(function(k){ var h=k.nextElementSibling; if(h&&h.tagName==='H3') h.after(k); });
+  var feed=$('.listen .feed');
+  if(feed){ var t=feed.previousSibling; if(t&&t.nodeType===3) t.nodeValue=''; listen.append(fold('feedbox',"Podcast feed for your phone's podcast app",feed)); }
+
+  function listeningText(){
+    var out=[($('.mast h1')||{}).textContent, date&&date.textContent];
+    document.querySelectorAll('main > article, main > .section-label').forEach(function(a){
+      if(a.matches('.section-label')){ out.push(a.textContent); return; }
+      var c=a.cloneNode(true); c.querySelectorAll('.by,.kicker,button,script,style,textarea,svg').forEach(function(e){ e.remove(); });
+      c.querySelectorAll('h3,h4,p,li,dt,dd,blockquote,tr').forEach(function(e){ if(!e.querySelector('p,li')) out.push(e.textContent); });
+    });
+    return out.filter(Boolean).map(function(x){ x=x.replace(/\s+/g,' ').trim(); return /[.!?:;,"\u201d)]$/.test(x)?x:x+'.'; }).filter(function(x){ return x!=='.'; }).join('\n\n');
+  }
+  /* Plain text for a listening app: clipboard first, then the old copy command, then a box to copy from by hand. */
+  function copyForListening(text,btn,note){
+    var label=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',label);
+    var n=text.split(/\s+/).length.toLocaleString('en-US');
+    var old=note.parentNode.querySelector('.listen-text'); if(old) old.remove();
+    function ok(){ btn.textContent='Copied'; note.textContent=n+' words copied. In ElevenReader, choose Write text and paste.'; setTimeout(function(){ btn.textContent=label; },3000); }
+    function box(){
+      var t=document.createElement('textarea'); t.className='listen-text'; t.readOnly=true; t.value=text; t.setAttribute('aria-label','Text for ElevenReader');
+      note.after(t); t.focus(); t.select(); t.setSelectionRange(0,text.length); return t;
+    }
+    function fallback(){
+      var t=box(), done=false; try{ done=document.execCommand('copy'); }catch(e){}
+      if(done){ t.remove(); btn.focus(); ok(); } else note.textContent='Your browser blocked the copy. The text is selected below: tap Copy, then paste it into ElevenReader.';
+    }
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok,fallback); else fallback(); }catch(e){ fallback(); }
+  }
+  if($('main > article')){
+    var b=document.createElement('button'), n=document.createElement('p');
+    b.type='button'; b.className='copy-listen'; b.textContent='Copy for ElevenReader'; n.className='copy-listen-note'; n.setAttribute('role','status');
+    b.addEventListener('click',function(){ copyForListening(listeningText(),b,n); });
+    var at=$('.listen-links'); if(at) at.before(b,n); else $('.cols').before(b,n);
+  }
+  /* the page moved after load, so honour a link straight to an article */
+  if(location.hash.length>1){ var g=document.getElementById(location.hash.slice(1)); if(g) g.scrollIntoView(); }
+})();
+</script>
 </body>
 </html>
